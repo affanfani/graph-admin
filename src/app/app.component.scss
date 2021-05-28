@@ -6,19 +6,65 @@
     'aside main';
   grid-template-columns: max-content auto;
   grid-template-rows: max-content auto;
+
+  @media (max-width: 959px) {
+    grid-template-areas:
+      'header'
+      'main';
+    grid-template-columns: auto;
+  }
 }
 
 header {
   grid-area: header;
 }
 
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 99;
+  animation: 300ms fade ease;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 aside {
   grid-area: aside;
+
+  @media (max-width: 959px) {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    right: 100%;
+    width: 100%;
+    display: flex;
+    transition: all 300ms ease;
+
+    &.opened {
+      right: 0;
+      z-index: 100;
+    }
+  }
 }
 
 main {
   grid-area: main;
   padding: 1.5rem;
 
-  // TODO: Mobile padding
+  // TODO: Replace with more generic @media
+  @media (max-width: 959px) {
+    padding: 0.5rem;
+  }
 }

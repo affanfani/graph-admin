@@ -2,8 +2,15 @@
   <app-toolbar (menuToggle)="toggleSidenav()"></app-toolbar>
 </header>
 
-<aside *ngIf="isOnAdmin">
-  <app-sidenav [isMobile]="isMobile" [condensed]="condensed" (menuToggle)="toggleSidenav()"></app-sidenav>
+<div class="backdrop" *ngIf="isMobile && sidenavOpened"></div>
+
+<aside *ngIf="isOnAdmin || isMobile" [class.opened]="sidenavOpened" (click)="toggleSidenav()">
+  <app-sidenav
+    [isMobile]="isMobile"
+    [condensed]="condensed"
+    (menuToggle)="toggleSidenav()"
+    (click)="$event.stopPropagation()"
+  ></app-sidenav>
 </aside>
 
 <main>

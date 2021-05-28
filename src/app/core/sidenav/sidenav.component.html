@@ -1,9 +1,13 @@
 <nav>
-  <button mat-icon-button class="collapse-icon" (click)="menuToggle.emit()" *ngIf="!isMobile">
+  <button mat-icon-button class="collapse-icon" *ngIf="!isMobile">
     <i class="material-icons">{{ condensed ? 'chevron_right' : 'chevron_left' }}</i>
   </button>
 
   <img src="/assets/images/logo.png" alt="Logo" class="logo" />
+
+  <button mat-flat-button class="close-icon" (click)="menuToggle.emit()" *ngIf="isMobile">
+    <i class="material-icons">close</i>
+  </button>
 
   <section class="navigation">
     <div *ngFor="let item of menuItems" class="menu-item" [class.expanded]="item.expanded">
@@ -37,7 +41,7 @@
     </div>
   </section>
 
-  <button class="menu-button logout-button" mat-flat-button (click)="logout()">
+  <button class="menu-button logout-button loading-dark" mat-flat-button (click)="logout()" [buttonSpinner]="isLoggingOut">
     <i class="material-icons start-icon">logout</i>
     <span>Logout</span>
   </button>

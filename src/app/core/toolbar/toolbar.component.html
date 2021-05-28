@@ -1,1 +1,12 @@
-<p>toolbar works!</p>
+<section class="toolbar">
+	<div>
+		<img src="/assets/images/logo.png" alt="Logo" class="logo">
+	</div>
+	<div>
+		<button mat-flat-button class="menu-button" (click)="menuToggle.emit()">
+			<i class="material-icons">
+				menu
+			</i>
+		</button>
+	</div>
+</section>

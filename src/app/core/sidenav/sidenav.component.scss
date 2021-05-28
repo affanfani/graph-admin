@@ -13,6 +13,19 @@ nav {
   border-radius: 8px;
   box-shadow: var(--shadow);
 
+  @media (max-width: 959px) {
+    padding: 0.5rem;
+
+    .logo {
+      --logo-size: 56px !important;
+      margin: 0 !important;
+    }
+
+    .navigation {
+      margin-top: 1rem !important;
+    }
+  }
+
   &:not(.condensed) {
     min-width: 260px;
     background-color: var(--color-background-2);
@@ -46,10 +59,20 @@ nav {
   }
 
   .logo {
-    max-width: 64px;
-    max-height: 64px;
+    --logo-size: 64px;
+    max-width: var(--logo-size);
+    max-height: var(--logo-size);
     border-radius: var(--border-radius);
     margin: 0 auto;
+  }
+
+  .close-icon {
+    position: absolute;
+    top: calc(0.5rem + 7px);
+    right: 0.5rem;
+    width: var(--height-input);
+    padding: 0;
+    min-width: unset;
   }
 
   .navigation {

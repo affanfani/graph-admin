@@ -31,9 +31,15 @@
     margin-left: -10px;
 
     border: 2px solid white;
-    border-right: 2px solid transparent;
+    border-right: 2px solid transparent !important;
 
     animation: rotate-button 0.5s linear infinite;
+  }
+
+  &.loading-dark {
+    &:before {
+      border: 2px solid #333;
+    }
   }
 }
 

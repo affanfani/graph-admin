@@ -1,0 +1,29 @@
+.toolbar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	height: var(--height-toolbar);
+	padding: 0 0.5rem;
+	margin: 0.5rem;
+	background-color: var(--color-background-2);
+	box-shadow: var(--shadow);
+	border-radius: var(--border-radius);
+
+	> div {
+		font-size: 0;
+		line-height: 0;
+	}
+
+}
+
+.logo {
+	max-height: 48px;
+	max-width: 48px;
+	border-radius: var(--border-radius);
+}
+
+.menu-button {
+	width: var(--height-input);	
+	min-width: unset;
+	padding: 0;
+}

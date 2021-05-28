@@ -15,6 +15,8 @@ export class AppComponent implements OnInit, AfterViewInit {
   isMobile: boolean;
   condensed: boolean = false;
 
+  sidenavOpened = false;
+
   constructor(private router: Router, private breakpointObserver: BreakpointObserver) {}
 
   ngOnInit() {
@@ -25,9 +27,7 @@ export class AppComponent implements OnInit, AfterViewInit {
     this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe((event) => {
       this.isOnAdmin = (event as NavigationEnd).urlAfterRedirects.startsWith('/admin');
       if (this.isOnAdmin) {
-        // use set timeout to handle the menu after change detection runs
-        // and ngIf resolves the menuDrawer reference
-        // setTimeout(() => this.handleMenu(), 0);
+        setTimeout(() => this.handleMenu(), 0);
       }
     });
 
@@ -43,15 +43,15 @@ export class AppComponent implements OnInit, AfterViewInit {
 
   handleMenu() {
     if (this.isMobile) {
-      // this.menuDrawer.close();
+      this.sidenavOpened = false;
     } else {
-      // this.menuDrawer.open();
+      this.sidenavOpened = true;
     }
   }
 
   async toggleSidenav() {
     if (this.isMobile) {
-      // await this.menuDrawer.toggle();
+      this.sidenavOpened = !this.sidenavOpened;
     } else {
       this.condensed = !this.condensed;
     }

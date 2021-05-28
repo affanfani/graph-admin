@@ -22,6 +22,7 @@ export class SidenavComponent implements OnInit {
   @Output() menuToggle: EventEmitter<void> = new EventEmitter<void>();
 
   activeLink: string;
+  isLoggingOut = false;
 
   menuItems: MenuItem[] = [
     {
@@ -71,6 +72,11 @@ export class SidenavComponent implements OnInit {
   }
 
   async logout() {
-    await this.auth.logout();
+    try {
+      this.isLoggingOut = true;
+      await this.auth.logout();
+    } finally {
+      this.isLoggingOut = false;
+    }
   }
 }
