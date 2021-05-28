@@ -1,0 +1,44 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  height: 100%;
+  font-family: var(--font-family), sans-serif;
+  background-color: var(--color-background);
+}
+
+h1 {
+  font-size: 2rem;
+  margin: 0 0 1.5rem;
+}
+
+h2 {
+  font-size: 1.7rem;
+  margin: 0 0 1rem;
+}
+
+input {
+  line-height: 1;
+  font-size: 0.92rem;
+  font-family: var(--font-family);
+  height: var(--height-input);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  padding: 0 1rem;
+  transition: var(--transition);
+  background-color: var(--color-background-2);
+
+  &:focus {
+    border: 1px solid var(--color-primary);
+    outline: none;
+  }
+}
+
+p {
+  margin: 0 0 1rem;
+}

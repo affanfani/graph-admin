@@ -1,0 +1,14 @@
+/* Material */
+
+button.mat-flat-button,
+button.mat-raised-button {
+  line-height: var(--height-input);
+  font-size: 0.875rem;
+}
+
+.mat-card:not([class*='mat-elevation-z']) {
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+
+  // TODO: Mobile padding
+}

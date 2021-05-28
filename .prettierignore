@@ -1,0 +1,5 @@
+.firebase/
+.idea/
+dist/
+node_modules/
+!*.config.js

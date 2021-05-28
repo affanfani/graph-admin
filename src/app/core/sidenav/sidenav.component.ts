@@ -1,0 +1,76 @@
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Router } from '@angular/router';
+import { AuthService } from 'src/app/shared/services/auth.service';
+
+export interface MenuItem {
+  title: string;
+  link?: string;
+  icon?: string;
+  submenu?: { title: string; link: string }[];
+  expanded?: boolean;
+}
+
+@Component({
+  selector: 'app-sidenav',
+  templateUrl: './sidenav.component.html',
+  styleUrls: ['./sidenav.component.scss'],
+})
+export class SidenavComponent implements OnInit {
+  @Input() isMobile = false;
+  @Input() condensed = false;
+
+  @Output() menuToggle: EventEmitter<void> = new EventEmitter<void>();
+
+  activeLink: string;
+
+  menuItems: MenuItem[] = [
+    {
+      title: 'Dashboard',
+      link: '/admin/dashboard',
+      icon: 'dashboard',
+    },
+    {
+      title: 'Users',
+      link: '/admin/users',
+      icon: 'people',
+    },
+    {
+      title: 'Analytics',
+      icon: 'trending_up',
+      submenu: [
+        {
+          title: 'User statistics',
+          link: '/admin/user-statistics',
+        },
+        {
+          title: 'Mobile usage',
+          link: '/admin/mobile-usage',
+        },
+      ],
+    },
+  ];
+
+  constructor(private router: Router, private cdr: ChangeDetectorRef, private auth: AuthService) {}
+
+  ngOnInit() {
+    this.urlChanged(this.router.url);
+  }
+
+  urlChanged(url) {
+    this.activeLink = url.split('?')[0];
+    this.setExpanded();
+    this.cdr.detectChanges();
+  }
+
+  setExpanded() {
+    this.menuItems
+      .filter((item) => item.submenu != null)
+      .forEach((item) => {
+        item.expanded = item.submenu.map((i) => i.link).includes(this.activeLink);
+      });
+  }
+
+  async logout() {
+    await this.auth.logout();
+  }
+}

@@ -1,0 +1,24 @@
+:host {
+  display: grid;
+  height: 100%;
+  grid-template-areas:
+    'header header'
+    'aside main';
+  grid-template-columns: max-content auto;
+  grid-template-rows: max-content auto;
+}
+
+header {
+  grid-area: header;
+}
+
+aside {
+  grid-area: aside;
+}
+
+main {
+  grid-area: main;
+  padding: 1.5rem;
+
+  // TODO: Mobile padding
+}

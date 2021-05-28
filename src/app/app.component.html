@@ -1,0 +1,11 @@
+<header *ngIf="isMobile && isOnAdmin">
+  <app-toolbar (menuToggle)="toggleSidenav()"></app-toolbar>
+</header>
+
+<aside *ngIf="isOnAdmin">
+  <app-sidenav [isMobile]="isMobile" [condensed]="condensed" (menuToggle)="toggleSidenav()"></app-sidenav>
+</aside>
+
+<main>
+  <router-outlet></router-outlet>
+</main>

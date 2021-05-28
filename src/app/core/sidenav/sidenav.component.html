@@ -1,0 +1,44 @@
+<nav>
+  <button mat-icon-button class="collapse-icon" (click)="menuToggle.emit()" *ngIf="!isMobile">
+    <i class="material-icons">{{ condensed ? 'chevron_right' : 'chevron_left' }}</i>
+  </button>
+
+  <img src="/assets/images/logo.png" alt="Logo" class="logo" />
+
+  <section class="navigation">
+    <div *ngFor="let item of menuItems" class="menu-item" [class.expanded]="item.expanded">
+      <button
+        class="menu-button"
+        mat-flat-button
+        [routerLink]="item?.link || []"
+        [routerLinkActive]="item.link ? 'active' : ''"
+        (click)="item.submenu ? (item.expanded = !item.expanded) : ''"
+      >
+        <i class="material-icons start-icon" *ngIf="item?.icon">{{ item?.icon }}</i>
+        <span>{{ item.title }}</span>
+        <i class="material-icons expand-icon" *ngIf="item?.submenu">expand_more</i>
+      </button>
+
+      <div
+        *ngIf="item.submenu"
+        class="expansion-panel"
+        [ngStyle]="{ maxHeight: item?.submenu?.length * 42 + (item?.submenu?.length - 1) * 2 + 4 + 'px' }"
+      >
+        <button
+          *ngFor="let subitem of item.submenu"
+          mat-flat-button
+          class="menu-button"
+          [routerLink]="subitem?.link || []"
+          [routerLinkActive]="subitem.link ? 'active' : ''"
+        >
+          {{ subitem.title }}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <button class="menu-button logout-button" mat-flat-button (click)="logout()">
+    <i class="material-icons start-icon">logout</i>
+    <span>Logout</span>
+  </button>
+</nav>
