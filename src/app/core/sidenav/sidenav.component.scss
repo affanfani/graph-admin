@@ -1,3 +1,5 @@
+@import 'include-media';
+
 :host {
   display: block;
   height: 100%;
@@ -16,7 +18,7 @@ nav {
   width: 300px;
   transition: var(--transition-slow);
 
-  @media (max-width: 959px) {
+  @include media("<desktop") {
     padding: 0.5rem;
 
     .logo {
@@ -181,7 +183,7 @@ nav {
   border-radius: 8px !important;
   line-height: 48px !important;
   font-weight: 400 !important;
-  color: #575757 !important;
+  color: #575757;
   transition: var(--transition-slow) !important;
 
   ::ng-deep .mat-button-wrapper {

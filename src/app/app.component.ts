@@ -13,7 +13,7 @@ import { BreakpointObserver, BreakpointState } from '@angular/cdk/layout';
 export class AppComponent implements OnInit, AfterViewInit {
   isOnAdmin: boolean;
   isMobile: boolean;
-  condensed: boolean = true;
+  condensed: boolean = false;
 
   sidenavOpened = false;
 
@@ -31,7 +31,7 @@ export class AppComponent implements OnInit, AfterViewInit {
       }
     });
 
-    this.breakpointObserver.observe(['(max-width: 959px)']).subscribe((state: BreakpointState) => {
+    this.breakpointObserver.observe(['(max-width: 1023px)']).subscribe((state: BreakpointState) => {
       setTimeout(() => {
         this.isMobile = state.matches;
         if (this.isOnAdmin) {

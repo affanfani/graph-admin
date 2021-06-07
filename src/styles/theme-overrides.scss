@@ -1,3 +1,5 @@
+@import 'include-media';
+
 /* Material */
 
 button.mat-flat-button,
@@ -10,7 +12,9 @@ button.mat-raised-button {
   box-shadow: var(--shadow);
   padding: 1.5rem;
 
-  // TODO: Mobile padding
+  @include media("<desktop") {
+    padding: 0.5rem;
+  }
 }
 
 .mat-tooltip {

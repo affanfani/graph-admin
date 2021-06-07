@@ -7,8 +7,9 @@
 <aside *ngIf="isOnAdmin || isMobile" [class.opened]="sidenavOpened" (click)="toggleSidenav()">
   <app-sidenav
     [isMobile]="isMobile"
-    [condensed]="condensed"
+    [isCondensed]="condensed"
     (menuToggle)="toggleSidenav()"
+    (logout)="sidenavOpened = false"
     (click)="$event.stopPropagation()"
   ></app-sidenav>
 </aside>

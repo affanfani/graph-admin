@@ -29,9 +29,10 @@ export class SidenavComponent implements OnInit {
   @ViewChildren(MatMenu) menus: QueryList<MatMenu>;
 
   @Input() isMobile = false;
-  @Input() condensed = false;
+  @Input() isCondensed = false;
 
   @Output() menuToggle: EventEmitter<void> = new EventEmitter<void>();
+  @Output() logout: EventEmitter<void> = new EventEmitter<void>();
 
   activeLink: string;
   isLoggingOut = false;
@@ -69,6 +70,10 @@ export class SidenavComponent implements OnInit {
     this.urlChanged(this.router.url);
   }
 
+  get condensed() {
+    return this.isMobile ? false : this.isCondensed;
+  }
+
   urlChanged(url) {
     this.activeLink = url.split('?')[0];
     this.setExpanded();
@@ -83,10 +88,11 @@ export class SidenavComponent implements OnInit {
       });
   }
 
-  async logout() {
+  async onLogout() {
     try {
       this.isLoggingOut = true;
       await this.auth.logout();
+      this.logout.emit();
     } finally {
       this.isLoggingOut = false;
     }

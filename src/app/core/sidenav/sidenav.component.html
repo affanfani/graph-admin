@@ -1,5 +1,5 @@
 <nav [class.condensed]="condensed">
-  <button mat-icon-button class="collapse-icon" *ngIf="!isMobile" (click)="condensed = !condensed">
+  <button mat-icon-button class="collapse-icon" *ngIf="!isMobile" (click)="isCondensed = !isCondensed">
     <i class="material-icons">{{ condensed ? 'chevron_right' : 'chevron_left' }}</i>
   </button>
 
@@ -80,7 +80,7 @@
   <button
     class="menu-button logout-button loading-dark"
     mat-flat-button
-    (click)="logout()"
+    (click)="onLogout()"
     [buttonSpinner]="isLoggingOut"
     matTooltip="Logout"
     [matTooltipDisabled]="!condensed"
