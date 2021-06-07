@@ -82,6 +82,9 @@
     mat-flat-button
     (click)="logout()"
     [buttonSpinner]="isLoggingOut"
+    matTooltip="Logout"
+    [matTooltipDisabled]="!condensed"
+    matTooltipPosition="right"
   >
     <i class="material-icons start-icon">logout</i>
     <span>Logout</span>

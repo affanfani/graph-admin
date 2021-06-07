@@ -12,3 +12,10 @@ button.mat-raised-button {
 
   // TODO: Mobile padding
 }
+
+.mat-tooltip {
+  font-size: 12px;
+  background-color: var(--color-background-accent);
+  padding: 8px 15px !important;
+  font-weight: 600;
+}
