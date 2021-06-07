@@ -13,7 +13,7 @@ import { BreakpointObserver, BreakpointState } from '@angular/cdk/layout';
 export class AppComponent implements OnInit, AfterViewInit {
   isOnAdmin: boolean;
   isMobile: boolean;
-  condensed: boolean = false;
+  condensed: boolean = true;
 
   sidenavOpened = false;
 

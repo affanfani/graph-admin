@@ -1,4 +1,14 @@
-import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  QueryList,
+  ViewChildren,
+} from '@angular/core';
+import { MatMenu } from '@angular/material/menu';
 import { Router } from '@angular/router';
 import { AuthService } from 'src/app/shared/services/auth.service';
 
@@ -16,6 +26,8 @@ export interface MenuItem {
   styleUrls: ['./sidenav.component.scss'],
 })
 export class SidenavComponent implements OnInit {
+  @ViewChildren(MatMenu) menus: QueryList<MatMenu>;
+
   @Input() isMobile = false;
   @Input() condensed = false;
 
@@ -77,6 +89,12 @@ export class SidenavComponent implements OnInit {
       await this.auth.logout();
     } finally {
       this.isLoggingOut = false;
+    }
+  }
+
+  itemClick(item: MenuItem) {
+    if (item.submenu && !this.condensed) {
+      item.expanded = !item.expanded;
     }
   }
 }

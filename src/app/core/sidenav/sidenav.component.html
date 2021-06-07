@@ -1,5 +1,5 @@
-<nav>
-  <button mat-icon-button class="collapse-icon" *ngIf="!isMobile">
+<nav [class.condensed]="condensed">
+  <button mat-icon-button class="collapse-icon" *ngIf="!isMobile" (click)="condensed = !condensed">
     <i class="material-icons">{{ condensed ? 'chevron_right' : 'chevron_left' }}</i>
   </button>
 
@@ -10,21 +10,57 @@
   </button>
 
   <section class="navigation">
-    <div *ngFor="let item of menuItems" class="menu-item" [class.expanded]="item.expanded">
-      <button
-        class="menu-button"
-        mat-flat-button
-        [routerLink]="item?.link || []"
-        [routerLinkActive]="item.link ? 'active' : ''"
-        (click)="item.submenu ? (item.expanded = !item.expanded) : ''"
-      >
-        <i class="material-icons start-icon" *ngIf="item?.icon">{{ item?.icon }}</i>
-        <span>{{ item.title }}</span>
-        <i class="material-icons expand-icon" *ngIf="item?.submenu">expand_more</i>
-      </button>
+    <div *ngFor="let item of menuItems; index as i" class="menu-item" [class.expanded]="item.expanded">
+      <!-- Menu is not condensed and item does not have a submenu -->
+      <ng-container *ngIf="!item.submenu || !condensed">
+        <button
+          class="menu-button"
+          mat-flat-button
+          (click)="itemClick(item)"
+          [routerLink]="item?.link || []"
+          [routerLinkActive]="item.link ? 'active' : ''"
+          [matTooltip]="item.title"
+          [matTooltipDisabled]="!condensed"
+          matTooltipPosition="right"
+        >
+          <i class="material-icons start-icon" *ngIf="item?.icon">{{ item?.icon }}</i>
+          <span>{{ item.title }}</span>
+          <i class="material-icons expand-icon" *ngIf="item?.submenu">expand_more</i>
+        </button>
+      </ng-container>
+
+      <!-- Menu is condensed and item has a submenu -->
+      <ng-container *ngIf="item.submenu && condensed">
+        <button
+          class="menu-button"
+          mat-flat-button
+          [matTooltip]="item.title"
+          [matTooltipDisabled]="!condensed"
+          matTooltipPosition="right"
+          [matMenuTriggerFor]="itemSubmenu"
+        >
+          <i class="material-icons start-icon" *ngIf="item?.icon">{{ item?.icon }}</i>
+          <span>{{ item.title }}</span>
+          <i class="material-icons expand-icon">expand_more</i>
+        </button>
+
+        <mat-menu #itemSubmenu="matMenu">
+          <ng-container *ngIf="item.submenu">
+            <button
+              mat-menu-item
+              *ngFor="let subitem of item.submenu"
+              class="menu-button"
+              [routerLink]="item?.link || []"
+              [routerLinkActive]="item.link ? 'active' : ''"
+            >
+              {{ subitem.title }}
+            </button>
+          </ng-container>
+        </mat-menu>
+      </ng-container>
 
       <div
-        *ngIf="item.submenu"
+        *ngIf="item.submenu && !condensed"
         class="expansion-panel"
         [ngStyle]="{ maxHeight: item?.submenu?.length * 42 + (item?.submenu?.length - 1) * 2 + 4 + 'px' }"
       >
@@ -41,7 +77,12 @@
     </div>
   </section>
 
-  <button class="menu-button logout-button loading-dark" mat-flat-button (click)="logout()" [buttonSpinner]="isLoggingOut">
+  <button
+    class="menu-button logout-button loading-dark"
+    mat-flat-button
+    (click)="logout()"
+    [buttonSpinner]="isLoggingOut"
+  >
     <i class="material-icons start-icon">logout</i>
     <span>Logout</span>
   </button>

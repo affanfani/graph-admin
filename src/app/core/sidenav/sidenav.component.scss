@@ -12,6 +12,9 @@ nav {
   position: relative;
   border-radius: 8px;
   box-shadow: var(--shadow);
+  background-color: var(--color-background-2);
+  width: 300px;
+  transition: var(--transition-slow);
 
   @media (max-width: 959px) {
     padding: 0.5rem;
@@ -27,8 +30,41 @@ nav {
   }
 
   &:not(.condensed) {
-    min-width: 260px;
-    background-color: var(--color-background-2);
+    max-width: 250px;
+  }
+
+  &.condensed {
+    --size: 80px;
+    max-width: var(--size);
+
+    .logo {
+      width: 100%;
+    }
+
+    .menu-button {
+      min-width: unset;
+      padding: 0;
+      max-width: calc(var(--size) - 1rem);
+      font-size: 0;
+
+      ::ng-deep .mat-button-wrapper {
+        justify-content: center;
+      }
+
+      .start-icon {
+        margin: 0 !important;
+      }
+
+      .expand-icon {
+        margin-left: 0.5rem;
+      }
+    }
+
+    .menu-item {
+      .expand-icon {
+        transform: none !important;
+      }
+    }
   }
 
   &:hover {
@@ -97,6 +133,8 @@ nav {
     &:not(.expanded) {
       .expansion-panel {
         max-height: 0 !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
       }
     }
 
@@ -105,8 +143,10 @@ nav {
       gap: 2px;
       margin-left: 1.7rem;
       position: relative;
-      padding: 2px 0 2px 0.5rem;
-      transition: all 300ms ease;
+      padding-top: 2px;
+      padding-bottom: 2px;
+      padding-left: 0.5rem;
+      transition: var(--transition-slow);
       overflow: hidden;
 
       &::before {
@@ -121,44 +161,52 @@ nav {
       }
 
       .menu-button {
-        line-height: 42px;
-        font-size: 0.92rem;
+        line-height: 42px !important;
+        font-size: 0.92rem !important;
       }
     }
   }
 
-  .menu-button {
-    width: 100%;
-    font-size: 1rem;
-    text-align: start;
-    border-radius: 8px;
-    line-height: 48px;
-    font-weight: 400;
-    color: #575757;
-    transition: var(--transition);
-
-    ::ng-deep .mat-button-wrapper {
-      display: flex;
-      width: 100%;
-      align-items: center;
-    }
-
-    .start-icon {
-      margin-right: 1rem;
-    }
-
-    .expand-icon {
-      font-size: 18px;
-      margin-left: auto;
-    }
-
-    &.active {
-      background-color: var(--color-primary);
-      color: var(--color-primary-text);
-    }
-  }
-
+  
   .logout-button {
     margin-top: auto;
   }
+}
+
+
+.menu-button {
+  width: 100%;
+  font-size: 1rem;
+  text-align: start;
+  border-radius: 8px !important;
+  line-height: 48px !important;
+  font-weight: 400 !important;
+  color: #575757 !important;
+  transition: var(--transition-slow) !important;
+
+  ::ng-deep .mat-button-wrapper {
+    display: flex !important;
+    width: 100% !important;
+    align-items: center !important;
+  }
+
+  .start-icon {
+    margin-right: 1rem;
+  }
+
+  .expand-icon {
+    font-size: 18px;
+    margin-left: auto;
+  }
+
+  &.active {
+    background-color: var(--color-primary) !important;
+    color: var(--color-primary-text) !important;
+  }
+}
+
+::ng-deep .mat-menu-content {
+  padding: 0.3rem !important;
+  border-radius: 8px !important;
+  min-width: 200px;
 }
