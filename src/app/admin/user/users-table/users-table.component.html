@@ -5,9 +5,9 @@
 
   <div class="header-tools">
     <button [buttonSpinner]="exportLoading" mat-flat-button color="accent" (click)="exportCsv()">
-      <i class="material-icons">file_download</i> Export .CSV
+      <i class="icon">file_download</i> Export .CSV
     </button>
-    <button mat-flat-button color="primary" routerLink="add"><i class="material-icons">add</i> Add user</button>
+    <button mat-flat-button color="primary" routerLink="add"><i class="icon">add</i> Add user</button>
   </div>
 </header>
 
@@ -23,7 +23,7 @@
 <div class="header-overlay" *ngIf="selection.selected.length as selectedNo">
   <span>{{ selectedNo }} items selected</span>
   <button mat-icon-button matTooltip="Clear selection" (click)="clearSelection()">
-    <i class="material-icons">close</i>
+    <i class="icon">close</i>
   </button>
 </div>
 
@@ -86,7 +86,7 @@
         <th mat-header-cell *matHeaderCellDef class="cell-center">Actions</th>
         <td mat-cell *matCellDef="let row" (click)="$event.stopPropagation()" class="cell-center">
           <button mat-icon-button matTooltip="Delete user" (click)="deleteUser(row._id)" color="warn">
-            <i class="material-icons">delete</i>
+            <i class="icon">delete</i>
           </button>
         </td>
       </ng-container>

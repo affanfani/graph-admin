@@ -1,12 +1,12 @@
 <nav [class.condensed]="condensed">
   <button mat-icon-button class="collapse-icon" *ngIf="!isMobile" (click)="isCondensed = !isCondensed">
-    <i class="material-icons">{{ condensed ? 'chevron_right' : 'chevron_left' }}</i>
+    <i class="icon">{{ condensed ? 'chevron_right' : 'chevron_left' }}</i>
   </button>
 
   <img src="/assets/images/logo.png" alt="Logo" class="logo" />
 
   <button mat-button class="close-icon" (click)="menuToggle.emit()" *ngIf="isMobile">
-    <i class="material-icons">close</i>
+    <i class="icon">close</i>
   </button>
 
   <section class="navigation">
@@ -23,9 +23,9 @@
           [matTooltipDisabled]="!condensed"
           matTooltipPosition="right"
         >
-          <i class="material-icons start-icon" *ngIf="item?.icon">{{ item?.icon }}</i>
+          <i class="icon start-icon" *ngIf="item?.icon">{{ item?.icon }}</i>
           <span>{{ item.title }}</span>
-          <i class="material-icons expand-icon" *ngIf="item?.submenu">expand_more</i>
+          <i class="icon expand-icon" *ngIf="item?.submenu">expand_more</i>
         </button>
       </ng-container>
 
@@ -39,9 +39,9 @@
           matTooltipPosition="right"
           [matMenuTriggerFor]="itemSubmenu"
         >
-          <i class="material-icons start-icon" *ngIf="item?.icon">{{ item?.icon }}</i>
+          <i class="icon start-icon" *ngIf="item?.icon">{{ item?.icon }}</i>
           <span>{{ item.title }}</span>
-          <i class="material-icons expand-icon">expand_more</i>
+          <i class="icon expand-icon">expand_more</i>
         </button>
 
         <mat-menu #itemSubmenu="matMenu">
@@ -86,7 +86,7 @@
     [matTooltipDisabled]="!condensed"
     matTooltipPosition="right"
   >
-    <i class="material-icons start-icon">logout</i>
+    <i class="icon start-icon">logout</i>
     <span>Logout</span>
   </button>
 </nav>

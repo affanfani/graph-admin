@@ -5,7 +5,8 @@
 
 // Global variables
 :root {
-  --font-family: 'Roboto', 'Segoe UI', 'Helvetica', sans-serif;
+  // --font-family: 'Roboto', 'Segoe UI', 'Helvetica', sans-serif;
+  --font-family: 'Inter', 'Segoe UI', 'Helvetica', sans-serif;
 
   --color-primary: #3f51b5;
   --color-primary-hover: #6b7cd2;
@@ -33,6 +34,17 @@
 
   --height-input: 42px;
   --height-toolbar: 64px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+
+  label {
+    margin-bottom: 0.3rem;
+    font-size: 12px;
+    font-weight: 600;
+  }
 }
 
 .page-header {

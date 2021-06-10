@@ -95,7 +95,7 @@ nav {
 
     transition: var(--transition);
 
-    i.material-icons {
+    i.icon {
       font-size: 1.3rem;
     }
   }
@@ -181,7 +181,7 @@ nav {
 
 .menu-button {
   width: 100%;
-  font-size: 1rem;
+  // font-size: 1rem;
   text-align: start;
   border-radius: 8px !important;
   line-height: 48px !important;
