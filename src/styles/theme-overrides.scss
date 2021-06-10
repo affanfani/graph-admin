@@ -8,9 +8,13 @@ button.mat-raised-button {
   font-size: 0.875rem;
 }
 
-.mat-card:not([class*='mat-elevation-z']) {
-  box-shadow: var(--shadow);
+.mat-card {
   padding: 1.5rem;
+  background-color: var(--color-background);
+
+  &:not([class*='mat-elevation-z']) {
+    box-shadow: var(--shadow);
+  }
 
   @include media("<desktop") {
     padding: 0.5rem;
@@ -22,4 +26,46 @@ button.mat-raised-button {
   background-color: var(--color-background-accent);
   padding: 8px 15px !important;
   font-weight: 600;
+}
+
+.mat-table {
+  background: transparent;
+  width: 100%;
+  
+  thead th {
+    background-color: var(--color-background-2);
+    
+    &:first-child {
+      border-radius: 8px 0 0 8px;
+    }
+
+    &:last-child {
+      border-radius: 0 8px 8px 0;
+    }
+  }
+
+  th.mat-header-cell, td.mat-cell, td.mat-footer-cell {
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    border-bottom-width: 0;
+
+    &:first-of-type {
+      padding-left: 20px;
+    }
+
+    &:last-of-type {
+      padding-right: 20px;
+    }
+  }
+
+  tr.mat-row, tr.mat-footer-row {
+    height: fit-content;
+  }
+}
+
+.mat-paginator {
+  border-radius: 8px;
+  background: var(--color-background-2);
 }

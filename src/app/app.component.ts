@@ -21,6 +21,7 @@ export class AppComponent implements OnInit, AfterViewInit {
 
   ngOnInit() {
     document.title = environment.production ? Constants.appName : `${Constants.appName} - ${environment.name}`;
+    this.setScrollbarWidth();
   }
 
   ngAfterViewInit(): void {
@@ -37,7 +38,24 @@ export class AppComponent implements OnInit, AfterViewInit {
         if (this.isOnAdmin) {
           this.handleMenu();
         }
+        this.setScrollbarWidth();
       });
+    });
+  }
+
+  setScrollbarWidth() {
+    // https://codepen.io/shshaw/pen/JqGmKx
+    const scroller: any = document.scrollingElement;
+    // Force scrollbars to display
+    scroller.style.setProperty('overflow', 'scroll');
+    // Wait for next from so scrollbars appear
+    requestAnimationFrame(() => {
+      // True width of the viewport, minus scrollbars
+      scroller.style.setProperty('--vw', `${scroller.clientWidth / 100}px`);
+      // Width of the scrollbar
+      scroller.style.setProperty('--scrollbar-width', `${window.innerWidth - scroller.clientWidth}px`);
+      // Reset overflow
+      scroller.style.setProperty('overflow', '');
     });
   }
 

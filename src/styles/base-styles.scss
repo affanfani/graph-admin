@@ -1,3 +1,6 @@
+@use '~@angular/cdk';
+@include cdk.text-field-autofill();
+
 * {
   box-sizing: border-box;
 }
@@ -32,6 +35,9 @@ input {
   padding: 0 1rem;
   transition: var(--transition);
   background-color: var(--color-background-2);
+  color: var(--color-text);
+
+  @include cdk.text-field-autofill-color(transparent, var(--color-text));
 
   &:focus {
     border: 1px solid var(--color-primary);

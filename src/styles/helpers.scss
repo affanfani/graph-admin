@@ -8,8 +8,8 @@
 
   label {
     margin-bottom: 0.3rem;
-    font-size: 0.8125rem;
-    font-weight: 600;
+    font-size: 12px;
+    font-weight: 500;
   }
 }
 
@@ -49,5 +49,41 @@ button.is-button-loading {
   }
   to {
     transform: rotate(360deg);
+  }
+}
+
+// Background color helpers
+
+.bg-warn {
+  background-color: var(--color-warn);
+}
+
+.bg-primary {
+  background-color: var(--color-primary);
+}
+
+.bg-success {
+  background-color: var(--color-success);
+}
+
+.bg-info {
+  background-color: var(--color-info);
+}
+
+// Table helpers
+
+.cell-center {
+  text-align: center !important;
+
+  ::ng-deep .mat-sort-header-container {
+      justify-content: center !important;
+  }
+}
+
+.cell-right {
+  text-align: right !important;
+
+  ::ng-deep .mat-sort-header-container {
+      justify-content: right !important;
   }
 }

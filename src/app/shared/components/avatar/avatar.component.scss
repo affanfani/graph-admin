@@ -1,0 +1,11 @@
+img {
+  &.circle {
+    border-radius: 1000px;
+  }
+
+  &.square {
+    border-radius: var(--border-radius);
+  }
+
+  object-fit: cover;
+}

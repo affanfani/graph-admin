@@ -11,16 +11,19 @@
   --color-primary-hover: #6b7cd2;
   --color-primary-active: #2e3d9b;
   --color-primary-focus: var(--color-primary-active);
-  --color-warning: #ffb642;
-  --color-danger: #f44336;
+  // --color-warning: #ffb642;
+  --color-warn: #f44336;
   --color-info: #50a5f1;
   --color-success: #54b676;
   --color-border: rgba(0, 0, 0, 0.1);
 
   --color-primary-text: white;
+  --color-text: hsl(0, 0%, 10%);
 
-  --color-background: whitesmoke;
-  --color-background-2: white;
+  // --color-background: hsl(0, 0%, 97%);
+  // --color-background-2: white;
+  --color-background: white;
+  --color-background-2: hsl(0, 0%, 97%);
   --color-background-accent: #222b45;
 
   --shadow: 0px 1px 15px 1px rgba(65, 65, 65, 0.1);
@@ -30,4 +33,33 @@
 
   --height-input: 42px;
   --height-toolbar: 64px;
+}
+
+.page-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+
+  h1 {
+    margin: 0;
+  }
+
+  .header-tools {
+    display: flex;
+
+    > *:not(:last-child) {
+      margin-right: 0.5rem;
+    }
+  }
+}
+
+.table-wrapper {
+  width: 100%;
+
+  .table-container {
+    width: 100%;
+    overflow: auto;
+  }
 }
