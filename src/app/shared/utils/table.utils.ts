@@ -1,5 +1,6 @@
 import { MatSort, MatSortHeader } from '@angular/material/sort';
 import { ParamMap } from '@angular/router';
+import { TableQueryParams } from '../models/table-query-params';
 
 export class TableUtils {
   // Sets the Angular Material Sort header in the table programmatically by manually
@@ -11,8 +12,8 @@ export class TableUtils {
     }
   }
 
-  static prepareForApiParams(params) {
-    let { column, sortOrder, start, length, search } = params;
+  static prepareForApiParams(params: TableQueryParams) {
+    let { column, sortOrder, start, length, search } = params as any;
     if (sortOrder) {
       sortOrder = sortOrder === 'desc' ? -1 : 1;
     }
@@ -41,7 +42,7 @@ export class TableUtils {
     defaultLength = 25,
     defaultColumn?: string,
     defaultSortOrder?: any
-  ) {
+  ): TableQueryParams {
     const start = parseInt(params.get('start') || defaultPage.toString(), 10);
     const length = parseInt(params.get('length') || defaultLength.toString(), 10);
     const column = params.get('column') || defaultColumn;

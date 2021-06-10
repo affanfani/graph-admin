@@ -4,4 +4,5 @@ export interface TableQueryParams {
     sortColumn?: string;
     sortOrder?: '' | 'asc' | 'desc';
     search?: string;
+    [key: string]: any;
 }

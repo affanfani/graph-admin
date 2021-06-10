@@ -1,5 +1,5 @@
 import { SelectionModel } from '@angular/cdk/collections';
-import { AfterViewInit, Directive, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Directive, Injector, OnInit, ViewChild } from '@angular/core';
 import { MatCheckbox } from '@angular/material/checkbox';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
@@ -7,14 +7,15 @@ import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { merge } from 'rxjs';
 import { tap } from 'rxjs/operators';
+import { AppInjector } from 'src/app/app.module';
 import { PagedResponse } from '../models/paged-response';
+import { TableQueryParams } from '../models/table-query-params';
 
 import { TableUtils } from '../utils/table.utils';
 
 @UntilDestroy()
 @Directive()
-// tslint:disable-next-line:directive-class-suffix
-export class DataTableComponent implements OnInit, AfterViewInit {
+export abstract class DataTableComponent implements OnInit, AfterViewInit {
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
   @ViewChild('masterToggleCheckbox') masterToggleCheckbox: MatCheckbox;
@@ -36,16 +37,18 @@ export class DataTableComponent implements OnInit, AfterViewInit {
   selection = new SelectionModel<string>(true, []);
   isAllFromPageSelected = false;
 
-  constructor(
-    protected router: Router,
-    protected route: ActivatedRoute,
-    protected getData: (params) => Promise<PagedResponse<any>>
-  ) {}
+  protected router: Router;
+  protected route: ActivatedRoute;
+
+  constructor() {
+    this.router = AppInjector.get(Router);
+    this.route = AppInjector.get(ActivatedRoute);
+  }
 
   ngOnInit() {
     this.route.queryParamMap.pipe(untilDestroyed(this)).subscribe((params) => {
       this.queryParams = params;
-      this.handleParamsChanged();
+      this.reloadData();
     });
   }
 
@@ -113,7 +116,7 @@ export class DataTableComponent implements OnInit, AfterViewInit {
     });
   }
 
-  async handleParamsChanged() {
+  async reloadData() {
     const params = this.queryParams;
     const queryParams = TableUtils.parseParams(
       params,
@@ -127,13 +130,9 @@ export class DataTableComponent implements OnInit, AfterViewInit {
     this.activeLength = queryParams.length;
     TableUtils.setSortColumn(this.sort, this.activeSort);
 
-    this.loadData(queryParams);
-  }
-
-  async loadData(params) {
     try {
       this.isLoading = true;
-      const data = await this.getData(params);
+      const data = await this.fetchData(queryParams);
       this.data = data.data;
       this.dataLength = data.total;
       this.setMasterToggleState();
@@ -144,4 +143,6 @@ export class DataTableComponent implements OnInit, AfterViewInit {
       this.isLoading = false;
     }
   }
+
+  abstract fetchData(params: TableQueryParams): Promise<PagedResponse<any>>;
 }

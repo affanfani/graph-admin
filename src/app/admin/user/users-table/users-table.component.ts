@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DataTableComponent } from 'src/app/shared/components/DataTableComponent';
+import { PagedResponse } from 'src/app/shared/models/paged-response';
+import { TableQueryParams } from 'src/app/shared/models/table-query-params';
 import { UserStatus } from 'src/app/shared/models/user';
 import { ConfirmationService } from 'src/app/shared/services/confirmation.service';
 import { ExportService } from 'src/app/shared/services/export.service';
@@ -24,13 +26,15 @@ export class UsersTableComponent extends DataTableComponent implements OnInit {
   exportLoading = false;
 
   constructor(
-    protected userService: UserService,
+    private userService: UserService,
     private confirmationService: ConfirmationService,
-    private exportService: ExportService,
-    router: Router,
-    route: ActivatedRoute
+    private exportService: ExportService
   ) {
-    super(router, route, (params) => userService.getAll(params));
+    super();
+  }
+
+  fetchData(params: TableQueryParams): Promise<PagedResponse<any>> {
+    return this.userService.getAll(params);
   }
 
   ngOnInit() {
@@ -40,7 +44,7 @@ export class UsersTableComponent extends DataTableComponent implements OnInit {
       .dataChanged$()
       .pipe(untilDestroyed(this))
       .subscribe(() => {
-        this.handleParamsChanged();
+        this.reloadData();
       });
   }
 
