@@ -11,14 +11,15 @@
 
   <section class="navigation">
     <div *ngFor="let item of menuItems; index as i" class="menu-item" [class.expanded]="item.expanded">
-      <!-- Menu is not condensed and item does not have a submenu -->
+      <!-- Menu is not condensed or item does not have a submenu -->
       <ng-container *ngIf="!item.submenu || !condensed">
         <button
           class="menu-button"
           mat-button
           (click)="itemClick(item)"
-          [routerLink]="item?.link || []"
+          [routerLink]="item.link || null"
           [routerLinkActive]="item.link ? 'active' : ''"
+          [queryParamsHandling]="item.link ? null : 'preserve'"
           [matTooltip]="item.title"
           [matTooltipDisabled]="!condensed"
           matTooltipPosition="right"
