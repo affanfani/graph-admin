@@ -81,7 +81,7 @@
     class="menu-button logout-button loading-dark"
     mat-button
     (click)="onLogout()"
-    [buttonSpinner]="isLoggingOut"
+    [loading]="isLoggingOut"
     matTooltip="Logout"
     [matTooltipDisabled]="!condensed"
     matTooltipPosition="right"

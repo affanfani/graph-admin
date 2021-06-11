@@ -27,7 +27,7 @@
     />
   </div>
 
-  <button mat-flat-button color="primary" (click)="login()" [buttonSpinner]="isLoading">Login</button>
+  <button mat-flat-button color="primary" (click)="login()" [loading]="isLoading">Login</button>
 
   <app-alert-error [error]="error"></app-alert-error>
 </mat-card>

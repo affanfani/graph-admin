@@ -2,22 +2,22 @@ import { Directive, ElementRef, Input, Renderer2 } from '@angular/core';
 
 @Directive({
   // tslint:disable-next-line:directive-selector
-  selector: '[buttonSpinner]',
+  selector: '[loading]',
 })
-export class ButtonSpinnerDirective {
+export class LoadingDirective {
   hostNativeElement;
 
   constructor(private renderer: Renderer2, hostElement: ElementRef) {
     this.hostNativeElement = hostElement.nativeElement;
   }
 
-  @Input() set buttonSpinner(display: boolean) {
+  @Input() set loading(display: boolean) {
     if (display === true) {
       // show spinner
-      this.renderer.addClass(this.hostNativeElement, 'is-button-loading');
+      this.renderer.addClass(this.hostNativeElement, 'is-loading');
     } else {
       // show default text
-      this.renderer.removeClass(this.hostNativeElement, 'is-button-loading');
+      this.renderer.removeClass(this.hostNativeElement, 'is-loading');
     }
   }
 }

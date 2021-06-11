@@ -20,6 +20,7 @@
 
   --color-primary-text: white;
   --color-text: hsl(0, 0%, 10%);
+  --color-text-fade: hsl(0, 0%, 60%);
 
   // --color-background: hsl(0, 0%, 97%);
   // --color-background-2: white;
@@ -54,7 +55,7 @@
   justify-content: space-between;
   margin-bottom: 1.5rem;
 
-  @include media("<tablet") {
+  @include media('<tablet') {
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
@@ -93,10 +94,16 @@
     overflow: hidden;
     transition: var(--transition-slow);
 
+    .actions {
+      > *:not(:last-child) {
+        margin-right: 0.5rem;
+      }
+    }
+
     &.visible {
       max-height: 56px;
 
-      &+.table-container .mat-table thead th {
+      & + .table-container .mat-table thead th {
         &:first-child {
           border-radius: 0 0 0 8px;
         }
@@ -111,5 +118,6 @@
   .table-container {
     width: 100%;
     overflow: auto;
+    min-height: 100px;
   }
 }

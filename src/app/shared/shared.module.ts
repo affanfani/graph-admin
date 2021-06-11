@@ -10,7 +10,6 @@ import { MatTableModule } from '@angular/material/table';
 import { MatSortModule } from '@angular/material/sort';
 import { AlertErrorComponent } from './components/alert-error/alert-error.component';
 import { ConfirmationDialogComponent } from './components/confirmation-dialog/confirmation-dialog.component';
-import { ButtonSpinnerDirective } from './directives/button-spinner.directive';
 import localeEnGb from '@angular/common/locales/en-GB';
 import { HttpClientModule } from '@angular/common/http';
 import { RouterModule } from '@angular/router';
@@ -23,6 +22,7 @@ import { TextHumanizePipe } from './pipes/text-humanize.pipe';
 import { BadgeComponent } from './components/badge/badge.component';
 import { CustomTooltipComponent } from './components/custom-tooltip/custom-tooltip.component';
 import { TooltipRendererDirective } from './directives/custom-tooltip.directive';
+import { LoadingDirective } from './directives/loading.directive';
 
 registerLocaleData(localeEnGb);
 
@@ -45,25 +45,25 @@ const usedModules = [FormsModule, RouterModule, HttpClientModule];
   declarations: [
     ConfirmationDialogComponent,
     AlertErrorComponent,
-    ButtonSpinnerDirective,
     AvatarComponent,
     ImagePreloaderDirective,
     TextHumanizePipe,
     BadgeComponent,
     CustomTooltipComponent,
     TooltipRendererDirective,
+    LoadingDirective,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
     ...materialModules,
     ...usedModules,
     AlertErrorComponent,
-    ButtonSpinnerDirective,
     AvatarComponent,
     ImagePreloaderDirective,
     TextHumanizePipe,
     BadgeComponent,
     TooltipRendererDirective,
+    LoadingDirective,
   ],
   providers: [
     {

@@ -16,7 +16,7 @@ import { UserService } from 'src/app/shared/services/user.service';
   styleUrls: ['./users-table.component.scss'],
 })
 export class UsersTableComponent extends DataTableComponent implements OnInit {
-  displayedColumns = ['select', 'image', 'firstName', 'lastName', 'email', 'joinDate', 'status', 'actions'];
+  displayedColumns = ['select', 'image', 'firstName', 'lastName', 'email', 'createdAt', 'status', 'actions'];
 
   userStatuses = Object.values(UserStatus).map((item) => ({
     label: item,
@@ -33,7 +33,7 @@ export class UsersTableComponent extends DataTableComponent implements OnInit {
     super();
   }
 
-  fetchData(params: TableQueryParams): Promise<PagedResponse<any>> {
+  async fetchData(params: TableQueryParams): Promise<PagedResponse<any>> {
     return this.userService.getAll(params);
   }
 
