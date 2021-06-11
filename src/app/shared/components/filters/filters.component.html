@@ -12,7 +12,7 @@
       Filters <i class="icon">expand_more</i>
     </button>
     <ng-container *ngIf="tableColumns">
-      <button mat-icon-button [matMenuTriggerFor]="columnsMenu"><i class="icon">more_horiz</i></button>
+      <button mat-icon-button [matMenuTriggerFor]="columnsMenu" matTooltip="Table columns"><i class="icon">more_horiz</i></button>
       <mat-menu #columnsMenu="matMenu">
         <div class="table-columns">
           <mat-checkbox
