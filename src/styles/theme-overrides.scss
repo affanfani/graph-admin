@@ -16,7 +16,7 @@ button.mat-raised-button {
     box-shadow: var(--shadow);
   }
 
-  @include media("<desktop") {
+  @include media('<desktop') {
     padding: 0.5rem;
   }
 }
@@ -31,12 +31,13 @@ button.mat-raised-button {
 .mat-table {
   background: transparent;
   width: 100%;
-  
+
   thead th {
     background-color: var(--color-background-2);
   }
 
-  tbody td, thead th {
+  tbody td,
+  thead th {
     &:first-child {
       border-radius: 8px 0 0 8px;
     }
@@ -46,7 +47,9 @@ button.mat-raised-button {
     }
   }
 
-  th.mat-header-cell, td.mat-cell, td.mat-footer-cell {
+  th.mat-header-cell,
+  td.mat-cell,
+  td.mat-footer-cell {
     padding-left: 10px;
     padding-right: 10px;
     padding-top: 2px;
@@ -62,8 +65,9 @@ button.mat-raised-button {
     }
   }
 
-  tr.mat-row, tr.mat-footer-row {
-    height: fit-content;
+  tr.mat-row,
+  tr.mat-footer-row {
+    height: 44px;
   }
 
   tbody tr.mat-row {
@@ -82,4 +86,23 @@ button.mat-raised-button {
 .mat-paginator {
   border-radius: 8px;
   background: var(--color-background-2);
+}
+
+mat-expansion-panel {
+  &.no-styling {
+    box-shadow: none !important;
+    overflow: visible !important;
+
+    &.mat-expanded .mat-expansion-panel-content:not(.ng-animating) {
+      overflow: visible !important;
+    }
+
+    .mat-expansion-panel-content {
+      overflow: hidden !important;
+    }
+
+    .mat-expansion-panel-body {
+      padding: 0 !important;
+    }
+  }
 }

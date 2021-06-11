@@ -40,6 +40,41 @@
 .form-group {
   display: flex;
   flex-direction: column;
+  position: relative;
+
+  .prefix {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 12px;
+    color: var(--color-text);
+
+    &~input {
+      padding-left: 48px;
+    }
+  }
+
+  .suffix {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 12px;
+    color: var(--color-text);
+
+    &~input {
+      padding-right: 48px;
+    }
+  }
+
+  button.suffix {
+    height: 32px;
+    width: 32px;
+    line-height: 32px;
+
+    i {
+      font-size: 20px;
+    }
+  }
 
   label {
     margin-bottom: 0.3rem;
