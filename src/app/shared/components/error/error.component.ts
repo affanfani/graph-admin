@@ -1,12 +1,14 @@
 import { Component, HostBinding, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 
 @Component({
-  selector: 'app-alert-error',
-  templateUrl: './alert-error.component.html',
-  styleUrls: ['./alert-error.component.scss'],
+  selector: 'app-error',
+  templateUrl: './error.component.html',
+  styleUrls: ['./error.component.scss'],
 })
-export class AlertErrorComponent implements OnChanges {
+export class ErrorComponent implements OnChanges {
   @Input() error: any;
+  @Input() margin = true; // Optional - specify if the component should have a margin-bottom of 1 rem or not
+
   errorMessage: string;
 
   constructor() {}

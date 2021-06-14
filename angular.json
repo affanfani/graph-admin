@@ -52,6 +52,14 @@
             "scripts": []
           },
           "configurations": {
+            "local": {
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true
+            },
             "dev": {
               "buildOptimizer": false,
               "optimization": false,
@@ -126,6 +134,9 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
+            "local": {
+              "browserTarget": "angular-admin:build:local"
+            },
             "dev": {
               "browserTarget": "angular-admin:build:dev"
             },
@@ -136,7 +147,7 @@
               "browserTarget": "angular-admin:build:production"
             }
           },
-          "defaultConfiguration": "dev"
+          "defaultConfiguration": "local"
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",

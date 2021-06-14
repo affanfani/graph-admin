@@ -11,7 +11,7 @@ button.mat-raised-button {
 .mat-card {
   padding: 1.5rem;
   background-color: var(--color-background);
-
+  
   &:not([class*='mat-elevation-z']) {
     box-shadow: var(--shadow);
   }

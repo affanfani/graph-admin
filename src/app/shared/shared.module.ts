@@ -15,7 +15,7 @@ import { MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { RouterModule } from '@angular/router';
-import { AlertErrorComponent } from './components/alert-error/alert-error.component';
+import { ErrorComponent } from './components/error/error.component';
 import { AvatarComponent } from './components/avatar/avatar.component';
 import { BadgeComponent } from './components/badge/badge.component';
 import { ConfirmationDialogComponent } from './components/confirmation-dialog/confirmation-dialog.component';
@@ -49,7 +49,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
 @NgModule({
   declarations: [
     ConfirmationDialogComponent,
-    AlertErrorComponent,
+    ErrorComponent,
     AvatarComponent,
     ImagePreloaderDirective,
     TextHumanizePipe,
@@ -65,7 +65,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
   exports: [
     ...materialModules,
     ...usedModules,
-    AlertErrorComponent,
+    ErrorComponent,
     AvatarComponent,
     ImagePreloaderDirective,
     TextHumanizePipe,
