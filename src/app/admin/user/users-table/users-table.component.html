@@ -61,19 +61,14 @@
         <td mat-cell *matCellDef="let row; let i = index" class="user-image">
           <app-avatar
             width="32"
-            [src]="row.profilePictureUrl || 'https://source.unsplash.com/collection/1103088/400x300?sig=' + i"
+            [src]="row.profilePictureUrl"
             customTooltip
             customTooltipPosition="right"
             [customTooltipTemplate]="userImagePopover"
           >
           </app-avatar>
           <ng-template #userImagePopover>
-            <img
-              class="image-tooltip"
-              [imgPreloader]="
-                row.profilePictureUrl || 'https://source.unsplash.com/collection/1103088/400x300?sig=' + i
-              "
-            />
+            <img class="image-tooltip" [imgPreloader]="row.profilePictureUrl" />
           </ng-template>
         </td>
       </ng-container>
