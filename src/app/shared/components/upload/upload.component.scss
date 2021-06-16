@@ -1,0 +1,131 @@
+$textColor: hsl(0, 0%, 36%);
+
+.container {
+  border: 2px dashed var(--color-border);
+  border-radius: var(--border-radius);
+  height: 100%;
+  width: 100%;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  .no-file {
+    padding: 1rem 0;
+
+    p {
+      font-size: 1rem;
+      line-height: 1.5;
+      color: $textColor;
+      margin: 0;
+    }
+
+    .message {
+      font-size: 14px;
+      color: gray;
+      margin-top: 0.2rem;
+    }
+
+    .blue {
+      color: var(--color-primary);
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    .upload-icon {
+      $icon-size: 36px;
+      color: $textColor;
+      fill: $textColor;
+      font-size: $icon-size;
+      width: $icon-size;
+      height: $icon-size;
+      margin-bottom: 4px;
+    }
+  }
+
+  .center {
+    text-align: center;
+    cursor: pointer;
+
+    img {
+      margin: auto;
+    }
+
+    &.img-wrapper {
+      width: 100%;
+      max-height: 300px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+      background-color: var(--color-background-2);
+      font-size: 0;
+      line-height: 0;
+      border-radius: 8px;
+
+      img {
+        max-width: 400px;
+        max-height: inherit;
+      }
+    }
+
+    &.circle.img-wrapper {
+      border-radius: 50%;
+      overflow: hidden;
+      width: 200px;
+      height: 200px;
+
+      img {
+        object-fit: cover;
+      }
+    }
+  }
+
+  .file-info {
+    width: 100%;
+    display: grid;
+    grid-template-areas:
+      'extension name actions'
+      'extension size actions';
+    grid-template-columns: max-content auto max-content;
+    column-gap: 1rem;
+    row-gap: 0.3rem;
+    cursor: initial;
+
+    .type {
+      grid-area: extension;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 1rem;
+      background-color: var(--color-background-2);
+      border-radius: 8px;
+    }
+
+    .name {
+      grid-area: name;
+      font-weight: 500;
+      font-size: 14px;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .size {
+      grid-area: size;
+      font-size: 14px;
+      font-weight: 400;
+      margin: 0;
+    }
+
+    .actions {
+      grid-area: actions;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+}

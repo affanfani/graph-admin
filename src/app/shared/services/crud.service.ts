@@ -26,17 +26,20 @@ export abstract class CrudService<T> {
     }
 
     async deleteOne(id: string) {
-        await this.http.delete(`${this.endpoint}/${id}`).toPromise();
+        const result = await this.http.delete(`${this.endpoint}/${id}`).toPromise();
         this.dataChangedSubject.next(true);
+        return result;
     }
 
     async updateOne(id: string, data: T) {
-        await this.http.put(`${this.endpoint}/${id}`, data).toPromise();
+        const result = await this.http.put<T>(`${this.endpoint}/${id}`, data).toPromise();
         this.dataChangedSubject.next(true);
+        return result;
     }
 
     async addOne(data: T) {
-        await this.http.post<T>(this.endpoint, data).toPromise();
+        const result = await this.http.post<T>(this.endpoint, data).toPromise();
         this.dataChangedSubject.next(true);
+        return result;
     }
 }

@@ -2,9 +2,11 @@
 
 /* Material */
 
+button.mat-button,
 button.mat-flat-button,
 button.mat-raised-button {
   line-height: var(--height-input);
+  min-width: 100px;
   // font-size: 13px;
 }
 

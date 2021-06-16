@@ -1,0 +1,164 @@
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+
+interface FileDetails {
+  file?: File;
+  filename?: string;
+  size?: number;
+  isImage?: boolean;
+  dataUrl?: string | ArrayBuffer;
+  extension?: string;
+  width?: number;
+  height?: number;
+}
+
+@Component({
+  selector: 'app-upload',
+  templateUrl: './upload.component.html',
+  styleUrls: ['./upload.component.scss'],
+})
+export class UploadComponent {
+  // Message to display below the drag-and-drop area
+  @Input() message;
+
+  // Accepted file mime types
+  @Input() accept = '*';
+
+  // Shape of the drag-and-drop area
+  @Input() shape: 'circle' | 'square' = 'square';
+
+  // Programmatically added profile picture
+  @Input() imageUrl: string;
+
+  // If resizing the image, specify the maximum size in px (eg. max width / height is 1500px)
+  @Input() imageMaxDimension = 1500;
+
+  // Should resize the file if it's an image or not
+  @Input() resize = true;
+
+  // emits when file upload is finished and when file is canceled
+  // emits an object with two properties
+  // file - File object
+  // picture - uploaded picture buffer
+  // when file is canceled, both properties of emitted object are null
+  @Output() change: EventEmitter<{
+    file: File;
+    dataUrl?: string | ArrayBuffer;
+  }> = new EventEmitter();
+
+  fileDetails: FileDetails;
+
+  isLoading = false;
+
+  constructor() {}
+
+  onFileSelected(event: File) {
+    if (!event) return;
+
+    this.fileDetails = {
+      file: event,
+      filename: event.name,
+      size: event.size,
+      isImage: event.type.startsWith('image'),
+      extension: /(?:\.([^.]+))?$/.exec(event.name)[0],
+    };
+
+    if (this.fileDetails.isImage) {
+      this.isLoading = true;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        // this.fileDetails.dataUrl = reader.result;
+        // this.isLoading = false;
+        // this.emitChanges();
+        this.onFileLoaded();
+      };
+      reader.onabort = (e) => {
+        this.isLoading = false;
+      };
+      reader.onerror = (e) => {
+        this.isLoading = false;
+      };
+      reader.readAsDataURL(event);
+    }
+  }
+
+  onCancel(event) {
+    event.stopPropagation();
+    event.preventDefault();
+    this.fileDetails = null;
+    this.emitChanges();
+  }
+
+  onFileLoaded() {
+    const file = this.fileDetails?.file;
+    if (!file || file.type.split('/')[0] !== 'image') {
+      console.error('Unsupported file type');
+      this.isLoading = false;
+      return;
+    }
+
+    const img = new Image();
+    img.addEventListener('load', async () => {
+      this.fileDetails.width = img.width;
+      this.fileDetails.height = img.height;
+      const newImageDataUrl = this.resizeImage(img);
+      this.fileDetails.dataUrl = newImageDataUrl;
+      const resizedFile = await this.urltoFile(newImageDataUrl, file.name, file.type);
+      this.fileDetails.file = resizedFile;
+      this.isLoading = false;
+      this.emitChanges();
+    });
+    img.src = URL.createObjectURL(file);
+  }
+
+  urltoFile(url, filename, mimeType): Promise<File> {
+    return fetch(url)
+      .then((res) => res.arrayBuffer())
+      .then((buf) => new File([buf], filename, { type: mimeType }));
+  }
+
+  resizeImage(image: HTMLImageElement, size: number = this.imageMaxDimension) {
+    const imageWidth = image.naturalWidth;
+    const imageHeight = image.naturalHeight;
+    let newWidth;
+    let newHeight;
+
+    if (imageWidth < size && imageHeight < size) {
+      newWidth = imageWidth;
+      newHeight = imageHeight;
+    } else if (imageWidth > imageHeight) {
+      newWidth = size;
+      newHeight = (newWidth / imageWidth) * imageHeight;
+    } else {
+      newHeight = size;
+      newWidth = (newHeight / imageHeight) * imageWidth;
+    }
+
+    const canvas = document.createElement('canvas');
+    canvas.width = newWidth;
+    canvas.height = newHeight;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(image, 0, 0, newWidth, newHeight);
+
+    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const data = imgData.data;
+    for (var i = 0; i < data.length; i += 4) {
+      if (data[i + 3] < 255) {
+        data[i] = 255 - data[i];
+        data[i + 1] = 255 - data[i + 1];
+        data[i + 2] = 255 - data[i + 2];
+        data[i + 3] = 255 - data[i + 3];
+      }
+    }
+    ctx.putImageData(imgData, 0, 0);
+
+    const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
+    return dataUrl;
+  }
+
+  emitChanges() {
+    this.change.emit({
+      file: this.fileDetails?.file ?? null,
+      ...(this.fileDetails?.isImage && { picture: this.fileDetails?.dataUrl }),
+    });
+  }
+}

@@ -16,7 +16,7 @@
   --color-warn: #f44336;
   --color-info: #50a5f1;
   --color-success: #54b676;
-  --color-border: rgba(0, 0, 0, 0.1);
+  --color-border: rgba(0, 0, 0, 0.2);
 
   --color-primary-text: white;
   --color-text: hsl(0, 0%, 10%);
@@ -87,21 +87,25 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
 
   @include media('<tablet') {
-    flex-direction: column;
-    align-items: flex-start;
     justify-content: flex-start;
+    flex-wrap: wrap;
 
     .header-tools {
       margin-top: 0.7rem;
+      width: 100%;
     }
+  }
+
+  app-back {
+    margin-right: 1rem;
   }
 
   h1 {
     margin: 0;
+    flex-grow: 1;
   }
 
   .header-tools {

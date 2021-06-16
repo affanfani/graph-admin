@@ -28,15 +28,35 @@ h2 {
 
 input {
   line-height: 1;
-  font-size: 0.92rem;
-  font-family: var(--font-family);
   height: var(--height-input);
-  border: 1px solid var(--color-border);
-  border-radius: var(--border-radius);
   padding: 0 1rem;
-  transition: var(--transition);
-  background-color: var(--color-background);
+}
+
+textarea {
+  padding: 0.7rem 1rem;
+  resize: vertical;
+  min-height: var(--height-input);
+}
+
+input,
+textarea {
+  font-size: 14px;
+  font-family: var(--font-family);
+  transition: border-color 150ms ease, border-radius 150ms ease, background-color 150ms ease;
+
+  // border-radius: var(--border-radius);
+  // border: 1px solid var(--color-border);
+  // background-color: var(--color-background);
+  // color: var(--color-text);
+
+  background-color: var(--color-background-2);
   color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-top-color: transparent;
+  border-left-color: transparent;
+  border-right-color: transparent;
+  // border-radius: var(--border-radius) var(--border-radius) 0 0;
+  border-radius: 0;
 
   @include cdk.text-field-autofill-color(transparent, var(--color-text));
 
@@ -47,7 +67,27 @@ input {
   &:focus {
     border: 1px solid var(--color-primary);
     outline: none;
+    border-radius: var(--border-radius);
   }
+}
+
+.ng-touched.ng-invalid:not(form) {
+  border-radius: var(--border-radius);
+  border-color: var(--color-warn);
+
+  .ng-select-container {
+    border-color: var(--color-warn);
+  }
+
+  &:hover,
+  &:focus {
+    border-color: var(--color-warn);
+  }
+}
+
+.ng-valid + app-input-error,
+.ng-untouched + app-input-error {
+  display: none;
 }
 
 p {

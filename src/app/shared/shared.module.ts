@@ -27,6 +27,12 @@ import { TooltipRendererDirective } from './directives/custom-tooltip.directive'
 import { ImagePreloaderDirective } from './directives/image-preloader.directive';
 import { LoadingDirective } from './directives/loading.directive';
 import { TextHumanizePipe } from './pipes/text-humanize.pipe';
+import { InputErrorComponent } from './components/input-error/input-error.component';
+import { BackComponent } from './components/back/back.component';
+import { SelectInputComponent } from './components/inputs/select-input/select-input.component';
+import { UploadComponent } from './components/upload/upload.component';
+import { DragDropDirective } from './directives/drag-drop.directive';
+import { FileSizePipe } from './pipes/file-size.pipe';
 
 registerLocaleData(localeEnGb);
 
@@ -60,6 +66,12 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     FiltersComponent,
     QueryFiltersComponent,
     SearchBarComponent,
+    InputErrorComponent,
+    BackComponent,
+    SelectInputComponent,
+    UploadComponent,
+    DragDropDirective,
+    FileSizePipe,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -75,6 +87,12 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     FiltersComponent,
     QueryFiltersComponent,
     SearchBarComponent,
+    InputErrorComponent,
+    BackComponent,
+    SelectInputComponent,
+    UploadComponent,
+    DragDropDirective,
+    FileSizePipe,
   ],
   providers: [
     {
