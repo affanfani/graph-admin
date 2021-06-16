@@ -12,6 +12,7 @@
   --color-primary-hover: #6b7cd2;
   --color-primary-active: #2e3d9b;
   --color-primary-focus: var(--color-primary-active);
+  --color-accent: #ffab40;
   // --color-warning: #ffb642;
   --color-warn: #f44336;
   --color-info: #50a5f1;
@@ -29,6 +30,7 @@
   --color-background-accent: #222b45;
 
   --shadow: 0px 1px 15px 1px rgba(65, 65, 65, 0.1);
+  --shadow-menu: 0px 4px 20px 1px rgba(65, 65, 65, 0.15), 0px 4px 8px -3px rgba(65, 65, 65, 0.3);
   --border-radius: 0.25rem;
   --transition: all 150ms ease;
   --transition-slow: all 300ms ease;
@@ -49,7 +51,7 @@
     left: 12px;
     color: var(--color-text);
 
-    &~input {
+    & ~ input {
       padding-left: 48px;
     }
   }
@@ -61,7 +63,7 @@
     right: 12px;
     color: var(--color-text);
 
-    &~input {
+    & ~ input {
       padding-right: 48px;
     }
   }

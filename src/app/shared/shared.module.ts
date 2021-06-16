@@ -33,6 +33,7 @@ import { SelectInputComponent } from './components/inputs/select-input/select-in
 import { UploadComponent } from './components/upload/upload.component';
 import { DragDropDirective } from './directives/drag-drop.directive';
 import { FileSizePipe } from './pipes/file-size.pipe';
+import { NgSelectModule } from '@ng-select/ng-select';
 
 registerLocaleData(localeEnGb);
 
@@ -50,7 +51,7 @@ const materialModules = [
   MatExpansionModule,
 ];
 
-const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientModule];
+const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientModule, NgSelectModule];
 
 @NgModule({
   declarations: [
