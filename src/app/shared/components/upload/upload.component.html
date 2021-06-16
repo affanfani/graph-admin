@@ -9,7 +9,7 @@
     <img class="picture" [src]="fileDetails?.dataUrl || imageUrl" />
   </div>
 
-  <div class="center no-file" *ngIf="!fileDetails" [ngClass]="shape">
+  <div class="center no-file" *ngIf="!fileDetails" [class.has-image]="imageUrl" [ngClass]="shape">
     <svg
       class="upload-icon"
       xmlns="http://www.w3.org/2000/svg"

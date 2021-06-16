@@ -11,7 +11,7 @@ import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
   styleUrls: ['./search-bar.component.scss'],
 })
 export class SearchBarComponent implements OnInit {
-  @Input() border = true;
+  @Input() border = false;
   @Input() showClear = true;
 
   search = new FormControl('');
