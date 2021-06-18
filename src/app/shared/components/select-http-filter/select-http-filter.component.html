@@ -1,0 +1,12 @@
+<ng-select
+  [items]="items$ | async"
+  [multiple]="multiple"
+  [placeholder]="placeholder"
+  [typeahead]="input$"
+  [(ngModel)]="selectedItems"
+  [loading]="isLoading"
+  [bindLabel]="null"
+  [bindValue]="null"
+  (ngModelChange)="valueChanged($event)"
+>
+</ng-select>

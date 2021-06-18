@@ -4,7 +4,7 @@
   <h1 *ngIf="mode === 'add'">Add user</h1>
 </header>
 
-<form #userForm="ngForm" (ngSubmit)="onSubmit()" [loading]="isLoading" class="columns-1 gap">
+<form #userForm="ngForm" (ngSubmit)="onSubmit()" [appLoading]="isLoading" class="columns-1 gap">
   <ng-container *ngIf="user">
     <div class="columns-2 gap">
       <div class="form-group">
@@ -70,7 +70,7 @@
 
   <app-error [error]="error"></app-error>
 
-  <button mat-flat-button color="primary" type="submit" [disabled]="!userForm.form.valid" [loading]="isLoading">
+  <button mat-flat-button color="primary" type="submit" [disabled]="!userForm.form.valid" [appLoading]="isLoading">
     <ng-container *ngIf="mode === 'edit'">Update</ng-container>
     <ng-container *ngIf="mode === 'add'">Save</ng-container>
   </button>

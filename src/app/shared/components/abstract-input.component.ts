@@ -1,6 +1,5 @@
+import { Directive, EventEmitter, Input, Output } from '@angular/core';
 import { ControlValueAccessor } from '@angular/forms';
-import { ChangeDetectorRef, Component, Directive, EventEmitter, Injector, Input, Output, Type } from '@angular/core';
-import { AppInjector } from 'src/app/app.module';
 import { v4 as uuid } from 'uuid';
 
 @Directive()
@@ -16,6 +15,8 @@ export class AbstractNgModelComponent<T = any> implements ControlValueAccessor {
     this._value = value;
     this.notifyValueChange();
   }
+
+  componentInit = false;
 
   get value(): T {
     return this._value;
@@ -39,11 +40,13 @@ export class AbstractNgModelComponent<T = any> implements ControlValueAccessor {
 
   writeValue(value: T): void {
     this._value = value;
+    this.valueChanged();
     // setTimeout(() => this.cdRef.detectChanges(), 0);
   }
 
   registerOnChange(fn: any): void {
     this.onChange = fn;
+    this.componentInit = true;
   }
 
   registerOnTouched(fn: any): void {
@@ -53,21 +56,26 @@ export class AbstractNgModelComponent<T = any> implements ControlValueAccessor {
   setDisabledState(isDisabled: boolean): void {
     this.disabled = isDisabled;
   }
+
+  valueChanged() {} // custom implementation
 }
 
 @Directive()
 export class AbstractInputComponent extends AbstractNgModelComponent<string> {
   @Input()
-  readonly: boolean = false;
+  readonly: any = false;
 
   @Input()
   required: any = false;
 
   @Input()
+  disabled: any = false;
+
+  @Input()
   placeholder: string = '';
 
   @Input()
-  name: string;
+  name: string = '';
 
   @Output()
   onBlur = new EventEmitter<void>();
@@ -77,6 +85,10 @@ export class AbstractInputComponent extends AbstractNgModelComponent<string> {
 
   get inputReadonly(): boolean {
     return this.readonly || typeof this.readonly !== 'boolean';
+  }
+
+  get inputDisabled(): boolean {
+    return this.disabled || typeof this.disabled !== 'boolean';
   }
 
   get inputRequired(): boolean {

@@ -15,6 +15,8 @@ export class DashboardComponent implements OnInit {
   ];
   type: string;
 
+  userId: string;
+
   constructor() {}
 
   ngOnInit(): void {}

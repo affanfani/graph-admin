@@ -34,6 +34,8 @@ import { DragDropDirective } from './directives/drag-drop.directive';
 import { FileSizePipe } from './pipes/file-size.pipe';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { SelectFilterComponent } from './components/select-filter/select-filter.component';
+import { SelectHttpFilterComponent } from './components/select-http-filter/select-http-filter.component';
+import { SelectHttpInputComponent } from './components/select-http-input/select-http-input.component';
 
 registerLocaleData(localeEnGb);
 
@@ -73,6 +75,8 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     DragDropDirective,
     FileSizePipe,
     SelectFilterComponent,
+    SelectHttpFilterComponent,
+    SelectHttpInputComponent,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -94,6 +98,8 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     DragDropDirective,
     FileSizePipe,
     SelectFilterComponent,
+    SelectHttpFilterComponent,
+    SelectHttpInputComponent,
   ],
   providers: [
     {

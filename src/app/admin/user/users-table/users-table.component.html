@@ -2,7 +2,7 @@
   <h1>Users</h1>
 
   <div class="header-tools">
-    <button [loading]="exportLoading" mat-flat-button color="accent" (click)="exportCsv()">
+    <button [appLoading]="exportLoading" mat-flat-button color="accent" (click)="exportCsv()">
       <i class="icon">file_download</i> Export .CSV
     </button>
     <button mat-flat-button color="primary" routerLink="add"><i class="icon">add</i> Add user</button>
@@ -18,7 +18,7 @@
 
 <app-error [error]="error"></app-error>
 
-<section class="table-wrapper" [loading]="isLoading">
+<section class="table-wrapper" [appLoading]="isLoading">
   <!------- Remove this if you don't use table selection ------->
   <div class="table-selection" [class.visible]="selection?.selected?.length">
     <span>{{ selection?.selected?.length }} selected</span>

@@ -1,0 +1,18 @@
+<ng-select
+  [items]="items$ | async"
+  [placeholder]="placeholder"
+  [typeahead]="input$"
+  [loading]="isLoading"
+  [(ngModel)]="value"
+  [name]="name"
+  [id]="cid"
+  [required]="inputRequired"
+  [readonly]="inputReadonly"
+  [disabled]="inputDisabled"
+  (blur)="onBlur.next()"
+  (focus)="onFocus.next()"
+  (open)="onTouched()"
+  (change)="onTouched()"
+  (clear)="onTouched()"
+>
+</ng-select>
