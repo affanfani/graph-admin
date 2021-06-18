@@ -131,9 +131,16 @@ mat-expansion-panel {
     border-radius: var(--border-radius) !important;
     cursor: text;
 
-    .ng-value-container .ng-input {
-      input {
-        height: 28px;
+    .ng-value-container {
+      padding-left: 1rem;
+
+      .ng-input {
+        padding-left: 1rem !important;
+        padding-right: calc(40px + 1rem) !important;
+
+        input {
+          height: 28px;
+        }
       }
     }
   }
@@ -145,6 +152,11 @@ mat-expansion-panel {
       box-shadow: none !important;
       background-color: var(--color-background-2);
     }
+  }
+
+  .ng-arrow-wrapper {
+    padding-right: 0.8rem;
+    width: 32px;
   }
 
   .ng-arrow {

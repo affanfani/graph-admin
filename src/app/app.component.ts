@@ -4,6 +4,7 @@ import { Constants } from 'src/app/shared/utils/constants';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { BreakpointObserver, BreakpointState } from '@angular/cdk/layout';
+import { NgSelectConfig } from '@ng-select/ng-select';
 
 @Component({
   selector: 'app-root',
@@ -17,7 +18,15 @@ export class AppComponent implements OnInit, AfterViewInit {
 
   sidenavOpened = false;
 
-  constructor(private router: Router, private breakpointObserver: BreakpointObserver) {}
+  constructor(
+    private router: Router,
+    private breakpointObserver: BreakpointObserver,
+    private ngSelectConfig: NgSelectConfig
+  ) {
+    this.ngSelectConfig.appendTo = 'body';
+    this.ngSelectConfig.bindValue = 'value';
+    this.ngSelectConfig.bindLabel = 'label';
+  }
 
   ngOnInit() {
     document.title = environment.production ? Constants.appName : `${Constants.appName} - ${environment.name}`;

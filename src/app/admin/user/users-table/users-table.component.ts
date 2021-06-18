@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { DataTableComponent } from 'src/app/shared/components/DataTableComponent';
+import { DataTableComponent } from 'src/app/shared/components/data-table.component';
 import { PagedResponse } from 'src/app/shared/models/paged-response';
 import { TableQueryParams } from 'src/app/shared/models/table-query-params';
 import { UserStatus } from 'src/app/shared/models/user';

@@ -29,7 +29,6 @@ import { LoadingDirective } from './directives/loading.directive';
 import { TextHumanizePipe } from './pipes/text-humanize.pipe';
 import { InputErrorComponent } from './components/input-error/input-error.component';
 import { BackComponent } from './components/back/back.component';
-import { SelectInputComponent } from './components/inputs/select-input/select-input.component';
 import { UploadComponent } from './components/upload/upload.component';
 import { DragDropDirective } from './directives/drag-drop.directive';
 import { FileSizePipe } from './pipes/file-size.pipe';
@@ -69,7 +68,6 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     SearchBarComponent,
     InputErrorComponent,
     BackComponent,
-    SelectInputComponent,
     UploadComponent,
     DragDropDirective,
     FileSizePipe,
@@ -90,7 +88,6 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     SearchBarComponent,
     InputErrorComponent,
     BackComponent,
-    SelectInputComponent,
     UploadComponent,
     DragDropDirective,
     FileSizePipe,
