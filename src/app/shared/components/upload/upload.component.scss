@@ -1,5 +1,3 @@
-$textColor: hsl(0, 0%, 36%);
-
 .container {
   border: 2px dashed var(--color-border);
   border-radius: var(--border-radius);
@@ -22,7 +20,7 @@ $textColor: hsl(0, 0%, 36%);
     p {
       font-size: 1rem;
       line-height: 1.5;
-      color: $textColor;
+      color: var(--color-icon-input);
       margin: 0;
     }
 
@@ -42,8 +40,8 @@ $textColor: hsl(0, 0%, 36%);
 
     .upload-icon {
       $icon-size: 36px;
-      color: $textColor;
-      fill: $textColor;
+      color: var(--color-icon-input);
+      fill: var(--color-icon-input);
       font-size: $icon-size;
       width: $icon-size;
       height: $icon-size;

@@ -1,0 +1,14 @@
+<div class="form-group" (click)="picker.open()">
+  <input
+    type="text"
+    [placeholder]="placeholder"
+    readonly
+    [value]="startInput.value + (endInput.value ? ' - ' : '') + endInput.value"
+  />
+  <mat-date-range-input [rangePicker]="picker">
+    <input matStartDate [(ngModel)]="start" (ngModelChange)="dateChanged()" #startInput />
+    <input matEndDate [(ngModel)]="end" (ngModelChange)="dateChanged()" #endInput />
+  </mat-date-range-input>
+  <i class="icon suffix" (click)="(picker.open)">date_range</i>
+  <mat-date-range-picker #picker></mat-date-range-picker>
+</div>

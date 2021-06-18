@@ -22,9 +22,8 @@
   --color-primary-text: white;
   --color-text: hsl(0, 0%, 10%);
   --color-text-fade: hsl(0, 0%, 60%);
+  --color-icon-input: #5c5c5c;
 
-  // --color-background: hsl(0, 0%, 97%);
-  // --color-background-2: white;
   --color-background: white;
   --color-background-2: hsl(0, 0%, 97%);
   --color-background-accent: #222b45;
@@ -49,7 +48,7 @@
     top: 50%;
     transform: translateY(-50%);
     left: 12px;
-    color: var(--color-text);
+    color: var(--color-icon-input);
 
     & ~ input {
       padding-left: 48px;
@@ -61,7 +60,7 @@
     top: 50%;
     transform: translateY(-50%);
     right: 12px;
-    color: var(--color-text);
+    color: var(--color-icon-input);
 
     & ~ input {
       padding-right: 48px;

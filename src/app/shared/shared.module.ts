@@ -36,6 +36,9 @@ import { NgSelectModule } from '@ng-select/ng-select';
 import { SelectFilterComponent } from './components/select-filter/select-filter.component';
 import { SelectHttpFilterComponent } from './components/select-http-filter/select-http-filter.component';
 import { SelectHttpInputComponent } from './components/select-http-input/select-http-input.component';
+import { DateRangeFilterComponent } from './components/date-range-filter/date-range-filter.component';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
 
 registerLocaleData(localeEnGb);
 
@@ -51,6 +54,8 @@ const materialModules = [
   MatCheckboxModule,
   MatChipsModule,
   MatExpansionModule,
+  MatDatepickerModule,
+  MatNativeDateModule,
 ];
 
 const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientModule, NgSelectModule];
@@ -77,6 +82,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     SelectFilterComponent,
     SelectHttpFilterComponent,
     SelectHttpInputComponent,
+    DateRangeFilterComponent,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -100,6 +106,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     SelectFilterComponent,
     SelectHttpFilterComponent,
     SelectHttpInputComponent,
+    DateRangeFilterComponent,
   ],
   providers: [
     {
