@@ -21,7 +21,7 @@ import { BadgeComponent } from './components/badge/badge.component';
 import { ConfirmationDialogComponent } from './components/confirmation-dialog/confirmation-dialog.component';
 import { CustomTooltipComponent } from './components/custom-tooltip/custom-tooltip.component';
 import { FiltersComponent } from './components/filters/filters.component';
-import { SearchBarComponent } from './components/inputs/search-bar/search-bar.component';
+import { SearchBarComponent } from './components/search-bar/search-bar.component';
 import { QueryFiltersComponent } from './components/query-filters/query-filters.component';
 import { TooltipRendererDirective } from './directives/custom-tooltip.directive';
 import { ImagePreloaderDirective } from './directives/image-preloader.directive';
@@ -33,6 +33,7 @@ import { UploadComponent } from './components/upload/upload.component';
 import { DragDropDirective } from './directives/drag-drop.directive';
 import { FileSizePipe } from './pipes/file-size.pipe';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { SelectFilterComponent } from './components/select-filter/select-filter.component';
 
 registerLocaleData(localeEnGb);
 
@@ -71,6 +72,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     UploadComponent,
     DragDropDirective,
     FileSizePipe,
+    SelectFilterComponent,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -91,6 +93,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     UploadComponent,
     DragDropDirective,
     FileSizePipe,
+    SelectFilterComponent,
   ],
   providers: [
     {
