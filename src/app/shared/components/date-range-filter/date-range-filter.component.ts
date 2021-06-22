@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { take } from 'rxjs/operators';
 import * as dayjs from 'dayjs';
+import { DateFilterFn, MatCalendarCellClassFunction } from '@angular/material/datepicker';
 
 @Component({
   selector: 'app-date-range-filter',
@@ -12,6 +13,10 @@ export class DateRangeFilterComponent implements OnInit {
   @Input() startField = 'startDate';
   @Input() endField = 'endDate';
   @Input() placeholder = 'Select a date range';
+  
+  @Input() min: Date;
+  @Input() max: Date;
+  @Input() dateClass: MatCalendarCellClassFunction<Date>;
 
   start: Date;
   end: Date;

@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { DateFilterFn, MatCalendarCellClassFunction } from '@angular/material/datepicker';
 import { Router, ActivatedRoute } from '@angular/router';
 import * as dayjs from 'dayjs';
 import { take } from 'rxjs/operators';
@@ -11,6 +12,11 @@ import { take } from 'rxjs/operators';
 export class DateFilterComponent implements OnInit {
   @Input() field = 'date';
   @Input() placeholder = 'Select a date';
+
+  @Input() min: Date;
+  @Input() max: Date;
+  @Input() matDatepickerFilter: DateFilterFn<Date>;
+  @Input() dateClass: MatCalendarCellClassFunction<Date>;
 
   date: Date;
 

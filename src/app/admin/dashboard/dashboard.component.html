@@ -22,13 +22,13 @@
   </div>
 
   <div class="form-group">
-    <label>Date filter</label>
-    <app-date-filter></app-date-filter>
+    <label>Date filter (sets query param based on field)</label>
+    <app-date-filter field="date"></app-date-filter>
   </div>
 
   <div class="form-group">
-    <label>Date range filter</label>
-    <app-date-range-filter></app-date-range-filter>
+    <label>Date range filter (sets query params based on fields)</label>
+    <app-date-range-filter startField="startDate" endField="endDate"></app-date-range-filter>
   </div>
 </section>
 
@@ -64,6 +64,21 @@
     </app-select-http-input>
     <app-input-error>User is required</app-input-error>
     <p>User id: {{ userId }}</p>
+  </div>
+
+  <div class="form-group">
+    <label>Date input</label>
+    <app-date-input
+      [(ngModel)]="date"
+      placeholder="Select a date"
+      [min]="minDate"
+      [max]="maxDate"
+      [matDatepickerFilter]="dateFilter"
+      [dateClass]="dateClass"
+      required
+    ></app-date-input>
+    <app-input-error>Date is required</app-input-error>
+    <p>Selected date: {{ date | date: 'medium' }}</p>
   </div>
 
   <div class="form-group">
