@@ -1,5 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { take } from 'rxjs/operators';
+import * as dayjs from 'dayjs';
 
 @Component({
   selector: 'app-date-range-filter',
@@ -9,14 +11,40 @@ import { ActivatedRoute, Router } from '@angular/router';
 export class DateRangeFilterComponent implements OnInit {
   @Input() startField = 'startDate';
   @Input() endField = 'endDate';
-  @Input() placeholder = 'Date range'
+  @Input() placeholder = 'Date range';
 
-  start: any;
-  end: any;
+  start: Date;
+  end: Date;
 
   constructor(private router: Router, private route: ActivatedRoute) {}
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.route.queryParamMap.pipe(take(1)).subscribe((params) => {
+      const startStr = params.get(this.startField);
+      const endStr = params.get(this.endField);
 
-  dateChanged() {}
+      const dayjsStart = dayjs(startStr);
+      const dayjsEnd = dayjs(endStr);
+
+      if (dayjsStart.isValid()) this.start = dayjsStart.toDate();
+      if (dayjsEnd.isValid()) this.end = dayjsEnd.toDate();
+    });
+  }
+
+  dateChanged() {
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: {
+        [this.startField]: this.start?.toISOString() ?? null,
+        [this.endField]: this.end?.toISOString() ?? null,
+      },
+      queryParamsHandling: 'merge',
+    });
+  }
+
+  clear() {
+    this.start = null;
+    this.end = null;
+    this.dateChanged();
+  }
 }

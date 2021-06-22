@@ -36,7 +36,7 @@ export class SearchBarComponent implements OnInit {
     this.search.setValue('');
   }
 
-  async searchChanged(value: string) {
+  searchChanged(value: string) {
     if (this.initialChange) {
       this.initialChange = false;
       return;
@@ -46,11 +46,11 @@ export class SearchBarComponent implements OnInit {
       value = null;
     }
 
-    await this.router.navigate([], {
+    this.router.navigate([], {
       relativeTo: this.route,
       queryParams: {
         search: value,
-        start: 0,
+        start: null,
       },
       queryParamsHandling: 'merge',
     });

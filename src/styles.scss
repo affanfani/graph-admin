@@ -65,6 +65,16 @@
     & ~ input {
       padding-right: 48px;
     }
+
+    &.clear-icon {
+      font-size: 15px;
+      cursor: pointer;
+      transition: var(--transition);
+
+      &:hover {
+        color: var(--color-warn);
+      }
+    }
   }
 
   button.suffix {

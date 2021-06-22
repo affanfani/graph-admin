@@ -1,3 +1,8 @@
+import * as dayjs from 'dayjs';
+import 'dayjs/locale/en-gb';
+
+dayjs.locale('en-gb');
+
 type Unit = 'millis' | 'seconds' | 'minutes' | 'hours' | 'days';
 
 export class DateUtils {

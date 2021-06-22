@@ -9,6 +9,7 @@
     <input matStartDate [(ngModel)]="start" (ngModelChange)="dateChanged()" #startInput />
     <input matEndDate [(ngModel)]="end" (ngModelChange)="dateChanged()" #endInput />
   </mat-date-range-input>
-  <i class="icon suffix" (click)="(picker.open)">date_range</i>
+  <i class="icon suffix clear-icon" *ngIf="start || end" (click)="$event.stopPropagation(); clear()">clear</i>
+  <i class="icon suffix" (click)="picker.open()">date_range</i>
   <mat-date-range-picker #picker></mat-date-range-picker>
 </div>

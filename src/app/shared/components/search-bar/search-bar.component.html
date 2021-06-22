@@ -12,7 +12,5 @@
     </svg>
   </i>
   <input type="text" placeholder="Search..." [formControl]="search" />
-  <button class="suffix clear-icon" mat-icon-button *ngIf="showClear && value" (click)="clear()">
-    <i class="icon">close</i>
-  </button>
+  <i class="icon suffix clear-icon" *ngIf="showClear && value" (click)="clear()">close</i>
 </div>
