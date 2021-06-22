@@ -1,0 +1,13 @@
+<div class="form-group" (click)="picker.open()">
+  <input
+    type="text"
+    [placeholder]="placeholder"
+    readonly
+    [(ngModel)]="date"
+    [matDatepicker]="picker"
+    (ngModelChange)="dateChanged()"
+  />
+  <i class="icon suffix clear-icon" *ngIf="date" (click)="$event.stopPropagation(); clear()">clear</i>
+  <i class="icon suffix" (click)="picker.open()">date_range</i>
+  <mat-datepicker #picker></mat-datepicker>
+</div>

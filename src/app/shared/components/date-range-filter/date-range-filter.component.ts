@@ -11,7 +11,7 @@ import * as dayjs from 'dayjs';
 export class DateRangeFilterComponent implements OnInit {
   @Input() startField = 'startDate';
   @Input() endField = 'endDate';
-  @Input() placeholder = 'Date range';
+  @Input() placeholder = 'Select a date range';
 
   start: Date;
   end: Date;

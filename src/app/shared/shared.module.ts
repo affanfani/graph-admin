@@ -39,6 +39,7 @@ import { SelectHttpInputComponent } from './components/select-http-input/select-
 import { DateRangeFilterComponent } from './components/date-range-filter/date-range-filter.component';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
+import { DateFilterComponent } from './components/date-filter/date-filter.component';
 
 registerLocaleData(localeEnGb);
 
@@ -83,6 +84,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     SelectHttpFilterComponent,
     SelectHttpInputComponent,
     DateRangeFilterComponent,
+    DateFilterComponent,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -107,6 +109,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     SelectHttpFilterComponent,
     SelectHttpInputComponent,
     DateRangeFilterComponent,
+    DateFilterComponent,
   ],
   providers: [
     {
