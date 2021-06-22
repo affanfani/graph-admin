@@ -38,11 +38,24 @@ import { SelectHttpFilterComponent } from './components/select-http-filter/selec
 import { SelectHttpInputComponent } from './components/select-http-input/select-http-input.component';
 import { DateRangeFilterComponent } from './components/date-range-filter/date-range-filter.component';
 import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatNativeDateModule } from '@angular/material/core';
+import { MatDateFormats, MatNativeDateModule, MAT_DATE_FORMATS, MAT_NATIVE_DATE_FORMATS } from '@angular/material/core';
 import { DateFilterComponent } from './components/date-filter/date-filter.component';
 import { DateInputComponent } from './components/date-input/date-input.component';
 
 registerLocaleData(localeEnGb);
+
+export const DATE_FORMATS: MatDateFormats = {
+  ...MAT_NATIVE_DATE_FORMATS,
+  display: {
+    ...MAT_NATIVE_DATE_FORMATS.display,
+    dateInput: {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      hour12: false
+    } as Intl.DateTimeFormatOptions,
+  }
+};
 
 const materialModules = [
   MatCardModule,
@@ -119,6 +132,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
       provide: LOCALE_ID,
       useValue: 'en-GB',
     },
+    { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS },
   ],
 })
 export class SharedModule {}

@@ -16,6 +16,6 @@
     [matDatepickerFilter]="matDatepickerFilter"
   />
   <i class="icon suffix clear-icon" *ngIf="value" (click)="$event.stopPropagation(); clear()">clear</i>
-  <i class="icon suffix" (click)="picker.open()">date_range</i>
+  <i class="icon suffix" (click)="picker.open()">today</i>
   <mat-datepicker [dateClass]="dateClass" #picker></mat-datepicker>
 </div>
