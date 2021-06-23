@@ -41,6 +41,8 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatDateFormats, MatNativeDateModule, MAT_DATE_FORMATS, MAT_NATIVE_DATE_FORMATS } from '@angular/material/core';
 import { DateFilterComponent } from './components/date-filter/date-filter.component';
 import { DateInputComponent } from './components/date-input/date-input.component';
+import { EmojiInputComponent } from './components/emoji-input/emoji-input.component';
+import { PickerModule } from '@ctrl/ngx-emoji-mart';
 
 registerLocaleData(localeEnGb);
 
@@ -52,9 +54,9 @@ export const DATE_FORMATS: MatDateFormats = {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
-      hour12: false
+      hour12: false,
     } as Intl.DateTimeFormatOptions,
-  }
+  },
 };
 
 const materialModules = [
@@ -73,7 +75,7 @@ const materialModules = [
   MatNativeDateModule,
 ];
 
-const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientModule, NgSelectModule];
+const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientModule, NgSelectModule, PickerModule];
 
 @NgModule({
   declarations: [
@@ -100,6 +102,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     DateRangeFilterComponent,
     DateFilterComponent,
     DateInputComponent,
+    EmojiInputComponent,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -126,6 +129,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     DateRangeFilterComponent,
     DateFilterComponent,
     DateInputComponent,
+    EmojiInputComponent,
   ],
   providers: [
     {

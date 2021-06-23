@@ -37,6 +37,12 @@
   <p>Used for getting user input.</p>
 
   <div class="form-group">
+    <label>Upload input</label>
+    <app-upload (change)="file = $event?.file"></app-upload>
+    <p>File: {{ file?.name }}</p>
+  </div>
+
+  <div class="form-group">
     <label>Select component (ng-select)</label>
     <ng-select
       placeholder="Change type"
@@ -82,8 +88,8 @@
   </div>
 
   <div class="form-group">
-    <label>Upload input</label>
-    <app-upload (change)="file = $event?.file"></app-upload>
-    <p>File: {{ file?.name }}</p>
+    <label>Emoji input</label>
+    <app-emoji-input [(ngModel)]="emojiMessage" placeholder="Type your message"></app-emoji-input>
+    <p>Message: {{ emojiMessage }}</p>
   </div>
 </section>

@@ -175,7 +175,7 @@ mat-expansion-panel {
     }
   }
 
-  &.ng-select-opened>.ng-select-container .ng-arrow {
+  &.ng-select-opened > .ng-select-container .ng-arrow {
     border-width: 5px 5px 2.5px;
     transform: rotateX(180deg);
   }
@@ -221,5 +221,33 @@ mat-expansion-panel {
       background-color: var(--color-primary) !important;
       color: var(--color-primary-text) !important;
     }
+  }
+}
+
+// Emoji mart
+
+.emoji-mart-search input {
+  border: 1px solid transparent;
+}
+
+.emoji-mart-search-icon {
+  top: 11px;
+}
+
+.emoji-mart-scroll {
+  scrollbar-width: thin;
+
+  &::-webkit-scrollbar-track {
+    background-color: var(--color-background-2);
+  }
+
+  &::-webkit-scrollbar {
+    width: 6px;
+    background-color: var(--color-background-2);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: #959595;
+    border-radius: 10px;
   }
 }
