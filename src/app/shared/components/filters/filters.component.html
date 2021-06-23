@@ -1,6 +1,6 @@
 <header [class.has-filters]="filters.children.length !== 0">
   <app-search-bar *ngIf="includeSearch"></app-search-bar>
-  <section>
+  <section *ngIf="filters.children.length !== 0 || tableColumns">
     <button
       *ngIf="filters.children.length !== 0"
       mat-flat-button
@@ -31,7 +31,7 @@
   </section>
 </header>
 
-<app-query-filters [queryParams]="queryParams"></app-query-filters>
+<app-query-filters *ngIf="queryParams" [queryParams]="queryParams"></app-query-filters>
 
 <mat-expansion-panel class="no-styling" #expansionPanel [(expanded)]="filtersExpanded">
   <section class="filters" #filters>

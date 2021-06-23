@@ -5,14 +5,6 @@ import { Component, OnInit, ViewEncapsulation } from '@angular/core';
   templateUrl: './dashboard-layouts.component.html',
   styleUrls: ['./dashboard-layouts.component.scss'],
 })
-export class DashboardLayoutsComponent implements OnInit {
+export class DashboardLayoutsComponent {
   imageRange = new Array(8);
-
-  constructor() {}
-
-  ngOnInit(): void {}
-
-  random() {
-    return Math.random();
-  }
 }

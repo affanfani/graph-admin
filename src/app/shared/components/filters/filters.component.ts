@@ -6,8 +6,7 @@ import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angu
   styleUrls: ['./filters.component.scss'],
 })
 export class FiltersComponent implements OnInit, OnChanges {
-  @Input() queryParams: string;
-  
+  @Input() queryParams: string; // Optional - include chips with query params
   @Input() includeSearch = true; // Optional - include search bar or not
   @Input() displayedColumns: string[]; // Optional - filter table columns
   @Input() filtersExpanded = false; // Optional - expand filters on initial page load
