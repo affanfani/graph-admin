@@ -1,0 +1,59 @@
+<h2>Inputs</h2>
+  <p>Used for getting user input.</p>
+
+  <div class="form-group">
+    <label>Upload input</label>
+    <app-upload (change)="file = $event?.file"></app-upload>
+    <p>File: {{ file?.name }}</p>
+  </div>
+
+  <div class="form-group">
+    <label>Select component (ng-select)</label>
+    <ng-select
+      placeholder="Change type"
+      [items]="types"
+      [(ngModel)]="type"
+      [ngModelOptions]="{ standalone: true }"
+      required
+    >
+    </ng-select>
+    <app-input-error>Type is required</app-input-error>
+    <p>Type: {{ type }}</p>
+  </div>
+
+  <div class="form-group">
+    <label>Select HTTP input</label>
+    <app-select-http-input
+      url="users"
+      placeholder="Search or select a user"
+      labelField="email"
+      valueField="_id"
+      [(ngModel)]="userId"
+      [ngModelOptions]="{ standalone: true }"
+      required
+    >
+    </app-select-http-input>
+    <app-input-error>User is required</app-input-error>
+    <p>User id: {{ userId }}</p>
+  </div>
+
+  <div class="form-group">
+    <label>Date input</label>
+    <app-date-input
+      [(ngModel)]="date"
+      placeholder="Select a date"
+      [min]="minDate"
+      [max]="maxDate"
+      [matDatepickerFilter]="dateFilter"
+      [dateClass]="dateClass"
+      required
+    ></app-date-input>
+    <app-input-error>Date is required</app-input-error>
+    <p>Selected date: {{ date | date: 'medium' }}</p>
+  </div>
+
+  <div class="form-group">
+    <label>Emoji input</label>
+    <app-emoji-input [(ngModel)]="emojiMessage" placeholder="Type your message"></app-emoji-input>
+    <p>Message: {{ emojiMessage }}</p>
+  </div>

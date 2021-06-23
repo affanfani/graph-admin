@@ -1,0 +1,20 @@
+:host {
+	display: block;
+}
+
+h2 + p {
+  margin-top: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.form-group {
+  &:not(:last-child) {
+    margin-bottom: 1.5rem;
+  }
+
+  p {
+    margin-top: 0.5rem;
+    font-size: 14px;
+    margin-bottom: 0;
+  }
+}

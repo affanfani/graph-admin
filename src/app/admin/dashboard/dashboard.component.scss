@@ -3,42 +3,28 @@
 :host {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-areas: 'filters inputs';
+  grid-template-areas:
+    'filters inputs'
+    'layout layout';
   gap: 2rem;
 
   @include media('<tablet') {
     grid-template-columns: 1fr;
     grid-template-areas:
       'filters'
-      'inputs';
+      'inputs'
+      'layout';
   }
 }
 
-.filters {
+app-dashboard-filters {
   grid-area: filters;
 }
 
-.inputs {
+app-dashboard-inputs {
   grid-area: inputs;
 }
 
-h2 + p {
-  margin-top: 1.5rem;
-  margin-bottom: 2.5rem;
-}
-
-.form-group {
-  &:not(:last-child) {
-    margin-bottom: 1.5rem;
-  }
-
-  p {
-    margin-top: 0.5rem;
-    font-size: 14px;
-  }
-}
-
-::ng-deep .custom-date-class {
-  background: hsl(40, 100%, 80%);
-  border-radius: 100%;
+app-dashboard-layouts {
+  grid-area: layout;
 }
