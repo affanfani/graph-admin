@@ -1,4 +1,4 @@
 export interface PagedResponse<T> {
-    data: T[];
-    total: number;
+  data: T[];
+  total: number;
 }

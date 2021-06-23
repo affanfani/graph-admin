@@ -1,12 +1,13 @@
 @use '~@angular/cdk';
 @include cdk.text-field-autofill();
 
-
 html {
   height: 100%;
 }
 
-*, *:before, *:after {
+*,
+*:before,
+*:after {
   box-sizing: border-box;
 }
 
@@ -45,7 +46,8 @@ select {
 }
 
 input,
-textarea, select {
+textarea,
+select {
   font-size: 14px;
   font-family: var(--font-family);
   transition: border-color 150ms ease, border-radius 150ms ease, background-color 150ms ease;

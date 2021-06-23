@@ -79,13 +79,11 @@ export class TooltipRendererDirective {
     //     offsetY: 5,
     //   },
     // ]);
-    let positionStrategy = this._overlayPositionBuilder
-      .flexibleConnectedTo(this._elementRef)
-      .withPush(true);
+    let positionStrategy = this._overlayPositionBuilder.flexibleConnectedTo(this._elementRef).withPush(true);
 
-		if (this.customTooltipPosition) {
-			positionStrategy = positionStrategy.withPositions([positions[this.customTooltipPosition]])
-		}
+    if (this.customTooltipPosition) {
+      positionStrategy = positionStrategy.withPositions([positions[this.customTooltipPosition]]);
+    }
 
     this._overlayRef = this._overlay.create({ positionStrategy });
   }

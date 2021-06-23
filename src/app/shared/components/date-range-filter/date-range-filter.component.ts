@@ -13,7 +13,7 @@ export class DateRangeFilterComponent implements OnInit {
   @Input() startField = 'startDate';
   @Input() endField = 'endDate';
   @Input() placeholder = 'Select a date range';
-  
+
   @Input() min: Date;
   @Input() max: Date;
   @Input() dateClass: MatCalendarCellClassFunction<Date>;

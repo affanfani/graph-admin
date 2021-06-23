@@ -1,100 +1,100 @@
 @import 'include-media';
 
 :host {
-	display: flex;
-	flex-direction: column;
-	margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
 }
 
 header {
-	display: flex;
-	flex-direction: row;
-	align-items: center;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
 
-	&.has-filters {
-		@include media("<tablet") {
-			flex-direction: column;
-			align-items: flex-start;
-			justify-content: flex-start;
-			
-			> section {
-					margin-left: 0;
-					margin-top: 0.7rem;
-			}
-		}
-	}
+  &.has-filters {
+    @include media('<tablet') {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
 
-	app-search-bar {
-		flex-grow: 1;
+      > section {
+        margin-left: 0;
+        margin-top: 0.7rem;
+      }
+    }
+  }
 
-		@include media("<tablet") {
-			width: 100%;
-		}
-	}
-	
-	> section {
-		margin-left: 1rem;
+  app-search-bar {
+    flex-grow: 1;
 
-		button.filters-expand {
-			background-color: var(--color-background-2);
-			padding-left: 20px;
-			padding-right: 14px;
+    @include media('<tablet') {
+      width: 100%;
+    }
+  }
 
-			i {
-				transition: var(--transition-slow);
-			}
+  > section {
+    margin-left: 1rem;
 
-			&.expanded {
-				i {
-					transform: rotate(180deg);
-				}
-			}
-		}
+    button.filters-expand {
+      background-color: var(--color-background-2);
+      padding-left: 20px;
+      padding-right: 14px;
 
-		> *:not(:last-child) {
-			margin-right: 0.5rem;
-		}
-	}
+      i {
+        transition: var(--transition-slow);
+      }
+
+      &.expanded {
+        i {
+          transform: rotate(180deg);
+        }
+      }
+    }
+
+    > *:not(:last-child) {
+      margin-right: 0.5rem;
+    }
+  }
 }
 
 .filters {
-	margin-top: 1rem;
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-	gap: 0.5rem;
-	
-	@include media("<tablet") {
-		grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-	}
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.5rem;
+
+  @include media('<tablet') {
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  }
 }
 
 app-query-filters {
-	margin-top: 0.5rem;
+  margin-top: 0.5rem;
 }
 
 .table-columns {
-	display: grid;
-	grid-template-columns: 1fr;
-	gap: 0.1rem;
-	padding: 0.8rem 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.1rem;
+  padding: 0.8rem 0;
 
-	mat-checkbox {
-		padding: 0.2rem 1.3rem;
-		margin: 0 -0.3rem;
-		transition: var(--transition);
+  mat-checkbox {
+    padding: 0.2rem 1.3rem;
+    margin: 0 -0.3rem;
+    transition: var(--transition);
 
-		&:hover {
-			background-color: var(--color-background-2);
-		}
+    &:hover {
+      background-color: var(--color-background-2);
+    }
 
-		&.mat-checkbox-checked {
-			::ng-deep .mat-checkbox-label {
-				color: var(--color-primary);
-			}
-		}
+    &.mat-checkbox-checked {
+      ::ng-deep .mat-checkbox-label {
+        color: var(--color-primary);
+      }
+    }
 
-		::ng-deep .mat-checkbox-label {
-			padding-left: 0.5rem;
-		}
-	}
+    ::ng-deep .mat-checkbox-label {
+      padding-left: 0.5rem;
+    }
+  }
 }

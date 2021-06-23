@@ -1,7 +1,7 @@
 export const environment = {
   name: 'Local',
   production: false,
-  apiBaseUrl: 'http://localhost:8080/admin'
+  apiBaseUrl: 'http://localhost:8080/admin',
 };
 
 /*

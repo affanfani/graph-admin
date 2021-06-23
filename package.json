@@ -12,7 +12,8 @@
     "build:prod": "ng build --prod --configuration=prod",
     "deploy": "node deploy.js",
     "pretty-quick": "pretty-quick",
-    "prettier-format-all": "prettier --write ."
+    "prettier-format-all": "prettier --write .",
+    "prepare": "husky install"
   },
   "private": true,
   "dependencies": {

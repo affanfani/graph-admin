@@ -10,7 +10,7 @@
   grid-template-columns: max-content minmax(0, 1fr);
   grid-template-rows: max-content auto;
 
-  @include media("<desktop") {
+  @include media('<desktop') {
     grid-template-areas:
       'header'
       'main';
@@ -46,7 +46,7 @@ header {
 aside {
   grid-area: aside;
 
-  @include media("<desktop") {
+  @include media('<desktop') {
     position: fixed;
     top: 0;
     bottom: 0;
@@ -68,7 +68,7 @@ main {
   grid-area: main;
   padding: 1.5rem;
 
-  @include media("<desktop") {
+  @include media('<desktop') {
     padding: 0.5rem;
   }
 }

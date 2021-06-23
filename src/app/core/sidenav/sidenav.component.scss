@@ -21,7 +21,7 @@ nav {
   width: 300px;
   transition: var(--transition-slow);
 
-  @include media("<desktop") {
+  @include media('<desktop') {
     padding: 0.5rem;
 
     .logo {
@@ -171,12 +171,10 @@ nav {
     }
   }
 
-  
   .logout-button {
     margin-top: auto;
   }
 }
-
 
 .menu-button {
   width: 100%;

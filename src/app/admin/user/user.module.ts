@@ -7,17 +7,8 @@ import { UsersTableComponent } from './users-table/users-table.component';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { UserPageComponent } from './user-page/user-page.component';
 
-
 @NgModule({
-  declarations: [
-    UserComponent,
-    UsersTableComponent,
-    UserPageComponent
-  ],
-  imports: [
-    CommonModule,
-    UserRoutingModule,
-    SharedModule
-  ]
+  declarations: [UserComponent, UsersTableComponent, UserPageComponent],
+  imports: [CommonModule, UserRoutingModule, SharedModule],
 })
-export class UserModule { }
+export class UserModule {}

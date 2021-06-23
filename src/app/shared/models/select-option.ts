@@ -1,4 +1,4 @@
 export interface SelectOption<T> {
-    label: string;
-    value: T;
+  label: string;
+  value: T;
 }

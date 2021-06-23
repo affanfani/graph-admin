@@ -1,20 +1,20 @@
 :host {
-	display: block;
-	width: 100%;
-	position: relative;
+  display: block;
+  width: 100%;
+  position: relative;
 }
 
 input {
-	width: 100%;
+  width: 100%;
 }
 
 .emoji-picker {
-	z-index: 1000;
-	position: absolute;
-	bottom: 100%;
-	right: 0;
+  z-index: 1000;
+  position: absolute;
+  bottom: 100%;
+  right: 0;
 }
 
 .icon {
-	color: var(--color-primary);
+  color: var(--color-primary);
 }

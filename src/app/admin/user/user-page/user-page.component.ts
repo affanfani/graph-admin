@@ -65,7 +65,7 @@ export class UserPageComponent implements OnInit {
           // await this.toastr.show('User created');
           break;
       }
-      
+
       // Upload new image if user selected an image
       if (this.file) {
         await this.uploadService.uploadFile({
