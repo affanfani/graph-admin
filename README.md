@@ -1,27 +1,64 @@
-# AngularAdmin
+# Tapptitude angular template
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 12.0.1.
+Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files. For running with a different configuration (dev, staging, production) use the `-c` parameter (`ng serve -c staging`).
 
-## Development server
+## Modules and pages generation
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+To automatically generate lazy loaded modules / pages, use the command
 
-## Code scaffolding
+`ng generate module <module_name> --route <module_route> --module <parent_module>`.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Example: `ng g m user --route users -m app`
 
-## Build
+## Components and styling
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+The app is configured to use [Angular material](https://material.angular.io/).
 
-## Running unit tests
+For styling use the css variables defined in the `:root` section of `styles.scss`, using `var(--variable-name)` (e.g. `var(--color-primary)`).
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+For writing responsive css use the [include-media](https://github.com/eduardoboucas/include-media) package by importing it:
 
-## Running end-to-end tests
+```scss
+@import 'include-media';
+```
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+and using it as
 
-## Further help
+```scss
+@include media('<tablet') {
+  // Your scss
+}
+```
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+You need to import it in every file you want to use `@include media()`. Read more about the options [here](https://github.com/eduardoboucas/include-media).
+
+On the dashbord there are also included a few example of common css layouts using [grid layout](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Grid_Layout).
+
+Useful css helpers:
+
+- `.hidden` - hides the element using display: none
+- `.bg-primary, .bg-warn, .bg-info, .bg-success` - background color helpers
+- `.cell-center, .cell-right` - table cell alignment
+- `.columns-1, ..., .columns-12` - column layout using grid
+
+## General code guidelines
+
+- Do not use promises `.then`, `.catch`, use `async` and `await` for better code readability.
+- If you need to use `.subscribe` and the observable emits only one value (for example a HTTP call), use `.pipe(take(1))` before `.subscribe()` to automatically unsubscribe the subscription after it emits the first value.
+- If using a subscription with multiple values emitted use the `@UntilDestroy()` decorator on the component and `.pipe(untilDestroyed(this))` to handle unsubscribe without manually unsubscribing in ngOnDestroy.
+
+## Custom components
+
+You can customize most custom components. Check the dashboard for a list of custom components.
+
+The upload component supports any file extension and has a number of parameters for customization. It can resize photos up to a maximum dimension in pixels (if you don't want this, just modify the `@Input() resize = true` parameter to `false` or pass the value directly such as `<app-upload [resize]="false"></app-upload>`)
+
+The input components work with `[(ngModel)]` and have a set of default inputs: `required`, `readonly`, `disabled`. For writing more custom inputs extend the `AbstractInputComponent` and use the property `value` (check for example `DateInputComponent`).
+
+For table filters use `<app-filters>`. If you don't use any filters just leave the content empty (`<app-filters></app-filters>`). If you don't want a search bar pass `[includeSearch]="false"`. Check more options in each component file.
+
+The `[appLoading]` directive works on most html elements, including buttons.
+
+## Additional components
+
+You can install and set up [Nebular](https://akveo.github.io/nebular/) for more pre-built components. Be careful at the supported angular version. Instructions are [here](https://akveo.github.io/nebular/docs/guides/install-nebular#using-angular-cli).

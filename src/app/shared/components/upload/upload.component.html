@@ -5,11 +5,16 @@
   (click)="fileInput.click()"
   (fileDropped)="onFileSelected($event['0'])"
 >
-  <div *ngIf="fileDetails?.dataUrl || imageUrl" class="img-wrapper center" [ngClass]="shape">
+  <div
+    *ngIf="fileDetails?.dataUrl || imageUrl"
+    class="img-wrapper center"
+    [class.initial-image]="!!imageUrl"
+    [ngClass]="shape"
+  >
     <img class="picture" [src]="fileDetails?.dataUrl || imageUrl" />
   </div>
 
-  <div class="center no-file" *ngIf="!fileDetails" [class.has-image]="imageUrl" [ngClass]="shape">
+  <div class="center no-file" *ngIf="!fileDetails && !imageUrl" [class.has-image]="imageUrl" [ngClass]="shape">
     <svg
       class="upload-icon"
       xmlns="http://www.w3.org/2000/svg"
