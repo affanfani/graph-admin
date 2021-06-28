@@ -1,10 +1,11 @@
 import { Pipe, PipeTransform } from '@angular/core';
+import { StringUtils } from '../utils/string.utils';
 
 @Pipe({
   name: 'textHumanize',
 })
 export class TextHumanizePipe implements PipeTransform {
   transform(value: any, ...args: any[]): any {
-    return (value || '').replace(/([A-Z])/g, ' $1').replace(/^./, (str) => str.toUpperCase());
+    return StringUtils.textHumanize(value);
   }
 }

@@ -1,7 +1,7 @@
 @import 'include-media';
 
 form {
-  max-width: 500px;
+  max-width: 700px;
 
   .row {
     @include media('<tablet') {
@@ -17,5 +17,41 @@ form {
   button[type='submit'] {
     // align-self: flex-start;
     justify-self: flex-start;
+  }
+}
+
+.columns-2 {
+  grid-template-columns: 48% auto;
+  // overflow: hidden;
+  align-items: flex-start;
+
+  > * {
+    overflow: hidden;
+  }
+
+  @include media('<tablet') {
+    grid-template-columns: 1fr;
+
+    > *:first-child {
+      grid-row: 2;
+    }
+
+    app-upload {
+      height: 200px;
+    }
+  }
+}
+
+app-upload {
+  height: 270px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+
+  > *:not(:last-child) {
+    margin-right: 1rem;
   }
 }

@@ -1,16 +1,31 @@
 import { User } from '../models/user';
 import { Injectable } from '@angular/core';
+import { StringUtils } from '../utils/string.utils';
+
+export interface ExportOptions {
+  columns?: string[];
+  columnDelimiter?: string;
+  lineDelimiter?: string;
+  filename?: string;
+}
 
 @Injectable({
   providedIn: 'root',
 })
 export class ExportService {
-  generateCsv(data: User[], columnDelimiter: string = ',', lineDelimiter: string = '\n', file: string = 'users.csv') {
-    const keys = ['Join date', 'First Name', 'Last Name', 'Email', 'Status', 'Type'];
+  generateCsv(data: User[], options: ExportOptions) {
+    const columnDelimiter = options.columnDelimiter || ',';
+    const lineDelimiter = options.lineDelimiter || '\n';
+    const filename = options.filename || 'file.csv';
+    const columns = options.columns || Object.keys(data[0]);
 
-    let result = keys.join(columnDelimiter) + lineDelimiter;
+    const header = columns.map((column) => StringUtils.textHumanize(column));
+    // const keys = ['Join date', 'First Name', 'Last Name', 'Email', 'Status', 'Type'];
+
+    let result = header.join(columnDelimiter) + lineDelimiter;
     result += data
-      .map((item) => [item.createdAt, item.firstName, item.lastName, item.email, item.status, item.type])
+      // .map((item) => [item.createdAt, item.firstName, item.lastName, item.email, item.status, item.type])
+      .map((item) => columns.map((column) => item[column]))
       .map((item) => item.join(columnDelimiter))
       .join(lineDelimiter);
 
@@ -19,7 +34,7 @@ export class ExportService {
 
     const link = document.createElement('a');
     link.setAttribute('href', uri);
-    link.setAttribute('download', file);
+    link.setAttribute('download', filename);
     link.click();
   }
 }

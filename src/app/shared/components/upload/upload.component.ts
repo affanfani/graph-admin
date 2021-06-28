@@ -32,6 +32,9 @@ export class UploadComponent {
   // If resizing the image, specify the maximum size in px (eg. max width / height is 1500px)
   @Input() imageMaxDimension = 1500;
 
+  // Compression ratio: 0 min - 1 max
+  @Input() imageResizeCompressionQuality = 0.85;
+
   // Should resize the file if it's an image or not
   @Input() resize = true;
 
@@ -151,7 +154,7 @@ export class UploadComponent {
     }
     ctx.putImageData(imgData, 0, 0);
 
-    const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
+    const dataUrl = canvas.toDataURL('image/jpeg', this.imageResizeCompressionQuality);
     return dataUrl;
   }
 

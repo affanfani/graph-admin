@@ -1,5 +1,5 @@
 export interface TableQueryParams {
-  page?: number;
+  start?: number;
   length?: number;
   sortColumn?: string;
   sortOrder?: '' | 'asc' | 'desc';

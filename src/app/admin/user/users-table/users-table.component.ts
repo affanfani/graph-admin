@@ -16,7 +16,8 @@ import { UserService } from 'src/app/shared/services/user.service';
   styleUrls: ['./users-table.component.scss'],
 })
 export class UsersTableComponent extends DataTableComponent implements OnInit {
-  displayedColumns = ['select', 'image', 'firstName', 'lastName', 'email', 'createdAt', 'status', 'actions'];
+  // displayedColumns = ['select', 'profilePictureUrl', 'firstName', 'lastName', 'email', 'createdAt', 'status', 'actions'];
+  displayedColumns = ['profilePictureUrl', 'firstName', 'lastName', 'email', 'createdAt', 'status', 'actions'];
 
   userStatuses = Object.values(UserStatus).map((item) => ({
     label: item,
@@ -67,8 +68,26 @@ export class UsersTableComponent extends DataTableComponent implements OnInit {
   async exportCsv() {
     try {
       this.exportLoading = true;
-      const users = await this.userService.getAll({ length: 10000 });
-      this.exportService.generateCsv(users.data);
+
+      const batchSize = 10;
+      let allData = [];
+      let users = await this.userService.getAll({ start: 0, length: batchSize }); // First page
+      const { total } = users;
+      allData = allData.concat(users?.data ?? []);
+
+      let page = 1;
+      while (allData.length < total) {
+        users = await this.userService.getAll({ start: page, length: batchSize }); // Next pages
+        allData = allData.concat(users?.data ?? []);
+        page++;
+
+        if (users?.data?.length === 0) break;
+      }
+
+      this.exportService.generateCsv(allData, {
+        columns: this.displayedColumns.filter((c) => !['actions'].includes(c)),
+        filename: 'users.csv',
+      });
     } catch (error) {
       this.error = error;
     } finally {

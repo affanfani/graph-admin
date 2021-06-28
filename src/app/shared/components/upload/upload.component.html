@@ -8,7 +8,7 @@
   <div
     *ngIf="fileDetails?.dataUrl || imageUrl"
     class="img-wrapper center"
-    [class.initial-image]="!!imageUrl"
+    [class.initial-image]="!!imageUrl && !fileDetails"
     [ngClass]="shape"
   >
     <img class="picture" [src]="fileDetails?.dataUrl || imageUrl" />
