@@ -8,7 +8,7 @@
 
 <div class="form-group">
   <label>Select filter (sets query param based on field)</label>
-  <app-select-filter field="type" [options]="types" placeholder="User type"></app-select-filter>
+  <app-select-filter field="type" [options]="types" placeholder="User type" [multiple]="true"></app-select-filter>
 </div>
 
 <div class="form-group">
@@ -17,6 +17,22 @@
     Modify autocomplete service to change the query param sent to api.
   </label>
   <app-select-http-filter field="user" url="users" labelField="email" valueField="_id" placeholder="Select user">
+  </app-select-http-filter>
+</div>
+
+<div class="form-group">
+  <label>
+    Select HTTP filter with query params and label function. <br />
+    Also applies to &lt;app-select-http-input&gt;</label
+  >
+  <app-select-http-filter
+    field="user"
+    url="users"
+    valueField="_id"
+    placeholder="Select user"
+    [queryParams]="{ status: 'active' }"
+    [labelFieldFunction]="labelFunctionUser"
+  >
   </app-select-http-filter>
 </div>
 

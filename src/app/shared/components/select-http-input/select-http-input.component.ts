@@ -26,6 +26,9 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
   @Input() url: string;
   @Input() labelField: string;
   @Input() valueField: string;
+  @Input() queryParams: { [key: string]: string } = {};
+  @Input() maxSuggestions: number;
+  @Input() labelFieldFunction: (item: any) => string;
 
   isLoading = false;
   items$: Observable<any>;
@@ -74,13 +77,12 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
   }
 
   async getValueById() {
-    // console.log('aci');
     const v = await this.autocompleteService.findByIds(this.url, this.value).toPromise();
     const value = (v || [])[0] || {};
     console.log(v);
     this.itemsSubject.next([
       {
-        label: value[this.labelField],
+        label: value[this.labelField] || this.labelFieldFunction(value),
         value: value[this.valueField],
       },
     ]);
@@ -89,15 +91,24 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
 
   private _filter(value: string) {
     const filterValue = (value || '').toLowerCase();
-    return this.autocompleteService.search(this.url, filterValue, this.valueField, this.labelField).pipe(
-      map((val) =>
-        val.map((item) => ({
-          label: item[this.labelField],
-          value: item[this.valueField],
-        }))
-      ),
-      catchError(() => of([])),
-      tap(() => (this.isLoading = false))
-    );
+    return this.autocompleteService
+      .search({
+        url: this.url,
+        search: filterValue,
+        valueField: this.valueField,
+        labelField: this.labelField,
+        queryParams: this.queryParams,
+        maxSuggestions: this.maxSuggestions,
+      })
+      .pipe(
+        map((val) =>
+          val.map((item) => ({
+            label: item[this.labelField] || this.labelFieldFunction(item),
+            value: item[this.valueField],
+          }))
+        ),
+        catchError(() => of([])),
+        tap(() => (this.isLoading = false))
+      );
   }
 }

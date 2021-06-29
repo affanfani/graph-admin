@@ -151,6 +151,19 @@ mat-expansion-panel {
     }
   }
 
+  &.ng-select-multiple {
+    .ng-select-container .ng-value-container .ng-input {
+      padding-left: 10px !important;
+      padding-right: 0 !important;
+      padding-bottom: 6px !important;
+    }
+
+    .ng-select-container .ng-value-container .ng-placeholder {
+      top: initial;
+      padding-left: 10px;
+    }
+  }
+
   &.ng-select-opened,
   &.ng-select-focused {
     .ng-select-container {
@@ -182,6 +195,39 @@ mat-expansion-panel {
   &.ng-select-opened > .ng-select-container .ng-arrow {
     border-width: 5px 5px 2.5px;
     transform: rotateX(180deg);
+  }
+
+  // Custom class for multiple styling
+  .ng-select-multiple-label {
+    display: flex;
+    background-color: var(--color-background-accent);
+    color: white;
+    border-radius: 20px;
+    margin-top: -4px;
+
+    .number {
+      padding: 6px 3px 6px 10px;
+      font-weight: 500;
+    }
+
+    .clear {
+      height: 24px;
+      width: 24px;
+      margin-top: 2px;
+      margin-right: 2px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      cursor: pointer;
+      transition: var(--transition);
+      padding-bottom: 1px;
+
+      &:hover {
+        background-color: var(--color-background-accent-hover);
+      }
+    }
   }
 }
 

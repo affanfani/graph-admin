@@ -1,2 +1,12 @@
-<ng-select [items]="options" [placeholder]="placeholder" [(ngModel)]="value" (ngModelChange)="valueChanged()">
+<ng-select
+  [items]="options"
+  [placeholder]="placeholder"
+  [(ngModel)]="values"
+  (ngModelChange)="valueChanged($event)"
+  [multiple]="multiple"
+  [bindLabel]="null"
+  [bindValue]="null"
+  [closeOnSelect]="!multiple"
+  #select
+>
 </ng-select>

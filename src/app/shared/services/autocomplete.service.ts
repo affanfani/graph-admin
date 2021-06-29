@@ -11,15 +11,29 @@ const MAX_SUGGESTIONS = 10;
 export class AutocompleteService {
   constructor(private http: HttpClient) {}
 
-  search(url: string, search: string, valueField: string, labelField: string) {
-    return this.http
-      .get<PagedResponse<any>>(
-        `${url}?search=${search}&start=0&length=${MAX_SUGGESTIONS}&summary=${valueField},${labelField}`
-      )
-      .pipe(map((resp) => resp.data));
+  search(options: {
+    url: string;
+    search: string;
+    valueField: string;
+    labelField: string;
+    queryParams: { [key: string]: string };
+    maxSuggestions: number;
+  }) {
+    const { url, search, valueField, labelField, queryParams = {}, maxSuggestions = MAX_SUGGESTIONS } = options;
+
+    const params = {
+      ...(search && { search }),
+      ...queryParams,
+      start: '0',
+      length: `${maxSuggestions}`,
+      ...(labelField && { summary: `${valueField},${labelField}` }),
+    };
+
+    return this.http.get<PagedResponse<any>>(url, { params }).pipe(map((resp) => resp.data));
   }
 
   findByIds(url: string, ids: string) {
-    return this.http.get<PagedResponse<any>>(`${url}?ids=${ids}`).pipe(map((resp) => resp.data));
+    const params = { ids };
+    return this.http.get<PagedResponse<any>>(url, { params }).pipe(map((resp) => resp.data));
   }
 }

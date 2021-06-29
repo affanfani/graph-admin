@@ -11,4 +11,8 @@ export class DashboardFiltersComponent {
     { label: 'Pro', value: 'pro' },
     { label: 'Admin', value: 'admin' },
   ];
+
+  labelFunctionUser = (item: any) => {
+    return `${item.firstName} ${item.lastName} (${item.email})`;
+  };
 }

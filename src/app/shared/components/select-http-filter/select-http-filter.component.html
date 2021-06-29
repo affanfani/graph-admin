@@ -7,6 +7,14 @@
   [loading]="isLoading"
   [bindLabel]="null"
   [bindValue]="null"
+  [closeOnSelect]="!multiple"
   (ngModelChange)="valueChanged($event)"
+  #select
 >
+  <ng-template ng-multi-label-tmp let-items="items" let-clear="clear">
+    <div class="ng-select-multiple-label">
+      <span class="number">{{ items.length }}</span>
+      <span class="clear" (click)="select.handleClearClick()" aria-hidden="true">×</span>
+    </div>
+  </ng-template>
 </ng-select>
