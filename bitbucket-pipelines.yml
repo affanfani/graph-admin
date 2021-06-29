@@ -20,16 +20,16 @@ pipelines:
               variables:
                 AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
                 AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
-                AWS_DEFAULT_REGION: ''
-                S3_BUCKET: ''
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+                S3_BUCKET: $S3_BUCKET
                 LOCAL_PATH: 'dist'
                 ACL: 'public-read'
             - pipe: atlassian/aws-cloudfront-invalidate:0.4.1
               variables:
-                DISTRIBUTION_ID: ''
+                DISTRIBUTION_ID: $DISTRIBUTION_ID
                 AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
                 AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
-                AWS_DEFAULT_REGION: ''
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
 
     staging:
       - step:
@@ -44,8 +44,8 @@ pipelines:
               variables:
                 AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
                 AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
-                AWS_DEFAULT_REGION: ''
-                S3_BUCKET: ''
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+                S3_BUCKET: $S3_BUCKET
                 LOCAL_PATH: 'dist'
                 ACL: 'public-read'
 
@@ -62,7 +62,7 @@ pipelines:
               variables:
                 AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID_DEV
                 AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY_DEV
-                AWS_DEFAULT_REGION: 'eu-central-1'
-                S3_BUCKET: 'angular-admin-demo'
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+                S3_BUCKET: $S3_BUCKET
                 LOCAL_PATH: 'dist'
                 ACL: 'public-read'
