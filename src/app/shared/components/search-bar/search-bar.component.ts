@@ -27,8 +27,11 @@ export class SearchBarComponent implements OnInit {
       .pipe(debounceTime(400), distinctUntilChanged(), untilDestroyed(this))
       .subscribe((value) => this.searchChanged(value));
 
-    this.route.queryParamMap.pipe(take(1)).subscribe((params) => {
-      this.search.setValue(params.get('search') || '');
+    this.route.queryParamMap.pipe(untilDestroyed(this)).subscribe((params) => {
+      const newValue = params.get('search') || '';
+      if (newValue !== this.search.value) {
+        this.search.setValue(newValue);
+      }
     });
   }
 

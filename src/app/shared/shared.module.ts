@@ -14,6 +14,7 @@ import { MatSortModule } from '@angular/material/sort';
 import { MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatExpansionModule } from '@angular/material/expansion';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { RouterModule } from '@angular/router';
 import { ErrorComponent } from './components/error/error.component';
 import { AvatarComponent } from './components/avatar/avatar.component';
@@ -73,6 +74,7 @@ const materialModules = [
   MatExpansionModule,
   MatDatepickerModule,
   MatNativeDateModule,
+  MatSnackBarModule,
 ];
 
 const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientModule, NgSelectModule, PickerModule];

@@ -10,6 +10,10 @@ button.mat-raised-button {
   // font-size: 13px;
 }
 
+.mat-simple-snackbar-action button.mat-button {
+  line-height: unset;
+}
+
 .mat-card {
   padding: 1.5rem;
   background-color: var(--color-background);

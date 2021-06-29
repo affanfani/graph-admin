@@ -19,18 +19,15 @@
 <app-error [error]="error"></app-error>
 
 <section class="table-wrapper" [appLoading]="isLoading">
-  <!------- Remove this if you don't use table selection ------->
-  <div class="table-selection" [class.visible]="selection?.selected?.length">
+  <!-- <div class="table-selection" [class.visible]="selection?.selected?.length">
     <span>{{ selection?.selected?.length }} selected</span>
     <div class="actions">
-      <!-- Example action for selected users -->
       <button mat-flat-button color="primary">Send notification</button>
       <button mat-icon-button matTooltip="Clear selection" (click)="clearSelection()">
         <i class="icon">close</i>
       </button>
     </div>
-  </div>
-  <!------- ------->
+  </div> -->
 
   <div class="table-container">
     <table mat-table matSort [dataSource]="data" [matSortActive]="activeSort" [matSortDirection]="activeSortDirection">

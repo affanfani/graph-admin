@@ -7,7 +7,9 @@ import { TableQueryParams } from 'src/app/shared/models/table-query-params';
 import { UserStatus } from 'src/app/shared/models/user';
 import { ConfirmationService } from 'src/app/shared/services/confirmation.service';
 import { ExportService } from 'src/app/shared/services/export.service';
+import { ToastService } from 'src/app/shared/services/toast.service';
 import { UserService } from 'src/app/shared/services/user.service';
+import { TableUtils } from 'src/app/shared/utils/table.utils';
 
 @UntilDestroy()
 @Component({
@@ -29,7 +31,8 @@ export class UsersTableComponent extends DataTableComponent implements OnInit {
   constructor(
     private userService: UserService,
     private confirmationService: ConfirmationService,
-    private exportService: ExportService
+    private exportService: ExportService,
+    private toast: ToastService
   ) {
     super();
   }
@@ -55,7 +58,7 @@ export class UsersTableComponent extends DataTableComponent implements OnInit {
         try {
           this.isLoading = true;
           await this.userService.deleteOne(userId);
-          // await this.toastr.show('User deleted');
+          await this.toast.show('User deleted');
         } catch (error) {
           this.error = error;
         } finally {
@@ -70,14 +73,25 @@ export class UsersTableComponent extends DataTableComponent implements OnInit {
       this.exportLoading = true;
 
       const batchSize = 10;
+      const queryParams = {
+        ...TableUtils.parseParams(
+          this.queryParams,
+          this.activePage,
+          this.activeLength,
+          this.activeSort,
+          this.activeSortDirection
+        ),
+        length: batchSize,
+      };
+
       let allData = [];
-      let users = await this.userService.getAll({ start: 0, length: batchSize }); // First page
+      let users = await this.userService.getAll({ ...queryParams, start: 0 }); // First page
       const { total } = users;
       allData = allData.concat(users?.data ?? []);
 
       let page = 1;
       while (allData.length < total) {
-        users = await this.userService.getAll({ start: page, length: batchSize }); // Next pages
+        users = await this.userService.getAll({ ...queryParams, start: page }); // Next pages
         allData = allData.concat(users?.data ?? []);
         page++;
 
@@ -85,7 +99,7 @@ export class UsersTableComponent extends DataTableComponent implements OnInit {
       }
 
       this.exportService.generateCsv(allData, {
-        columns: this.displayedColumns.filter((c) => !['actions'].includes(c)),
+        columns: this.displayedColumns.filter((c) => !['select', 'actions'].includes(c)),
         filename: 'users.csv',
       });
     } catch (error) {

@@ -2,31 +2,18 @@
 
 form {
   max-width: 700px;
-
-  .row {
-    @include media('<tablet') {
-      flex-direction: column;
-
-      > *:not(:last-child) {
-        margin-right: 0;
-        margin-bottom: 1rem;
-      }
-    }
-  }
-
-  button[type='submit'] {
-    // align-self: flex-start;
-    justify-self: flex-start;
-  }
 }
 
 .columns-2 {
   grid-template-columns: 48% auto;
-  // overflow: hidden;
   align-items: flex-start;
 
   > * {
     overflow: hidden;
+  }
+
+  app-upload {
+    height: 270px;
   }
 
   @include media('<tablet') {
@@ -40,10 +27,6 @@ form {
       height: 200px;
     }
   }
-}
-
-app-upload {
-  height: 270px;
 }
 
 .actions {

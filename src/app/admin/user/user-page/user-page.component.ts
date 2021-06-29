@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UploadScope } from 'src/app/shared/models/upload';
 import { User, UserStatus, UserType } from 'src/app/shared/models/user';
+import { ToastService } from 'src/app/shared/services/toast.service';
 import { UploadService } from 'src/app/shared/services/upload.service';
 import { UserService } from 'src/app/shared/services/user.service';
 
@@ -30,7 +31,8 @@ export class UserPageComponent implements OnInit {
     private userService: UserService,
     private uploadService: UploadService,
     private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private toast: ToastService
   ) {}
 
   async ngOnInit() {
@@ -58,11 +60,11 @@ export class UserPageComponent implements OnInit {
       switch (this.mode) {
         case 'edit':
           result = await this.userService.updateOne(this.user._id, user);
-          // await this.toastr.show('User updated');
+          await this.toast.show('User updated');
           break;
         case 'add':
           result = await this.userService.addOne(user);
-          // await this.toastr.show('User created');
+          await this.toast.show('User created');
           break;
       }
 
