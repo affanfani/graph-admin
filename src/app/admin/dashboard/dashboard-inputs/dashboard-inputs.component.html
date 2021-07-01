@@ -21,6 +21,8 @@
     placeholder="Search or select a user"
     labelField="email"
     valueField="_id"
+    imageField="profilePictureUrl"
+    additionalFields="profilePicture"
     [(ngModel)]="userId"
     required
   >
@@ -28,8 +30,6 @@
   <app-input-error>User is required</app-input-error>
   <p>User id: {{ userId }}</p>
 </div>
-
-<!-- Exemplu cu query params -->
 
 <div class="form-group">
   <label>Date input</label>

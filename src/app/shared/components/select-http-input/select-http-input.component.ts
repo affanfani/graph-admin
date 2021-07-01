@@ -26,6 +26,8 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
   @Input() url: string;
   @Input() labelField: string;
   @Input() valueField: string;
+  @Input() imageField: string;
+  @Input() additionalFields: string;
   @Input() queryParams: { [key: string]: string } = {};
   @Input() maxSuggestions: number;
   @Input() labelFieldFunction: (item: any) => string;
@@ -84,6 +86,7 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
       {
         label: value[this.labelField] || this.labelFieldFunction(value),
         value: value[this.valueField],
+        ...(this.imageField && { image: value[this.imageField] }),
       },
     ]);
     return value;
@@ -99,12 +102,15 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
         labelField: this.labelField,
         queryParams: this.queryParams,
         maxSuggestions: this.maxSuggestions,
+        imageField: this.imageField,
+        additionalFields: this.additionalFields,
       })
       .pipe(
         map((val) =>
           val.map((item) => ({
             label: item[this.labelField] || this.labelFieldFunction(item),
             value: item[this.valueField],
+            ...(this.imageField && { image: item[this.imageField] }),
           }))
         ),
         catchError(() => of([])),
