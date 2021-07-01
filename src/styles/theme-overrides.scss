@@ -229,6 +229,16 @@ mat-expansion-panel {
       }
     }
   }
+
+  .image-option {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    app-avatar {
+      margin-right: 0.5rem;
+    }
+  }
 }
 
 .ng-dropdown-panel {
@@ -245,8 +255,7 @@ mat-expansion-panel {
     text-overflow: ellipsis;
     display: flex !important;
     align-items: center;
-    line-height: var(--height-input);
-    height: var(--height-input);
+    min-height: var(--height-input);
     padding: 0 16px;
     text-align: left;
     text-decoration: none;
@@ -270,6 +279,17 @@ mat-expansion-panel {
     &.ng-option-selected {
       background-color: var(--color-primary) !important;
       color: var(--color-primary-text) !important;
+    }
+
+    .image-option {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      margin: -4px 0;
+
+      app-avatar {
+        margin-right: 0.5rem;
+      }
     }
   }
 }

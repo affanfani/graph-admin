@@ -14,6 +14,7 @@ export class SelectFilterComponent implements OnInit {
   @Input() placeholder: string;
   @Input() options: SelectOption<string>[];
   @Input() multiple = false;
+  @Input() imageField: string;
 
   values: any[];
 

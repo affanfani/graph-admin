@@ -22,6 +22,8 @@ export class SelectHttpFilterComponent implements OnInit {
   @Input() field;
   @Input() labelField: string;
   @Input() valueField: string;
+  @Input() imageField: string;
+  @Input() additionalFields: string;
   @Input() multiple = false;
 
   @Input() queryParams: { [key: string]: string } = {};
@@ -66,6 +68,7 @@ export class SelectHttpFilterComponent implements OnInit {
     this.selectedItems = items.map((item) => ({
       label: item[this.labelField] || this.labelFieldFunction(item),
       value: item[this.valueField],
+      ...(this.imageField && { image: item[this.imageField] }),
     }));
     if (!this.multiple) this.selectedItems = (this.selectedItems || [])[0];
   }
@@ -78,6 +81,8 @@ export class SelectHttpFilterComponent implements OnInit {
         search: filterValue,
         valueField: this.valueField,
         labelField: this.labelField,
+        imageField: this.imageField,
+        additionalFields: this.additionalFields,
         queryParams: this.queryParams,
         maxSuggestions: this.maxSuggestions,
       })
@@ -86,6 +91,7 @@ export class SelectHttpFilterComponent implements OnInit {
           val.map((item) => ({
             label: item[this.labelField] || this.labelFieldFunction(item),
             value: item[this.valueField],
+            ...(this.imageField && { image: item[this.imageField] }),
           }))
         ),
         catchError(() => of([])),
