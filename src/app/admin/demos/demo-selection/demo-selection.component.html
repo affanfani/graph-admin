@@ -1,0 +1,70 @@
+<header class="page-header">
+  <h1>Demo users selection</h1>
+</header>
+
+<section class="table-wrapper" [appLoading]="isLoading">
+  <div class="table-selection" [class.visible]="selection?.selected?.length">
+    <span>{{ selection?.selected?.length }} selected</span>
+    <div class="actions">
+      <button mat-flat-button color="primary">Send notification</button>
+      <button mat-icon-button matTooltip="Clear selection" (click)="clearSelection()">
+        <i class="icon">close</i>
+      </button>
+    </div>
+  </div>
+
+  <div class="table-container">
+    <table mat-table matSort [dataSource]="data" [matSortActive]="activeSort" [matSortDirection]="activeSortDirection">
+      <ng-container matColumnDef="select">
+        <th mat-header-cell *matHeaderCellDef>
+          <mat-checkbox (change)="$event ? masterToggle($event) : null" #masterToggleCheckbox></mat-checkbox>
+        </th>
+        <td mat-cell *matCellDef="let row" (click)="$event.stopPropagation()">
+          <mat-checkbox (change)="$event ? toggleCheckbox(row._id) : null" [checked]="selection.isSelected(row._id)">
+          </mat-checkbox>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="createdAt">
+        <th mat-header-cell *matHeaderCellDef class="cell-center" mat-sort-header>Join date</th>
+        <td mat-cell *matCellDef="let row">{{ row.createdAt | date: 'medium' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="profilePictureUrl">
+        <th mat-header-cell *matHeaderCellDef>Image</th>
+        <td mat-cell *matCellDef="let row; let i = index" class="user-image">
+          <app-avatar width="32" [src]="row.profilePictureUrl"> </app-avatar>
+        </td>
+      </ng-container>
+
+      <ng-container *ngFor="let col of ['firstName', 'lastName', 'email']">
+        <ng-container [matColumnDef]="col">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ col | textHumanize }}</th>
+          <td mat-cell *matCellDef="let row">{{ row[col] }}</td>
+        </ng-container>
+      </ng-container>
+
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef class="cell-center">Status</th>
+        <td mat-cell *matCellDef="let row; let i = index" class="cell-center">
+          <app-badge [color]="row.status === 'suspended' ? 'warn' : 'primary'">{{ row.status }}</app-badge>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns; let i = index"></tr>
+      <tr class="mat-row empty-table-row" *matNoDataRow>
+        <td class="mat-cell" [attr.colspan]="displayedColumns.length">No data available in table</td>
+      </tr>
+    </table>
+  </div>
+
+  <mat-paginator
+    [length]="dataLength"
+    [pageIndex]="activePage"
+    [pageSize]="activeLength"
+    [pageSizeOptions]="pageSizeOptions"
+    showFirstLastButtons
+  >
+  </mat-paginator>
+</section>

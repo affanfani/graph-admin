@@ -4,7 +4,7 @@
   <h1 *ngIf="mode === 'add'">Add user</h1>
 </header>
 
-<form #userForm="ngForm" (ngSubmit)="onSubmit()" [appLoading]="isLoading" class="columns-1 gap">
+<form #userForm="ngForm" (ngSubmit)="onSubmit()" [appLoading]="isLoading" class="card columns-1 gap">
   <div class="columns-2 gap" *ngIf="user">
     <div class="form-group">
       <label>Profile picture</label>

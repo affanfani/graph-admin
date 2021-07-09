@@ -38,6 +38,17 @@
   --height-toolbar: 64px;
 }
 
+.card {
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  // border: 2px solid var(--color-background-2);
+  border-radius: 8px;
+
+  @include media('<tablet') {
+    padding: 0.5rem;
+  }
+}
+
 .form-group {
   display: flex;
   flex-direction: column;

@@ -99,6 +99,8 @@ button.mat-raised-button {
 }
 
 mat-expansion-panel {
+  background: transparent !important;
+
   &.no-styling {
     box-shadow: none !important;
     overflow: visible !important;

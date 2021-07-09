@@ -23,7 +23,7 @@ export class SelectHttpFilterComponent implements OnInit {
   @Input() labelField: string;
   @Input() valueField: string;
   @Input() imageField: string;
-  @Input() additionalFields: string;
+  @Input() additionalFields: string; // This fields will be passed to the "summary" query param
   @Input() multiple = false;
 
   @Input() queryParams: { [key: string]: string } = {};

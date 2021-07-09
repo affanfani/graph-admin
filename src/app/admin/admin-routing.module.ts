@@ -12,8 +12,18 @@ const routes: Routes = [
         redirectTo: 'dashboard',
         pathMatch: 'full',
       },
-      { path: 'dashboard', loadChildren: () => import('./dashboard/dashboard.module').then((m) => m.DashboardModule) },
-      { path: 'users', loadChildren: () => import('./user/user.module').then((m) => m.UserModule) },
+      {
+        path: 'dashboard',
+        loadChildren: () => import('./dashboard/dashboard.module').then((m) => m.DashboardModule),
+      },
+      {
+        path: 'users',
+        loadChildren: () => import('./user/user.module').then((m) => m.UserModule),
+      },
+      {
+        path: 'demos',
+        loadChildren: () => import('./demos/demos.module').then((m) => m.DemosModule),
+      },
     ],
   },
 ];

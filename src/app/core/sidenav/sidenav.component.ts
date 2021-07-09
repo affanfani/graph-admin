@@ -49,16 +49,16 @@ export class SidenavComponent implements OnInit {
       icon: 'people',
     },
     {
-      title: 'Analytics',
-      icon: 'trending_up',
+      title: 'Demos',
+      icon: 'play_arrow',
       submenu: [
         {
-          title: 'User statistics',
-          link: '/admin/user-statistics',
+          title: 'Demo table selection',
+          link: '/admin/demos/selection',
         },
         {
-          title: 'Mobile usage',
-          link: '/admin/mobile-usage',
+          title: 'Demo ordering',
+          link: '/admin/demos/ordering',
         },
       ],
     },
