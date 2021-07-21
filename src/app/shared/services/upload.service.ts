@@ -1,7 +1,6 @@
-import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { UploadResponse, UploadData } from '../models/upload';
-import { User, ImageData } from '../models/user';
+import { Injectable } from '@angular/core';
+import { UploadData, UploadRequest, UploadResponse } from '../models/upload';
 
 @Injectable({
   providedIn: 'root',
@@ -9,7 +8,7 @@ import { User, ImageData } from '../models/user';
 export class UploadService {
   constructor(private http: HttpClient) {}
 
-  public async uploadFile(data: ImageData): Promise<UploadResponse> {
+  public async uploadFile(data: UploadRequest): Promise<UploadResponse> {
     const requestObj = { ...data, mimetype: data.file.type };
     delete requestObj.file;
 

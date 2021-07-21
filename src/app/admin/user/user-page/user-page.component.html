@@ -10,7 +10,7 @@
       <label>Profile picture</label>
       <app-upload
         accept="image/png,image/jpeg"
-        (change)="file = $event?.file"
+        (change)="fileDetails = $event"
         [imageUrl]="user?.profilePictureUrl"
       ></app-upload>
     </div>

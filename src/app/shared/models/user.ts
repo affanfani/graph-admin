@@ -29,10 +29,3 @@ export interface User extends BaseUser {
 export interface Admin extends BaseUser {
   type: UserType;
 }
-
-export interface ImageData {
-  name: string;
-  scope: UploadScope;
-  owner: string;
-  file: File;
-}

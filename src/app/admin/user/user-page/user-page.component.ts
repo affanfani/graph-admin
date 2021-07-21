@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { FileDetails } from 'src/app/shared/components/upload/upload.component';
 import { UploadScope } from 'src/app/shared/models/upload';
 import { User, UserStatus, UserType } from 'src/app/shared/models/user';
 import { ToastService } from 'src/app/shared/services/toast.service';
@@ -21,7 +22,7 @@ export class UserPageComponent implements OnInit {
   };
 
   userStatuses = Object.values(UserStatus).map((item) => ({ label: item, value: item }));
-  file: File;
+  fileDetails: FileDetails;
 
   mode: 'add' | 'edit' = 'edit';
   isLoading = false;
@@ -52,7 +53,9 @@ export class UserPageComponent implements OnInit {
   }
 
   async onSubmit() {
-    const user = this.user;
+    const { firstName, lastName, email, type } = this.user;
+    const user = { firstName, lastName, email, type };
+
     this.error = null;
     this.isLoading = true;
     try {
@@ -67,12 +70,18 @@ export class UserPageComponent implements OnInit {
       }
 
       // Upload new image if user selected an image
-      if (this.file) {
+      if (this.fileDetails) {
         await this.uploadService.uploadFile({
           name: 'picture',
           scope: UploadScope.userProfile,
           owner: result._id,
-          file: this.file,
+          file: this.fileDetails.file,
+          metadata: {
+            filename: this.fileDetails.filename,
+            height: this.fileDetails.height,
+            width: this.fileDetails.width,
+            size: this.fileDetails.size,
+          },
         });
       }
 

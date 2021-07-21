@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 
-interface FileDetails {
+export interface FileDetails {
   file?: File;
   filename?: string;
   size?: number;
@@ -43,12 +43,10 @@ export class UploadComponent {
   // file - File object
   // picture - uploaded picture buffer
   // when file is canceled, both properties of emitted object are null
-  @Output() change: EventEmitter<{
-    file: File;
-    dataUrl?: string | ArrayBuffer;
-  }> = new EventEmitter();
+  @Output() change: EventEmitter<FileDetails> = new EventEmitter();
 
-  fileDetails: FileDetails;
+  fileDetails: FileDetails; // Shown on the upload component
+  finalFileDetails: FileDetails; // Emitted to the parent component on change (includes resize metadata)
 
   isLoading = false;
 
@@ -64,6 +62,8 @@ export class UploadComponent {
       isImage: event.type.startsWith('image'),
       extension: /(?:\.([^.]+))?$/.exec(event.name)[0],
     };
+
+    this.finalFileDetails = { ...this.fileDetails };
 
     if (this.fileDetails.isImage) {
       this.isLoading = true;
@@ -103,10 +103,16 @@ export class UploadComponent {
     img.addEventListener('load', async () => {
       this.fileDetails.width = img.width;
       this.fileDetails.height = img.height;
-      const newImageDataUrl = this.resizeImage(img);
-      this.fileDetails.dataUrl = newImageDataUrl;
-      const resizedFile = await this.urltoFile(newImageDataUrl, file.name, file.type);
-      this.fileDetails.file = resizedFile;
+      this.finalFileDetails = { ...this.fileDetails };
+      if (this.resize) {
+        const { dataUrl, newWidth, newHeight } = this.resizeImage(img);
+        this.fileDetails.dataUrl = dataUrl;
+        const resizedFile = await this.urltoFile(dataUrl, file.name, file.type);
+        this.fileDetails.file = resizedFile;
+        this.finalFileDetails.width = newWidth;
+        this.finalFileDetails.height = newHeight;
+        this.finalFileDetails.size = resizedFile.size;
+      }
       this.isLoading = false;
       this.emitChanges();
     });
@@ -155,13 +161,16 @@ export class UploadComponent {
     ctx.putImageData(imgData, 0, 0);
 
     const dataUrl = canvas.toDataURL('image/jpeg', this.imageResizeCompressionQuality);
-    return dataUrl;
+    return { dataUrl, newWidth, newHeight };
   }
 
   emitChanges() {
     this.change.emit({
-      file: this.fileDetails?.file ?? null,
-      ...(this.fileDetails?.isImage && { picture: this.fileDetails?.dataUrl }),
+      file: this.finalFileDetails?.file ?? null,
+      filename: this.finalFileDetails.filename,
+      height: this.finalFileDetails.height,
+      width: this.finalFileDetails.width,
+      size: this.finalFileDetails.size,
     });
   }
 }

@@ -6,6 +6,20 @@ export interface Upload {
   scope: string;
 }
 
+export interface UploadRequest {
+  name: string;
+  scope: UploadScope;
+  owner: string;
+  file: File;
+  metadata?: {
+    filename?: string; // original file name
+    size?: number; // size in bytes
+    width?: number; // pixels - only on images / videos
+    height?: number; // pixels - only on images / videos
+    duration?: number; // seconds - only on audio / video files
+  };
+}
+
 export interface UploadResponse {
   url: string;
   key: string;

@@ -28,13 +28,13 @@ export abstract class CrudService<T> {
     return result;
   }
 
-  async updateOne(id: string, data: T) {
+  async updateOne(id: string, data: Partial<T>) {
     const result = await this.http.put<T>(`${this.endpoint}/${id}`, data).toPromise();
     this.dataChangedSubject.next(true);
     return result;
   }
 
-  async addOne(data: T) {
+  async addOne(data: Partial<T>) {
     const result = await this.http.post<T>(this.endpoint, data).toPromise();
     this.dataChangedSubject.next(true);
     return result;
