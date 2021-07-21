@@ -1,4 +1,5 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChange, SimpleChanges } from '@angular/core';
+import { UploadService } from '../../services/upload.service';
 
 export interface FileDetails {
   file?: File;
@@ -16,7 +17,7 @@ export interface FileDetails {
   templateUrl: './upload.component.html',
   styleUrls: ['./upload.component.scss'],
 })
-export class UploadComponent {
+export class UploadComponent implements OnChanges {
   // Message to display below the drag-and-drop area
   @Input() message;
 
@@ -26,8 +27,11 @@ export class UploadComponent {
   // Shape of the drag-and-drop area
   @Input() shape: 'circle' | 'square' = 'square';
 
-  // Programmatically added profile picture
+  // Programmatically added picture url
   @Input() imageUrl: string;
+
+  // Programmatically added file key
+  @Input() uploadKey: string;
 
   // If resizing the image, specify the maximum size in px (eg. max width / height is 1500px)
   @Input() imageMaxDimension = 1500;
@@ -50,7 +54,25 @@ export class UploadComponent {
 
   isLoading = false;
 
-  constructor() {}
+  constructor(private uploadService: UploadService) {}
+
+  ngOnChanges(changes: SimpleChanges) {
+    if (changes.uploadKey && changes.uploadKey.previousValue !== changes.uploadKey.currentValue && this.uploadKey) {
+      // Get upload from API to display metadata
+      this.loadFileMetadataFromApi();
+    }
+  }
+
+  async loadFileMetadataFromApi() {
+    try {
+      const upload = await this.uploadService.getUploadByKey(this.uploadKey);
+      if (upload.metadata) {
+        this.fileDetails = { ...upload.metadata, extension: upload.mimetype.split('/').pop() };
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  }
 
   onFileSelected(event: File) {
     if (!event) return;

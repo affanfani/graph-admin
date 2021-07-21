@@ -12,6 +12,7 @@
         accept="image/png,image/jpeg"
         (change)="fileDetails = $event"
         [imageUrl]="user?.profilePictureUrl"
+        [uploadKey]="user?.profilePicture"
       ></app-upload>
     </div>
 

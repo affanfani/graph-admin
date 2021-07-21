@@ -4,13 +4,6 @@ export interface Upload {
   url: string;
   mimetype: string;
   scope: string;
-}
-
-export interface UploadRequest {
-  name: string;
-  scope: UploadScope;
-  owner: string;
-  file: File;
   metadata?: {
     filename?: string; // original file name
     size?: number; // size in bytes
@@ -18,6 +11,14 @@ export interface UploadRequest {
     height?: number; // pixels - only on images / videos
     duration?: number; // seconds - only on audio / video files
   };
+}
+
+export interface UploadRequest {
+  name: string;
+  scope: UploadScope;
+  owner: string;
+  file: File;
+  metadata?: Upload['metadata'];
 }
 
 export interface UploadResponse {

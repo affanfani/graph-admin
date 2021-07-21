@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { UploadData, UploadRequest, UploadResponse } from '../models/upload';
+import { Upload, UploadData, UploadRequest, UploadResponse } from '../models/upload';
 
 @Injectable({
   providedIn: 'root',
@@ -22,5 +22,9 @@ export class UploadService {
 
     const resp = await this.http.post<UploadResponse>(uploadData.upload.url, formData).toPromise();
     return resp;
+  }
+
+  public async getUploadByKey(key: string): Promise<Upload> {
+    return this.http.get<Upload>('uploads', { params: { key } }).toPromise();
   }
 }
