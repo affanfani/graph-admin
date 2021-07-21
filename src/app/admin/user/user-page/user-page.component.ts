@@ -60,11 +60,9 @@ export class UserPageComponent implements OnInit {
       switch (this.mode) {
         case 'edit':
           result = await this.userService.updateOne(this.user._id, user);
-          await this.toast.show('User updated');
           break;
         case 'add':
           result = await this.userService.addOne(user);
-          await this.toast.show('User created');
           break;
       }
 
@@ -76,6 +74,15 @@ export class UserPageComponent implements OnInit {
           owner: result._id,
           file: this.file,
         });
+      }
+
+      switch (this.mode) {
+        case 'edit':
+          await this.toast.show('User updated');
+          break;
+        case 'add':
+          await this.toast.show('User created');
+          break;
       }
 
       await this.router.navigate(['/admin/users']);
