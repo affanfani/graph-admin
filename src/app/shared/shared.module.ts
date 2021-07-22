@@ -44,6 +44,7 @@ import { DateFilterComponent } from './components/date-filter/date-filter.compon
 import { DateInputComponent } from './components/date-input/date-input.component';
 import { EmojiInputComponent } from './components/emoji-input/emoji-input.component';
 import { PickerModule } from '@ctrl/ngx-emoji-mart';
+import { DragCursorDirective } from './directives/drag-cursor.directive';
 
 registerLocaleData(localeEnGb);
 
@@ -105,6 +106,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     DateFilterComponent,
     DateInputComponent,
     EmojiInputComponent,
+    DragCursorDirective,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -132,6 +134,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     DateFilterComponent,
     DateInputComponent,
     EmojiInputComponent,
+    DragCursorDirective,
   ],
   providers: [
     {

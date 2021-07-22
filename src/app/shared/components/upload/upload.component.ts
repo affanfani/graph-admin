@@ -67,7 +67,10 @@ export class UploadComponent implements OnChanges {
     try {
       const upload = await this.uploadService.getUploadByKey(this.uploadKey);
       if (upload.metadata) {
-        this.fileDetails = { ...upload.metadata, extension: upload.mimetype.split('/').pop() };
+        this.fileDetails = {
+          ...upload.metadata,
+          extension: upload.mimetype.split('/').pop(),
+        };
       }
     } catch (error) {
       console.error(error);
@@ -110,6 +113,9 @@ export class UploadComponent implements OnChanges {
     event.stopPropagation();
     event.preventDefault();
     this.fileDetails = null;
+    this.finalFileDetails = null;
+    this.imageUrl = null;
+    this.uploadKey = null;
     this.emitChanges();
   }
 
@@ -158,10 +164,10 @@ export class UploadComponent implements OnChanges {
       newHeight = imageHeight;
     } else if (imageWidth > imageHeight) {
       newWidth = size;
-      newHeight = (newWidth / imageWidth) * imageHeight;
+      newHeight = Math.floor((newWidth / imageWidth) * imageHeight);
     } else {
       newHeight = size;
-      newWidth = (newHeight / imageHeight) * imageWidth;
+      newWidth = Math.floor((newHeight / imageHeight) * imageWidth);
     }
 
     const canvas = document.createElement('canvas');
@@ -189,10 +195,10 @@ export class UploadComponent implements OnChanges {
   emitChanges() {
     this.change.emit({
       file: this.finalFileDetails?.file ?? null,
-      filename: this.finalFileDetails.filename,
-      height: this.finalFileDetails.height,
-      width: this.finalFileDetails.width,
-      size: this.finalFileDetails.size,
+      filename: this.finalFileDetails?.filename,
+      height: this.finalFileDetails?.height,
+      width: this.finalFileDetails?.width,
+      size: this.finalFileDetails?.size,
     });
   }
 }
