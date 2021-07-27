@@ -7,8 +7,9 @@ export interface Upload {
   metadata?: {
     filename?: string; // original file name
     size?: number; // size in bytes
-    width?: number; // pixels - only on images
-    height?: number; // pixels - only on images
+    width?: number; // pixels - only on images or videos
+    height?: number; // pixels - only on images or videos
+    duration?: number; // seconds - only on audios or videos
   };
 }
 

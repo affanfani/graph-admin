@@ -137,6 +137,7 @@ export class UploadComponent implements OnChanges {
         this.fileDetails.dataUrl = dataUrl;
         const resizedFile = await this.urltoFile(dataUrl, file.name, file.type);
         this.fileDetails.file = resizedFile;
+        this.finalFileDetails.file = resizedFile;
         this.finalFileDetails.width = newWidth;
         this.finalFileDetails.height = newHeight;
         this.finalFileDetails.size = resizedFile.size;
