@@ -42,6 +42,9 @@ export class UploadComponent implements OnChanges {
   // Should resize the file if it's an image or not
   @Input() resize = true;
 
+  // Should show file details or not
+  @Input() showInfo = true;
+
   // emits when file upload is finished and when file is canceled
   // emits an object with two properties
   // file - File object
@@ -59,7 +62,9 @@ export class UploadComponent implements OnChanges {
   ngOnChanges(changes: SimpleChanges) {
     if (changes.uploadKey && changes.uploadKey.previousValue !== changes.uploadKey.currentValue && this.uploadKey) {
       // Get upload from API to display metadata
-      this.loadFileMetadataFromApi();
+      if (this.showInfo) {
+        this.loadFileMetadataFromApi();
+      }
     }
   }
 
@@ -177,19 +182,22 @@ export class UploadComponent implements OnChanges {
     const ctx = canvas.getContext('2d');
     ctx.drawImage(image, 0, 0, newWidth, newHeight);
 
-    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    const data = imgData.data;
-    for (var i = 0; i < data.length; i += 4) {
-      if (data[i + 3] < 255) {
-        data[i] = 255 - data[i];
-        data[i + 1] = 255 - data[i + 1];
-        data[i + 2] = 255 - data[i + 2];
-        data[i + 3] = 255 - data[i + 3];
+    const isPng = this.fileDetails.file.type === 'image/png';
+    if (!isPng) {
+      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const data = imgData.data;
+      for (var i = 0; i < data.length; i += 4) {
+        if (data[i + 3] < 255) {
+          data[i] = 255 - data[i];
+          data[i + 1] = 255 - data[i + 1];
+          data[i + 2] = 255 - data[i + 2];
+          data[i + 3] = 255 - data[i + 3];
+        }
       }
+      ctx.putImageData(imgData, 0, 0);
     }
-    ctx.putImageData(imgData, 0, 0);
 
-    const dataUrl = canvas.toDataURL('image/jpeg', this.imageResizeCompressionQuality);
+    const dataUrl = canvas.toDataURL(isPng ? 'image/png' : 'image/jpeg', this.imageResizeCompressionQuality);
     return { dataUrl, newWidth, newHeight };
   }
 
@@ -200,6 +208,7 @@ export class UploadComponent implements OnChanges {
       height: this.finalFileDetails?.height,
       width: this.finalFileDetails?.width,
       size: this.finalFileDetails?.size,
+      dataUrl: this.fileDetails?.dataUrl,
     });
   }
 }
