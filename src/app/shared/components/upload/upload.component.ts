@@ -133,8 +133,11 @@ export class UploadComponent implements OnChanges {
       return;
     }
 
-    if (file.type === 'image/svg+xml') {
+    if (!this.resize || !this.resizedMimetypes.includes(file.type)) {
       this.fileDetails.dataUrl = this.sanitizer.bypassSecurityTrustResourceUrl(result);
+    }
+
+    if (file.type === 'image/svg+xml') {
       this.isLoading = false;
       this.emitChanges();
       return;
