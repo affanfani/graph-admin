@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChange, SimpleChanges } from '@angular/core';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { UploadService } from '../../services/upload.service';
 
 export interface FileDetails {
@@ -6,7 +7,7 @@ export interface FileDetails {
   filename?: string;
   size?: number;
   isImage?: boolean;
-  dataUrl?: string | ArrayBuffer;
+  dataUrl?: string | ArrayBuffer | SafeResourceUrl;
   extension?: string;
   width?: number;
   height?: number;
@@ -39,6 +40,9 @@ export class UploadComponent implements OnChanges {
   // Compression ratio: 0 min - 1 max
   @Input() imageResizeCompressionQuality = 0.85;
 
+  // Which mimetypes to resize if resize = true
+  @Input() resizedMimetypes = ['image/jpg', 'image/jpeg', 'image/png'];
+
   // Should resize the file if it's an image or not
   @Input() resize = true;
 
@@ -57,7 +61,7 @@ export class UploadComponent implements OnChanges {
 
   isLoading = false;
 
-  constructor(private uploadService: UploadService) {}
+  constructor(private uploadService: UploadService, private sanitizer: DomSanitizer) {}
 
   ngOnChanges(changes: SimpleChanges) {
     if (changes.uploadKey && changes.uploadKey.previousValue !== changes.uploadKey.currentValue && this.uploadKey) {
@@ -99,10 +103,7 @@ export class UploadComponent implements OnChanges {
       this.isLoading = true;
       const reader = new FileReader();
       reader.onload = (e) => {
-        // this.fileDetails.dataUrl = reader.result;
-        // this.isLoading = false;
-        // this.emitChanges();
-        this.onFileLoaded();
+        this.onFileLoaded(reader.result);
       };
       reader.onabort = (e) => {
         this.isLoading = false;
@@ -124,11 +125,18 @@ export class UploadComponent implements OnChanges {
     this.emitChanges();
   }
 
-  onFileLoaded() {
+  onFileLoaded(result: any) {
     const file = this.fileDetails?.file;
-    if (!file || file.type.split('/')[0] !== 'image') {
+    if (!file || !file.type.startsWith('image/')) {
       console.error('Unsupported file type');
       this.isLoading = false;
+      return;
+    }
+
+    if (file.type === 'image/svg+xml') {
+      this.fileDetails.dataUrl = this.sanitizer.bypassSecurityTrustResourceUrl(result);
+      this.isLoading = false;
+      this.emitChanges();
       return;
     }
 
@@ -137,7 +145,7 @@ export class UploadComponent implements OnChanges {
       this.fileDetails.width = img.width;
       this.fileDetails.height = img.height;
       this.finalFileDetails = { ...this.fileDetails };
-      if (this.resize) {
+      if (this.resize && this.resizedMimetypes.includes(file.type)) {
         const { dataUrl, newWidth, newHeight } = this.resizeImage(img);
         this.fileDetails.dataUrl = dataUrl;
         const resizedFile = await this.urltoFile(dataUrl, file.name, file.type);
