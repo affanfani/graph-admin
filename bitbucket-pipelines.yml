@@ -13,6 +13,7 @@ pipelines:
           deployment: production
           caches:
             - node
+          # size: 2x # If docker does not have enough memory for build, double the resources (uncomment)
           script:
             - npm install
             - npm run build:production
@@ -37,6 +38,7 @@ pipelines:
           deployment: staging
           caches:
             - node
+          # size: 2x # If docker does not have enough memory for build, double the resources (uncomment)
           script:
             - npm install
             - npm run build:staging
@@ -55,6 +57,7 @@ pipelines:
           deployment: test
           caches:
             - node
+          # size: 2x # If docker does not have enough memory for build, double the resources (uncomment)
           script:
             - npm install
             - npm run build:dev
