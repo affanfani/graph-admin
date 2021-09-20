@@ -14,7 +14,6 @@ export class SearchBarComponent implements OnInit {
   @Input() showClear = true;
 
   search = new FormControl('');
-  initialChange = true;
 
   public get value() {
     return this.search.value;
@@ -40,11 +39,6 @@ export class SearchBarComponent implements OnInit {
   }
 
   searchChanged(value: string) {
-    if (this.initialChange) {
-      this.initialChange = false;
-      return;
-    }
-
     if (value === '') {
       value = null;
     }
