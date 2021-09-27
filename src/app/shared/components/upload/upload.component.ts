@@ -49,6 +49,9 @@ export class UploadComponent implements OnChanges {
   // Should show file details or not
   @Input() showInfo = true;
 
+  // Condense paddings
+  @Input() condensed = false;
+
   // emits when file upload is finished and when file is canceled
   // emits an object with two properties
   // file - File object

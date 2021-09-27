@@ -15,6 +15,10 @@
   justify-content: center;
   cursor: pointer;
 
+  &.condensed {
+    padding: 0.2rem;
+  }
+
   .no-file {
     padding: 1rem 0;
 

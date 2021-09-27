@@ -55,12 +55,18 @@
   flex-direction: column;
   position: relative;
 
+  p.prefix,
+  p.suffix {
+    font-weight: 600;
+  }
+
   .prefix {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
     left: 12px;
     color: var(--color-icon-input);
+    margin: 0;
 
     & ~ input {
       padding-left: 48px;
@@ -73,6 +79,7 @@
     transform: translateY(-50%);
     right: 12px;
     color: var(--color-icon-input);
+    margin: 0;
 
     & ~ input {
       padding-right: 48px;

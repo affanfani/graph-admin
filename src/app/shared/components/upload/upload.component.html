@@ -1,6 +1,7 @@
 <div
   class="container"
   [appLoading]="isLoading"
+  [class.condensed]="condensed"
   appDragDrop
   (click)="fileInput.click()"
   (fileDropped)="onFileSelected($event['0'])"
@@ -8,7 +9,7 @@
   <div
     *ngIf="fileDetails?.dataUrl || imageUrl"
     class="img-wrapper center"
-    [class.initial-image]="!!imageUrl && !fileDetails"
+    [class.initial-image]="(!!imageUrl && !fileDetails) || !showInfo"
     [ngClass]="shape"
   >
     <img class="picture" [src]="fileDetails?.dataUrl || imageUrl" />
@@ -35,7 +36,7 @@
     <p class="message" *ngIf="message">{{ message }}</p>
   </div>
 
-  <div *ngIf="fileDetails" class="file-info" (click)="$event.stopPropagation()">
+  <div *ngIf="fileDetails && showInfo" class="file-info" (click)="$event.stopPropagation()">
     <span class="type">{{ fileDetails.extension }}</span>
     <p class="name">{{ fileDetails?.filename }}</p>
     <p class="size">

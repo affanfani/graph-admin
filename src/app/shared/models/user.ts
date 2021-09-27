@@ -1,3 +1,4 @@
+import { BaseModel } from './base-model';
 import { UploadScope } from './upload';
 
 export enum UserType {
@@ -11,12 +12,10 @@ export enum UserStatus {
   // pending = 'pending'
 }
 
-interface BaseUser {
-  _id?: string;
+interface BaseUser extends BaseModel {
   email: string;
   status: UserStatus;
   type: UserType;
-  createdAt?: string;
 }
 
 export interface User extends BaseUser {
