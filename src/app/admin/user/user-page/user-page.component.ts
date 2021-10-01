@@ -53,8 +53,8 @@ export class UserPageComponent implements OnInit {
   }
 
   async onSubmit() {
-    const { firstName, lastName, email, type } = this.user;
-    const user = { firstName, lastName, email, type };
+    const { firstName, lastName, email, type, status } = this.user;
+    const user = { firstName, lastName, email, type, status };
 
     this.error = null;
     this.isLoading = true;
