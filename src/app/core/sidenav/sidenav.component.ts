@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { MatMenu } from '@angular/material/menu';
 import { Router } from '@angular/router';
+import { AdminType } from 'src/app/shared/models/user';
 import { AuthService } from 'src/app/shared/services/auth.service';
 
 export interface MenuItem {
@@ -19,6 +20,66 @@ export interface MenuItem {
   submenu?: { title: string; link: string }[];
   expanded?: boolean;
 }
+
+const superadminMenuItems = [
+  {
+    title: 'Dashboard',
+    link: '/admin/dashboard',
+    icon: 'dashboard',
+  },
+  {
+    title: 'Admins',
+    link: '/admin/admin-users',
+    evaIcon: 'people-outline',
+    icon: 'people',
+  },
+  {
+    title: 'Users',
+    link: '/admin/users',
+    icon: 'people',
+  },
+  {
+    title: 'Demos',
+    icon: 'play_arrow',
+    submenu: [
+      {
+        title: 'Demo table selection',
+        link: '/admin/demos/selection',
+      },
+      {
+        title: 'Demo ordering',
+        link: '/admin/demos/ordering',
+      },
+    ],
+  },
+];
+
+const contentAdminMenuItems = [
+  {
+    title: 'Dashboard',
+    link: '/admin/dashboard',
+    icon: 'dashboard',
+  },
+  {
+    title: 'Users',
+    link: '/admin/users',
+    icon: 'people',
+  },
+  {
+    title: 'Demos',
+    icon: 'play_arrow',
+    submenu: [
+      {
+        title: 'Demo table selection',
+        link: '/admin/demos/selection',
+      },
+      {
+        title: 'Demo ordering',
+        link: '/admin/demos/ordering',
+      },
+    ],
+  },
+];
 
 @Component({
   selector: 'app-sidenav',
@@ -37,37 +98,20 @@ export class SidenavComponent implements OnInit {
   activeLink: string;
   isLoggingOut = false;
 
-  menuItems: MenuItem[] = [
-    {
-      title: 'Dashboard',
-      link: '/admin/dashboard',
-      icon: 'dashboard',
-    },
-    {
-      title: 'Users',
-      link: '/admin/users',
-      icon: 'people',
-    },
-    {
-      title: 'Demos',
-      icon: 'play_arrow',
-      submenu: [
-        {
-          title: 'Demo table selection',
-          link: '/admin/demos/selection',
-        },
-        {
-          title: 'Demo ordering',
-          link: '/admin/demos/ordering',
-        },
-      ],
-    },
-  ];
+  menuItems: MenuItem[] = [];
 
   constructor(private router: Router, private cdr: ChangeDetectorRef, private auth: AuthService) {}
 
   ngOnInit() {
     this.urlChanged(this.router.url);
+
+    switch (this.auth.user.type) {
+      case AdminType.superadmin:
+        this.menuItems = superadminMenuItems;
+        break;
+      case AdminType.content:
+        this.menuItems = contentAdminMenuItems;
+    }
   }
 
   get condensed() {

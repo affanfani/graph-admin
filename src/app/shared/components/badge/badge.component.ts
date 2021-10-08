@@ -6,7 +6,7 @@ import { Component, Input, OnInit } from '@angular/core';
   styleUrls: ['./badge.component.scss'],
 })
 export class BadgeComponent implements OnInit {
-  @Input() color: 'warn' | 'primary' = 'primary';
+  @Input() color: 'primary' | 'success' | 'warn' | 'accent' = 'primary';
 
   constructor() {}
 

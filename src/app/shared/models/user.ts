@@ -2,9 +2,14 @@ import { BaseModel } from './base-model';
 import { UploadScope } from './upload';
 
 export enum UserType {
-  admin = 'admin',
   customer = 'customer',
 }
+
+export enum AdminType {
+  superadmin = 'superadmin',
+  content = 'content',
+}
+export const AdminTypeAll = Object.values(AdminType);
 
 export enum UserStatus {
   active = 'active',
@@ -15,7 +20,6 @@ export enum UserStatus {
 interface BaseUser extends BaseModel {
   email: string;
   status: UserStatus;
-  type: UserType;
 }
 
 export interface User extends BaseUser {
@@ -23,8 +27,11 @@ export interface User extends BaseUser {
   lastName?: string;
   profilePicture?: string;
   profilePictureUrl?: string;
+  type: UserType;
 }
 
 export interface Admin extends BaseUser {
-  type: UserType;
+  type: AdminType;
+  // only for editing
+  password?: string;
 }
