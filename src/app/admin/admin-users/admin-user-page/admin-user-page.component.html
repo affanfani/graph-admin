@@ -7,7 +7,16 @@
 <form #userForm="ngForm" (ngSubmit)="onSubmit()" [appLoading]="isLoading" class="card columns-1 gap">
   <div class="form-group">
     <label for="email">Email</label>
-    <input [(ngModel)]="user.email" type="email" placeholder="Enter email" id="email" name="email" required email />
+    <input
+      [(ngModel)]="user.email"
+      type="email"
+      placeholder="Enter email"
+      id="email"
+      name="email"
+      required
+      email
+      [readOnly]="mode === 'edit'"
+    />
     <app-input-error>Email is invalid.</app-input-error>
   </div>
 
