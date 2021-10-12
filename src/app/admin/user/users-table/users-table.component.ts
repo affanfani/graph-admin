@@ -4,7 +4,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DataTableComponent } from 'src/app/shared/components/data-table.component';
 import { PagedResponse } from 'src/app/shared/models/paged-response';
 import { TableQueryParams } from 'src/app/shared/models/table-query-params';
-import { UserStatus } from 'src/app/shared/models/user';
+import { User, UserStatus } from 'src/app/shared/models/user';
 import { ConfirmationService } from 'src/app/shared/services/confirmation.service';
 import { ExportService } from 'src/app/shared/services/export.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
@@ -17,7 +17,7 @@ import { TableUtils } from 'src/app/shared/utils/table.utils';
   templateUrl: './users-table.component.html',
   styleUrls: ['./users-table.component.scss'],
 })
-export class UsersTableComponent extends DataTableComponent implements OnInit {
+export class UsersTableComponent extends DataTableComponent<User, UserService> implements OnInit {
   displayedColumns = ['profilePictureUrl', 'firstName', 'lastName', 'email', 'createdAt', 'status', 'actions'];
 
   userStatuses = Object.values(UserStatus).map((item) => ({
@@ -33,11 +33,7 @@ export class UsersTableComponent extends DataTableComponent implements OnInit {
     private exportService: ExportService,
     private toast: ToastService
   ) {
-    super();
-  }
-
-  async fetchData(params: TableQueryParams): Promise<PagedResponse<any>> {
-    return this.userService.getAll(params);
+    super(userService);
   }
 
   ngOnInit() {

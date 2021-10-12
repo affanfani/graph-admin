@@ -10,12 +10,13 @@ import { tap } from 'rxjs/operators';
 import { AppInjector } from 'src/app/app.module';
 import { PagedResponse } from '../models/paged-response';
 import { TableQueryParams } from '../models/table-query-params';
+import { CrudService } from '../services/crud.service';
 
 import { TableUtils } from '../utils/table.utils';
 
 @UntilDestroy()
 @Directive()
-export abstract class DataTableComponent implements OnInit, AfterViewInit {
+export abstract class DataTableComponent<T, S extends CrudService<T>> implements OnInit, AfterViewInit {
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
   @ViewChild('masterToggleCheckbox') masterToggleCheckbox: MatCheckbox;
@@ -40,7 +41,7 @@ export abstract class DataTableComponent implements OnInit, AfterViewInit {
   protected router: Router;
   protected route: ActivatedRoute;
 
-  constructor() {
+  constructor(private service: S) {
     this.router = AppInjector.get(Router);
     this.route = AppInjector.get(ActivatedRoute);
   }
@@ -144,5 +145,7 @@ export abstract class DataTableComponent implements OnInit, AfterViewInit {
     }
   }
 
-  abstract fetchData(params: TableQueryParams): Promise<PagedResponse<any>>;
+  async fetchData(params: TableQueryParams): Promise<PagedResponse<any>> {
+    return this.service.getAll(params);
+  }
 }
