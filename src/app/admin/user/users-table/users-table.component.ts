@@ -19,7 +19,15 @@ import { TableUtils } from 'src/app/shared/utils/table.utils';
   styleUrls: ['./users-table.component.scss'],
 })
 export class UsersTableComponent extends DataTableComponent implements OnInit {
-  displayedColumns = ['profilePictureUrl', 'firstName', 'lastName', 'email', 'createdAt', 'status', 'actions'];
+  displayedColumns: string[] = [
+    'profilePictureUrl',
+    'firstName',
+    'lastName',
+    'email',
+    'createdAt',
+    'status',
+    'actions',
+  ];
 
   userStatuses = Object.values(UserStatus).map((item) => ({
     label: item,
@@ -84,14 +92,18 @@ export class UsersTableComponent extends DataTableComponent implements OnInit {
         length: batchSize,
       };
 
-      // Here is uses the datas that is displayed for user.
-      let columns: string[] = this.displayedColumns.filter((c) => !['select', 'actions'].includes(c));
-      let headers: string[] = columns.map((c) => StringUtils.textHumanize(c));
-      let data = await this.exportService.getCsvData<User, UserService>(this.userService, { ...queryParams, start: 0 });
-      this.exportService.generateCsv(data, 'users.csv', {
-        columns,
-        headers,
-      });
+      // Export only data visible in the page based on displayedColumns
+      const columns = this.displayedColumns.filter((c) => !['actions'].includes(c));
+      const headers: string[] = columns.map((c) => StringUtils.textHumanize(c));
+      const data = await this.exportService.exportCsv<User, UserService>(
+        this.userService,
+        { ...queryParams, start: 0 },
+        'users.csv',
+        {
+          headers,
+          columns,
+        }
+      );
     } catch (error) {
       this.error = error;
     } finally {

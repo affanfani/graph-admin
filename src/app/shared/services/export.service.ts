@@ -3,15 +3,6 @@ import { Injectable } from '@angular/core';
 import { StringUtils } from '../utils/string.utils';
 import { TableQueryParams } from '../models/table-query-params';
 import { CrudService } from './crud.service';
-import { UserService } from './user.service';
-
-export interface ExportOptions {
-  headers?: string[];
-  columns?: string[];
-  columnDelimiter?: string;
-  lineDelimiter?: string;
-  filename?: string;
-}
 
 @Injectable({
   providedIn: 'root',
@@ -20,30 +11,17 @@ export class ExportService {
   async exportCsv<T, Service extends CrudService<T>>(
     service: Service,
     params: TableQueryParams,
-    options: ExportOptions
+    filename: string,
+    options: { headers: string[]; columns: string[]; columnDelimiter?: string; lineDelimiter?: string }
   ) {
-    let allData = await this.getCsvData(service, params);
+    let allData: T[] = await this.getCsvData(service, params);
 
-    const columnDelimiter = options.columnDelimiter || ',';
-    const lineDelimiter = options.lineDelimiter || '\n';
-    const filename = options.filename || 'file.csv';
-    const columns = options.columns || Object.keys(allData[0]);
-
-    const header = columns.map((column) => StringUtils.textHumanize(column));
-
-    let result = header.join(columnDelimiter) + lineDelimiter;
-    result += allData
-      .map((item) => columns.map((column) => item[column]))
-      .map((item) => item.join(columnDelimiter))
-      .join(lineDelimiter);
-
-    const csv = 'data:text/csv;charset=utf-8,' + result;
-    const uri = encodeURI(csv);
-
-    const link = document.createElement('a');
-    link.setAttribute('href', uri);
-    link.setAttribute('download', filename);
-    link.click();
+    this.generateCsv(allData, filename, {
+      headers: options.headers,
+      columns: options.columns,
+      columnDelimiter: options.columnDelimiter,
+      lineDelimiter: options.lineDelimiter,
+    });
   }
 
   async getCsvData<T, Service extends CrudService<T>>(service: Service, params: TableQueryParams): Promise<T[]> {
@@ -64,7 +42,7 @@ export class ExportService {
   generateCsv<T>(
     data: T[],
     filename: string,
-    options: { columns: string[]; headers: string[]; columnDelimiter?: string; lineDelimiter?: string }
+    options: { headers: string[]; columns: string[]; columnDelimiter?: string; lineDelimiter?: string }
   ) {
     const columnDelimiter = options.columnDelimiter || ',';
     const lineDelimiter = options.lineDelimiter || '\n';
@@ -73,7 +51,7 @@ export class ExportService {
 
     let result = headers.join(columnDelimiter) + lineDelimiter;
     result += data
-      .map((item) => columns.map((column) => item[column]))
+      .map((item) => columns.map((column) => this.escapeCsvItem(item[column])))
       .map((item) => item.join(columnDelimiter))
       .join(lineDelimiter);
 
@@ -84,5 +62,16 @@ export class ExportService {
     link.setAttribute('href', uri);
     link.setAttribute('download', filename);
     link.click();
+  }
+
+  escapeCsvItem(value?: string): string {
+    if (!value) {
+      return '';
+    }
+    if (value.includes(',')) {
+      value = value.replace('"', '""');
+      return `"${value}"`;
+    }
+    return value;
   }
 }
