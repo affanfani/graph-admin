@@ -19,9 +19,10 @@ export interface MenuItem {
   icon?: string;
   submenu?: { title: string; link: string }[];
   expanded?: boolean;
+  roles: AdminType[];
 }
 
-const allMenuItems = [
+const allMenuItems: MenuItem[] = [
   {
     title: 'Dashboard',
     link: '/admin/dashboard',
@@ -31,7 +32,6 @@ const allMenuItems = [
   {
     title: 'Admins',
     link: '/admin/admin-users',
-    evaIcon: 'people-outline',
     roles: [AdminType.superadmin],
     icon: 'people',
   },
@@ -75,16 +75,13 @@ export class SidenavComponent implements OnInit {
   activeLink: string;
   isLoggingOut = false;
 
-  menuItems: MenuItem[] = [];
-
   constructor(private router: Router, private cdr: ChangeDetectorRef, private auth: AuthService) {}
 
   ngOnInit() {
     this.urlChanged(this.router.url);
-    this.menuItems = this.getMenuItemsFiltered();
   }
 
-  getMenuItemsFiltered() {
+  get menuItems() {
     return allMenuItems.filter((item) => item.roles.includes(this.auth.user.type));
   }
 
