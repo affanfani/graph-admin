@@ -23,8 +23,6 @@ export class UserPageComponent implements OnInit {
 
   userStatuses = Object.values(UserStatus).map((item) => ({ label: item, value: item }));
   fileDetails: FileDetails;
-
-  mode: 'add' | 'edit' = 'edit';
   isLoading = false;
   error: any;
 
@@ -40,11 +38,7 @@ export class UserPageComponent implements OnInit {
     try {
       this.isLoading = true;
       const userId = this.route.snapshot.paramMap.get('id');
-      if (userId === 'add') {
-        this.mode = 'add';
-      } else {
-        this.user = await this.userService.getOne(userId);
-      }
+      this.user = await this.userService.getOne(userId);
     } catch (e) {
       this.error = e;
     } finally {
@@ -59,15 +53,7 @@ export class UserPageComponent implements OnInit {
     this.error = null;
     this.isLoading = true;
     try {
-      let result: User;
-      switch (this.mode) {
-        case 'edit':
-          result = await this.userService.updateOne(this.user._id, user);
-          break;
-        case 'add':
-          result = await this.userService.addOne(user);
-          break;
-      }
+      let result = await this.userService.updateOne(this.user._id, user);
 
       // Upload new image if user selected an image
       if (this.fileDetails) {
@@ -84,16 +70,7 @@ export class UserPageComponent implements OnInit {
           },
         });
       }
-
-      switch (this.mode) {
-        case 'edit':
-          await this.toast.show('User updated');
-          break;
-        case 'add':
-          await this.toast.show('User created');
-          break;
-      }
-
+      await this.toast.show('User updated');
       await this.router.navigate(['/admin/users']);
     } catch (e) {
       this.error = e;
