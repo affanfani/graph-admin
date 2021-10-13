@@ -19,15 +19,7 @@ import { TableUtils } from 'src/app/shared/utils/table.utils';
   styleUrls: ['./users-table.component.scss'],
 })
 export class UsersTableComponent extends DataTableComponent implements OnInit {
-  displayedColumns: string[] = [
-    'profilePictureUrl',
-    'firstName',
-    'lastName',
-    'email',
-    'createdAt',
-    'status',
-    'actions',
-  ];
+  displayedColumns = ['profilePictureUrl', 'firstName', 'lastName', 'email', 'createdAt', 'status', 'actions'];
 
   userStatuses = Object.values(UserStatus).map((item) => ({
     label: item,
