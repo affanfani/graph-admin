@@ -21,53 +21,30 @@ export interface MenuItem {
   expanded?: boolean;
 }
 
-const superadminMenuItems = [
+const allMenuItems = [
   {
     title: 'Dashboard',
     link: '/admin/dashboard',
     icon: 'dashboard',
+    roles: [AdminType.content, AdminType.superadmin],
   },
   {
     title: 'Admins',
     link: '/admin/admin-users',
     evaIcon: 'people-outline',
+    roles: [AdminType.superadmin],
     icon: 'people',
   },
   {
     title: 'Users',
     link: '/admin/users',
     icon: 'people',
+    roles: [AdminType.content, AdminType.superadmin],
   },
   {
     title: 'Demos',
     icon: 'play_arrow',
-    submenu: [
-      {
-        title: 'Demo table selection',
-        link: '/admin/demos/selection',
-      },
-      {
-        title: 'Demo ordering',
-        link: '/admin/demos/ordering',
-      },
-    ],
-  },
-];
-
-const contentAdminMenuItems = [
-  {
-    title: 'Dashboard',
-    link: '/admin/dashboard',
-    icon: 'dashboard',
-  },
-  {
-    title: 'Users',
-    link: '/admin/users',
-    icon: 'people',
-  },
-  {
-    title: 'Demos',
-    icon: 'play_arrow',
+    roles: [AdminType.content, AdminType.superadmin],
     submenu: [
       {
         title: 'Demo table selection',
@@ -104,14 +81,11 @@ export class SidenavComponent implements OnInit {
 
   ngOnInit() {
     this.urlChanged(this.router.url);
+    this.menuItems = this.getMenuItemsFiltered();
+  }
 
-    switch (this.auth.user.type) {
-      case AdminType.superadmin:
-        this.menuItems = superadminMenuItems;
-        break;
-      case AdminType.content:
-        this.menuItems = contentAdminMenuItems;
-    }
+  getMenuItemsFiltered() {
+    return allMenuItems.filter((item) => item.roles.includes(this.auth.user.type));
   }
 
   get condensed() {

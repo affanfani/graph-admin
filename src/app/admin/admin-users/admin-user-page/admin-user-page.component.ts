@@ -14,7 +14,7 @@ import { ToastService } from 'src/app/shared/services/toast.service';
 export class AdminUserPageComponent implements OnInit {
   error: any;
   userStatuses = Object.values(UserStatus).map((item) => ({ label: item, value: item }));
-  userTypes = AdminTypeAll.map((item) => ({ label: item, value: item }));
+  admineTypes = AdminTypeAll.map((item) => ({ label: item, value: item }));
   mode: 'add' | 'edit' = 'edit';
   @Input() isLoading = false;
 
