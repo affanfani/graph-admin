@@ -56,10 +56,9 @@ export class ExportService {
       .join(lineDelimiter);
 
     const csv = 'data:text/csv;charset=utf-8,' + result;
-    const uri = encodeURI(csv);
-
+    const blob = new Blob([result], { type: csv });
     const link = document.createElement('a');
-    link.setAttribute('href', uri);
+    link.setAttribute('href', window.URL.createObjectURL(blob));
     link.setAttribute('download', filename);
     link.click();
   }
