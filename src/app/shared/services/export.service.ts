@@ -51,7 +51,7 @@ export class ExportService {
 
     let result = headers.join(columnDelimiter) + lineDelimiter;
     result += data
-      .map((item) => columns.map((column) => this.escapeCsvItem(item[column])))
+      .map((item) => columns.map((column) => this.escapeCsvItem(`${item[column]}`)))
       .map((item) => item.join(columnDelimiter))
       .join(lineDelimiter);
 
@@ -65,7 +65,7 @@ export class ExportService {
   }
 
   escapeCsvItem(value?: string): string {
-    if (!value) {
+    if ('undefined' === value) {
       return '';
     }
     if (value.includes(',')) {
