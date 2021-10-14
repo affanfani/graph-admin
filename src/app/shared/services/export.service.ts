@@ -1,40 +1,76 @@
-import { User } from '../models/user';
+import { Admin, User } from '../models/user';
 import { Injectable } from '@angular/core';
 import { StringUtils } from '../utils/string.utils';
-
-export interface ExportOptions {
-  columns?: string[];
-  columnDelimiter?: string;
-  lineDelimiter?: string;
-  filename?: string;
-}
+import { TableQueryParams } from '../models/table-query-params';
+import { CrudService } from './crud.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ExportService {
-  generateCsv(data: User[], options: ExportOptions) {
+  async exportCsv<T, Service extends CrudService<T>>(
+    service: Service,
+    params: TableQueryParams,
+    filename: string,
+    options: { headers: string[]; columns: string[]; columnDelimiter?: string; lineDelimiter?: string }
+  ) {
+    let allData: T[] = await this.getCsvData(service, params);
+
+    this.generateCsv(allData, filename, {
+      headers: options.headers,
+      columns: options.columns,
+      columnDelimiter: options.columnDelimiter,
+      lineDelimiter: options.lineDelimiter,
+    });
+  }
+
+  async getCsvData<T, Service extends CrudService<T>>(service: Service, params: TableQueryParams): Promise<T[]> {
+    let allData = [];
+    let total = 0;
+
+    do {
+      let items = await service.getAll(params);
+      total = items.total;
+      allData = allData.concat(items?.data ?? []);
+      params.start++;
+      if (items?.data?.length === 0) break;
+    } while (allData.length < total);
+
+    return allData;
+  }
+
+  generateCsv<T>(
+    data: T[],
+    filename: string,
+    options: { headers: string[]; columns: string[]; columnDelimiter?: string; lineDelimiter?: string }
+  ) {
     const columnDelimiter = options.columnDelimiter || ',';
     const lineDelimiter = options.lineDelimiter || '\n';
-    const filename = options.filename || 'file.csv';
-    const columns = options.columns || Object.keys(data[0]);
+    const columns = options.columns;
+    const headers = options.headers;
 
-    const header = columns.map((column) => StringUtils.textHumanize(column));
-    // const keys = ['Join date', 'First Name', 'Last Name', 'Email', 'Status', 'Type'];
-
-    let result = header.join(columnDelimiter) + lineDelimiter;
+    let result = headers.join(columnDelimiter) + lineDelimiter;
     result += data
-      // .map((item) => [item.createdAt, item.firstName, item.lastName, item.email, item.status, item.type])
-      .map((item) => columns.map((column) => item[column]))
+      .map((item) => columns.map((column) => this.escapeCsvItem(`${item[column]}`)))
       .map((item) => item.join(columnDelimiter))
       .join(lineDelimiter);
 
     const csv = 'data:text/csv;charset=utf-8,' + result;
-    const uri = encodeURI(csv);
-
+    const blob = new Blob([result], { type: csv });
     const link = document.createElement('a');
-    link.setAttribute('href', uri);
+    link.setAttribute('href', window.URL.createObjectURL(blob));
     link.setAttribute('download', filename);
     link.click();
+  }
+
+  escapeCsvItem(value?: string): string {
+    if ('undefined' === value) {
+      return '';
+    }
+    if (value.includes(',')) {
+      value = value.replace('"', '""');
+      return `"${value}"`;
+    }
+    return value;
   }
 }
