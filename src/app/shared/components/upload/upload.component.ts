@@ -77,6 +77,16 @@ export class UploadComponent implements OnChanges {
     }
   }
 
+  durationToString(duration: number) {
+    const hours = Math.trunc(duration / 3600).toLocaleString('en-US', { minimumIntegerDigits: 2 });
+    const minutes = Math.trunc((duration % 3600) / 60).toLocaleString('en-US', { minimumIntegerDigits: 2 });
+    const seconds = Math.trunc(duration % 60).toLocaleString('en-US', { minimumIntegerDigits: 2 });
+    if (duration / 3600 >= 1) {
+      return `${hours}:${minutes}:${seconds}`;
+    }
+    return `${minutes}:${seconds}`;
+  }
+
   async loadFileMetadataFromApi() {
     try {
       const upload = await this.uploadService.getUploadByKey(this.uploadKey);
@@ -194,7 +204,7 @@ export class UploadComponent implements OnChanges {
     this.fileDetails.dataUrl = this.sanitizer.bypassSecurityTrustResourceUrl(result);
 
     // Some types of audio files have problems obtaining duration from the HTML Audio DOM.
-    // That's it an convenience method to patch Chromium bug when getting duration of HTML5 video or audio Blob.
+    // That's an convenience method to patch Chromium bug when getting duration of HTML5 video or audio Blob.
     // this.fileDetails.duration = await getBlobDuration(result)
 
     const audio = new Audio();
