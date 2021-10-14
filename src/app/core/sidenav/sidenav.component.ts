@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { MatMenu } from '@angular/material/menu';
 import { Router } from '@angular/router';
+import { AdminType } from 'src/app/shared/models/user';
 import { AuthService } from 'src/app/shared/services/auth.service';
 
 export interface MenuItem {
@@ -18,7 +19,44 @@ export interface MenuItem {
   icon?: string;
   submenu?: { title: string; link: string }[];
   expanded?: boolean;
+  roles: AdminType[];
 }
+
+const allMenuItems: MenuItem[] = [
+  {
+    title: 'Dashboard',
+    link: '/admin/dashboard',
+    icon: 'dashboard',
+    roles: [AdminType.content, AdminType.superadmin],
+  },
+  {
+    title: 'Admins',
+    link: '/admin/admin-users',
+    roles: [AdminType.superadmin],
+    icon: 'people',
+  },
+  {
+    title: 'Users',
+    link: '/admin/users',
+    icon: 'people',
+    roles: [AdminType.content, AdminType.superadmin],
+  },
+  {
+    title: 'Demos',
+    icon: 'play_arrow',
+    roles: [AdminType.content, AdminType.superadmin],
+    submenu: [
+      {
+        title: 'Demo table selection',
+        link: '/admin/demos/selection',
+      },
+      {
+        title: 'Demo ordering',
+        link: '/admin/demos/ordering',
+      },
+    ],
+  },
+];
 
 @Component({
   selector: 'app-sidenav',
@@ -37,37 +75,14 @@ export class SidenavComponent implements OnInit {
   activeLink: string;
   isLoggingOut = false;
 
-  menuItems: MenuItem[] = [
-    {
-      title: 'Dashboard',
-      link: '/admin/dashboard',
-      icon: 'dashboard',
-    },
-    {
-      title: 'Users',
-      link: '/admin/users',
-      icon: 'people',
-    },
-    {
-      title: 'Demos',
-      icon: 'play_arrow',
-      submenu: [
-        {
-          title: 'Demo table selection',
-          link: '/admin/demos/selection',
-        },
-        {
-          title: 'Demo ordering',
-          link: '/admin/demos/ordering',
-        },
-      ],
-    },
-  ];
-
   constructor(private router: Router, private cdr: ChangeDetectorRef, private auth: AuthService) {}
 
   ngOnInit() {
     this.urlChanged(this.router.url);
+  }
+
+  get menuItems() {
+    return allMenuItems.filter((item) => item.roles.includes(this.auth.user.type));
   }
 
   get condensed() {
