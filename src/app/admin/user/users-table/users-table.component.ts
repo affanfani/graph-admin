@@ -4,11 +4,12 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DataTableComponent } from 'src/app/shared/components/data-table.component';
 import { PagedResponse } from 'src/app/shared/models/paged-response';
 import { TableQueryParams } from 'src/app/shared/models/table-query-params';
-import { User, UserStatus } from 'src/app/shared/models/user';
+import { User, UserStatus, UserType } from 'src/app/shared/models/user';
 import { ConfirmationService } from 'src/app/shared/services/confirmation.service';
 import { ExportService } from 'src/app/shared/services/export.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { UserService } from 'src/app/shared/services/user.service';
+import { StringUtils } from 'src/app/shared/utils/string.utils';
 import { TableUtils } from 'src/app/shared/utils/table.utils';
 
 @UntilDestroy()
@@ -69,7 +70,7 @@ export class UsersTableComponent extends DataTableComponent<User> implements OnI
     try {
       this.exportLoading = true;
 
-      const batchSize = 10;
+      const batchSize = 1000;
       const queryParams = {
         ...TableUtils.parseParams(
           this.queryParams,
@@ -81,24 +82,18 @@ export class UsersTableComponent extends DataTableComponent<User> implements OnI
         length: batchSize,
       };
 
-      let allData = [];
-      let users = await this.userService.getAll({ ...queryParams, start: 0 }); // First page
-      const { total } = users;
-      allData = allData.concat(users?.data ?? []);
-
-      let page = 1;
-      while (allData.length < total) {
-        users = await this.userService.getAll({ ...queryParams, start: page }); // Next pages
-        allData = allData.concat(users?.data ?? []);
-        page++;
-
-        if (users?.data?.length === 0) break;
-      }
-
-      this.exportService.generateCsv(allData, {
-        columns: this.displayedColumns.filter((c) => !['select', 'actions'].includes(c)),
-        filename: 'users.csv',
-      });
+      // Export only data visible in the page based on displayedColumns
+      const columns = this.displayedColumns.filter((c) => !['actions'].includes(c));
+      const headers: string[] = columns.map((c) => StringUtils.textHumanize(c));
+      const data = await this.exportService.exportCsv<User, UserService>(
+        this.userService,
+        { ...queryParams, start: 0 },
+        'users.csv',
+        {
+          headers,
+          columns,
+        }
+      );
     } catch (error) {
       this.error = error;
     } finally {

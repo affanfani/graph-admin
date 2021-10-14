@@ -1,7 +1,6 @@
 <header class="page-header">
   <app-back route="/admin/users"></app-back>
-  <h1 *ngIf="mode === 'edit'">Update user</h1>
-  <h1 *ngIf="mode === 'add'">Add user</h1>
+  <h1>Update user</h1>
 </header>
 
 <form #userForm="ngForm" (ngSubmit)="onSubmit()" [appLoading]="isLoading" class="card columns-1 gap">
@@ -55,14 +54,7 @@
 
       <div class="form-group">
         <label>Type</label>
-        <ng-select
-          placeholder="Change status"
-          [(ngModel)]="user.status"
-          [items]="userStatuses"
-          name="status"
-          required
-          #status="ngModel"
-        >
+        <ng-select placeholder="Change status" [(ngModel)]="user.status" [items]="userStatuses" name="status" required>
         </ng-select>
         <app-input-error>Status is invalid.</app-input-error>
       </div>
@@ -73,8 +65,7 @@
 
   <div class="actions">
     <button mat-flat-button color="primary" type="submit" [disabled]="!userForm.form.valid" [appLoading]="isLoading">
-      <ng-container *ngIf="mode === 'edit'">Update</ng-container>
-      <ng-container *ngIf="mode === 'add'">Save</ng-container>
+      <ng-container>Update</ng-container>
     </button>
   </div>
 </form>
