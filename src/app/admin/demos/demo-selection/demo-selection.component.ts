@@ -11,7 +11,7 @@ import { UserService } from 'src/app/shared/services/user.service';
   templateUrl: './demo-selection.component.html',
   styleUrls: ['./demo-selection.component.scss'],
 })
-export class DemoSelectionComponent extends DataTableComponent<User, UserService> implements OnInit {
+export class DemoSelectionComponent extends DataTableComponent<User> implements OnInit {
   displayedColumns = ['select', 'profilePictureUrl', 'firstName', 'lastName', 'email', 'createdAt', 'status'];
 
   constructor(private userService: UserService) {

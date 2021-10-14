@@ -16,7 +16,7 @@ import { TableUtils } from '../utils/table.utils';
 
 @UntilDestroy()
 @Directive()
-export abstract class DataTableComponent<T, S extends CrudService<T>> implements OnInit, AfterViewInit {
+export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
   @ViewChild('masterToggleCheckbox') masterToggleCheckbox: MatCheckbox;
@@ -41,7 +41,7 @@ export abstract class DataTableComponent<T, S extends CrudService<T>> implements
   protected router: Router;
   protected route: ActivatedRoute;
 
-  constructor(private service: S) {
+  constructor(private service: CrudService<T>) {
     this.router = AppInjector.get(Router);
     this.route = AppInjector.get(ActivatedRoute);
   }
