@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChange, SimpleChanges } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+// import getBlobDuration from 'get-blob-duration';
 import { UploadService } from '../../services/upload.service';
 
 export interface FileDetails {
@@ -11,6 +12,7 @@ export interface FileDetails {
   extension?: string;
   width?: number;
   height?: number;
+  duration?: number;
 }
 
 @Component({
@@ -106,7 +108,22 @@ export class UploadComponent implements OnChanges {
       this.isLoading = true;
       const reader = new FileReader();
       reader.onload = (e) => {
-        this.onFileLoaded(reader.result);
+        this.onImageLoaded(reader.result);
+      };
+      reader.onabort = (e) => {
+        this.isLoading = false;
+      };
+      reader.onerror = (e) => {
+        this.isLoading = false;
+      };
+      reader.readAsDataURL(event);
+    }
+
+    if (event.type.startsWith('audio/')) {
+      const reader = new FileReader();
+      this.isLoading = true;
+      reader.onload = (e) => {
+        this.onAudioLoaded(reader.result);
       };
       reader.onabort = (e) => {
         this.isLoading = false;
@@ -128,7 +145,7 @@ export class UploadComponent implements OnChanges {
     this.emitChanges();
   }
 
-  onFileLoaded(result: any) {
+  onImageLoaded(result: any) {
     const file = this.fileDetails?.file;
     if (!file || !file.type.startsWith('image/')) {
       console.error('Unsupported file type');
@@ -165,6 +182,29 @@ export class UploadComponent implements OnChanges {
       this.emitChanges();
     });
     img.src = URL.createObjectURL(file);
+  }
+
+  onAudioLoaded(result: any) {
+    const file = this.fileDetails?.file;
+    if (!file || !file.type.startsWith('audio/')) {
+      console.error('Unsupported file type');
+      this.isLoading = false;
+      return;
+    }
+    this.fileDetails.dataUrl = this.sanitizer.bypassSecurityTrustResourceUrl(result);
+
+    // Some types of audio files have problems obtaining duration from the HTML Audio DOM.
+    // That's it an convenience method to patch Chromium bug when getting duration of HTML5 video or audio Blob.
+    // this.fileDetails.duration = await getBlobDuration(result)
+
+    const audio = new Audio();
+    audio.addEventListener('loadedmetadata', async () => {
+      this.fileDetails.duration = audio.duration;
+      this.finalFileDetails = { ...this.fileDetails };
+      this.isLoading = false;
+      this.emitChanges();
+    });
+    audio.src = URL.createObjectURL(file);
   }
 
   urltoFile(url, filename, mimeType): Promise<File> {
@@ -223,6 +263,7 @@ export class UploadComponent implements OnChanges {
       width: this.finalFileDetails?.width,
       size: this.finalFileDetails?.size,
       dataUrl: this.fileDetails?.dataUrl,
+      duration: this.finalFileDetails?.duration,
     });
   }
 }
