@@ -133,7 +133,6 @@ export class UploadComponent implements OnChanges {
     }
 
     if (event.type.startsWith('video/')) {
-      console.log(event);
       const reader = new FileReader();
       this.isLoading = true;
       reader.onload = (e) => {
