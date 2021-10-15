@@ -7,12 +7,12 @@
   (fileDropped)="onFileSelected($event['0'])"
 >
   <div
-    *ngIf="(fileDetails?.dataUrl && fileDetails?.isImage) || imageUrl"
+    *ngIf="fileDetails?.imageUrl || imageUrl"
     class="img-wrapper center"
     [class.initial-image]="(!!imageUrl && !fileDetails) || !showInfo"
     [ngClass]="shape"
   >
-    <img class="picture" [src]="fileDetails?.dataUrl || imageUrl" />
+    <img class="picture" [src]="fileDetails?.imageUrl || imageUrl" />
   </div>
 
   <div class="center no-file" *ngIf="!fileDetails && !imageUrl" [class.has-image]="imageUrl" [ngClass]="shape">
@@ -41,8 +41,8 @@
     <p class="name">{{ fileDetails?.filename }}</p>
     <p class="size">
       {{ fileDetails?.size | filesize }}
+      <ng-container *ngIf="fileDetails.duration"> {{ fileDetails.duration | duration }}</ng-container>
       <ng-container *ngIf="fileDetails.width"> ({{ fileDetails.width }} x {{ fileDetails.height }}px) </ng-container>
-      <ng-container *ngIf="fileDetails.duration"> {{ durationToString(fileDetails.duration) }}</ng-container>
     </p>
     <div class="actions">
       <button mat-icon-button color="warn" (click)="onCancel($event)" matTooltip="Remove file">

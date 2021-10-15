@@ -7,8 +7,7 @@ export interface FileDetails {
   file?: File;
   filename?: string;
   size?: number;
-  isImage?: boolean;
-  dataUrl?: string | ArrayBuffer | SafeResourceUrl;
+  imageUrl?: string | ArrayBuffer | SafeResourceUrl;
   extension?: string;
   width?: number;
   height?: number;
@@ -77,16 +76,6 @@ export class UploadComponent implements OnChanges {
     }
   }
 
-  durationToString(duration: number) {
-    const hours = Math.trunc(duration / 3600).toLocaleString('en-US', { minimumIntegerDigits: 2 });
-    const minutes = Math.trunc((duration % 3600) / 60).toLocaleString('en-US', { minimumIntegerDigits: 2 });
-    const seconds = Math.trunc(duration % 60).toLocaleString('en-US', { minimumIntegerDigits: 2 });
-    if (duration / 3600 >= 1) {
-      return `${hours}:${minutes}:${seconds}`;
-    }
-    return `${minutes}:${seconds}`;
-  }
-
   async loadFileMetadataFromApi() {
     try {
       const upload = await this.uploadService.getUploadByKey(this.uploadKey);
@@ -108,13 +97,12 @@ export class UploadComponent implements OnChanges {
       file: event,
       filename: event.name,
       size: event.size,
-      isImage: event.type.startsWith('image'),
       extension: /(?:\.([^.]+))?$/.exec(event.name)[0],
     };
 
     this.finalFileDetails = { ...this.fileDetails };
 
-    if (this.fileDetails.isImage) {
+    if (event.type.startsWith('image/')) {
       this.isLoading = true;
       const reader = new FileReader();
       reader.onload = (e) => {
@@ -134,6 +122,22 @@ export class UploadComponent implements OnChanges {
       this.isLoading = true;
       reader.onload = (e) => {
         this.onAudioLoaded(reader.result);
+      };
+      reader.onabort = (e) => {
+        this.isLoading = false;
+      };
+      reader.onerror = (e) => {
+        this.isLoading = false;
+      };
+      reader.readAsDataURL(event);
+    }
+
+    if (event.type.startsWith('video/')) {
+      console.log(event);
+      const reader = new FileReader();
+      this.isLoading = true;
+      reader.onload = (e) => {
+        this.onVideoLoaded(reader.result);
       };
       reader.onabort = (e) => {
         this.isLoading = false;
@@ -164,7 +168,7 @@ export class UploadComponent implements OnChanges {
     }
 
     if (!this.resize || !this.resizedMimetypes.includes(file.type)) {
-      this.fileDetails.dataUrl = this.sanitizer.bypassSecurityTrustResourceUrl(result);
+      this.fileDetails.imageUrl = this.sanitizer.bypassSecurityTrustResourceUrl(result);
     }
 
     if (file.type === 'image/svg+xml') {
@@ -179,9 +183,9 @@ export class UploadComponent implements OnChanges {
       this.fileDetails.height = img.height;
       this.finalFileDetails = { ...this.fileDetails };
       if (this.resize && this.resizedMimetypes.includes(file.type)) {
-        const { dataUrl, newWidth, newHeight } = this.resizeImage(img);
-        this.fileDetails.dataUrl = dataUrl;
-        const resizedFile = await this.urltoFile(dataUrl, file.name, file.type);
+        const { imageUrl, newWidth, newHeight } = this.resizeImage(img);
+        this.fileDetails.imageUrl = imageUrl;
+        const resizedFile = await this.urltoFile(imageUrl, file.name, file.type);
         this.fileDetails.file = resizedFile;
         this.finalFileDetails.file = resizedFile;
         this.finalFileDetails.width = newWidth;
@@ -201,7 +205,6 @@ export class UploadComponent implements OnChanges {
       this.isLoading = false;
       return;
     }
-    this.fileDetails.dataUrl = this.sanitizer.bypassSecurityTrustResourceUrl(result);
 
     // Some types of audio files have problems obtaining duration from the HTML Audio DOM.
     // That's an convenience method to patch Chromium bug when getting duration of HTML5 video or audio Blob.
@@ -215,6 +218,26 @@ export class UploadComponent implements OnChanges {
       this.emitChanges();
     });
     audio.src = URL.createObjectURL(file);
+  }
+
+  onVideoLoaded(result: any) {
+    const file = this.fileDetails?.file;
+    if (!file || !file.type.startsWith('video/')) {
+      console.error('Unsupported file type');
+      this.isLoading = false;
+      return;
+    }
+
+    const video = document.createElement('video');
+    video.addEventListener('loadedmetadata', async () => {
+      this.fileDetails.width = video.videoWidth;
+      this.fileDetails.height = video.videoHeight;
+      this.fileDetails.duration = video.duration;
+      this.finalFileDetails = { ...this.fileDetails };
+      this.isLoading = false;
+      this.emitChanges();
+    });
+    video.src = URL.createObjectURL(file);
   }
 
   urltoFile(url, filename, mimeType): Promise<File> {
@@ -261,8 +284,8 @@ export class UploadComponent implements OnChanges {
       ctx.putImageData(imgData, 0, 0);
     }
 
-    const dataUrl = canvas.toDataURL(isPng ? 'image/png' : 'image/jpeg', this.imageResizeCompressionQuality);
-    return { dataUrl, newWidth, newHeight };
+    const imageUrl = canvas.toDataURL(isPng ? 'image/png' : 'image/jpeg', this.imageResizeCompressionQuality);
+    return { imageUrl, newWidth, newHeight };
   }
 
   emitChanges() {
@@ -272,7 +295,7 @@ export class UploadComponent implements OnChanges {
       height: this.finalFileDetails?.height,
       width: this.finalFileDetails?.width,
       size: this.finalFileDetails?.size,
-      dataUrl: this.fileDetails?.dataUrl,
+      imageUrl: this.fileDetails?.imageUrl,
       duration: this.finalFileDetails?.duration,
     });
   }
