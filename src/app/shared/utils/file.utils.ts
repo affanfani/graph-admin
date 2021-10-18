@@ -1,20 +1,11 @@
 export class FileUtils {
   static isImage(type: string): boolean {
-    if (type?.startsWith('image')) {
-      return true;
-    }
-    return false;
+    return type?.startsWith('image') == true;
   }
   static isAudio(type: string): boolean {
-    if (type?.startsWith('audio')) {
-      return true;
-    }
-    return false;
+    return type?.startsWith('audio') == true;
   }
   static isVideo(type: string): boolean {
-    if (type?.startsWith('video')) {
-      return true;
-    }
-    return false;
+    return type?.startsWith('video') == true;
   }
 }
