@@ -9,9 +9,10 @@
     <div class="form-group">
       <label>Profile picture</label>
       <app-upload
-        accept="image/png,image/jpeg"
+        accept="image/png,image/jpeg,audio/*, video/*"
         (change)="fileDetails = $event"
-        [imageUrl]="user?.profilePictureUrl"
+        [dataUrl]="user?.profilePictureUrl"
+        [dataType]="'image'"
         [uploadKey]="user?.profilePicture"
       ></app-upload>
     </div>

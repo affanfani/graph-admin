@@ -7,15 +7,25 @@
   (fileDropped)="onFileSelected($event['0'])"
 >
   <div
-    *ngIf="fileDetails?.imageUrl || imageUrl"
+    *ngIf="fileDetails?.dataUrl || dataUrl"
     class="img-wrapper center"
-    [class.initial-image]="(!!imageUrl && !fileDetails) || !showInfo"
+    [class.initial-image]="(!!dataUrl && !fileDetails) || !showInfo"
     [ngClass]="shape"
   >
-    <img class="picture" [src]="fileDetails?.imageUrl || imageUrl" />
+    <img
+      *ngIf="(fileDetails?.type | isImage) || (dataType | isImage)"
+      class="picture"
+      [src]="fileDetails?.dataUrl || dataUrl"
+    />
+    <video *ngIf="(fileDetails?.type | isVideo) || (dataType | isVideo)" autoplay style="width: 100%">
+      <source [src]="fileDetails?.dataUrl || dataUrl" />
+    </video>
+    <audio *ngIf="(fileDetails?.type | isAudio) || (dataType | isAudio)" controls style="width: 100%">
+      <source [src]="fileDetails?.dataUrl || dataUrl" />
+    </audio>
   </div>
 
-  <div class="center no-file" *ngIf="!fileDetails && !imageUrl" [class.has-image]="imageUrl" [ngClass]="shape">
+  <div class="center no-file" *ngIf="!fileDetails && !dataUrl" [class.has-image]="dataUrl" [ngClass]="shape">
     <svg
       class="upload-icon"
       xmlns="http://www.w3.org/2000/svg"

@@ -7,11 +7,12 @@ export interface FileDetails {
   file?: File;
   filename?: string;
   size?: number;
-  imageUrl?: string | ArrayBuffer | SafeResourceUrl;
+  dataUrl?: string | ArrayBuffer | SafeResourceUrl;
   extension?: string;
   width?: number;
   height?: number;
   duration?: number;
+  type?: string;
 }
 
 @Component({
@@ -30,7 +31,10 @@ export class UploadComponent implements OnChanges {
   @Input() shape: 'circle' | 'square' = 'square';
 
   // Programmatically added picture url
-  @Input() imageUrl: string;
+  @Input() dataUrl: string;
+
+  // Programmatically added file type
+  @Input() dataType: 'image' | 'audio' | 'video' | null;
 
   // Programmatically added file key
   @Input() uploadKey: string;
@@ -98,6 +102,7 @@ export class UploadComponent implements OnChanges {
       filename: event.name,
       size: event.size,
       extension: /(?:\.([^.]+))?$/.exec(event.name)[0],
+      type: event.type,
     };
 
     this.finalFileDetails = { ...this.fileDetails };
@@ -153,8 +158,9 @@ export class UploadComponent implements OnChanges {
     event.preventDefault();
     this.fileDetails = null;
     this.finalFileDetails = null;
-    this.imageUrl = null;
+    this.dataUrl = null;
     this.uploadKey = null;
+    this.dataType = null;
     this.emitChanges();
   }
 
@@ -167,7 +173,7 @@ export class UploadComponent implements OnChanges {
     }
 
     if (!this.resize || !this.resizedMimetypes.includes(file.type)) {
-      this.fileDetails.imageUrl = this.sanitizer.bypassSecurityTrustResourceUrl(result);
+      this.fileDetails.dataUrl = this.sanitizer.bypassSecurityTrustResourceUrl(result);
     }
 
     if (file.type === 'image/svg+xml') {
@@ -183,7 +189,7 @@ export class UploadComponent implements OnChanges {
       this.finalFileDetails = { ...this.fileDetails };
       if (this.resize && this.resizedMimetypes.includes(file.type)) {
         const { imageUrl, newWidth, newHeight } = this.resizeImage(img);
-        this.fileDetails.imageUrl = imageUrl;
+        this.fileDetails.dataUrl = imageUrl;
         const resizedFile = await this.urltoFile(imageUrl, file.name, file.type);
         this.fileDetails.file = resizedFile;
         this.finalFileDetails.file = resizedFile;
@@ -210,7 +216,8 @@ export class UploadComponent implements OnChanges {
     // this.fileDetails.duration = await getBlobDuration(result)
 
     const audio = new Audio();
-    audio.addEventListener('loadedmetadata', async () => {
+    audio.addEventListener('loadeddata', async () => {
+      this.fileDetails.dataUrl = this.sanitizer.bypassSecurityTrustResourceUrl(audio.src);
       this.fileDetails.duration = audio.duration;
       this.finalFileDetails = { ...this.fileDetails };
       this.isLoading = false;
@@ -228,10 +235,11 @@ export class UploadComponent implements OnChanges {
     }
 
     const video = document.createElement('video');
-    video.addEventListener('loadedmetadata', async () => {
+    video.addEventListener('loadeddata', async () => {
       this.fileDetails.width = video.videoWidth;
       this.fileDetails.height = video.videoHeight;
       this.fileDetails.duration = video.duration;
+      this.fileDetails.dataUrl = this.sanitizer.bypassSecurityTrustResourceUrl(video.src);
       this.finalFileDetails = { ...this.fileDetails };
       this.isLoading = false;
       this.emitChanges();
@@ -294,7 +302,8 @@ export class UploadComponent implements OnChanges {
       height: this.finalFileDetails?.height,
       width: this.finalFileDetails?.width,
       size: this.finalFileDetails?.size,
-      imageUrl: this.fileDetails?.imageUrl,
+      dataUrl: this.fileDetails?.dataUrl,
+      type: this.finalFileDetails?.type,
       duration: this.finalFileDetails?.duration,
     });
   }
