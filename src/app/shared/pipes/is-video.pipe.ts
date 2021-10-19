@@ -5,7 +5,7 @@ import { FileUtils } from '../utils/file.utils';
   name: 'isVideo',
 })
 export class IsVideoPipe implements PipeTransform {
-  transform(value: any, ...args: any[]): any {
+  transform(value: string, ...args: any[]): any {
     return FileUtils.isVideo(value);
   }
 }

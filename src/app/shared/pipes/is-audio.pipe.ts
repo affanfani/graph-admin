@@ -5,7 +5,7 @@ import { FileUtils } from '../utils/file.utils';
   name: 'isAudio',
 })
 export class IsAudioPipe implements PipeTransform {
-  transform(value: any, ...args: any[]): any {
+  transform(value: string, ...args: any[]): any {
     return FileUtils.isAudio(value);
   }
 }

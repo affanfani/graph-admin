@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChange
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 // import getBlobDuration from 'get-blob-duration';
 import { UploadService } from '../../services/upload.service';
+import { FileUtils } from '../../utils/file.utils';
 
 export interface FileDetails {
   file?: File;
@@ -107,7 +108,7 @@ export class UploadComponent implements OnChanges {
 
     this.finalFileDetails = { ...this.fileDetails };
 
-    if (event.type.startsWith('image/')) {
+    if (FileUtils.isImage(event.type)) {
       this.isLoading = true;
       const reader = new FileReader();
       reader.onload = (e) => {
@@ -122,7 +123,7 @@ export class UploadComponent implements OnChanges {
       reader.readAsDataURL(event);
     }
 
-    if (event.type.startsWith('audio/')) {
+    if (FileUtils.isAudio(event.type)) {
       const reader = new FileReader();
       this.isLoading = true;
       reader.onload = (e) => {
@@ -137,7 +138,7 @@ export class UploadComponent implements OnChanges {
       reader.readAsDataURL(event);
     }
 
-    if (event.type.startsWith('video/')) {
+    if (FileUtils.isVideo(event.type)) {
       const reader = new FileReader();
       this.isLoading = true;
       reader.onload = (e) => {
