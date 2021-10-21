@@ -7,18 +7,18 @@ type Unit = 'millis' | 'seconds' | 'minutes' | 'hours' | 'days';
 
 export class DateUtils {
   private static inMillis(unit: Unit = 'millis'): number {
-    let toMillis = 1;
     switch (unit) {
       case 'days':
-        toMillis *= 24;
+        return 1000 * 60 * 60 * 24;
       case 'hours':
-        toMillis *= 60;
+        return 1000 * 60 * 60;
       case 'minutes':
-        toMillis *= 60;
+        return 1000 * 60;
       case 'seconds':
-        toMillis *= 1000;
+        return 1000;
+      default:
+        return 1;
     }
-    return toMillis;
   }
 
   static diff(start: Date, end: Date, unit: Unit = 'millis'): number {
