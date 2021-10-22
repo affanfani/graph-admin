@@ -4,6 +4,11 @@ import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
 import { AppModule } from './app/app.module';
 import { environment } from './environments/environment';
 
+import * as dayjs from 'dayjs';
+import 'dayjs/locale/en-gb';
+
+dayjs.locale('en-gb');
+
 if (environment.production) {
   enableProdMode();
 }
