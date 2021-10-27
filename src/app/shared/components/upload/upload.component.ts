@@ -1,16 +1,19 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChange, SimpleChanges } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+// import getBlobDuration from 'get-blob-duration';
 import { UploadService } from '../../services/upload.service';
+import { FileUtils } from '../../utils/file.utils';
 
 export interface FileDetails {
   file?: File;
   filename?: string;
   size?: number;
-  isImage?: boolean;
   dataUrl?: string | ArrayBuffer | SafeResourceUrl;
   extension?: string;
   width?: number;
   height?: number;
+  duration?: number;
+  type?: string;
 }
 
 @Component({
@@ -29,7 +32,10 @@ export class UploadComponent implements OnChanges {
   @Input() shape: 'circle' | 'square' = 'square';
 
   // Programmatically added picture url
-  @Input() imageUrl: string;
+  @Input() dataUrl: string;
+
+  // Programmatically added file type
+  @Input() dataType: 'image' | 'audio' | 'video' | null;
 
   // Programmatically added file key
   @Input() uploadKey: string;
@@ -96,17 +102,47 @@ export class UploadComponent implements OnChanges {
       file: event,
       filename: event.name,
       size: event.size,
-      isImage: event.type.startsWith('image'),
       extension: /(?:\.([^.]+))?$/.exec(event.name)[0],
+      type: event.type,
     };
 
     this.finalFileDetails = { ...this.fileDetails };
 
-    if (this.fileDetails.isImage) {
+    if (FileUtils.isImage(event.type)) {
       this.isLoading = true;
       const reader = new FileReader();
       reader.onload = (e) => {
-        this.onFileLoaded(reader.result);
+        this.onImageLoaded(reader.result);
+      };
+      reader.onabort = (e) => {
+        this.isLoading = false;
+      };
+      reader.onerror = (e) => {
+        this.isLoading = false;
+      };
+      reader.readAsDataURL(event);
+    }
+
+    if (FileUtils.isAudio(event.type)) {
+      const reader = new FileReader();
+      this.isLoading = true;
+      reader.onload = (e) => {
+        this.onAudioLoaded(reader.result);
+      };
+      reader.onabort = (e) => {
+        this.isLoading = false;
+      };
+      reader.onerror = (e) => {
+        this.isLoading = false;
+      };
+      reader.readAsDataURL(event);
+    }
+
+    if (FileUtils.isVideo(event.type)) {
+      const reader = new FileReader();
+      this.isLoading = true;
+      reader.onload = (e) => {
+        this.onVideoLoaded(reader.result);
       };
       reader.onabort = (e) => {
         this.isLoading = false;
@@ -123,12 +159,13 @@ export class UploadComponent implements OnChanges {
     event.preventDefault();
     this.fileDetails = null;
     this.finalFileDetails = null;
-    this.imageUrl = null;
+    this.dataUrl = null;
     this.uploadKey = null;
+    this.dataType = null;
     this.emitChanges();
   }
 
-  onFileLoaded(result: any) {
+  onImageLoaded(result: any) {
     const file = this.fileDetails?.file;
     if (!file || !file.type.startsWith('image/')) {
       console.error('Unsupported file type');
@@ -152,9 +189,9 @@ export class UploadComponent implements OnChanges {
       this.fileDetails.height = img.height;
       this.finalFileDetails = { ...this.fileDetails };
       if (this.resize && this.resizedMimetypes.includes(file.type)) {
-        const { dataUrl, newWidth, newHeight } = this.resizeImage(img);
-        this.fileDetails.dataUrl = dataUrl;
-        const resizedFile = await this.urltoFile(dataUrl, file.name, file.type);
+        const { imageUrl, newWidth, newHeight } = this.resizeImage(img);
+        this.fileDetails.dataUrl = imageUrl;
+        const resizedFile = await this.urltoFile(imageUrl, file.name, file.type);
         this.fileDetails.file = resizedFile;
         this.finalFileDetails.file = resizedFile;
         this.finalFileDetails.width = newWidth;
@@ -165,6 +202,50 @@ export class UploadComponent implements OnChanges {
       this.emitChanges();
     });
     img.src = URL.createObjectURL(file);
+  }
+
+  onAudioLoaded(result: any) {
+    const file = this.fileDetails?.file;
+    if (!file || !file.type.startsWith('audio/')) {
+      console.error('Unsupported file type');
+      this.isLoading = false;
+      return;
+    }
+
+    // Some types of audio files have problems obtaining duration from the HTML Audio DOM.
+    // That's an convenience method to patch Chromium bug when getting duration of HTML5 video or audio Blob.
+    // this.fileDetails.duration = await getBlobDuration(result)
+
+    const audio = new Audio();
+    audio.addEventListener('loadeddata', async () => {
+      this.fileDetails.dataUrl = this.sanitizer.bypassSecurityTrustResourceUrl(audio.src);
+      this.fileDetails.duration = audio.duration;
+      this.finalFileDetails = { ...this.fileDetails };
+      this.isLoading = false;
+      this.emitChanges();
+    });
+    audio.src = URL.createObjectURL(file);
+  }
+
+  onVideoLoaded(result: any) {
+    const file = this.fileDetails?.file;
+    if (!file || !file.type.startsWith('video/')) {
+      console.error('Unsupported file type');
+      this.isLoading = false;
+      return;
+    }
+
+    const video = document.createElement('video');
+    video.addEventListener('loadeddata', async () => {
+      this.fileDetails.width = video.videoWidth;
+      this.fileDetails.height = video.videoHeight;
+      this.fileDetails.duration = video.duration;
+      this.fileDetails.dataUrl = this.sanitizer.bypassSecurityTrustResourceUrl(video.src);
+      this.finalFileDetails = { ...this.fileDetails };
+      this.isLoading = false;
+      this.emitChanges();
+    });
+    video.src = URL.createObjectURL(file);
   }
 
   urltoFile(url, filename, mimeType): Promise<File> {
@@ -211,8 +292,8 @@ export class UploadComponent implements OnChanges {
       ctx.putImageData(imgData, 0, 0);
     }
 
-    const dataUrl = canvas.toDataURL(isPng ? 'image/png' : 'image/jpeg', this.imageResizeCompressionQuality);
-    return { dataUrl, newWidth, newHeight };
+    const imageUrl = canvas.toDataURL(isPng ? 'image/png' : 'image/jpeg', this.imageResizeCompressionQuality);
+    return { imageUrl, newWidth, newHeight };
   }
 
   emitChanges() {
@@ -223,6 +304,8 @@ export class UploadComponent implements OnChanges {
       width: this.finalFileDetails?.width,
       size: this.finalFileDetails?.size,
       dataUrl: this.fileDetails?.dataUrl,
+      type: this.finalFileDetails?.type,
+      duration: this.finalFileDetails?.duration,
     });
   }
 }

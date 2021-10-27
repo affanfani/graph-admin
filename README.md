@@ -62,3 +62,11 @@ The `[appLoading]` directive works on most html elements, including buttons.
 ## Additional components
 
 You can install and set up [Nebular](https://akveo.github.io/nebular/) for more pre-built components. Be careful at the supported angular version. Instructions are [here](https://akveo.github.io/nebular/docs/guides/install-nebular#using-angular-cli).
+
+## Manipulating dates
+
+[Day.js](https://day.js.org/) is the preffered library when working with dates and date manipulation. It's already installed and comes with a wide range of helper methods (e.g. add, substract, toSeconds, toMilliseconds, etc.). Import using the following syntax:
+
+```ts
+import * as dayjs from 'dayjs';
+```

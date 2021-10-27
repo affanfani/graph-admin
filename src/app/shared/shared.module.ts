@@ -33,6 +33,10 @@ import { BackComponent } from './components/back/back.component';
 import { UploadComponent } from './components/upload/upload.component';
 import { DragDropDirective } from './directives/drag-drop.directive';
 import { FileSizePipe } from './pipes/file-size.pipe';
+import { DurationPipe } from './pipes/duration.pipe';
+import { IsImagePipe } from './pipes/is-image.pipe';
+import { IsAudioPipe } from './pipes/is-audio.pipe';
+import { IsVideoPipe } from './pipes/is-video.pipe';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { SelectFilterComponent } from './components/select-filter/select-filter.component';
 import { SelectHttpFilterComponent } from './components/select-http-filter/select-http-filter.component';
@@ -99,6 +103,10 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     UploadComponent,
     DragDropDirective,
     FileSizePipe,
+    DurationPipe,
+    IsImagePipe,
+    IsAudioPipe,
+    IsVideoPipe,
     SelectFilterComponent,
     SelectHttpFilterComponent,
     SelectHttpInputComponent,
@@ -127,6 +135,10 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     UploadComponent,
     DragDropDirective,
     FileSizePipe,
+    DurationPipe,
+    IsImagePipe,
+    IsAudioPipe,
+    IsVideoPipe,
     SelectFilterComponent,
     SelectHttpFilterComponent,
     SelectHttpInputComponent,
