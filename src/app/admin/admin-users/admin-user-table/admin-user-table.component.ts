@@ -17,10 +17,6 @@ import { ToastService } from 'src/app/shared/services/toast.service';
   styleUrls: ['./admin-user-table.component.scss'],
 })
 export class AdminUserTableComponent extends DataTableComponent<Admin> implements OnInit {
-  fetchData(params: TableQueryParams): Promise<PagedResponse<any>> {
-    return this.adminUserService.getAll(params);
-  }
-
   displayedColumns = ['email', 'type', 'status', 'joinDate', 'actions'];
 
   userStatuses = Object.values(UserStatus).map((item) => ({
