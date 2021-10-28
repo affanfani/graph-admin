@@ -136,9 +136,8 @@ export abstract class DataTableComponent implements OnInit, AfterViewInit {
       this.data = data.data;
       this.dataLength = data.total;
       this.setMasterToggleState();
-    } catch (err) {
-      console.error(err);
-      this.error = err;
+    } catch (error) {
+      this.error = error;
     } finally {
       this.isLoading = false;
     }

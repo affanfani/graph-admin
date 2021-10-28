@@ -39,8 +39,8 @@ export class UserPageComponent implements OnInit {
       this.isLoading = true;
       const userId = this.route.snapshot.paramMap.get('id');
       this.user = await this.userService.getOne(userId);
-    } catch (e) {
-      this.error = e;
+    } catch (error) {
+      this.error = error;
     } finally {
       this.isLoading = false;
     }
@@ -72,8 +72,8 @@ export class UserPageComponent implements OnInit {
       }
       await this.toast.show('User updated');
       await this.router.navigate(['/admin/users']);
-    } catch (e) {
-      this.error = e;
+    } catch (error) {
+      this.error = error;
     } finally {
       this.isLoading = false;
     }

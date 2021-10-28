@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from 'src/app/shared/services/auth.service';
+import { ToastService } from '../../shared/services/toast.service';
 
 @Component({
   selector: 'app-login',
@@ -31,8 +32,8 @@ export class LoginComponent implements OnInit {
       await this.authService.login(this.email, this.password);
       const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') || '/admin';
       this.router.navigate([returnUrl]);
-    } catch (e) {
-      this.error = e;
+    } catch (error) {
+      this.error = error;
     } finally {
       this.isLoading = false;
     }
