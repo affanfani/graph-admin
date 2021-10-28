@@ -1,4 +1,5 @@
 import { Component, HostBinding, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { ErrorUtils } from '../../utils/error.utils';
 
 @Component({
   selector: 'app-error',
@@ -19,12 +20,7 @@ export class ErrorComponent implements OnChanges {
 
   handleError(error: any) {
     if (error == null) return;
-    if (typeof error === 'string') {
-      this.errorMessage = error;
-    }
-    if (typeof error === 'object') {
-      this.errorMessage = (error.error || {}).message || error.message;
-    }
+    this.errorMessage = ErrorUtils.toString(error);
   }
 
   @HostBinding('class.hidden')

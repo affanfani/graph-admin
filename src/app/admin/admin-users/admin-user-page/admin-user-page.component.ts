@@ -59,8 +59,8 @@ export class AdminUserPageComponent implements OnInit {
       }
 
       await this.router.navigate(['/admin/admin-users']);
-    } catch (e) {
-      this.error = e;
+    } catch (error) {
+      this.error = error;
     } finally {
       this.isLoading = false;
     }

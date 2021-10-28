@@ -81,7 +81,6 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
   async getValueById() {
     const v = await this.autocompleteService.findByIds(this.url, this.value).toPromise();
     const value = (v || [])[0] || {};
-    console.log(v);
     this.itemsSubject.next([
       {
         label: value[this.labelField] || this.labelFieldFunction(value),

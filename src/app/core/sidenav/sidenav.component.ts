@@ -12,6 +12,7 @@ import { MatMenu } from '@angular/material/menu';
 import { Router } from '@angular/router';
 import { AdminType } from 'src/app/shared/models/user';
 import { AuthService } from 'src/app/shared/services/auth.service';
+import { ToastService } from '../../shared/services/toast.service';
 
 export interface MenuItem {
   title: string;
@@ -75,7 +76,12 @@ export class SidenavComponent implements OnInit {
   activeLink: string;
   isLoggingOut = false;
 
-  constructor(private router: Router, private cdr: ChangeDetectorRef, private auth: AuthService) {}
+  constructor(
+    private router: Router,
+    private cdr: ChangeDetectorRef,
+    private auth: AuthService,
+    private toast: ToastService
+  ) {}
 
   ngOnInit() {
     this.urlChanged(this.router.url);
@@ -108,6 +114,8 @@ export class SidenavComponent implements OnInit {
       this.isLoggingOut = true;
       await this.auth.logout();
       this.logout.emit();
+    } catch (error) {
+      this.toast.showError(error);
     } finally {
       this.isLoggingOut = false;
     }
