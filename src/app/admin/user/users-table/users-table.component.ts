@@ -18,7 +18,7 @@ import { TableUtils } from 'src/app/shared/utils/table.utils';
   templateUrl: './users-table.component.html',
   styleUrls: ['./users-table.component.scss'],
 })
-export class UsersTableComponent extends DataTableComponent implements OnInit {
+export class UsersTableComponent extends DataTableComponent<User> implements OnInit {
   displayedColumns = ['profilePictureUrl', 'firstName', 'lastName', 'email', 'createdAt', 'status', 'actions'];
 
   userStatuses = Object.values(UserStatus).map((item) => ({
@@ -34,12 +34,10 @@ export class UsersTableComponent extends DataTableComponent implements OnInit {
     private exportService: ExportService,
     private toast: ToastService
   ) {
-    super();
+    super(userService);
   }
-
-  async fetchData(params: TableQueryParams): Promise<PagedResponse<any>> {
-    return this.userService.getAll(params);
-  }
+  // Data is fetched from DataTableComponent in the fetchData() method from the base service.
+  // Overwrite fetchData() method if you need to show custom data.
 
   ngOnInit() {
     super.ngOnInit();

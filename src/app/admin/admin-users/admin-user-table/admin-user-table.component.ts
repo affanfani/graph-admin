@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { UserStatus } from '../../../shared/models/user';
+import { Admin, UserStatus } from '../../../shared/models/user';
 import { ConfirmationService } from '../../../shared/services/confirmation.service';
 import { ExportService } from '../../../shared/services/export.service';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -16,11 +16,7 @@ import { ToastService } from 'src/app/shared/services/toast.service';
   templateUrl: './admin-user-table.component.html',
   styleUrls: ['./admin-user-table.component.scss'],
 })
-export class AdminUserTableComponent extends DataTableComponent implements OnInit {
-  fetchData(params: TableQueryParams): Promise<PagedResponse<any>> {
-    return this.adminUserService.getAll(params);
-  }
-
+export class AdminUserTableComponent extends DataTableComponent<Admin> implements OnInit {
   displayedColumns = ['email', 'type', 'status', 'joinDate', 'actions'];
 
   userStatuses = Object.values(UserStatus).map((item) => ({
@@ -33,7 +29,7 @@ export class AdminUserTableComponent extends DataTableComponent implements OnIni
     private confirmationService: ConfirmationService,
     private toast: ToastService
   ) {
-    super();
+    super(adminUserService);
   }
 
   ngOnInit() {
