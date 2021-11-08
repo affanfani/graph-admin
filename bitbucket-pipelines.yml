@@ -4,6 +4,11 @@
 # -----
 # You can specify a custom docker image from Docker Hub as your build environment.
 image: node:14.17.3
+# Regular steps have 4096 MB of memory in total, large build steps (which you can define using size: 2x) have 8192 MB in total.
+# The build container is given 1024 MB of the total memory, which covers your build process and some Pipelines overheads (agent container, logging, etc).
+# 1x <=> 4 GB, 2x <=> 8 GB, out of which 1024 - build, 512 - redis, 512 - mongo
+# More info: https://support.atlassian.com/bitbucket-cloud/docs/databases-and-service-containers/#UseservicesanddatabasesinBitbucketPipelines-Servicememorylimits
+
 
 pipelines:
   custom:
@@ -61,6 +66,7 @@ pipelines:
             - node
           # size: 2x # If docker does not have enough memory for build, double the resources (uncomment)
           script:
+            # - export NODE_OPTIONS=--max_old_space_size=2048 # default is 1 GB, increase memory for tsc if needed
             - npm install
             - npm run build:dev
             - pipe: atlassian/aws-s3-deploy:1.1.0
