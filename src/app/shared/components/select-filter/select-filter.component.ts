@@ -40,6 +40,7 @@ export class SelectFilterComponent implements OnInit {
       relativeTo: this.route,
       queryParams,
       queryParamsHandling: 'merge',
+      skipLocationChange: true,
     });
   }
 }
