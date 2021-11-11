@@ -50,7 +50,7 @@ export class SearchBarComponent implements OnInit {
         start: null,
       },
       queryParamsHandling: 'merge',
-      skipLocationChange: true,
+      replaceUrl: true,
     });
   }
 }

@@ -108,7 +108,7 @@ export class SelectHttpFilterComponent implements OnInit {
       relativeTo: this.route,
       queryParams,
       queryParamsHandling: 'merge',
-      skipLocationChange: true,
+      replaceUrl: true,
     });
   }
 }

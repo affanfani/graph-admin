@@ -37,7 +37,7 @@ export class DateFilterComponent implements OnInit {
         [this.field]: this.date?.toISOString() ?? null,
       },
       queryParamsHandling: 'merge',
-      skipLocationChange: true,
+      replaceUrl: true,
     });
   }
 
