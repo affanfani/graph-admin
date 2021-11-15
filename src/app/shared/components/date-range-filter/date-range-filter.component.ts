@@ -44,6 +44,7 @@ export class DateRangeFilterComponent implements OnInit {
         [this.endField]: this.end?.toISOString() ?? null,
       },
       queryParamsHandling: 'merge',
+      replaceUrl: true,
     });
   }
 
