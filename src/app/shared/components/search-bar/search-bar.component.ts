@@ -47,7 +47,7 @@ export class SearchBarComponent implements OnInit {
       relativeTo: this.route,
       queryParams: {
         search: value,
-        start: null,
+        start: 0,
       },
       queryParamsHandling: 'merge',
       replaceUrl: true,
