@@ -8,6 +8,8 @@ import { AppComponent } from './app.component';
 import { CoreModule } from './core/core.module';
 import { JwtInterceptor } from './shared/services/jwt.interceptor';
 import { SharedModule } from './shared/shared.module';
+import { RECAPTCHA_V3_SITE_KEY } from 'ng-recaptcha';
+import { environment } from '../environments/environment';
 
 export let AppInjector: Injector;
 
@@ -19,6 +21,10 @@ export let AppInjector: Injector;
       provide: HTTP_INTERCEPTORS,
       useClass: JwtInterceptor,
       multi: true,
+    },
+    {
+      provide: RECAPTCHA_V3_SITE_KEY,
+      useValue: environment.googleRecaptcha.siteKey,
     },
   ],
   bootstrap: [AppComponent],

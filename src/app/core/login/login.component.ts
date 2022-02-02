@@ -2,6 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { ToastService } from '../../shared/services/toast.service';
+import { environment } from '../../../environments/environment';
+import { ReCaptchaV3Service } from 'ng-recaptcha';
+import { take } from 'rxjs/operators';
 
 @Component({
   selector: 'app-login',
@@ -15,27 +18,46 @@ export class LoginComponent implements OnInit {
   isLoading: boolean;
   error: any;
 
-  constructor(private authService: AuthService, private router: Router, private route: ActivatedRoute) {}
+  isCaptchaEnabled = environment.googleRecaptcha.enabled;
 
-  ngOnInit(): void {
+  constructor(
+    private authService: AuthService,
+    private router: Router,
+    private route: ActivatedRoute,
+    private recaptchaV3Service: ReCaptchaV3Service
+  ) {}
+
+  public ngOnInit(): void {
     if (this.authService.isLoggedIn()) {
       this.router.navigate(['admin']);
     }
   }
 
-  async login() {
+  public async login() {
     if (this.isLoading) return;
 
     try {
+      await this.validateCaptcha();
+
       this.error = null;
       this.isLoading = true;
       await this.authService.login(this.email, this.password);
       const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') || '/admin';
-      this.router.navigate([returnUrl]);
+      this.router.navigate([returnUrl]).then();
     } catch (error) {
       this.error = error;
     } finally {
       this.isLoading = false;
     }
+  }
+
+  private async validateCaptcha() {
+    // Skip checks if check is not enabled
+    if (!this.isCaptchaEnabled) return;
+
+    const token = await this.recaptchaV3Service.execute('login').toPromise();
+
+    const isLegit = await this.authService.verifyCaptcha(token);
+    if (!isLegit) throw new Error('Captcha failed. Please try again later');
   }
 }

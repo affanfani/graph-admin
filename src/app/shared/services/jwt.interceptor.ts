@@ -19,6 +19,13 @@ export class JwtInterceptor implements HttpInterceptor {
         if (token) {
           headers = req.headers.append('Authorization', `Bearer ${token}`);
         }
+
+        // Captcha
+        if (req.url === 'captcha') {
+          const url = environment.apiBaseUrl.replace('/admin', '/captcha');
+          return next.handle(req.clone({ url, headers }));
+        }
+
         if (!req.url.startsWith('/assets') && !req.url.startsWith('https://') && !req.url.startsWith('http://')) {
           const url = `${environment.apiBaseUrl}/${req.url}`;
           const apiReq = req.clone({

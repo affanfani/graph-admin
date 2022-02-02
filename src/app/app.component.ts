@@ -17,6 +17,7 @@ export class AppComponent implements OnInit, AfterViewInit {
   condensed: boolean = false;
 
   sidenavOpened = false;
+  isGoogleRecaptchaEnabled = environment.googleRecaptcha.enabled;
 
   constructor(
     private router: Router,

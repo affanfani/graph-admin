@@ -71,4 +71,9 @@ main {
   @include media('<desktop') {
     padding: 0.5rem;
   }
+
+  &.google-recaptcha-enabled {
+    // Because of Google's badge
+    padding-bottom: 6rem;
+  }
 }

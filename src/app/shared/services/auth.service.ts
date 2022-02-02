@@ -80,4 +80,13 @@ export class AuthService {
   isLoggedIn() {
     return !!this.token;
   }
+
+  public async verifyCaptcha(token: string) {
+    // Optional -- used if there are multiple clients that implement Recaptcha
+    const queryParams = { app: 'admin' };
+
+    const { ok } = await this.http.post<{ ok: boolean }>('captcha', { token }, { params: queryParams }).toPromise();
+
+    return ok;
+  }
 }
