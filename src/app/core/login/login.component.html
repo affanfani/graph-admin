@@ -1,35 +1,51 @@
-<section>
-  <img src="/assets/images/logo.png" alt="Logo" />
+<h1 class="logo">Graph</h1>
 
+<section>
   <!-- <h1>Log in to admin</h1> -->
 
   <div class="form-group">
-    <label for="email">Email</label>
+    <p class="login-header-text">Log in to your account</p>
+
+    <label for="email" [class]="inputId === emailId ? 'text-hint text-hint-active-input' : 'text-hint'">Email</label>
     <input
       [(ngModel)]="email"
-      type="email"
-      id="email"
-      name="email"
+      [type]="emailId"
+      [id]="emailId"
+      [name]="emailId"
       (keyup.enter)="login()"
       placeholder="Enter your email"
       autocomplete="email"
+      (click)="setActiveInputId(emailId)"
+      (blur)="setActiveInputId('')"
+      [class]="inputId === emailId ? 'active-input' : ''"
     />
   </div>
 
   <div class="form-group">
-    <label for="password">Password</label>
-    <input
-      [(ngModel)]="password"
-      type="password"
-      id="password"
-      name="password"
-      autocomplete="current-password"
-      (keyup.enter)="login()"
-      placeholder="Enter your password"
-    />
+    <label for="password" [class]="inputId === passwordId ? 'text-hint text-hint-active-input' : 'text-hint'"
+      >Password</label
+    >
+    <div class="password-box">
+      <input
+        [(ngModel)]="password"
+        [type]="hidePassword ? 'password' : 'text'"
+        [id]="passwordId"
+        [name]="passwordId"
+        autocomplete="current-password"
+        (keyup.enter)="login()"
+        placeholder="Enter your password"
+        (click)="setActiveInputId(passwordId)"
+        (blur)="setActiveInputId('')"
+        [class]="inputId === passwordId ? 'active-input' : ''"
+      />
+      <i class="icon eye-icon" matSuffix (click)="hidePassword = !hidePassword">{{
+        hidePassword ? 'visibility_off' : 'visibility'
+      }}</i>
+    </div>
   </div>
 
-  <button mat-flat-button color="primary" (click)="login()" [appLoading]="isLoading">Login</button>
+  <button mat-flat-button color="primary" (click)="login()" [appLoading]="isLoading">Log in</button>
+  <p class="forgot-password">Forgot password?</p>
 
   <app-error [error]="error"></app-error>
 </section>

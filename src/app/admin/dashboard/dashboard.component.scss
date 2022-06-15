@@ -2,29 +2,7 @@
 
 :host {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-areas:
-    'filters inputs'
-    'layout layout';
-  gap: 2rem;
 
   @include media('<tablet') {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      'filters'
-      'inputs'
-      'layout';
   }
-}
-
-app-dashboard-filters {
-  grid-area: filters;
-}
-
-app-dashboard-inputs {
-  grid-area: inputs;
-}
-
-app-dashboard-layouts {
-  grid-area: layout;
 }

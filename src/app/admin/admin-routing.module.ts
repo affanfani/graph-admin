@@ -23,10 +23,6 @@ const routes: Routes = [
         loadChildren: () => import('./user/user.module').then((m) => m.UserModule),
       },
       {
-        path: 'demos',
-        loadChildren: () => import('./demos/demos.module').then((m) => m.DemosModule),
-      },
-      {
         path: 'admin-users',
         canActivate: [RoleGuard],
         data: { allowedTypes: [AdminType.superadmin] },

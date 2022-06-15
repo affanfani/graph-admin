@@ -14,7 +14,7 @@ import { NgSelectConfig } from '@ng-select/ng-select';
 export class AppComponent implements OnInit, AfterViewInit {
   isOnAdmin: boolean;
   isMobile: boolean;
-  condensed: boolean = false;
+  condensed: boolean = true;
 
   sidenavOpened = false;
   isGoogleRecaptchaEnabled = environment.googleRecaptcha.enabled;

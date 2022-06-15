@@ -1,10 +1,15 @@
 <section class="toolbar">
+  <p class="page-text">Dashboard</p>
   <div>
-    <img src="/assets/images/logo.png" alt="Logo" class="logo" />
-  </div>
-  <div>
-    <button mat-button class="menu-button" (click)="menuToggle.emit()">
+    <button mat-button class="menu-button" *ngIf="isMobile" (click)="menuToggle.emit()">
       <i class="icon"> menu </i>
     </button>
+  </div>
+
+  <div class="toolbar-end">
+    <div class="type-tooltip-wrapper">
+      <p class="type-tooltip">Super-Admin</p>
+    </div>
+    <div class="profile-menu"></div>
   </div>
 </section>

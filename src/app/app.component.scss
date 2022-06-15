@@ -3,9 +3,9 @@
 :host {
   display: grid;
   min-height: 100%;
-  max-width: calc(100vw - var(--scrollbar-width));
+  // max-width: calc(100vw - var(--scrollbar-width));
   grid-template-areas:
-    'header header'
+    'aside header'
     'aside main';
   grid-template-columns: max-content minmax(0, 1fr);
   grid-template-rows: max-content auto;

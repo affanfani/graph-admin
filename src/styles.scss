@@ -8,9 +8,9 @@
   // --font-family: 'Roboto', 'Segoe UI', 'Helvetica', sans-serif;
   --font-family: 'Inter', 'Segoe UI', 'Helvetica', sans-serif;
 
-  --color-primary: #3f51b5;
-  --color-primary-hover: #6b7cd2;
-  --color-primary-active: #2e3d9b;
+  --color-primary: #272727;
+  --color-primary-hover: #4b4b4b;
+  --color-primary-active: #272727;
   --color-primary-focus: var(--color-primary-active);
   --color-accent: #ffab40;
   --color-warn: #f44336;
@@ -23,9 +23,9 @@
   --color-text-fade: hsl(0, 0%, 60%);
   --color-icon-input: #5c5c5c;
 
-  --color-background: white;
-  --color-background-2: hsl(0, 0%, 97%);
-  --color-background-2-hover: hsl(0, 0%, 90%);
+  --color-background: #e5e5e5;
+  --color-background-2: hsl(0, 0%, 100%);
+  --color-background-2-hover: hsl(0, 0%, 86%);
   --color-background-accent: #222b45;
   --color-background-accent-hover: #373f58;
 
@@ -37,6 +37,8 @@
 
   --height-input: 42px;
   --height-toolbar: 64px;
+
+  --border-login-form: 2px;
 }
 
 .card {
@@ -227,4 +229,35 @@
 .error-snackbar {
   background-color: var(--color-warn);
   color: white;
+}
+
+.logo {
+  /* GRAPH */
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 16px;
+  letter-spacing: 0.225em;
+  color: #636363;
+  text-transform: uppercase;
+}
+
+.logo-condensed {
+  font-size: 14px;
+}
+
+/* 
+  Needed for displaying asterisk icon on password
+*/
+@font-face {
+  font-family: 'fontello';
+  src: url('./assets/fonts/fontello/fontello.eot?28877721');
+  src: url('./assets/fonts/fontello/fontello.eot?28877721#iefix') format('embedded-opentype'),
+    url('./assets/fonts/fontello/fontello.woff2?28877721') format('woff2'),
+    url('./assets/fonts/fontello/fontello.woff?28877721') format('woff'),
+    url('./assets/fonts/fontello/fontello.ttf?28877721') format('truetype'),
+    url('./assets/fonts/fontello/fontello.svg?28877721#fontello') format('svg');
+  font-weight: normal;
+  font-style: normal;
 }

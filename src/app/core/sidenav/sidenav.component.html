@@ -1,9 +1,9 @@
 <nav [class.condensed]="condensed">
-  <button mat-icon-button class="collapse-icon" *ngIf="!isMobile" (click)="isCondensed = !isCondensed">
+  <!-- <button mat-icon-button class="collapse-icon" *ngIf="!isMobile" (click)="isCondensed = !isCondensed">
     <i class="icon">{{ condensed ? 'chevron_right' : 'chevron_left' }}</i>
-  </button>
+  </button> -->
 
-  <img src="/assets/images/logo.png" alt="Logo" class="logo" />
+  <p class="logo">{{ condensed ? 'G' : 'Graph' }}</p>
 
   <button mat-button class="close-icon" (click)="menuToggle.emit()" *ngIf="isMobile">
     <i class="icon">close</i>
