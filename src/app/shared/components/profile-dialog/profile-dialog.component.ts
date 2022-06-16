@@ -30,11 +30,11 @@ export class ProfileDialogComponent {
     try {
       this.isLoggingOut = true;
       await this.auth.logout();
-      this.dialogRef.close();
       this.logout.emit();
     } catch (error) {
       this.toast.showError(error);
     } finally {
+      this.dialogRef.close();
       this.isLoggingOut = false;
     }
   }

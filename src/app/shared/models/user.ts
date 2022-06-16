@@ -34,6 +34,7 @@ export interface User extends BaseUser {
   lastName?: string;
   profilePicture?: string;
   profilePictureUrl?: string;
+  lastActivity?: Date;
   type: UserType;
 }
 
@@ -41,4 +42,5 @@ export interface Admin extends BaseUser {
   type: AdminType;
   // only for editing
   password?: string;
+  profilePictureUrl?: string;
 }

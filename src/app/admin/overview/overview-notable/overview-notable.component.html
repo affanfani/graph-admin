@@ -1,1 +1,80 @@
-<p>overview-notable works!</p>
+<section class="table-wrapper" [appLoading]="isLoading">
+  <div class="table-selection" [class.visible]="selection?.selected?.length">
+    <span>{{ selection?.selected?.length }} selected</span>
+    <div class="actions">
+      <button mat-flat-button color="primary">Send notification</button>
+      <button mat-icon-button matTooltip="Clear selection" (click)="clearSelection()">
+        <i class="icon">close</i>
+      </button>
+    </div>
+  </div>
+
+  <div class="table-container">
+    <table mat-table matSort [dataSource]="data" [matSortActive]="activeSort" [matSortDirection]="activeSortDirection">
+      <ng-container matColumnDef="select">
+        <th mat-header-cell *matHeaderCellDef>
+          <mat-checkbox (change)="$event ? masterToggle($event) : null" #masterToggleCheckbox></mat-checkbox>
+        </th>
+        <td mat-cell *matCellDef="let row" (click)="$event.stopPropagation()">
+          <mat-checkbox (change)="$event ? toggleCheckbox(row._id) : null" [checked]="selection.isSelected(row._id)">
+          </mat-checkbox>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="profilePictureUrl">
+        <th mat-header-cell *matHeaderCellDef>Broker</th>
+        <td mat-cell *matCellDef="let row; let i = index" class="user-image">
+          <app-avatar width="32" [src]="row.profilePictureUrl"> </app-avatar>
+          <p class="name-display">{{ row.firstName }} {{ row.lastName }}</p>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef class="cell-center">Status</th>
+        <td mat-cell *matCellDef="let row; let i = index" class="cell-center">
+          <app-badge [color]="row.status === 'suspended' ? 'warn' : 'primary'">{{ row.status }}</app-badge>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="lastActivity">
+        <th mat-header-cell *matHeaderCellDef class="cell-center">Last seen</th>
+        <td mat-cell *matCellDef="let row" class="cell-center">{{ row.lastActivity | date: 'medium' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="graphPrice">
+        <th mat-header-cell *matHeaderCellDef class="cell-center">Graph price</th>
+        <td mat-cell *matCellDef="let row" class="cell-center">{{ row.graphPrice }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="brokerTake">
+        <th mat-header-cell *matHeaderCellDef class="cell-center">Broker Take</th>
+        <td mat-cell *matCellDef="let row" class="cell-center">{{ row.brokerTake }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="potentialEarnings">
+        <th mat-header-cell *matHeaderCellDef class="cell-center">Potential earnings</th>
+        <td mat-cell *matCellDef="let row" class="cell-center">{{ row.potentialEarnings }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="earnings">
+        <th mat-header-cell *matHeaderCellDef class="cell-center">Total earned</th>
+        <td mat-cell *matCellDef="let row" class="cell-center">{{ row.earnings }}</td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns; let i = index"></tr>
+      <tr class="mat-row empty-table-row" *matNoDataRow>
+        <td class="mat-cell" [attr.colspan]="displayedColumns.length">No data available in table</td>
+      </tr>
+    </table>
+  </div>
+
+  <mat-paginator
+    [length]="dataLength"
+    [pageIndex]="activePage"
+    [pageSize]="activeLength"
+    [pageSizeOptions]="pageSizeOptions"
+    showFirstLastButtons
+  >
+  </mat-paginator>
+</section>

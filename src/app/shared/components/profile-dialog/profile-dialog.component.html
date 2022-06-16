@@ -3,10 +3,10 @@
   <button cdkFocusInitial mat-dialog-close class="close-button"><i class="icon cursor-pointer"> close </i></button>
 </div>
 
-<!-- <div mat-dialog-content>
-  <p>Profile picture</p>
+<div mat-dialog-content>
+  <img [src]="data.profilePictureUrl" class="profile-picture-dialog" />
   <input matInput [(ngModel)]="data.firstName" />
-</div> -->
+</div>
 <div mat-dialog-actions>
   <button mat-button class="save-changes-button" (click)="onSaveChanges()" disabled="true">
     <p>Save changes</p>

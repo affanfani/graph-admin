@@ -1,7 +1,5 @@
-import { Component, OnInit, ViewEncapsulation } from '@angular/core';
-import { Router } from '@angular/router';
-import { StringUtils } from '../../../app/shared/utils/string.utils';
-import { RouterUtils } from '../../../app/shared/utils/router.utils';
+import { Component, ViewEncapsulation } from '@angular/core';
+import { OverviewService } from '../../../app/shared/services/overview.service';
 
 export const LINKS_OVERVIEW = ['concierge', 'brokers', 'notables'];
 
@@ -11,24 +9,9 @@ export const LINKS_OVERVIEW = ['concierge', 'brokers', 'notables'];
   styleUrls: ['./overview.component.scss'],
   encapsulation: ViewEncapsulation.None,
 })
-export class OverviewComponent implements OnInit {
+export class OverviewComponent {
   displayedColumns = ['email', 'type', 'status', 'joinDate', 'actions'];
   links = [...LINKS_OVERVIEW];
-  activeLink: string;
-  searchEntityText: string;
 
-  constructor(private router: Router) {
-    router.events.subscribe(() => {
-      this.updateSearchPlaceholder();
-    });
-  }
-
-  ngOnInit(): void {
-    this.activeLink = RouterUtils.getUrlHash(this.router) || this.links[0];
-    this.updateSearchPlaceholder();
-  }
-
-  updateSearchPlaceholder() {
-    this.searchEntityText = StringUtils.removePlural(RouterUtils.getUrlHash(this.router) || LINKS_OVERVIEW[0]);
-  }
+  constructor(public overviewService: OverviewService) {}
 }

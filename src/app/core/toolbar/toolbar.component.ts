@@ -3,8 +3,9 @@ import { BreakpointObserver, BreakpointState } from '@angular/cdk/layout';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { DialogData, ProfileDialogComponent } from '../../shared/components/profile-dialog/profile-dialog.component';
-import { AuthService } from 'src/app/shared/services/auth.service';
-import { RouterUtils } from 'src/app/shared/utils/router.utils';
+import { AuthService } from '../../shared/services/auth.service';
+import { RouterUtils } from '../../shared/utils/router.utils';
+import { Admin } from '../../shared/models/user';
 
 @Component({
   selector: 'app-toolbar',
@@ -16,7 +17,7 @@ export class ToolbarComponent implements OnInit {
   isMobile: boolean;
 
   pageName = 'Dashboard';
-  adminType: string;
+  user: Admin;
 
   constructor(
     private breakpointObserver: BreakpointObserver,
@@ -27,7 +28,7 @@ export class ToolbarComponent implements OnInit {
     router.events.subscribe(() => {
       this.updatePageNameInHeader();
     });
-    this.adminType = authService.user.type;
+    this.user = authService.user;
   }
 
   ngOnInit(): void {
@@ -50,7 +51,9 @@ export class ToolbarComponent implements OnInit {
     const dialogRef = this.dialog.open(ProfileDialogComponent, {
       width: '560px',
       height: '588px',
-      data: {},
+      data: {
+        profilePictureUrl: this.user.profilePictureUrl,
+      },
     });
 
     dialogRef.beforeClosed().subscribe(async (result: DialogData) => {

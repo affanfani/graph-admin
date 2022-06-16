@@ -8,8 +8,8 @@
 
   <div class="toolbar-end">
     <div class="type-tooltip-wrapper">
-      <p class="type-tooltip">{{ adminType | textHumanize }}</p>
+      <p class="type-tooltip">{{ user.type | textHumanize }}</p>
     </div>
-    <div class="profile-menu" (click)="openProfileDialog()"></div>
+    <img [src]="user.profilePictureUrl" class="profile-menu" (click)="openProfileDialog()" />
   </div>
 </section>

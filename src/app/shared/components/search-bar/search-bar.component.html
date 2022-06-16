@@ -11,6 +11,6 @@
       </g>
     </svg>
   </i>
-  <input type="text" placeholder="{{ searchEntityText }}" [formControl]="search" />
+  <input type="text" placeholder="Search {{ overviewService.searchEntityText }}" [formControl]="search" />
   <i class="icon suffix clear-icon" *ngIf="showClear && value" (click)="clear()">close</i>
 </div>
