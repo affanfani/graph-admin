@@ -2,7 +2,10 @@ import { Component, Input, OnInit } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { debounceTime, distinctUntilChanged, take } from 'rxjs/operators';
+import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
+import { LINKS_OVERVIEW } from '../../../../app/admin/overview/overview.component';
+import { RouterUtils } from '../../utils/router.utils';
+import { StringUtils } from '../../utils/string.utils';
 
 @UntilDestroy()
 @Component({
@@ -12,6 +15,8 @@ import { debounceTime, distinctUntilChanged, take } from 'rxjs/operators';
 })
 export class SearchBarComponent implements OnInit {
   @Input() showClear = true;
+  searchGenericText = 'Search ';
+  searchEntityText: string;
 
   search = new FormControl('');
 
@@ -19,7 +24,11 @@ export class SearchBarComponent implements OnInit {
     return this.search.value;
   }
 
-  constructor(private route: ActivatedRoute, private router: Router) {}
+  constructor(private route: ActivatedRoute, private router: Router) {
+    router.events.subscribe(() => {
+      this.updateSearchPlaceholder();
+    });
+  }
 
   ngOnInit() {
     this.search.valueChanges
@@ -32,6 +41,13 @@ export class SearchBarComponent implements OnInit {
         this.search.setValue(newValue);
       }
     });
+    this.updateSearchPlaceholder();
+  }
+
+  updateSearchPlaceholder() {
+    this.searchEntityText = StringUtils.removePlural(
+      this.searchGenericText.concat(RouterUtils.getUrlHash(this.router) || LINKS_OVERVIEW[0])
+    );
   }
 
   clear() {

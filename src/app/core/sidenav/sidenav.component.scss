@@ -13,7 +13,6 @@ nav {
   display: flex;
   flex-direction: column;
   position: relative;
-  align-items: center;
   align-content: flex-start;
   // box-shadow: var(--shadow);
   background-color: #272727;
@@ -25,12 +24,11 @@ nav {
 
     .logo {
       align-self: flex-start;
-      max-height: 56px !important;
-      margin: 0 !important;
+      max-height: var(--height-toolbar) !important;
     }
 
     .navigation {
-      margin-top: 1rem !important;
+      margin-top: 0rem !important;
     }
   }
 
@@ -49,7 +47,6 @@ nav {
     .menu-button {
       min-width: unset;
       padding: 0;
-      max-width: calc(var(--size) - 1rem);
       font-size: 0;
 
       ::ng-deep .mat-button-wrapper {
@@ -99,13 +96,24 @@ nav {
     }
   }
 
+  .logo-condensed {
+    font-size: 14px;
+  }
+
   .logo {
+    /* GRAPH */
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 7.5px;
+    text-transform: uppercase;
     max-width: 200px;
-    max-height: 64px;
+    max-height: var(--height-toolbar);
     border-radius: var(--border-radius);
     letter-spacing: 0.225em;
     color: #ffffff;
-    font-size: 24px;
+    align-self: center;
   }
 
   .close-icon {
@@ -119,8 +127,7 @@ nav {
 
   .navigation {
     display: grid;
-    gap: 0.2rem;
-    margin-top: 1.5rem;
+    gap: 0rem;
   }
 
   .menu-item {
@@ -181,8 +188,7 @@ nav {
   width: 100%;
   // font-size: 1rem;
   text-align: start;
-  border-radius: 8px !important;
-  line-height: 48px !important;
+  line-height: var(--height-toolbar) !important;
   font-weight: 400 !important;
   color: #575757;
   transition: var(--transition-slow) !important;
@@ -204,7 +210,7 @@ nav {
   }
 
   &.active {
-    background-color: var(--color-primary) !important;
+    background-color: var(--color-primary-active) !important;
     color: var(--color-primary-text) !important;
   }
 }
@@ -213,4 +219,8 @@ nav {
   padding: 0.3rem !important;
   border-radius: 8px !important;
   min-width: 200px;
+}
+
+.mat-button {
+  border-radius: 0px;
 }

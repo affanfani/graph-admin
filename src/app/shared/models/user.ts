@@ -6,8 +6,15 @@ export enum UserType {
 }
 
 export enum AdminType {
-  superadmin = 'superadmin',
-  content = 'content',
+  SUPERADMIN = 'Superadmin',
+  CONCIERGE = 'Concierge',
+  BROKER = 'Broker',
+}
+
+export enum AdminStatus {
+  ACTIVE = 'Active',
+  SUSPENDED = 'Suspended',
+  INVITED = 'Invited',
 }
 export const AdminTypeAll = Object.values(AdminType);
 

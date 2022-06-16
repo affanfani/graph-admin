@@ -1,5 +1,5 @@
 <section class="toolbar">
-  <p class="page-text">Dashboard</p>
+  <p class="page-text">{{ pageName }}</p>
   <div>
     <button mat-button class="menu-button" *ngIf="isMobile" (click)="menuToggle.emit()">
       <i class="icon"> menu </i>
@@ -8,8 +8,8 @@
 
   <div class="toolbar-end">
     <div class="type-tooltip-wrapper">
-      <p class="type-tooltip">Super-Admin</p>
+      <p class="type-tooltip">{{ adminType | textHumanize }}</p>
     </div>
-    <div class="profile-menu"></div>
+    <div class="profile-menu" (click)="openProfileDialog()"></div>
   </div>
 </section>

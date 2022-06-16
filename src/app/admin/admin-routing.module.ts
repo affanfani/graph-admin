@@ -19,15 +19,21 @@ const routes: Routes = [
         loadChildren: () => import('./dashboard/dashboard.module').then((m) => m.DashboardModule),
       },
       {
-        path: 'users',
-        loadChildren: () => import('./user/user.module').then((m) => m.UserModule),
-      },
-      {
-        path: 'admin-users',
+        path: 'overview',
         canActivate: [RoleGuard],
-        data: { allowedTypes: [AdminType.superadmin] },
-        loadChildren: () => import('./admin-users/admin-users.module').then((m) => m.AdminUsersModule),
+        data: { allowedTypes: [AdminType.SUPERADMIN] },
+        loadChildren: () => import('./overview/overview.module').then((m) => m.OverviewModule),
       },
+      // {
+      //   path: 'users',
+      //   loadChildren: () => import('./user/user.module').then((m) => m.UserModule),
+      // },
+      // {
+      //   path: 'admin-users',
+      //   canActivate: [RoleGuard],
+      //   data: { allowedTypes: [AdminType.SUPERADMIN] },
+      //   loadChildren: () => import('./admin-users/admin-users.module').then((m) => m.AdminUsersModule),
+      // },
     ],
   },
 ];

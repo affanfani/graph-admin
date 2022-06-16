@@ -21,7 +21,7 @@ export class AdminUserPageComponent implements OnInit {
   @Input() user: Admin = {
     email: '',
     status: UserStatus.active,
-    type: AdminType.content,
+    type: AdminType.CONCIERGE,
   };
 
   constructor(

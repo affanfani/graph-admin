@@ -27,36 +27,21 @@ const allMenuItems: MenuItem[] = [
   {
     title: 'Dashboard',
     link: '/admin/dashboard',
-    icon: 'dashboard',
-    roles: [AdminType.content, AdminType.superadmin],
+    icon: 'trending_up',
+    roles: [AdminType.CONCIERGE, AdminType.SUPERADMIN],
   },
   {
-    title: 'Admins',
-    link: '/admin/admin-users',
-    roles: [AdminType.superadmin],
-    icon: 'people',
+    title: 'Overview',
+    link: '/admin/overview',
+    roles: [AdminType.SUPERADMIN],
+    icon: 'people_outline',
   },
-  {
-    title: 'Users',
-    link: '/admin/users',
-    icon: 'people',
-    roles: [AdminType.content, AdminType.superadmin],
-  },
-  {
-    title: 'Demos',
-    icon: 'play_arrow',
-    roles: [AdminType.content, AdminType.superadmin],
-    submenu: [
-      {
-        title: 'Demo table selection',
-        link: '/admin/demos/selection',
-      },
-      {
-        title: 'Demo ordering',
-        link: '/admin/demos/ordering',
-      },
-    ],
-  },
+  // {
+  //   title: 'Users',
+  //   link: '/admin/users',
+  //   icon: 'face',
+  //   roles: [AdminType.CONCIERGE, AdminType.SUPERADMIN],
+  // },
 ];
 
 @Component({

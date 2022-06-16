@@ -4,5 +4,20 @@
 
 svg {
   width: 22px;
-  fill: #383838;
+  fill: #858585;
+}
+
+input {
+  border-radius: 0px !important;
+  background-color: transparent;
+  border: 1px solid #dbdbdb;
+}
+
+input::placeholder {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  color: #858585;
 }

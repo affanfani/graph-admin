@@ -1,5 +1,10 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { BreakpointObserver, BreakpointState } from '@angular/cdk/layout';
+import { Router } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
+import { DialogData, ProfileDialogComponent } from '../../shared/components/profile-dialog/profile-dialog.component';
+import { AuthService } from 'src/app/shared/services/auth.service';
+import { RouterUtils } from 'src/app/shared/utils/router.utils';
 
 @Component({
   selector: 'app-toolbar',
@@ -10,15 +15,52 @@ export class ToolbarComponent implements OnInit {
   @Output() menuToggle: EventEmitter<void> = new EventEmitter<void>();
   isMobile: boolean;
 
-  constructor(private breakpointObserver: BreakpointObserver) {}
+  pageName = 'Dashboard';
+  adminType: string;
 
-  ngOnInit(): void {}
+  constructor(
+    private breakpointObserver: BreakpointObserver,
+    private router: Router,
+    public dialog: MatDialog,
+    private authService: AuthService
+  ) {
+    router.events.subscribe(() => {
+      this.updatePageNameInHeader();
+    });
+    this.adminType = authService.user.type;
+  }
+
+  ngOnInit(): void {
+    this.updatePageNameInHeader();
+  }
 
   ngAfterViewInit(): void {
     this.breakpointObserver.observe(['(max-width: 1023px)']).subscribe((state: BreakpointState) => {
       setTimeout(() => {
         this.isMobile = state.matches;
       });
+    });
+  }
+
+  updatePageNameInHeader() {
+    this.pageName = RouterUtils.getLastSegmentNameOfUrl(this.router);
+  }
+
+  openProfileDialog() {
+    const dialogRef = this.dialog.open(ProfileDialogComponent, {
+      width: '560px',
+      height: '588px',
+      data: {},
+    });
+
+    dialogRef.beforeClosed().subscribe(async (result: DialogData) => {
+      try {
+        if (!result) {
+          return;
+        }
+      } catch (error: unknown) {
+        // this.error = error;
+      }
     });
   }
 }

@@ -1,0 +1,28 @@
+<div class="overview-wrapper">
+  <nav mat-tab-nav-bar [tabPanel]="tabPanel">
+    <a
+      mat-tab-link
+      *ngFor="let link of links"
+      href="admin/overview#{{ link }}"
+      (click)="activeLink = link"
+      [active]="activeLink === link"
+    >
+      {{ link | textHumanize }}
+    </a>
+  </nav>
+
+  <div class="inside-overview-wrapper">
+    <div class="flex-row-columns-wrapper actions-wrapper">
+      <app-filters queryParams="status" [(displayedColumns)]="displayedColumns"> </app-filters>
+      <div class="header-tools">
+        <button mat-flat-button class="add-button" color="primary" routerLink="add">Add {{ searchEntityText }}</button>
+      </div>
+    </div>
+
+    <app-overview-concierge *ngIf="activeLink === links[0]"></app-overview-concierge>
+    <app-overview-broker *ngIf="activeLink === links[1]"></app-overview-broker>
+    <app-overview-notable *ngIf="activeLink === links[2]"></app-overview-notable>
+  </div>
+
+  <mat-tab-nav-panel #tabPanel></mat-tab-nav-panel>
+</div>
