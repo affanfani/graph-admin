@@ -36,6 +36,7 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
   displayedColumns: string[];
 
   selection = new SelectionModel<string>(true, []);
+  selectedId: string;
   isAllFromPageSelected = false;
 
   protected router: Router;
@@ -146,5 +147,10 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
 
   fetchData(params: TableQueryParams): Promise<PagedResponse<T>> {
     return this.service.getAll(params);
+  }
+
+  handleClickSelect(event, rowId) {
+    event.stopPropagation();
+    this.selectedId = rowId;
   }
 }

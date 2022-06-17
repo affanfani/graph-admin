@@ -36,6 +36,23 @@ export class TableUtils {
     return queryParams;
   }
 
+  static moneyFormatter(value: number) {
+    const formatter = new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+
+      // These options are needed to round to whole numbers
+      //minimumFractionDigits: 0, // (this suffices for whole numbers, but will print 2500.10 as $2,500.1)
+      //maximumFractionDigits: 0, // (causes 2500.99 to be printed as $2,501)
+    });
+
+    return formatter.format(value ?? 0); /* 2500 -> $2,500.00 */
+  }
+
+  static arraySum(value: number[]) {
+    return value.reduce((x, y) => x + y, 0);
+  }
+
   static parseParams(
     params: ParamMap,
     defaultPage = 0,

@@ -1,10 +1,11 @@
 import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { untilDestroyed } from '@ngneat/until-destroy';
-import { DataTableComponent } from 'src/app/shared/components/data-table.component';
-import { PagedResponse } from 'src/app/shared/models/paged-response';
-import { TableQueryParams } from 'src/app/shared/models/table-query-params';
-import { Admin, AdminType } from 'src/app/shared/models/user';
-import { AdminUserService } from 'src/app/shared/services/admin-user.service';
+import { DataTableComponent } from '../../../shared/components/data-table.component';
+import { PagedResponse } from '../../../shared/models/paged-response';
+import { TableQueryParams } from '../../../shared/models/table-query-params';
+import { Admin, AdminType } from '../../../shared/models/user';
+import { AdminUserService } from '../../../shared/services/admin-user.service';
+import { OverviewService } from '../../../shared/services/overview.service';
 
 @Component({
   selector: 'app-overview-concierge',
@@ -23,7 +24,7 @@ export class OverviewConciergeComponent extends DataTableComponent<Admin> implem
     'earnings',
   ];
 
-  constructor(private adminUserService: AdminUserService) {
+  constructor(private adminUserService: AdminUserService, public overviewService: OverviewService) {
     super(adminUserService);
   }
 
@@ -41,8 +42,10 @@ export class OverviewConciergeComponent extends DataTableComponent<Admin> implem
   }
 
   async fetchData(params: TableQueryParams): Promise<PagedResponse<Admin>> {
-    const allAdmins = await this.adminUserService.getAll(params);
-    const conciergeAdmins = allAdmins.data.filter((item) => item.type === AdminType.CONCIERGE);
-    return { total: conciergeAdmins.length, data: conciergeAdmins };
+    const data = await this.adminUserService.getAll({
+      ...params,
+      adminTypeFilter: AdminType.CONCIERGE,
+    });
+    return data;
   }
 }

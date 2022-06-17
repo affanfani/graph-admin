@@ -4,12 +4,11 @@ export class StringUtils {
   }
   public static removePlural(value: string) {
     if (!value) return '';
-    if (value.slice(-2) === 'es') {
-      return value.slice(0, -1);
-    }
-    if (value.slice(-1) === 's') {
-      return value.slice(0, -1);
-    }
+    if (value.slice(-1) === 's') return value.slice(0, -1);
     return value;
+  }
+
+  public static capitalizeFirstLetter(value: string) {
+    return value.charAt(0).toUpperCase() + value.slice(1);
   }
 }

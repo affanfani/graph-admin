@@ -6,6 +6,7 @@ import { DataTableComponent } from '../../../shared/components/data-table.compon
 import { User, UserStatus } from '../../../shared/models/user';
 import { UserService } from '../../../shared/services/user.service';
 import { ConfirmationService } from '../../../shared/services/confirmation.service';
+import { OverviewService } from '../../../shared/services/overview.service';
 
 @Component({
   selector: 'app-overview-notable',
@@ -34,7 +35,8 @@ export class OverviewNotableComponent extends DataTableComponent<User> implement
   constructor(
     private userService: UserService,
     private confirmationService: ConfirmationService,
-    private toast: ToastService
+    private toast: ToastService,
+    public overviewService: OverviewService
   ) {
     super(userService);
   }

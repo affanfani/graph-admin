@@ -12,15 +12,6 @@
   </nav>
 
   <div class="inside-overview-wrapper">
-    <div class="flex-row-columns-wrapper actions-wrapper">
-      <app-filters queryParams="status" [(displayedColumns)]="displayedColumns"> </app-filters>
-      <div class="header-tools">
-        <button mat-flat-button class="add-button" color="primary" routerLink="add">
-          Add {{ overviewService.searchEntityText }}
-        </button>
-      </div>
-    </div>
-
     <app-overview-concierge *ngIf="overviewService.activeLink === links[0]"></app-overview-concierge>
     <app-overview-broker *ngIf="overviewService.activeLink === links[1]"></app-overview-broker>
     <app-overview-notable *ngIf="overviewService.activeLink === links[2]"></app-overview-notable>

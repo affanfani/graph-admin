@@ -1,6 +1,7 @@
-import { AfterViewInit, Injectable } from '@angular/core';
-import { Router } from '@angular/router';
-import { LINKS_OVERVIEW } from 'src/app/admin/overview/overview.component';
+import { Injectable } from '@angular/core';
+import { NavigationEnd, Router } from '@angular/router';
+import { LINKS_OVERVIEW } from '../../admin/overview/overview.component';
+import { AdminType } from '../models/user';
 import { RouterUtils } from '../utils/router.utils';
 import { StringUtils } from '../utils/string.utils';
 
@@ -9,18 +10,31 @@ import { StringUtils } from '../utils/string.utils';
 })
 export class OverviewService {
   activeLink = LINKS_OVERVIEW[0];
-  searchEntityText: string;
+  adminTypeLowercase: AdminType;
+  adminTypeUppercase: AdminType;
 
   constructor(private router: Router) {
     this.activeLink = RouterUtils.getUrlHash(this.router) || LINKS_OVERVIEW[0];
-    this.updateSearchPlaceholder();
+    this.updateAdminTypeFromUrlHash();
 
-    router.events.subscribe(() => {
-      this.updateSearchPlaceholder();
+    router.events.subscribe((s) => {
+      this.activeLink = RouterUtils.getUrlHash(this.router) || LINKS_OVERVIEW[0];
+      this.updateAdminTypeFromUrlHash();
+
+      if (s instanceof NavigationEnd) {
+        const tree = router.parseUrl(router.url);
+        if (tree.fragment) {
+          const element = document.querySelector('#' + tree.fragment);
+          if (element) {
+            element.scrollIntoView(true);
+          }
+        }
+      }
     });
   }
 
-  updateSearchPlaceholder() {
-    this.searchEntityText = StringUtils.removePlural(RouterUtils.getUrlHash(this.router) || LINKS_OVERVIEW[0]);
+  updateAdminTypeFromUrlHash() {
+    this.adminTypeLowercase = StringUtils.removePlural(this.activeLink) as AdminType;
+    this.adminTypeUppercase = StringUtils.capitalizeFirstLetter(this.adminTypeLowercase) as AdminType;
   }
 }

@@ -38,6 +38,8 @@ import { DurationPipe } from './pipes/duration.pipe';
 import { IsImagePipe } from './pipes/is-image.pipe';
 import { IsAudioPipe } from './pipes/is-audio.pipe';
 import { IsVideoPipe } from './pipes/is-video.pipe';
+import { MoneyTransformPipe } from './pipes/money-transform.pipe';
+import { ArraySumPipe } from './pipes/array-sum.pipe';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { SelectFilterComponent } from './components/select-filter/select-filter.component';
 import { SelectHttpFilterComponent } from './components/select-http-filter/select-http-filter.component';
@@ -110,6 +112,8 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     IsImagePipe,
     IsAudioPipe,
     IsVideoPipe,
+    MoneyTransformPipe,
+    ArraySumPipe,
     SelectFilterComponent,
     SelectHttpFilterComponent,
     SelectHttpInputComponent,
@@ -143,6 +147,8 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     IsImagePipe,
     IsAudioPipe,
     IsVideoPipe,
+    MoneyTransformPipe,
+    ArraySumPipe,
     SelectFilterComponent,
     SelectHttpFilterComponent,
     SelectHttpInputComponent,
