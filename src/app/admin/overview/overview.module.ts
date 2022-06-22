@@ -9,6 +9,10 @@ import { OverviewBrokerComponent } from './overview-broker/overview-broker.compo
 import { OverviewNotableComponent } from './overview-notable/overview-notable.component';
 import { OverviewUserConciergeComponent } from './overview-concierge/overview-user-concierge/overview-user-concierge.component';
 import { OverviewUserProfileConciergeComponent } from './overview-concierge/overview-user-profile-concierge/overview-user-profile-concierge.component';
+import { OverviewUserBrokerComponent } from './overview-broker/overview-user-broker/overview-user-broker.component';
+import { OverviewUserProfileBrokerComponent } from './overview-broker/overview-user-profile-broker/overview-user-profile-broker.component';
+import { OverviewUserNotableComponent } from './overview-user-notable/overview-user-notable.component';
+import { OverviewUserProfileNotableComponent } from './overview-user-profile-notable/overview-user-profile-notable.component';
 
 @NgModule({
   declarations: [
@@ -18,6 +22,10 @@ import { OverviewUserProfileConciergeComponent } from './overview-concierge/over
     OverviewNotableComponent,
     OverviewUserConciergeComponent,
     OverviewUserProfileConciergeComponent,
+    OverviewUserBrokerComponent,
+    OverviewUserProfileBrokerComponent,
+    OverviewUserNotableComponent,
+    OverviewUserProfileNotableComponent,
   ],
   imports: [CommonModule, OverviewRoutingModule, SharedModule],
 })

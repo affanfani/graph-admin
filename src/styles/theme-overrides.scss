@@ -133,8 +133,8 @@ mat-expansion-panel {
     border-radius: var(--border-radius) !important;
     cursor: text;
 
-    border: 1px solid transparent;
-    // border: 1px solid hsla(0, 0%, 0%, 0.1);
+    // border: 1px solid transparent;
+    border: 1px solid hsla(0, 0%, 0%, 0.1);
     // border-top-color: transparent;
     // border-left-color: transparent;
     // border-right-color: transparent;
@@ -176,6 +176,7 @@ mat-expansion-panel {
   }
 
   .ng-arrow-wrapper {
+    display: none !important;
     padding-right: 0.8rem;
     width: 32px;
   }
@@ -186,6 +187,8 @@ mat-expansion-panel {
   }
 
   .ng-clear-wrapper {
+    display: none !important;
+
     color: var(--color-icon-input);
 
     &:hover .ng-clear {
@@ -322,4 +325,8 @@ mat-expansion-panel {
     background-color: #959595;
     border-radius: 10px;
   }
+}
+
+.mat-dialog-container {
+  padding: 20px 24px 18px 24px !important;
 }

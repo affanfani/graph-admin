@@ -4,8 +4,9 @@ import { OverviewService } from '../../../shared/services/overview.service';
 import { DataTableComponent } from '../../../shared/components/data-table.component';
 import { PagedResponse } from '../../../shared/models/paged-response';
 import { TableQueryParams } from '../../../shared/models/table-query-params';
-import { Admin, AdminType } from '../../../shared/models/user';
+import { Admin, AdminStatus, AdminType } from '../../../shared/models/user';
 import { AdminUserService } from '../../../shared/services/admin-user.service';
+import { ToastService } from '../../../shared/services/toast.service';
 
 @Component({
   selector: 'app-overview-broker',
@@ -13,6 +14,8 @@ import { AdminUserService } from '../../../shared/services/admin-user.service';
   styleUrls: ['./overview-broker.component.scss'],
 })
 export class OverviewBrokerComponent extends DataTableComponent<Admin> implements OnInit, AfterViewInit {
+  adminStatuses = { ...AdminStatus };
+  error: any;
   displayedColumns = [
     'select',
     'profilePictureUrl',
@@ -24,7 +27,11 @@ export class OverviewBrokerComponent extends DataTableComponent<Admin> implement
     'earnings',
   ];
 
-  constructor(private adminUserService: AdminUserService, public overviewService: OverviewService) {
+  constructor(
+    private adminUserService: AdminUserService,
+    public overviewService: OverviewService,
+    private toast: ToastService
+  ) {
     super(adminUserService);
   }
 
@@ -45,5 +52,35 @@ export class OverviewBrokerComponent extends DataTableComponent<Admin> implement
       adminTypeFilter: AdminType.BROKER,
     });
     return data;
+  }
+
+  async changeAdminStatus(id: string, status: AdminStatus) {
+    try {
+      this.error = null;
+      this.isLoading = true;
+
+      await this.adminUserService.updateOne(id, { status });
+      this.toast.show('User updated');
+    } catch (error) {
+      this.error = error;
+    } finally {
+      this.isLoading = false;
+    }
+  }
+
+  async changeMultipleAdminStatus(status: AdminStatus) {
+    try {
+      this.error = null;
+      this.isLoading = true;
+
+      for (const item of this.selection.selected) {
+        await this.adminUserService.updateOne(item, { status });
+      }
+      this.toast.show('Users updated');
+    } catch (error) {
+      this.error = error;
+    } finally {
+      this.isLoading = false;
+    }
   }
 }

@@ -1,1 +1,63 @@
-<p>overview-user-profile-concierge works!</p>
+<section *ngIf="user" class="section-wrapper">
+  <div class="user-details-wrapper">
+    <div class="flex-row-wrapper user-photo-and-divided-details">
+      <img [src]="user.profilePictureUrl" width="180px" height="180px" />
+      <div class="flex-row-wrapper user-divided-details">
+        <div class="flex-row-wrapper status-and-last-activity">
+          <app-badge [color]="user.status === this.adminStatuses.DISABLED ? 'warn' : 'primary'">{{
+            user.status
+          }}</app-badge>
+          <p class="user-last-activity">{{ user.lastActivity | date: 'medium' }}</p>
+        </div>
+        <p class="user-name">{{ user.firstName }} {{ user.lastName }}</p>
+        <p class="user-type">{{ user.type }}</p>
+      </div>
+    </div>
+    <ng-container>
+      <button mat-icon-button [matMenuTriggerFor]="menu" matTooltip="More actions">
+        <i class="icon">more_vert</i>
+      </button>
+      <mat-menu #menu="matMenu" class="menu-wrapper">
+        <button mat-menu-item [routerLink]="['/admin/overview/concierge', user._id]">Edit</button>
+        <button mat-menu-item>View as...</button>
+        <button
+          mat-menu-item
+          *ngIf="user.status !== this.adminStatuses.PAUSED"
+          (click)="changeAdminStatus(user._id, this.adminStatuses.PAUSED)"
+        >
+          Pause
+        </button>
+        <button
+          mat-menu-item
+          *ngIf="user.status !== this.adminStatuses.DISABLED"
+          (click)="changeAdminStatus(user._id, this.adminStatuses.DISABLED)"
+        >
+          Disable
+        </button>
+        <button
+          mat-menu-item
+          *ngIf="user.status !== this.adminStatuses.ACTIVE"
+          (click)="changeAdminStatus(user._id, this.adminStatuses.ACTIVE)"
+        >
+          Activate
+        </button>
+      </mat-menu>
+    </ng-container>
+  </div>
+
+  <div class="flex-row-wrapper flex-row-container">
+    <div class="flex-row-item">
+      <p>{{ user?.clients }} clients</p>
+    </div>
+    <div class="flex-row-item">
+      <p>{{ user?.brokers }} brokers</p>
+    </div>
+    <div class="flex-row-item">
+      <p>24 clients graph (hardcoded, right now...)</p>
+    </div>
+  </div>
+  <div>
+    <p>Track record graphic here...</p>
+  </div>
+  <app-notable-table [data]="user.conciergeClients" [take]="user.averageTake"></app-notable-table>
+</section>

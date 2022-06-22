@@ -1,7 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Upload, UploadData, UploadRequest, UploadResponse } from '../models/upload';
-
 @Injectable({
   providedIn: 'root',
 })

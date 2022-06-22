@@ -53,6 +53,7 @@ import { EmojiInputComponent } from './components/emoji-input/emoji-input.compon
 import { PickerModule } from '@ctrl/ngx-emoji-mart';
 import { DragCursorDirective } from './directives/drag-cursor.directive';
 import { ProfileDialogComponent } from './components/profile-dialog/profile-dialog.component';
+import { NotableTableComponent } from './components/notable-table/notable-table.component';
 
 registerLocaleData(localeEnGb);
 
@@ -123,6 +124,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     EmojiInputComponent,
     DragCursorDirective,
     ProfileDialogComponent,
+    NotableTableComponent,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -157,6 +159,8 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     DateInputComponent,
     EmojiInputComponent,
     DragCursorDirective,
+    ProfileDialogComponent,
+    NotableTableComponent,
   ],
   providers: [
     {

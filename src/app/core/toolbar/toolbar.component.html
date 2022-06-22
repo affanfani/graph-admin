@@ -1,5 +1,8 @@
 <section class="toolbar">
-  <p class="page-text">{{ pageName }}</p>
+  <p *ngIf="shouldDisplayPageName()" class="page-text">{{ pageName }}</p>
+  <div *ngIf="!shouldDisplayPageName()" class="flex-row-wrapper">
+    <app-back [route]=""></app-back>
+  </div>
   <div>
     <button mat-button class="menu-button" *ngIf="isMobile" (click)="menuToggle.emit()">
       <i class="icon"> menu </i>
@@ -8,8 +11,8 @@
 
   <div class="toolbar-end">
     <div class="type-tooltip-wrapper">
-      <p class="type-tooltip">{{ user.type | textHumanize }}</p>
+      <p class="type-tooltip">{{ user?.type | textHumanize }}</p>
     </div>
-    <img [src]="user.profilePictureUrl" class="profile-menu" (click)="openProfileDialog()" />
+    <img [src]="user?.profilePictureUrl" class="profile-menu" (click)="openProfileDialog()" />
   </div>
 </section>

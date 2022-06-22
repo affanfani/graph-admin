@@ -1,9 +1,10 @@
-import { AfterViewInit, Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { untilDestroyed } from '@ngneat/until-destroy';
+import { ToastService } from 'src/app/shared/services/toast.service';
 import { DataTableComponent } from '../../../shared/components/data-table.component';
 import { PagedResponse } from '../../../shared/models/paged-response';
 import { TableQueryParams } from '../../../shared/models/table-query-params';
-import { Admin, AdminType } from '../../../shared/models/user';
+import { Admin, AdminStatus, AdminType, Concierge } from '../../../shared/models/user';
 import { AdminUserService } from '../../../shared/services/admin-user.service';
 import { OverviewService } from '../../../shared/services/overview.service';
 
@@ -13,6 +14,8 @@ import { OverviewService } from '../../../shared/services/overview.service';
   styleUrls: ['./overview-concierge.component.scss'],
 })
 export class OverviewConciergeComponent extends DataTableComponent<Admin> implements OnInit, AfterViewInit {
+  adminStatuses = { ...AdminStatus };
+  error: any;
   displayedColumns = [
     'select',
     'profilePictureUrl',
@@ -24,7 +27,11 @@ export class OverviewConciergeComponent extends DataTableComponent<Admin> implem
     'earnings',
   ];
 
-  constructor(private adminUserService: AdminUserService, public overviewService: OverviewService) {
+  constructor(
+    private adminUserService: AdminUserService,
+    public overviewService: OverviewService,
+    private toast: ToastService
+  ) {
     super(adminUserService);
   }
 
@@ -35,9 +42,7 @@ export class OverviewConciergeComponent extends DataTableComponent<Admin> implem
       .dataChanged$()
       .pipe(untilDestroyed(this))
       .subscribe(() => {
-        this.reloadData().then((value) => {
-          console.log('value :>> ', value);
-        });
+        this.reloadData();
       });
   }
 
@@ -47,5 +52,35 @@ export class OverviewConciergeComponent extends DataTableComponent<Admin> implem
       adminTypeFilter: AdminType.CONCIERGE,
     });
     return data;
+  }
+
+  async changeAdminStatus(id: string, status: AdminStatus) {
+    try {
+      this.error = null;
+      this.isLoading = true;
+
+      await this.adminUserService.updateOne(id, { status });
+      this.toast.show('User updated');
+    } catch (error) {
+      this.error = error;
+    } finally {
+      this.isLoading = false;
+    }
+  }
+
+  async changeMultipleAdminStatus(status: AdminStatus) {
+    try {
+      this.error = null;
+      this.isLoading = true;
+
+      for (const item of this.selection.selected) {
+        await this.adminUserService.updateOne(item, { status });
+      }
+      this.toast.show('Users updated');
+    } catch (error) {
+      this.error = error;
+    } finally {
+      this.isLoading = false;
+    }
   }
 }

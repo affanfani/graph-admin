@@ -4,6 +4,7 @@ export class StringUtils {
   }
   public static removePlural(value: string) {
     if (!value) return '';
+    if (value === '') return '';
     if (value.slice(-1) === 's') return value.slice(0, -1);
     return value;
   }

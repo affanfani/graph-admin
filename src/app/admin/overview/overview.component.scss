@@ -1,3 +1,8 @@
+main {
+  padding: var(--main-section-padding) !important;
+  padding-top: 8px !important;
+}
+
 .mat-tab-links {
   gap: 12px !important;
 }
@@ -57,7 +62,7 @@
 }
 
 .actions-wrapper {
-  padding: 16px;
+  padding: 16px 16px 0px 16px;
 }
 
 .name-display {
@@ -67,9 +72,9 @@
   color: #373737;
 }
 
-.user-image {
+.search-and-table-selection {
   display: flex;
   flex-direction: row;
-  gap: 8px;
-  align-items: center;
+  align-items: baseline;
+  padding-left: 5px;
 }

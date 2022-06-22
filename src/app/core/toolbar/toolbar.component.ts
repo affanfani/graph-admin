@@ -1,12 +1,20 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { BreakpointObserver, BreakpointState } from '@angular/cdk/layout';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
-import { DialogData, ProfileDialogComponent } from '../../shared/components/profile-dialog/profile-dialog.component';
+import {
+  DialogCloseResult,
+  DialogData,
+  ProfileDialogComponent,
+} from '../../shared/components/profile-dialog/profile-dialog.component';
 import { AuthService } from '../../shared/services/auth.service';
 import { RouterUtils } from '../../shared/utils/router.utils';
 import { Admin } from '../../shared/models/user';
+import { AdminUserService } from 'src/app/shared/services/admin-user.service';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { UploadService } from 'src/app/shared/services/upload.service';
 
+@UntilDestroy()
 @Component({
   selector: 'app-toolbar',
   templateUrl: './toolbar.component.html',
@@ -14,8 +22,9 @@ import { Admin } from '../../shared/models/user';
 })
 export class ToolbarComponent implements OnInit {
   @Output() menuToggle: EventEmitter<void> = new EventEmitter<void>();
-  isMobile: boolean;
+  @ViewChild(ProfileDialogComponent) profileDialogChild: ProfileDialogComponent;
 
+  isMobile: boolean;
   pageName = 'Dashboard';
   user: Admin;
 
@@ -23,15 +32,25 @@ export class ToolbarComponent implements OnInit {
     private breakpointObserver: BreakpointObserver,
     private router: Router,
     public dialog: MatDialog,
-    private authService: AuthService
+    private authService: AuthService,
+    protected adminUserService: AdminUserService,
+    private uploadService: UploadService
   ) {
+    this.getAdminUser();
+
     router.events.subscribe(() => {
       this.updatePageNameInHeader();
     });
-    this.user = authService.user;
+
+    this.adminUserService
+      .dataChanged$()
+      .pipe(untilDestroyed(this))
+      .subscribe(async () => {
+        this.getAdminUser();
+      });
   }
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.updatePageNameInHeader();
   }
 
@@ -43,27 +62,37 @@ export class ToolbarComponent implements OnInit {
     });
   }
 
+  async getAdminUser() {
+    this.user = await this.adminUserService.getOne(this.authService.user._id);
+  }
+
   updatePageNameInHeader() {
     this.pageName = RouterUtils.getLastSegmentNameOfUrl(this.router);
   }
 
+  shouldDisplayPageName() {
+    return 'overview dashboard'.includes(this.pageName.toLowerCase());
+  }
+
   openProfileDialog() {
-    const dialogRef = this.dialog.open(ProfileDialogComponent, {
+    let dialogRef = this.dialog.open(ProfileDialogComponent, {
       width: '560px',
       height: '588px',
       data: {
         profilePictureUrl: this.user.profilePictureUrl,
+        firstName: this.user.firstName,
+        lastName: this.user.lastName,
+        type: this.user.type,
+        email: this.user.email,
+        password: this.user.password,
       },
     });
 
-    dialogRef.beforeClosed().subscribe(async (result: DialogData) => {
-      try {
-        if (!result) {
-          return;
-        }
-      } catch (error: unknown) {
-        // this.error = error;
-      }
+    dialogRef.afterClosed().subscribe((result: DialogCloseResult) => {
+      if (!result) return;
+      if (!result.hasUploadedFile) return;
+      // when user changes photo we need to update the user
+      this.getAdminUser();
     });
   }
 }

@@ -21,15 +21,16 @@ export class OverviewService {
       this.activeLink = RouterUtils.getUrlHash(this.router) || LINKS_OVERVIEW[0];
       this.updateAdminTypeFromUrlHash();
 
-      if (s instanceof NavigationEnd) {
-        const tree = router.parseUrl(router.url);
-        if (tree.fragment) {
-          const element = document.querySelector('#' + tree.fragment);
-          if (element) {
-            element.scrollIntoView(true);
-          }
-        }
-      }
+      // if needed, uncomment to scroll into view of the href # in the page
+      // if (s instanceof NavigationEnd) {
+      //   const tree = router.parseUrl(router.url);
+      //   if (tree.fragment) {
+      //     const element = document.querySelector('#' + tree.fragment);
+      //     if (element) {
+      //       element.scrollIntoView(true);
+      //     }
+      //   }
+      // }
     });
   }
 

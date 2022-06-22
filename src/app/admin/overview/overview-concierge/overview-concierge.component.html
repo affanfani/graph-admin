@@ -1,25 +1,60 @@
 <section class="table-wrapper" [appLoading]="isLoading">
-  <div class="search-and-table-selection">
+  <div [class]="selection?.selected?.length ? 'search-and-table-selection' : 'search-and-table-selection'">
     <div
       [class.visible]="selection?.selected?.length"
       [class]="selection?.selected?.length ? 'table-selection' : 'table-selection hide-element-display'"
     >
       <span>{{ selection?.selected?.length }} Item selected</span>
-      <button [routerLink]="['/admin/overview/concierge', this.selectedId]">edit</button>
+      <button
+        *ngIf="selection?.selected?.length === 1"
+        [routerLink]="['/admin/overview', overviewService.adminTypeLowercase, this.selectedId]"
+      >
+        Edit
+      </button>
 
-      <p>view as</p>
-      <p>pause</p>
-      <p>disable</p>
-      <div class="actions">
+      <button *ngIf="selection?.selected?.length === 1">View as</button>
+      <button
+        *ngIf="selection?.selected?.length === 1"
+        (click)="changeAdminStatus(this.selectedId, this.adminStatuses.PAUSED)"
+      >
+        Pause
+      </button>
+      <button
+        *ngIf="selection?.selected?.length === 1"
+        (click)="changeAdminStatus(this.selectedId, this.adminStatuses.DISABLED)"
+      >
+        Disable
+      </button>
+      <button
+        *ngIf="selection?.selected?.length === 1"
+        (click)="changeAdminStatus(this.selectedId, this.adminStatuses.ACTIVE)"
+      >
+        Activate
+      </button>
+      <button *ngIf="selection?.selected?.length > 1" (click)="changeMultipleAdminStatus(this.adminStatuses.PAUSED)">
+        Pause
+      </button>
+      <button *ngIf="selection?.selected?.length > 1" (click)="changeMultipleAdminStatus(this.adminStatuses.DISABLED)">
+        Disable
+      </button>
+      <button *ngIf="selection?.selected?.length > 1" (click)="changeMultipleAdminStatus(this.adminStatuses.ACTIVE)">
+        Activate
+      </button>
+      <!-- <div class="actions">
         <button mat-icon-button matTooltip="Clear selection" (click)="clearSelection()">
           <i class="icon">close</i>
         </button>
-      </div>
+      </div> -->
     </div>
-    <div class="flex-row-columns-wrapper actions-wrapper">
+    <div class="flex-row-wrapper actions-wrapper">
       <app-filters queryParams="status" [(displayedColumns)]="displayedColumns"> </app-filters>
       <div class="header-tools">
-        <button mat-flat-button class="add-button" color="primary" routerLink="add">
+        <button
+          mat-flat-button
+          class="add-button"
+          color="primary"
+          [routerLink]="[overviewService.adminTypeLowercase, 'add']"
+        >
           Add {{ overviewService.adminTypeLowercase }}
         </button>
       </div>
@@ -83,7 +118,7 @@
       <tr
         mat-row
         *matRowDef="let row; columns: displayedColumns; let i = index"
-        [routerLink]="['/admin/overview/concierge', row._id, 'profile']"
+        [routerLink]="['/admin/overview', overviewService.adminTypeLowercase, row._id, 'profile']"
       ></tr>
       <tr class="mat-row empty-table-row" *matNoDataRow>
         <td class="mat-cell" [attr.colspan]="displayedColumns.length">No data available in table</td>

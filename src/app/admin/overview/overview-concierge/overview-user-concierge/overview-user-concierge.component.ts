@@ -2,7 +2,7 @@ import { Component, Input } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { ToastService } from 'src/app/shared/services/toast.service';
-import { Admin, AdminType, AdminTypeAll, UserStatus } from '../../../../shared/models/user';
+import { Admin, AdminStatus, AdminType, AdminTypeAll, UserStatus } from '../../../../shared/models/user';
 import { AdminUserService } from '../../../../shared/services/admin-user.service';
 
 @UntilDestroy()
@@ -20,7 +20,7 @@ export class OverviewUserConciergeComponent {
 
   @Input() user: Admin = {
     email: '',
-    status: UserStatus.active,
+    status: AdminStatus.ACTIVE,
     type: AdminType.CONCIERGE,
   };
 

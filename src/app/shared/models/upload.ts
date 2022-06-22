@@ -47,4 +47,5 @@ export interface UploadData {
 
 export enum UploadScope {
   userProfile = 'userProfilePicture',
+  adminProfile = 'adminProfilePicture',
 }

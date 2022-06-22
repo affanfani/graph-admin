@@ -1,0 +1,123 @@
+<section class="table-wrapper" [appLoading]="isLoading">
+  <div [class]="selection?.selected?.length ? 'search-and-table-selection' : 'search-and-table-selection'">
+    <div
+      [class.visible]="selection?.selected?.length"
+      [class]="selection?.selected?.length ? 'table-selection' : 'table-selection hide-element-display'"
+    >
+      <span>{{ selection?.selected?.length }} Item selected</span>
+      <button *ngIf="selection?.selected?.length === 1" [routerLink]="['/admin/overview', 'notable', this.selectedId]">
+        Edit
+      </button>
+
+      <button *ngIf="selection?.selected?.length === 1">View as</button>
+      <button
+        *ngIf="selection?.selected?.length === 1"
+        (click)="changeNotableStatus(this.selectedId, this.userStatuses.paused)"
+      >
+        Pause
+      </button>
+      <button
+        *ngIf="selection?.selected?.length === 1"
+        (click)="changeNotableStatus(this.selectedId, this.userStatuses.disabled)"
+      >
+        Disable
+      </button>
+      <button
+        *ngIf="selection?.selected?.length === 1"
+        (click)="changeNotableStatus(this.selectedId, this.userStatuses.active)"
+      >
+        Activate
+      </button>
+      <button *ngIf="selection?.selected?.length > 1" (click)="changeMultipleNotableStatus(this.userStatuses.paused)">
+        Pause
+      </button>
+      <button *ngIf="selection?.selected?.length > 1" (click)="changeMultipleNotableStatus(this.userStatuses.disabled)">
+        Disable
+      </button>
+      <button *ngIf="selection?.selected?.length > 1" (click)="changeMultipleNotableStatus(this.userStatuses.active)">
+        Activate
+      </button>
+      <!-- <div class="actions">
+        <button mat-icon-button matTooltip="Clear selection" (click)="clearSelection()">
+          <i class="icon">close</i>
+        </button>
+      </div> -->
+    </div>
+    <div class="flex-row-wrapper actions-wrapper">
+      <app-filters queryParams="status" [(displayedColumns)]="displayedColumns"> </app-filters>
+      <div class="header-tools">
+        <button mat-flat-button class="add-button" color="primary" routerLink="notable/add">Add notable</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-container">
+    <table mat-table matSort [dataSource]="data" [matSortActive]="activeSort" [matSortDirection]="activeSortDirection">
+      <ng-container matColumnDef="select">
+        <th mat-header-cell *matHeaderCellDef>
+          <mat-checkbox (change)="$event ? masterToggle($event) : null" #masterToggleCheckbox></mat-checkbox>
+        </th>
+        <td mat-cell *matCellDef="let row" (click)="handleClickSelect($event, row._id)">
+          <mat-checkbox (change)="$event ? toggleCheckbox(row._id) : null" [checked]="selection.isSelected(row._id)">
+          </mat-checkbox>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="profilePictureUrl">
+        <th mat-header-cell *matHeaderCellDef>Notable</th>
+
+        <td mat-cell *matCellDef="let row; let i = index" class="user-image">
+          <app-avatar width="32" [src]="row.profilePictureUrl"> </app-avatar>
+          <p class="name-display">{{ row.firstName }} {{ row.lastName }}</p>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef class="cell-center">Status</th>
+        <td mat-cell *matCellDef="let row; let i = index" class="cell-center">
+          <app-badge [color]="row.status === 'suspended' ? 'warn' : 'primary'">{{ row.status }}</app-badge>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="lastActivity">
+        <th mat-header-cell *matHeaderCellDef class="cell-center">Last seen</th>
+        <td mat-cell *matCellDef="let row" class="cell-center">{{ row.lastActivity | date: 'medium' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="graphPrice">
+        <th mat-header-cell *matHeaderCellDef class="cell-center">Graph price</th>
+        <td mat-cell *matCellDef="let row" class="cell-center">{{ row.graphPrice | moneyTransform }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="brokerTake">
+        <th mat-header-cell *matHeaderCellDef class="cell-center">Broker / Concierge Take</th>
+        <td mat-cell *matCellDef="let row" class="cell-center">{{ row.brokerTake | arraySum }} %</td>
+      </ng-container>
+
+      <ng-container matColumnDef="potentialEarnings">
+        <th mat-header-cell *matHeaderCellDef class="cell-center">Potential earnings</th>
+        <td mat-cell *matCellDef="let row" class="cell-center">{{ row.potentialEarnings | moneyTransform }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="earnings">
+        <th mat-header-cell *matHeaderCellDef class="cell-center">Total earned</th>
+        <td mat-cell *matCellDef="let row" class="cell-center">{{ row.earnings | moneyTransform }}</td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns; let i = index"></tr>
+      <tr class="mat-row empty-table-row" *matNoDataRow>
+        <td class="mat-cell" [attr.colspan]="displayedColumns.length">No data available in table</td>
+      </tr>
+    </table>
+  </div>
+
+  <mat-paginator
+    [length]="dataLength"
+    [pageIndex]="activePage"
+    [pageSize]="activeLength"
+    [pageSizeOptions]="pageSizeOptions"
+    showFirstLastButtons
+  >
+  </mat-paginator>
+</section>
