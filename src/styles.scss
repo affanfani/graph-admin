@@ -152,6 +152,7 @@
 
 .table-wrapper {
   width: 100%;
+  padding: 5px;
 
   .table-selection {
     width: 100%;
@@ -257,13 +258,21 @@
 .flex-row-wrapper {
   display: flex;
   flex-direction: row;
-  width: 100%;
 }
 
 .flex-column-wrapper {
   display: flex;
   flex-direction: column;
-  width: 100%;
+}
+
+.grid-row-wrapper {
+  display: grid;
+  grid-auto-flow: row;
+}
+
+.grid-column-wrapper {
+  display: grid;
+  grid-auto-flow: column;
 }
 
 .hide-element-display {
@@ -275,4 +284,8 @@
   flex-direction: row;
   gap: 8px;
   align-items: center;
+}
+
+.w100 {
+  width: 100%;
 }

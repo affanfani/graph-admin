@@ -3,6 +3,7 @@ import { BehaviorSubject, Observable, ReplaySubject, Subject } from 'rxjs';
 import { Router } from '@angular/router';
 import { Admin } from '../models/user';
 import { HttpClient } from '@angular/common/http';
+import { ViewAsService } from './view-as.service';
 
 @Injectable({
   providedIn: 'root',
@@ -26,16 +27,34 @@ export class AuthService {
 
   private token: string;
 
-  constructor(private router: Router, private http: HttpClient) {
+  constructor(private router: Router, private http: HttpClient, private viewAsService: ViewAsService) {
     this.getDataFromStorage();
   }
 
   getDataFromStorage() {
-    const token = sessionStorage.getItem('authToken') || localStorage.getItem('authToken');
-    const user = JSON.parse(sessionStorage.getItem('admin') || localStorage.getItem('admin'));
+    const adminViewUser: Admin = JSON.parse(sessionStorage.getItem('adminViewAsUser'));
+    const adminViewToken = sessionStorage.getItem('authTokenViewAsUser');
+
+    const isViewingAsAnotherUser = (): boolean => {
+      return adminViewUser != null;
+    };
+
+    const token = isViewingAsAnotherUser()
+      ? adminViewToken
+      : sessionStorage.getItem('authToken') || localStorage.getItem('authToken');
+    const user = isViewingAsAnotherUser()
+      ? adminViewUser
+      : JSON.parse(sessionStorage.getItem('admin') || localStorage.getItem('admin'));
     this.tokenSubject.next(token || null);
     this.token = token;
     this.userSubject.next(user);
+
+    // show banner with user name and get return url from storage
+    if (isViewingAsAnotherUser()) {
+      this.viewAsService.updateVisibilityBanner(true);
+      this.viewAsService.updateUserFullName(adminViewUser.firstName.concat(' ').concat(adminViewUser.lastName));
+      this.viewAsService.updateReturnRoute(sessionStorage.getItem('returnUrlViewAsUser'));
+    }
   }
 
   async login(email: string, password: string, rememberMe = true) {
@@ -61,6 +80,50 @@ export class AuthService {
     this.tokenSubject.next(authToken);
     this.token = authToken;
     this.userSubject.next(admin);
+  }
+
+  async loginViewAsUser(email: string, returnUrl: string) {
+    if (!email) {
+      throw new Error('Invalid email');
+    }
+
+    const resp = await this.http
+      .post<{ admin: Admin; authToken: string }>('auth/login-view-as-user', { email })
+      .toPromise();
+    this.handleLoginViewAsUserResponse(resp, returnUrl);
+  }
+
+  private handleLoginViewAsUserResponse(resp: { admin: Admin; authToken: string }, returnUrl: string) {
+    const { admin, authToken } = resp;
+
+    sessionStorage.setItem('returnUrlViewAsUser', returnUrl);
+    sessionStorage.setItem('authTokenViewAsUser', authToken);
+    sessionStorage.setItem('adminViewAsUser', JSON.stringify(admin));
+    this.tokenSubject.next(authToken);
+    this.token = authToken;
+    this.userSubject.next(admin);
+  }
+
+  handleReturnFromViewAs() {
+    // get admin from session storage
+    const admin: Admin = JSON.parse(sessionStorage.getItem('admin'));
+
+    // get authToken from session storage
+    const authToken: string = sessionStorage.getItem('authToken');
+
+    // update token subject
+    this.tokenSubject.next(authToken);
+
+    // update token value
+    this.token = authToken;
+
+    // update user subject
+    this.userSubject.next(admin);
+
+    // remove view user key items
+    sessionStorage.removeItem('authTokenViewAsUser');
+    sessionStorage.removeItem('adminViewAsUser');
+    sessionStorage.removeItem('returnUrlViewAsUser');
   }
 
   async logout() {

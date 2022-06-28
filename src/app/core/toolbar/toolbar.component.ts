@@ -13,6 +13,7 @@ import { Admin } from '../../shared/models/user';
 import { AdminUserService } from 'src/app/shared/services/admin-user.service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { UploadService } from 'src/app/shared/services/upload.service';
+import { ViewAsService } from 'src/app/shared/services/view-as.service';
 
 @UntilDestroy()
 @Component({
@@ -34,11 +35,14 @@ export class ToolbarComponent implements OnInit {
     public dialog: MatDialog,
     private authService: AuthService,
     protected adminUserService: AdminUserService,
-    private uploadService: UploadService
-  ) {
-    this.getAdminUser();
+    private uploadService: UploadService,
+    private viewAsService: ViewAsService
+  ) {}
 
-    router.events.subscribe(() => {
+  ngOnInit() {
+    this.updateAdminUser();
+
+    this.router.events.subscribe(() => {
       this.updatePageNameInHeader();
     });
 
@@ -46,11 +50,14 @@ export class ToolbarComponent implements OnInit {
       .dataChanged$()
       .pipe(untilDestroyed(this))
       .subscribe(async () => {
-        this.getAdminUser();
+        await this.updateAdminUser();
       });
-  }
-
-  ngOnInit() {
+    this.viewAsService
+      .dataChanged$()
+      .pipe(untilDestroyed(this))
+      .subscribe(async () => {
+        this.user = await this.adminUserService.getOne(this.viewAsService.viewAsUser._id);
+      });
     this.updatePageNameInHeader();
   }
 
@@ -62,7 +69,7 @@ export class ToolbarComponent implements OnInit {
     });
   }
 
-  async getAdminUser() {
+  async updateAdminUser() {
     this.user = await this.adminUserService.getOne(this.authService.user._id);
   }
 
@@ -92,7 +99,7 @@ export class ToolbarComponent implements OnInit {
       if (!result) return;
       if (!result.hasUploadedFile) return;
       // when user changes photo we need to update the user
-      this.getAdminUser();
+      this.updateAdminUser();
     });
   }
 }

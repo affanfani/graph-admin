@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { ToastService } from '../../../../shared/services/toast.service';
+import { UserService } from 'src/app/shared/services/user.service';
 import { AdminTypeAll, Concierge, AdminStatus } from '../../../../shared/models/user';
 import { AdminUserService } from '../../../../shared/services/admin-user.service';
 
@@ -23,32 +23,29 @@ export class OverviewUserProfileConciergeComponent {
     public route: ActivatedRoute,
     private adminUserService: AdminUserService,
     public router: Router,
-    private toast: ToastService
+    private userService: UserService
   ) {}
 
   ngOnInit() {
     this.route.params.pipe(untilDestroyed(this)).subscribe(async (params) => {
       this.user = await this.adminUserService.getOne(params.id);
     });
+
     this.adminUserService
       .dataChanged$()
       .pipe(untilDestroyed(this))
       .subscribe(async () => {
-        this.user = await this.adminUserService.getOne(this.user._id);
+        await this.refreshUser();
+      });
+    this.userService
+      .dataChanged$()
+      .pipe(untilDestroyed(this))
+      .subscribe(async () => {
+        await this.refreshUser();
       });
   }
-  async changeAdminStatus(id: string, status: AdminStatus) {
-    try {
-      this.error = null;
-      this.isLoading = true;
 
-      await this.adminUserService.updateOne(id, { status });
-
-      this.toast.show('User updated');
-    } catch (error) {
-      this.error = error;
-    } finally {
-      this.isLoading = false;
-    }
+  async refreshUser() {
+    this.user = await this.adminUserService.getOne(this.user._id);
   }
 }

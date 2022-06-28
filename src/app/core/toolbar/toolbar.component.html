@@ -1,6 +1,6 @@
 <section class="toolbar">
   <p *ngIf="shouldDisplayPageName()" class="page-text">{{ pageName }}</p>
-  <div *ngIf="!shouldDisplayPageName()" class="flex-row-wrapper">
+  <div *ngIf="!shouldDisplayPageName()" class="flex-row-wrapper w100">
     <app-back [route]=""></app-back>
   </div>
   <div>

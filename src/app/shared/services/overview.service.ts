@@ -1,24 +1,28 @@
 import { Injectable } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { LINKS_OVERVIEW } from '../../admin/overview/overview.component';
-import { AdminType } from '../models/user';
+import { Admin, AdminType } from '../models/user';
 import { RouterUtils } from '../utils/router.utils';
 import { StringUtils } from '../utils/string.utils';
+import { AuthService } from './auth.service';
+import { ViewAsService } from './view-as.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class OverviewService {
-  activeLink = LINKS_OVERVIEW[0];
+  activeLink;
   adminTypeLowercase: AdminType;
   adminTypeUppercase: AdminType;
+  user: Admin;
 
-  constructor(private router: Router) {
-    this.activeLink = RouterUtils.getUrlHash(this.router) || LINKS_OVERVIEW[0];
+  constructor(private router: Router, private authService: AuthService, private viewAsService: ViewAsService) {
+    this.user = this.authService.user;
+    this.activeLink = this.getActiveLink();
     this.updateAdminTypeFromUrlHash();
 
     router.events.subscribe((s) => {
-      this.activeLink = RouterUtils.getUrlHash(this.router) || LINKS_OVERVIEW[0];
+      this.activeLink = this.getActiveLink();
       this.updateAdminTypeFromUrlHash();
 
       // if needed, uncomment to scroll into view of the href # in the page
@@ -32,6 +36,18 @@ export class OverviewService {
       //   }
       // }
     });
+
+    viewAsService.dataChanged$().subscribe(() => {
+      this.activeLink = this.getActiveLink();
+    });
+  }
+
+  getActiveLink() {
+    return this.user.type === AdminType.BROKER
+      ? LINKS_OVERVIEW[2]
+      : this.user.type === AdminType.CONCIERGE
+      ? RouterUtils.getUrlHash(this.router) || LINKS_OVERVIEW[2]
+      : RouterUtils.getUrlHash(this.router) || LINKS_OVERVIEW[0];
   }
 
   updateAdminTypeFromUrlHash() {

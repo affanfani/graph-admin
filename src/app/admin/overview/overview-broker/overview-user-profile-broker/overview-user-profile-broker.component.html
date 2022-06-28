@@ -1,9 +1,9 @@
 <section *ngIf="user" class="section-wrapper">
   <div class="user-details-wrapper">
-    <div class="flex-row-wrapper user-photo-and-divided-details">
+    <div class="flex-row-wrapper w100 user-photo-and-divided-details">
       <img [src]="user.profilePictureUrl" width="180px" height="180px" />
-      <div class="flex-row-wrapper user-divided-details">
-        <div class="flex-row-wrapper status-and-last-activity">
+      <div class="flex-row-wrapper w100 user-divided-details">
+        <div class="flex-row-wrapper w100 status-and-last-activity">
           <app-badge [color]="user.status === this.adminStatuses.DISABLED ? 'warn' : 'primary'">{{
             user.status
           }}</app-badge>
@@ -13,39 +13,10 @@
         <p class="user-type">{{ user.type }}</p>
       </div>
     </div>
-    <ng-container>
-      <button mat-icon-button [matMenuTriggerFor]="menu" matTooltip="More actions">
-        <i class="icon">more_vert</i>
-      </button>
-      <mat-menu #menu="matMenu" class="menu-wrapper">
-        <button mat-menu-item [routerLink]="['/admin/overview/concierge', user._id]">Edit</button>
-        <button mat-menu-item>View as...</button>
-        <button
-          mat-menu-item
-          *ngIf="user.status !== this.adminStatuses.PAUSED"
-          (click)="changeAdminStatus(user._id, this.adminStatuses.PAUSED)"
-        >
-          Pause
-        </button>
-        <button
-          mat-menu-item
-          *ngIf="user.status !== this.adminStatuses.DISABLED"
-          (click)="changeAdminStatus(user._id, this.adminStatuses.DISABLED)"
-        >
-          Disable
-        </button>
-        <button
-          mat-menu-item
-          *ngIf="user.status !== this.adminStatuses.ACTIVE"
-          (click)="changeAdminStatus(user._id, this.adminStatuses.ACTIVE)"
-        >
-          Activate
-        </button>
-      </mat-menu>
-    </ng-container>
+    <app-more-actions [viewAsUserId]="user._id"></app-more-actions>
   </div>
 
-  <div class="flex-row-wrapper flex-row-container">
+  <div class="flex-row-wrapper w100 flex-row-container">
     <div class="flex-row-item">
       <p>{{ user?.clients }} clients</p>
     </div>
@@ -59,5 +30,9 @@
   <div>
     <p>Track record graphic here...</p>
   </div>
-  <app-notable-table [data]="user.brokerClients" [take]="user.averageTake"></app-notable-table>
+  <app-notable-table
+    [data]="user.brokerClients"
+    [take]="user.averageTake"
+    [shouldShowAddButton]="false"
+  ></app-notable-table>
 </section>

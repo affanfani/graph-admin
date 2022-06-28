@@ -28,12 +28,12 @@ const allMenuItems: MenuItem[] = [
     title: 'Dashboard',
     link: '/admin/dashboard',
     icon: 'trending_up',
-    roles: [AdminType.CONCIERGE, AdminType.SUPERADMIN],
+    roles: [AdminType.SUPERADMIN, AdminType.CONCIERGE, AdminType.BROKER],
   },
   {
     title: 'Overview',
     link: '/admin/overview',
-    roles: [AdminType.SUPERADMIN],
+    roles: [AdminType.SUPERADMIN, AdminType.CONCIERGE, AdminType.BROKER],
     icon: 'people_outline',
   },
   // {

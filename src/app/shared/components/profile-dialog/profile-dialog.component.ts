@@ -33,6 +33,7 @@ export class ProfileDialogComponent {
   error: any;
   isLoggingOut = false;
   admineTypes = AdminTypeAll.map((item) => ({ label: item, value: item }));
+  superAdminType = AdminType.SUPERADMIN;
   isChangingPassword = false;
   fileDetails: FileDetails;
 
@@ -79,7 +80,10 @@ export class ProfileDialogComponent {
       });
     }
 
-    this.dialogRef.close({ hasUploadedFile: this.hasUploadedFile });
+    const closeResult: DialogCloseResult = {
+      hasUploadedFile: this.hasUploadedFile,
+    };
+    this.dialogRef.close(closeResult);
   }
 
   async onLogout() {

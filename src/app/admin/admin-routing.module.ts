@@ -20,8 +20,6 @@ const routes: Routes = [
       },
       {
         path: 'overview',
-        canActivate: [RoleGuard],
-        data: { allowedTypes: [AdminType.SUPERADMIN] },
         loadChildren: () => import('./overview/overview.module').then((m) => m.OverviewModule),
       },
       // {

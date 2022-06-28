@@ -18,6 +18,7 @@ export enum AdminStatus {
 }
 
 export const AdminTypeAll = Object.values(AdminType);
+export const UserTypeAll = Object.values(UserType);
 
 export enum UserStatus {
   active = 'active',
@@ -32,18 +33,19 @@ interface BaseUser extends BaseModel {
   lastActivity?: Date;
   profilePictureUrl?: string;
   profilePictureKey?: string;
+  // only for editing
+  password?: string;
 }
 
 export interface User extends BaseUser {
   status: UserStatus;
   type: UserType;
+  occupation?: string;
 }
 
 export interface Admin extends BaseUser {
   status: AdminStatus;
   type: AdminType;
-  // only for editing
-  password?: string;
 }
 
 export interface Concierge extends Admin {

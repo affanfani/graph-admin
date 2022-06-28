@@ -1,0 +1,61 @@
+<header class="page-header">
+  <!-- <app-back route="/admin/overview"></app-back> -->
+  <h1 *ngIf="mode === 'edit'">Update notable user</h1>
+  <h1 *ngIf="mode === 'add'">Add notable user</h1>
+</header>
+
+<form #userForm="ngForm" (ngSubmit)="onSubmit()" [appLoading]="isLoading" class="card columns-1 gap">
+  <div class="form-group">
+    <label for="email">Email</label>
+    <input
+      [(ngModel)]="user.email"
+      type="email"
+      placeholder="Enter email"
+      id="email"
+      name="email"
+      required
+      email
+      [readOnly]="mode === 'edit'"
+    />
+    <app-input-error>Email is invalid.</app-input-error>
+  </div>
+
+  <div class="form-group">
+    <label>Status</label>
+    <ng-select placeholder="Change status" [(ngModel)]="user.status" [items]="userStatuses" name="status" required>
+    </ng-select>
+    <app-input-error>Status is invalid.</app-input-error>
+  </div>
+
+  <ng-container *ngIf="mode === 'edit'">
+    <div class="form-group">
+      <label>Type</label>
+      <ng-select placeholder="Change type" [(ngModel)]="user.type" [items]="userTypes" name="type" required>
+      </ng-select>
+      <app-input-error>Type is invalid.</app-input-error>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="mode === 'edit'">
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input
+        [(ngModel)]="user.password"
+        type="password"
+        placeholder="Only fill this in to change it"
+        id="password"
+        name="password"
+        autocomplete="new-password"
+      />
+    </div>
+  </ng-container>
+
+  <app-error [error]="error"></app-error>
+
+  <div class="actions">
+    <button mat-flat-button color="primary" type="submit" [disabled]="!userForm.form.valid" [appLoading]="isLoading">
+      <ng-container *ngIf="mode === 'edit'">Update</ng-container>
+      <ng-container *ngIf="mode === 'add'">Save</ng-container>
+    </button>
+  </div>
+</form>

@@ -1,3 +1,9 @@
+.section-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
 .user-details-wrapper {
   display: flex;
   justify-content: space-between;
@@ -39,7 +45,7 @@
   justify-content: center;
 }
 
-.flex-row-wrapper {
+.flex-row-wrapper w100 {
   img {
     border-radius: 240px;
   }
@@ -48,28 +54,6 @@
 .status-and-last-activity {
   align-items: center;
   gap: 8px;
-}
-
-.mat-menu-item {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 12px;
-  gap: 10px;
-
-  height: 40px;
-
-  font-weight: 500;
-  font-size: 12px;
-  line-height: 16px;
-  color: #ffffff;
-}
-
-::ng-deep .menu-wrapper {
-  padding: 0px;
-  background-color: #373737 !important;
-  box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.16);
-  border-radius: 4px;
 }
 
 .flex-row-container {
@@ -87,10 +71,4 @@
 .flex-row-item {
   background: #ffffff;
   padding-left: 16px;
-}
-
-.section-wrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
 }
