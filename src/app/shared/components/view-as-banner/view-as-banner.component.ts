@@ -17,7 +17,9 @@ export class ViewAsBannerComponent implements OnInit {
   constructor(private viewAsService: ViewAsService, private router: Router, private authService: AuthService) {
     this.shouldShowBanner = this.viewAsService.shouldShowBanner;
     this.userFullName = this.viewAsService.userFullName;
+  }
 
+  ngOnInit(): void {
     this.viewAsService
       .dataChanged$()
       .pipe(untilDestroyed(this))
@@ -27,19 +29,14 @@ export class ViewAsBannerComponent implements OnInit {
       });
   }
 
-  ngOnInit(): void {}
-
-  returnFromViewAs() {
-    // log in back admin
-    this.authService.handleReturnFromViewAs();
-
-    // set user on view as service
-    this.viewAsService.setViewAsUser(this.authService.user);
+  async returnFromViewAs() {
+    // log in back admin and retrieve return url
+    const returnUrl = this.authService.handleReturnFromViewAs();
 
     // hide banner
     this.viewAsService.updateVisibilityBanner(false);
 
     // and redirect to the profile page admin was viewing
-    this.router.navigate([this.viewAsService.returnRoute]);
+    await this.router.navigate([returnUrl]);
   }
 }

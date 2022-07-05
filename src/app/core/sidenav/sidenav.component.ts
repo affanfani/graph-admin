@@ -73,7 +73,7 @@ export class SidenavComponent implements OnInit {
   }
 
   get menuItems() {
-    return allMenuItems.filter((item) => item.roles.includes(this.auth.user.type));
+    return allMenuItems.filter((item) => item.roles.includes(this.auth.user?.type));
   }
 
   get condensed() {

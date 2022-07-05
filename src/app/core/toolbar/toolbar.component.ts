@@ -4,7 +4,6 @@ import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import {
   DialogCloseResult,
-  DialogData,
   ProfileDialogComponent,
 } from '../../shared/components/profile-dialog/profile-dialog.component';
 import { AuthService } from '../../shared/services/auth.service';
@@ -12,8 +11,6 @@ import { RouterUtils } from '../../shared/utils/router.utils';
 import { Admin } from '../../shared/models/user';
 import { AdminUserService } from 'src/app/shared/services/admin-user.service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { UploadService } from 'src/app/shared/services/upload.service';
-import { ViewAsService } from 'src/app/shared/services/view-as.service';
 
 @UntilDestroy()
 @Component({
@@ -27,6 +24,7 @@ export class ToolbarComponent implements OnInit {
 
   isMobile: boolean;
   pageName = 'Dashboard';
+  allAvailablePages = 'overview dashboard';
   user: Admin;
 
   constructor(
@@ -34,9 +32,7 @@ export class ToolbarComponent implements OnInit {
     private router: Router,
     public dialog: MatDialog,
     private authService: AuthService,
-    protected adminUserService: AdminUserService,
-    private uploadService: UploadService,
-    private viewAsService: ViewAsService
+    protected adminUserService: AdminUserService
   ) {}
 
   ngOnInit() {
@@ -46,18 +42,9 @@ export class ToolbarComponent implements OnInit {
       this.updatePageNameInHeader();
     });
 
-    this.adminUserService
-      .dataChanged$()
-      .pipe(untilDestroyed(this))
-      .subscribe(async () => {
-        await this.updateAdminUser();
-      });
-    this.viewAsService
-      .dataChanged$()
-      .pipe(untilDestroyed(this))
-      .subscribe(async () => {
-        this.user = await this.adminUserService.getOne(this.viewAsService.viewAsUser._id);
-      });
+    this.authService.user$.pipe(untilDestroyed(this)).subscribe(async () => {
+      await this.updateAdminUser();
+    });
     this.updatePageNameInHeader();
   }
 
@@ -70,7 +57,7 @@ export class ToolbarComponent implements OnInit {
   }
 
   async updateAdminUser() {
-    this.user = await this.adminUserService.getOne(this.authService.user._id);
+    this.user = await this.adminUserService.getOne(this.authService.user?._id);
   }
 
   updatePageNameInHeader() {
@@ -78,7 +65,7 @@ export class ToolbarComponent implements OnInit {
   }
 
   shouldDisplayPageName() {
-    return 'overview dashboard'.includes(this.pageName.toLowerCase());
+    return this.allAvailablePages.includes(this.pageName.toLowerCase());
   }
 
   openProfileDialog() {

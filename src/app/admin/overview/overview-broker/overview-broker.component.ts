@@ -49,38 +49,8 @@ export class OverviewBrokerComponent extends DataTableComponent<Admin> implement
   async fetchData(params: TableQueryParams): Promise<PagedResponse<Admin>> {
     const data = await this.adminUserService.getAll({
       ...params,
-      adminTypeFilter: AdminType.BROKER,
+      adminType: AdminType.BROKER,
     });
     return data;
-  }
-
-  async changeAdminStatus(id: string, status: AdminStatus) {
-    try {
-      this.error = null;
-      this.isLoading = true;
-
-      await this.adminUserService.updateOne(id, { status });
-      this.toast.show('User updated');
-    } catch (error) {
-      this.error = error;
-    } finally {
-      this.isLoading = false;
-    }
-  }
-
-  async changeMultipleAdminStatus(status: AdminStatus) {
-    try {
-      this.error = null;
-      this.isLoading = true;
-
-      for (const item of this.selection.selected) {
-        await this.adminUserService.updateOne(item, { status });
-      }
-      this.toast.show('Users updated');
-    } catch (error) {
-      this.error = error;
-    } finally {
-      this.isLoading = false;
-    }
   }
 }

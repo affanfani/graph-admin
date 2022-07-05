@@ -6,6 +6,6 @@ export interface TableQueryParams {
   sortColumn?: string;
   sortOrder?: '' | 'asc' | 'desc';
   search?: string;
-  adminTypeFilter?: AdminType;
+  adminType?: AdminType;
   [key: string]: any;
 }

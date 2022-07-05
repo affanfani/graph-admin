@@ -1,12 +1,13 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { SelectionModel } from '@angular/cdk/collections';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Admin, AdminStatus, AdminType, AdminTypeAll, Concierge } from '../../models/user';
 import { AdminUserService } from '../../services/admin-user.service';
 import { AuthService } from '../../services/auth.service';
 import { ToastService } from '../../services/toast.service';
-import { UserService } from '../../services/user.service';
 import { ViewAsService } from '../../services/view-as.service';
+import { OverviewService } from '../../services/overview.service';
 
 @UntilDestroy()
 @Component({
@@ -22,6 +23,10 @@ export class MoreActionsComponent implements OnInit {
   @Input() isLoading = false;
   @Input() viewAsUserId: string;
 
+  @Input() selection?: SelectionModel<string>;
+  @Input() selectedId?: string;
+  @Input() isOnTableView = false;
+
   showBanner = true;
 
   viewAsUser: Admin;
@@ -31,19 +36,14 @@ export class MoreActionsComponent implements OnInit {
   constructor(
     public route: ActivatedRoute,
     private adminUserService: AdminUserService,
-    private userService: UserService,
     public router: Router,
     private toast: ToastService,
     private authService: AuthService,
-    private viewAsService: ViewAsService
+    private viewAsService: ViewAsService,
+    public overviewService: OverviewService
   ) {}
 
-  ngOnInit() {
-    this.route.params.pipe(untilDestroyed(this)).subscribe(async (params) => {
-      this.viewAsUser = await this.adminUserService.getOne(params.id);
-      this.buildUserFullName();
-    });
-
+  async ngOnInit() {
     this.loggedInUser = this.authService.user;
 
     this.adminUserService
@@ -52,6 +52,13 @@ export class MoreActionsComponent implements OnInit {
       .subscribe(async () => {
         await this.refreshUser();
       });
+
+    if (!this.isOnTableView) {
+      this.route.params.pipe(untilDestroyed(this)).subscribe(async (params) => {
+        this.viewAsUser = await this.adminUserService.getOne(params.id);
+        this.buildUserFullName();
+      });
+    }
   }
 
   buildUserFullName() {
@@ -78,23 +85,32 @@ export class MoreActionsComponent implements OnInit {
     }
   }
 
-  getSessionStorageItem(key: string) {
-    sessionStorage.getItem(key);
+  async changeMultipleAdminStatus(status: AdminStatus) {
+    try {
+      this.error = null;
+      this.isLoading = true;
+
+      for (const item of this.selection.selected) {
+        await this.adminUserService.updateOne(item, { status });
+      }
+      this.toast.show('Users updated');
+    } catch (error) {
+      this.error = error;
+    } finally {
+      this.isLoading = false;
+    }
   }
 
-  removeSessionStorageItem(key: string) {
-    sessionStorage.removeItem(key);
-  }
-
-  viewAs() {
+  async viewAs() {
     // get return route
     const returnUrl = this.router.routerState.snapshot.url;
 
+    if (this.isOnTableView) {
+      this.viewAsUser = await this.adminUserService.getOne(this.selectedId);
+      this.buildUserFullName();
+    }
     // log in as view user
-    this.authService.loginViewAsUser(this.viewAsUser.email, returnUrl);
-
-    // set user on view as service
-    this.viewAsService.setViewAsUser(this.viewAsUser);
+    await this.authService.loginViewAsUser(this.viewAsUser.email, returnUrl);
 
     // show user name on banner
     this.viewAsService.updateUserFullName(this.userFullName);
@@ -103,6 +119,6 @@ export class MoreActionsComponent implements OnInit {
     this.viewAsService.updateVisibilityBanner(true);
 
     // redirect to dashboard
-    this.router.navigate(['/']);
+    await this.router.navigate(['/']);
   }
 }

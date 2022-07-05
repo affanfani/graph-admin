@@ -11,7 +11,7 @@ import { ViewAsService } from './view-as.service';
   providedIn: 'root',
 })
 export class OverviewService {
-  activeLink;
+  activeLink: string;
   adminTypeLowercase: AdminType;
   adminTypeUppercase: AdminType;
   user: Admin;
@@ -43,11 +43,15 @@ export class OverviewService {
   }
 
   getActiveLink() {
-    return this.user.type === AdminType.BROKER
-      ? LINKS_OVERVIEW[2]
-      : this.user.type === AdminType.CONCIERGE
-      ? RouterUtils.getUrlHash(this.router) || LINKS_OVERVIEW[2]
-      : RouterUtils.getUrlHash(this.router) || LINKS_OVERVIEW[0];
+    if (!this.viewAsService.shouldShowBanner) {
+      return this.user.type === AdminType.BROKER
+        ? LINKS_OVERVIEW[2]
+        : this.user.type === AdminType.CONCIERGE
+        ? RouterUtils.getUrlHash(this.router) || LINKS_OVERVIEW[2]
+        : RouterUtils.getUrlHash(this.router) || LINKS_OVERVIEW[0];
+    }
+
+    return RouterUtils.getUrlHash(this.router) || LINKS_OVERVIEW[2];
   }
 
   updateAdminTypeFromUrlHash() {

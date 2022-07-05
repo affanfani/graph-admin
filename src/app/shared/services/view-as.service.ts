@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
-import { Admin } from '../models/user';
 
 @Injectable({
   providedIn: 'root',
@@ -10,8 +9,6 @@ export class ViewAsService {
 
   shouldShowBanner: boolean;
   userFullName: string;
-  returnRoute: string;
-  viewAsUser: Admin;
 
   public dataChanged$(): Observable<boolean> {
     return this.dataChangedSubject.asObservable();
@@ -25,14 +22,5 @@ export class ViewAsService {
   updateUserFullName(userFullName: string) {
     this.userFullName = userFullName;
     this.dataChangedSubject.next(true);
-  }
-
-  updateReturnRoute(route: string) {
-    this.returnRoute = route;
-    this.dataChangedSubject.next(true);
-  }
-
-  setViewAsUser(user: Admin) {
-    this.viewAsUser = user;
   }
 }

@@ -13,10 +13,11 @@ import { ToastService } from 'src/app/shared/services/toast.service';
 import { Admin, AdminType, AdminTypeAll } from '../../models/user';
 import { AuthService } from '../../services/auth.service';
 import { AdminUserService } from '../../services/admin-user.service';
-import { FileDetails, UploadComponent } from '../upload/upload.component';
+import { FileDetails } from '../upload/upload.component';
 import { UploadService } from '../../services/upload.service';
 import { UploadScope } from '../../models/upload';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { UntilDestroy } from '@ngneat/until-destroy';
+import { ViewAsService } from '../../services/view-as.service';
 
 export interface DialogData extends Partial<Admin> {}
 export interface DialogCloseResult {
@@ -48,6 +49,7 @@ export class ProfileDialogComponent {
     private auth: AuthService,
     private adminUserService: AdminUserService,
     private uploadService: UploadService,
+    private viewAsService: ViewAsService,
     @Inject(MAT_DIALOG_DATA) public data: DialogData
   ) {}
 
@@ -62,7 +64,7 @@ export class ProfileDialogComponent {
   async onSaveChanges(): Promise<void> {
     await this.adminUserService.updateOne(this.auth.user._id, this.data);
 
-    // Upload new image if user selected an image
+    // Upload new image only if user selected an image
     if (this.fileDetails) {
       this.hasUploadedFile = true;
 
@@ -91,6 +93,7 @@ export class ProfileDialogComponent {
       this.isLoggingOut = true;
       await this.auth.logout();
       this.logout.emit();
+      this.viewAsService.updateVisibilityBanner(false);
     } catch (error) {
       this.toast.showError(error);
     } finally {
@@ -104,5 +107,6 @@ export class ProfileDialogComponent {
 
   togglePasswordField() {
     // this.isChangingPassword = !this.isChangingPassword;
+    // TODO: implement on backend change password
   }
 }

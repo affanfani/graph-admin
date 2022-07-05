@@ -1,4 +1,4 @@
-<ng-container *ngIf="viewAsUser">
+<ng-container *ngIf="viewAsUser && !isOnTableView">
   <button mat-icon-button [matMenuTriggerFor]="menu" matTooltip="More actions">
     <i class="icon">more_vert</i>
   </button>
@@ -29,4 +29,46 @@
       Activate
     </button>
   </mat-menu>
+</ng-container>
+<ng-container *ngIf="this.selection && this.isOnTableView && this.selectedId">
+  <button
+    *ngIf="selection?.selected?.length === 1"
+    [routerLink]="['/admin/overview', overviewService.adminTypeLowercase, this.selectedId]"
+  >
+    Edit
+  </button>
+
+  <button
+    *ngIf="selection?.selected?.length === 1 && loggedInUser.type === adminTypesEnum.SUPERADMIN"
+    (click)="viewAs()"
+  >
+    View as
+  </button>
+  <button
+    *ngIf="selection?.selected?.length === 1"
+    (click)="changeAdminStatus(this.selectedId, this.adminStatuses.PAUSED)"
+  >
+    Pause
+  </button>
+  <button
+    *ngIf="selection?.selected?.length === 1"
+    (click)="changeAdminStatus(this.selectedId, this.adminStatuses.DISABLED)"
+  >
+    Disable
+  </button>
+  <button
+    *ngIf="selection?.selected?.length === 1"
+    (click)="changeAdminStatus(this.selectedId, this.adminStatuses.ACTIVE)"
+  >
+    Activate
+  </button>
+  <button *ngIf="selection?.selected?.length > 1" (click)="changeMultipleAdminStatus(this.adminStatuses.PAUSED)">
+    Pause
+  </button>
+  <button *ngIf="selection?.selected?.length > 1" (click)="changeMultipleAdminStatus(this.adminStatuses.DISABLED)">
+    Disable
+  </button>
+  <button *ngIf="selection?.selected?.length > 1" (click)="changeMultipleAdminStatus(this.adminStatuses.ACTIVE)">
+    Activate
+  </button>
 </ng-container>

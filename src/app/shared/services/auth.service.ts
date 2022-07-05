@@ -53,7 +53,6 @@ export class AuthService {
     if (isViewingAsAnotherUser()) {
       this.viewAsService.updateVisibilityBanner(true);
       this.viewAsService.updateUserFullName(adminViewUser.firstName.concat(' ').concat(adminViewUser.lastName));
-      this.viewAsService.updateReturnRoute(sessionStorage.getItem('returnUrlViewAsUser'));
     }
   }
 
@@ -120,10 +119,15 @@ export class AuthService {
     // update user subject
     this.userSubject.next(admin);
 
+    // retrieve return url before deleting the key
+    const returnUrl = sessionStorage.getItem('returnUrlViewAsUser');
+
     // remove view user key items
     sessionStorage.removeItem('authTokenViewAsUser');
     sessionStorage.removeItem('adminViewAsUser');
     sessionStorage.removeItem('returnUrlViewAsUser');
+
+    return returnUrl;
   }
 
   async logout() {

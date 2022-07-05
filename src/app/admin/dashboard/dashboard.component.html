@@ -1,1 +1,8 @@
-<p>Here will be dashboard</p>
+<ng-container *ngIf="user">
+  <p>User type: {{ user.type }}</p>
+
+  <app-dashboard-super-admin *ngIf="user.type === adminStatuses.SUPERADMIN" [user]="this.user">
+  </app-dashboard-super-admin>
+  <app-dashboard-concierge *ngIf="user.type === adminStatuses.CONCIERGE" [user]="this.user"></app-dashboard-concierge>
+  <app-dashboard-broker *ngIf="user.type === adminStatuses.BROKER" [user]="this.user"></app-dashboard-broker>
+</ng-container>

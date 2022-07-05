@@ -5,41 +5,11 @@
       [class]="selection?.selected?.length ? 'table-selection' : 'table-selection hide-element-display'"
     >
       <span>{{ selection?.selected?.length }} Item selected</span>
-      <button
-        *ngIf="selection?.selected?.length === 1"
-        [routerLink]="['/admin/overview', overviewService.adminTypeLowercase, this.selectedId]"
-      >
-        Edit
-      </button>
-
-      <button *ngIf="selection?.selected?.length === 1">View as</button>
-      <button
-        *ngIf="selection?.selected?.length === 1"
-        (click)="changeAdminStatus(this.selectedId, this.adminStatuses.PAUSED)"
-      >
-        Pause
-      </button>
-      <button
-        *ngIf="selection?.selected?.length === 1"
-        (click)="changeAdminStatus(this.selectedId, this.adminStatuses.DISABLED)"
-      >
-        Disable
-      </button>
-      <button
-        *ngIf="selection?.selected?.length === 1"
-        (click)="changeAdminStatus(this.selectedId, this.adminStatuses.ACTIVE)"
-      >
-        Activate
-      </button>
-      <button *ngIf="selection?.selected?.length > 1" (click)="changeMultipleAdminStatus(this.adminStatuses.PAUSED)">
-        Pause
-      </button>
-      <button *ngIf="selection?.selected?.length > 1" (click)="changeMultipleAdminStatus(this.adminStatuses.DISABLED)">
-        Disable
-      </button>
-      <button *ngIf="selection?.selected?.length > 1" (click)="changeMultipleAdminStatus(this.adminStatuses.ACTIVE)">
-        Activate
-      </button>
+      <app-more-actions
+        [selection]="this?.selection"
+        [selectedId]="this?.selectedId"
+        [isOnTableView]="true"
+      ></app-more-actions>
       <!-- <div class="actions">
         <button mat-icon-button matTooltip="Clear selection" (click)="clearSelection()">
           <i class="icon">close</i>
