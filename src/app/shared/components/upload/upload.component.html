@@ -17,6 +17,7 @@
       class="picture"
       [src]="fileDetails?.dataUrl || dataUrl"
     />
+
     <video *ngIf="(fileDetails?.type | isVideo) || (dataType | isVideo)" controls style="width: 100%">
       <source [src]="fileDetails?.dataUrl || dataUrl" />
     </video>
@@ -24,6 +25,7 @@
       <source [src]="fileDetails?.dataUrl || dataUrl" />
     </audio>
   </div>
+  <button class="photo-button"><i class="icon"> photo_camera </i></button>
 
   <div class="center no-file" *ngIf="!fileDetails && !dataUrl" [class.has-image]="dataUrl" [ngClass]="shape">
     <svg

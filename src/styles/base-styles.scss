@@ -63,7 +63,9 @@ select {
   border-radius: var(--border-radius);
   width: 100%;
 
-  border: 1px solid transparent;
+  // border: 1px solid transparent;
+  // background: #ffffff;
+  border: 1px solid #dbdbdb;
   // border: 1px solid hsla(0, 0%, 0%, 0.1);
   // border-top-color: transparent;
   // border-left-color: transparent;

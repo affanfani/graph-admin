@@ -1,0 +1,16 @@
+:host {
+  padding-left: var(--main-section-padding);
+  color: #e6e6e6;
+}
+
+button {
+  display: flex;
+  align-items: center;
+}
+
+span {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  padding-left: 4px;
+}

@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { Admin, AdminType, AdminTypeAll, UserStatus } from '../../../shared/models/user';
+import { Admin, AdminStatus, AdminType, AdminTypeAll, UserStatus } from '../../../shared/models/user';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { AdminUserService } from '../../../shared/services/admin-user.service';
@@ -20,8 +20,8 @@ export class AdminUserPageComponent implements OnInit {
 
   @Input() user: Admin = {
     email: '',
-    status: UserStatus.active,
-    type: AdminType.content,
+    status: AdminStatus.ACTIVE,
+    type: AdminType.CONCIERGE,
   };
 
   constructor(

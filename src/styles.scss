@@ -10,7 +10,7 @@
 
   --color-primary: #272727;
   --color-primary-hover: #4b4b4b;
-  --color-primary-active: #272727;
+  --color-primary-active: #515151;
   --color-primary-focus: var(--color-primary-active);
   --color-accent: #ffab40;
   --color-warn: #f44336;
@@ -36,9 +36,10 @@
   --transition-slow: all 300ms ease;
 
   --height-input: 42px;
-  --height-toolbar: 64px;
+  --height-toolbar: 56px;
 
   --border-login-form: 2px;
+  --main-section-padding: 32px;
 }
 
 .card {
@@ -151,19 +152,23 @@
 
 .table-wrapper {
   width: 100%;
+  padding: 5px;
 
   .table-selection {
+    width: 100%;
+    flex-shrink: 2;
     display: flex;
+    flex-direction: row;
+    gap: 16px;
     align-items: center;
     justify-content: space-between;
-    padding: 0 1rem;
-    background-color: var(--color-primary-active);
-    color: var(--color-primary-text);
-    border-radius: 8px 8px 0 0;
+    padding: 1rem;
+    color: var(--color-primary-active);
     height: 56px;
     max-height: 0;
     overflow: hidden;
     transition: var(--transition-slow);
+    font-size: 14px;
 
     .actions {
       > *:not(:last-child) {
@@ -231,22 +236,6 @@
   color: white;
 }
 
-.logo {
-  /* GRAPH */
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 20px;
-  line-height: 16px;
-  letter-spacing: 0.225em;
-  color: #636363;
-  text-transform: uppercase;
-}
-
-.logo-condensed {
-  font-size: 14px;
-}
-
 /* 
   Needed for displaying asterisk icon on password
 */
@@ -260,4 +249,43 @@
     url('./assets/fonts/fontello/fontello.svg?28877721#fontello') format('svg');
   font-weight: normal;
   font-style: normal;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.flex-row-wrapper {
+  display: flex;
+  flex-direction: row;
+}
+
+.flex-column-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.grid-row-wrapper {
+  display: grid;
+  grid-auto-flow: row;
+}
+
+.grid-column-wrapper {
+  display: grid;
+  grid-auto-flow: column;
+}
+
+.hide-element-display {
+  display: none !important;
+}
+
+.user-image {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: center;
+}
+
+.w100 {
+  width: 100%;
 }

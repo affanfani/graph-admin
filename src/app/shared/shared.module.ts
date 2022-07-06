@@ -11,6 +11,7 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatSortModule } from '@angular/material/sort';
+import { MatTabsModule } from '@angular/material/tabs';
 import { MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatExpansionModule } from '@angular/material/expansion';
@@ -37,6 +38,8 @@ import { DurationPipe } from './pipes/duration.pipe';
 import { IsImagePipe } from './pipes/is-image.pipe';
 import { IsAudioPipe } from './pipes/is-audio.pipe';
 import { IsVideoPipe } from './pipes/is-video.pipe';
+import { MoneyTransformPipe } from './pipes/money-transform.pipe';
+import { ArraySumPipe } from './pipes/array-sum.pipe';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { SelectFilterComponent } from './components/select-filter/select-filter.component';
 import { SelectHttpFilterComponent } from './components/select-http-filter/select-http-filter.component';
@@ -49,6 +52,10 @@ import { DateInputComponent } from './components/date-input/date-input.component
 import { EmojiInputComponent } from './components/emoji-input/emoji-input.component';
 import { PickerModule } from '@ctrl/ngx-emoji-mart';
 import { DragCursorDirective } from './directives/drag-cursor.directive';
+import { ProfileDialogComponent } from './components/profile-dialog/profile-dialog.component';
+import { NotableTableComponent } from './components/notable-table/notable-table.component';
+import { MoreActionsComponent } from './components/more-actions/more-actions.component';
+import { ViewAsBannerComponent } from './components/view-as-banner/view-as-banner.component';
 
 registerLocaleData(localeEnGb);
 
@@ -80,6 +87,7 @@ const materialModules = [
   MatDatepickerModule,
   MatNativeDateModule,
   MatSnackBarModule,
+  MatTabsModule,
 ];
 
 const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientModule, NgSelectModule, PickerModule];
@@ -107,6 +115,8 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     IsImagePipe,
     IsAudioPipe,
     IsVideoPipe,
+    MoneyTransformPipe,
+    ArraySumPipe,
     SelectFilterComponent,
     SelectHttpFilterComponent,
     SelectHttpInputComponent,
@@ -115,6 +125,10 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     DateInputComponent,
     EmojiInputComponent,
     DragCursorDirective,
+    ProfileDialogComponent,
+    NotableTableComponent,
+    MoreActionsComponent,
+    ViewAsBannerComponent,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -139,6 +153,8 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     IsImagePipe,
     IsAudioPipe,
     IsVideoPipe,
+    MoneyTransformPipe,
+    ArraySumPipe,
     SelectFilterComponent,
     SelectHttpFilterComponent,
     SelectHttpInputComponent,
@@ -147,6 +163,10 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     DateInputComponent,
     EmojiInputComponent,
     DragCursorDirective,
+    ProfileDialogComponent,
+    NotableTableComponent,
+    MoreActionsComponent,
+    ViewAsBannerComponent,
   ],
   providers: [
     {

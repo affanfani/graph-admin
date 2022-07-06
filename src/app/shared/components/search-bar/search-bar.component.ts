@@ -2,7 +2,8 @@ import { Component, Input, OnInit } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { debounceTime, distinctUntilChanged, take } from 'rxjs/operators';
+import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
+import { OverviewService } from '../../services/overview.service';
 
 @UntilDestroy()
 @Component({
@@ -19,7 +20,7 @@ export class SearchBarComponent implements OnInit {
     return this.search.value;
   }
 
-  constructor(private route: ActivatedRoute, private router: Router) {}
+  constructor(private route: ActivatedRoute, private router: Router, public overviewService: OverviewService) {}
 
   ngOnInit() {
     this.search.valueChanges

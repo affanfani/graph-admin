@@ -1,0 +1,43 @@
+<div class="overview-wrapper">
+  <ng-container *ngIf="user.type === adminType.SUPERADMIN">
+    <nav mat-tab-nav-bar [tabPanel]="tabPanel">
+      <a
+        mat-tab-link
+        *ngFor="let link of links"
+        href="admin/overview#{{ link }}"
+        (click)="overviewService.activeLink = link"
+        [active]="overviewService.activeLink === link"
+      >
+        {{ link | textHumanize }}
+      </a>
+    </nav>
+  </ng-container>
+
+  <ng-container *ngIf="user.type === adminType.CONCIERGE">
+    <nav mat-tab-nav-bar [tabPanel]="tabPanel">
+      <a
+        mat-tab-link
+        *ngFor="let link of linksConcierge"
+        href="admin/overview#{{ link }}"
+        (click)="overviewService.activeLink = link"
+        [active]="overviewService.activeLink === link"
+      >
+        {{ link | textHumanize }}
+      </a>
+    </nav>
+  </ng-container>
+
+  <div class="inside-overview-wrapper">
+    <app-overview-concierge
+      *ngIf="overviewService.activeLink === links[0] && user.type === adminType.SUPERADMIN"
+    ></app-overview-concierge>
+    <app-overview-broker
+      *ngIf="overviewService.activeLink === links[1] && user.type !== adminType.BROKER"
+    ></app-overview-broker>
+    <app-overview-notable
+      *ngIf="overviewService.activeLink === links[2] || user.type === adminType.BROKER"
+    ></app-overview-notable>
+  </div>
+
+  <mat-tab-nav-panel #tabPanel></mat-tab-nav-panel>
+</div>

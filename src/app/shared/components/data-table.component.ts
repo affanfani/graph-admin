@@ -36,6 +36,7 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
   displayedColumns: string[];
 
   selection = new SelectionModel<string>(true, []);
+  selectedId: string;
   isAllFromPageSelected = false;
 
   protected router: Router;
@@ -54,7 +55,8 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit() {
-    merge(this.paginator.page, this.sort.sortChange)
+    if (!this.paginator?.page || !this.sort?.sortChange) return;
+    merge(this.paginator?.page, this.sort?.sortChange)
       .pipe(
         tap(async () => {
           this.setPagingParams();
@@ -146,5 +148,18 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
 
   fetchData(params: TableQueryParams): Promise<PagedResponse<T>> {
     return this.service.getAll(params);
+  }
+
+  handleClickSelect(event, rowId) {
+    event.stopPropagation();
+    this.selectedId = rowId;
+
+    // when user unchecks a box, then move selectedId to the existent checked box
+    if (this.selection.selected && this.selection.selected.length === 2) {
+      const index = this.selection.selected[0] === rowId ? 1 : this.selection.selected[1] === rowId ? 0 : -1;
+      if (index !== -1) {
+        this.selectedId = this.selection.selected[index];
+      }
+    }
   }
 }

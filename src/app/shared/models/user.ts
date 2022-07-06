@@ -1,37 +1,62 @@
 import { BaseModel } from './base-model';
-import { UploadScope } from './upload';
 
 export enum UserType {
   customer = 'customer',
 }
 
 export enum AdminType {
-  superadmin = 'superadmin',
-  content = 'content',
+  SUPERADMIN = 'superadmin',
+  CONCIERGE = 'concierge',
+  BROKER = 'broker',
 }
+
+export enum AdminStatus {
+  ACTIVE = 'active',
+  DISABLED = 'disabled',
+  PAUSED = 'paused',
+  INVITED = 'invited',
+}
+
 export const AdminTypeAll = Object.values(AdminType);
+export const UserTypeAll = Object.values(UserType);
 
 export enum UserStatus {
   active = 'active',
-  suspended = 'suspended',
-  // pending = 'pending'
+  paused = 'paused',
+  disabled = 'disabled',
 }
 
 interface BaseUser extends BaseModel {
   email: string;
-  status: UserStatus;
+  firstName?: string;
+  lastName?: string;
+  lastActivity?: Date;
+  profilePictureUrl?: string;
+  profilePictureKey?: string;
+  // only for editing
+  password?: string;
 }
 
 export interface User extends BaseUser {
-  firstName?: string;
-  lastName?: string;
-  profilePicture?: string;
-  profilePictureUrl?: string;
+  status: UserStatus;
   type: UserType;
+  occupation?: string;
 }
 
 export interface Admin extends BaseUser {
+  status: AdminStatus;
   type: AdminType;
-  // only for editing
-  password?: string;
+}
+
+export interface Concierge extends Admin {
+  clients?: number;
+  brokers?: number;
+  conciergeClients?: User[];
+  averageTake?: number;
+}
+
+export interface Broker extends Admin {
+  clients?: number;
+  brokerClients?: User[];
+  averageTake?: number;
 }

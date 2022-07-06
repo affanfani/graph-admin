@@ -1,0 +1,21 @@
+.banner {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  color: white;
+  text-align: center;
+
+  height: 40px;
+  background: #ffda56;
+}
+
+.elements {
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 12px;
+  color: #272727;
+}
