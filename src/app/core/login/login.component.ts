@@ -3,7 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { ToastService } from '../../shared/services/toast.service';
 import { environment } from '../../../environments/environment';
-import { ReCaptchaV3Service } from 'ng-recaptcha';
+// import { ReCaptchaV3Service } from 'ng-recaptcha';
 import { take } from 'rxjs/operators';
 
 @Component({
@@ -27,8 +27,8 @@ export class LoginComponent implements OnInit {
   constructor(
     private authService: AuthService,
     private router: Router,
-    private route: ActivatedRoute,
-    private recaptchaV3Service: ReCaptchaV3Service
+    // private recaptchaV3Service: ReCaptchaV3Service,
+    private route: ActivatedRoute
   ) {}
 
   public ngOnInit(): void {
@@ -41,7 +41,7 @@ export class LoginComponent implements OnInit {
     if (this.isLoading) return;
 
     try {
-      await this.validateCaptcha();
+      // await this.validateCaptcha();
 
       this.error = null;
       this.isLoading = true;
@@ -55,15 +55,15 @@ export class LoginComponent implements OnInit {
     }
   }
 
-  private async validateCaptcha() {
-    // Skip checks if check is not enabled
-    if (!this.isCaptchaEnabled) return;
+  // private async validateCaptcha() {
+  //   // Skip checks if check is not enabled
+  //   if (!this.isCaptchaEnabled) return;
 
-    const token = await this.recaptchaV3Service.execute('login').toPromise();
+  //   const token = await this.recaptchaV3Service.execute('login').toPromise();
 
-    const isLegit = await this.authService.verifyCaptcha(token);
-    if (!isLegit) throw new Error('Captcha failed. Please try again later');
-  }
+  //   const isLegit = await this.authService.verifyCaptcha(token);
+  //   if (!isLegit) throw new Error('Captcha failed. Please try again later');
+  // }
 
   public async setActiveInputId(id: string) {
     this.inputId = id;

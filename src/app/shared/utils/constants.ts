@@ -1,3 +1,3 @@
 export class Constants {
-  static appName = 'Tapptitude';
+  static appName = 'Graph';
 }

@@ -1,5 +1,4 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { StringUtils } from '../utils/string.utils';
 import { TableUtils } from '../utils/table.utils';
 
 @Pipe({

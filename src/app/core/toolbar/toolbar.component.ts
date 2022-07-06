@@ -10,9 +10,7 @@ import { AuthService } from '../../shared/services/auth.service';
 import { RouterUtils } from '../../shared/utils/router.utils';
 import { Admin } from '../../shared/models/user';
 import { AdminUserService } from 'src/app/shared/services/admin-user.service';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
-@UntilDestroy()
 @Component({
   selector: 'app-toolbar',
   templateUrl: './toolbar.component.html',
@@ -36,16 +34,11 @@ export class ToolbarComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.updateAdminUser();
-
+    this.user = this.authService.user;
+    this.updatePageNameInHeader();
     this.router.events.subscribe(() => {
       this.updatePageNameInHeader();
     });
-
-    this.authService.user$.pipe(untilDestroyed(this)).subscribe(async () => {
-      await this.updateAdminUser();
-    });
-    this.updatePageNameInHeader();
   }
 
   ngAfterViewInit(): void {
@@ -57,7 +50,7 @@ export class ToolbarComponent implements OnInit {
   }
 
   async updateAdminUser() {
-    this.user = await this.adminUserService.getOne(this.authService.user?._id);
+    this.user = await this.adminUserService.getMe();
   }
 
   updatePageNameInHeader() {

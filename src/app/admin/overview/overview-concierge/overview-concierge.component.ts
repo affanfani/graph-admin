@@ -1,10 +1,9 @@
-import { AfterViewInit, Component, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { untilDestroyed } from '@ngneat/until-destroy';
-import { ToastService } from 'src/app/shared/services/toast.service';
 import { DataTableComponent } from '../../../shared/components/data-table.component';
 import { PagedResponse } from '../../../shared/models/paged-response';
 import { TableQueryParams } from '../../../shared/models/table-query-params';
-import { Admin, AdminStatus, AdminType, Concierge } from '../../../shared/models/user';
+import { Admin, AdminStatus, AdminType } from '../../../shared/models/user';
 import { AdminUserService } from '../../../shared/services/admin-user.service';
 import { OverviewService } from '../../../shared/services/overview.service';
 
@@ -27,11 +26,7 @@ export class OverviewConciergeComponent extends DataTableComponent<Admin> implem
     'earnings',
   ];
 
-  constructor(
-    private adminUserService: AdminUserService,
-    public overviewService: OverviewService,
-    private toast: ToastService
-  ) {
+  constructor(private adminUserService: AdminUserService, public overviewService: OverviewService) {
     super(adminUserService);
   }
 

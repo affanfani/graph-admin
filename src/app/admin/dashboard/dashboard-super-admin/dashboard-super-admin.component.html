@@ -1,7 +1,9 @@
-<p>Clients: {{ this.clientsNr }}</p>
+<ng-container *ngIf="this.stats">
+  <p>Clients: {{ this.stats.clientsCount }}</p>
 
-<p>Brokers: {{ this.brokersNr }}</p>
+  <p>Brokers: {{ this.stats.brokersCount }}</p>
 
-<p>Concierges: {{ this.conciergesNr }}</p>
+  <p>Concierges: {{ this.stats.conciergesCount }}</p>
 
-<p>Graphs sold: 1,200 (hardcoded)</p>
+  <p>Graphs sold: {{ this.stats.graphsSoldCount }} (hardcoded)</p>
+</ng-container>

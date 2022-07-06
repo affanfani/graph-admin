@@ -1,4 +1,6 @@
-<p>Clients: {{ this.clientsNr }}</p>
-<p>Avg. take/client: 8% (hardcoded)</p>
-<p>Avg. turnover 2 days (hardcoded)</p>
-<p>455 (hardcoded) Total graphs sold</p>
+<ng-container *ngIf="this.stats">
+  <p>Clients: {{ this.stats.clientsCount }}</p>
+  <p>Avg. take/client: {{ this.stats.averageTake }}% (hardcoded)</p>
+  <p>Avg. turnover {{ this.stats.averageTurnover }} days (hardcoded)</p>
+  <p>{{ this.stats.graphsSoldCount }} (hardcoded) Total graphs sold</p>
+</ng-container>

@@ -12,24 +12,11 @@ export class AdminUserService extends CrudService<Admin> {
     super(http, 'admins');
   }
 
-  public async getTotalNumberOfClients(user: Admin) {
-    const userType = user.type;
-    const resp$ = this.http.get<number>('admins/total-number-of-clients', {
-      params: {
-        adminType: userType,
-        id: user._id,
-      },
-    });
-    return firstValueFrom(resp$);
+  public async getDashboardStats() {
+    return firstValueFrom(this.http.get<any>('admins/dashboard/stats'));
   }
 
-  public async getTotalNumberOfBrokers() {
-    const resp$ = this.http.get<number>('admins/total-number-of-brokers');
-    return firstValueFrom(resp$);
-  }
-
-  public async getTotalNumberOfConcierges() {
-    const resp$ = this.http.get<number>('admins/total-number-of-concierges');
-    return firstValueFrom(resp$);
+  public async getMe() {
+    return firstValueFrom(this.http.get<any>('admins/me'));
   }
 }
