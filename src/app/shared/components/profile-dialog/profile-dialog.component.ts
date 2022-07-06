@@ -1,14 +1,5 @@
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import {
-  AfterViewInit,
-  Component,
-  EventEmitter,
-  Inject,
-  OnChanges,
-  OnInit,
-  Output,
-  SimpleChanges,
-} from '@angular/core';
+import { Component, EventEmitter, Inject, Output } from '@angular/core';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { Admin, AdminType, AdminTypeAll } from '../../models/user';
 import { AuthService } from '../../services/auth.service';
