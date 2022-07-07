@@ -1,4 +1,4 @@
-import { AdminType } from './user';
+import { AdminType } from './admin';
 
 export interface TableQueryParams {
   start?: number;

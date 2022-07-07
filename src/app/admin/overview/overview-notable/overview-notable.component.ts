@@ -8,6 +8,7 @@ import { UserService } from '../../../shared/services/user.service';
 import { ConfirmationService } from '../../../shared/services/confirmation.service';
 import { OverviewService } from '../../../shared/services/overview.service';
 
+@UntilDestroy()
 @Component({
   selector: 'app-overview-notable',
   templateUrl: './overview-notable.component.html',

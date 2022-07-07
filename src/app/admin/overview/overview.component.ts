@@ -1,5 +1,5 @@
 import { Component, ViewEncapsulation } from '@angular/core';
-import { Admin, AdminType } from 'src/app/shared/models/user';
+import { Admin, AdminType } from 'src/app/shared/models/admin';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { OverviewService } from '../../../app/shared/services/overview.service';
 

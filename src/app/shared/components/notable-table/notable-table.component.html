@@ -49,20 +49,16 @@
     </div>
   </div>
 
-  <table class="tabs-table">
-    <th *ngFor="let item of [0, 1, 2, 3]" class="table-hidden-cell">Empty cell</th>
-
-    <section class="table-tab-button-wrapper">
-      <th *ngFor="let tab of tabsTypeAll">
-        <button
-          [class]="activeTab === tab ? 'table-tab-button active' : 'table-tab-button'"
-          (click)="changeActiveTab(tab)"
-        >
-          {{ tab }}
-        </button>
-      </th>
-    </section>
-  </table>
+  <section class="table-tab-button-wrapper">
+    <ng-container *ngFor="let tab of tabsTypeAll">
+      <button
+        [class]="activeTab === tab ? 'table-tab-button active' : 'table-tab-button'"
+        (click)="changeActiveTab(tab)"
+      >
+        {{ tab }}
+      </button>
+    </ng-container>
+  </section>
 
   <div class="table-container">
     <table mat-table matSort [dataSource]="data" [matSortActive]="activeSort" [matSortDirection]="activeSortDirection">

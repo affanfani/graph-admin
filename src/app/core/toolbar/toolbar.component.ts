@@ -8,8 +8,8 @@ import {
 } from '../../shared/components/profile-dialog/profile-dialog.component';
 import { AuthService } from '../../shared/services/auth.service';
 import { RouterUtils } from '../../shared/utils/router.utils';
-import { Admin } from '../../shared/models/user';
 import { AdminUserService } from 'src/app/shared/services/admin-user.service';
+import { Admin } from 'src/app/shared/models/admin';
 
 @Component({
   selector: 'app-toolbar',
@@ -49,10 +49,6 @@ export class ToolbarComponent implements OnInit {
     });
   }
 
-  async updateAdminUser() {
-    this.user = await this.adminUserService.getMe();
-  }
-
   updatePageNameInHeader() {
     this.pageName = RouterUtils.getLastSegmentNameOfUrl(this.router);
   }
@@ -75,11 +71,13 @@ export class ToolbarComponent implements OnInit {
       },
     });
 
-    dialogRef.afterClosed().subscribe((result: DialogCloseResult) => {
+    dialogRef.afterClosed().subscribe(async (result: DialogCloseResult) => {
       if (!result) return;
       if (!result.hasUploadedFile) return;
+
       // when user changes photo we need to update the user
-      this.updateAdminUser();
+      await this.authService.updateAdmin(await this.adminUserService.getMe());
+      this.user = this.authService.user;
     });
   }
 }

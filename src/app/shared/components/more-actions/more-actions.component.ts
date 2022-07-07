@@ -2,12 +2,12 @@ import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { SelectionModel } from '@angular/cdk/collections';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { Admin, AdminStatus, AdminType, AdminTypeAll, Concierge } from '../../models/user';
 import { AdminUserService } from '../../services/admin-user.service';
 import { AuthService } from '../../services/auth.service';
 import { ToastService } from '../../services/toast.service';
 import { ViewAsService } from '../../services/view-as.service';
 import { OverviewService } from '../../services/overview.service';
+import { AdminStatus, AdminType, AdminTypeAll, Admin } from '../../models/admin';
 
 @UntilDestroy()
 @Component({
@@ -66,6 +66,9 @@ export class MoreActionsComponent implements OnInit {
   }
 
   async refreshUser() {
+    if (this.isOnTableView) {
+      return;
+    }
     this.viewAsUser = await this.adminUserService.getOne(this.viewAsUser._id);
     this.buildUserFullName();
   }

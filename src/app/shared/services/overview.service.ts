@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { LINKS_OVERVIEW } from '../../admin/overview/overview.component';
-import { Admin, AdminType } from '../models/user';
+import { AdminType, Admin } from '../models/admin';
 import { RouterUtils } from '../utils/router.utils';
 import { StringUtils } from '../utils/string.utils';
 import { AuthService } from './auth.service';

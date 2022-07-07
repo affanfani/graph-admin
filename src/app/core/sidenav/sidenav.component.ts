@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { MatMenu } from '@angular/material/menu';
 import { Router } from '@angular/router';
-import { AdminType } from 'src/app/shared/models/user';
+import { AdminType } from 'src/app/shared/models/admin';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { ToastService } from '../../shared/services/toast.service';
 

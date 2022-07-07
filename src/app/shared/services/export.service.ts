@@ -1,4 +1,3 @@
-import { Admin, User } from '../models/user';
 import { Injectable } from '@angular/core';
 import { StringUtils } from '../utils/string.utils';
 import { TableQueryParams } from '../models/table-query-params';

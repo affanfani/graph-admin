@@ -1,9 +1,9 @@
 import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { untilDestroyed } from '@ngneat/until-destroy';
+import { Admin, AdminStatus, AdminType } from 'src/app/shared/models/admin';
 import { DataTableComponent } from '../../../shared/components/data-table.component';
 import { PagedResponse } from '../../../shared/models/paged-response';
 import { TableQueryParams } from '../../../shared/models/table-query-params';
-import { Admin, AdminStatus, AdminType } from '../../../shared/models/user';
 import { AdminUserService } from '../../../shared/services/admin-user.service';
 import { OverviewService } from '../../../shared/services/overview.service';
 

@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, ReplaySubject, Subject } from 'rxjs';
 import { Router } from '@angular/router';
-import { Admin } from '../models/user';
 import { HttpClient } from '@angular/common/http';
 import { ViewAsService } from './view-as.service';
+import { Admin } from '../models/admin';
 
 @Injectable({
   providedIn: 'root',
@@ -78,6 +78,11 @@ export class AuthService {
     sessionStorage.setItem('admin', JSON.stringify(admin));
     this.tokenSubject.next(authToken);
     this.token = authToken;
+    this.userSubject.next(admin);
+  }
+
+  async updateAdmin(admin: Admin) {
+    sessionStorage.setItem('admin', JSON.stringify(admin));
     this.userSubject.next(admin);
   }
 

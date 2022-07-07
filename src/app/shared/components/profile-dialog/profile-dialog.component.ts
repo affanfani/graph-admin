@@ -1,7 +1,6 @@
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Component, EventEmitter, Inject, Output } from '@angular/core';
 import { ToastService } from 'src/app/shared/services/toast.service';
-import { Admin, AdminType, AdminTypeAll } from '../../models/user';
 import { AuthService } from '../../services/auth.service';
 import { AdminUserService } from '../../services/admin-user.service';
 import { FileDetails } from '../upload/upload.component';
@@ -9,6 +8,7 @@ import { UploadService } from '../../services/upload.service';
 import { UploadScope } from '../../models/upload';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { ViewAsService } from '../../services/view-as.service';
+import { Admin, AdminTypeAll, AdminType } from '../../models/admin';
 
 export interface DialogData extends Partial<Admin> {}
 export interface DialogCloseResult {

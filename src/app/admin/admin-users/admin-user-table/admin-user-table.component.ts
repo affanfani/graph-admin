@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Admin, UserStatus } from '../../../shared/models/user';
+import { UserStatus } from '../../../shared/models/user';
 import { ConfirmationService } from '../../../shared/services/confirmation.service';
 import { ExportService } from '../../../shared/services/export.service';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -9,6 +9,7 @@ import { AdminUserService } from '../../../shared/services/admin-user.service';
 import { PagedResponse } from 'src/app/shared/models/paged-response';
 import { TableQueryParams } from 'src/app/shared/models/table-query-params';
 import { ToastService } from 'src/app/shared/services/toast.service';
+import { Admin } from 'src/app/shared/models/admin';
 
 @UntilDestroy()
 @Component({

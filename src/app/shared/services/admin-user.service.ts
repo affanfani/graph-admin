@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { CrudService } from './crud.service';
-import { Admin, AdminType } from '../../shared/models/user';
 import { firstValueFrom } from 'rxjs';
+import { Admin } from '../models/admin';
 
 @Injectable({
   providedIn: 'root',

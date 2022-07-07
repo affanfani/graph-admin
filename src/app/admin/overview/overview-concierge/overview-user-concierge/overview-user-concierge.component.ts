@@ -1,8 +1,9 @@
 import { Component, Input } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { AdminTypeAll, Admin, AdminStatus, AdminType } from 'src/app/shared/models/admin';
 import { ToastService } from 'src/app/shared/services/toast.service';
-import { Admin, AdminStatus, AdminType, AdminTypeAll, UserStatus } from '../../../../shared/models/user';
+import { UserStatus } from '../../../../shared/models/user';
 import { AdminUserService } from '../../../../shared/services/admin-user.service';
 
 @UntilDestroy()

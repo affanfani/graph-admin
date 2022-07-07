@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { Admin } from 'src/app/shared/models/user';
+import { Admin } from 'src/app/shared/models/admin';
 import { AdminUserService } from 'src/app/shared/services/admin-user.service';
 
 export interface BrokerDashboardStats {

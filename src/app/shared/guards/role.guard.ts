@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot, UrlTree } from '@angular/router';
 import { Observable } from 'rxjs';
+import { AdminType, AdminTypeAll } from '../models/admin';
 import { AuthService } from '../services/auth.service';
-import { AdminType, AdminTypeAll } from '../models/user';
 
 @Injectable({
   providedIn: 'root',
