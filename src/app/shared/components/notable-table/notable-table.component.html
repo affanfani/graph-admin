@@ -2,7 +2,11 @@
   <div [class]="selection?.selected?.length ? 'search-and-table-selection' : 'search-and-table-selection'">
     <div
       [class.visible]="selection?.selected?.length"
-      [class]="selection?.selected?.length ? 'table-selection' : 'table-selection hide-element-display'"
+      [class]="
+        selection?.selected?.length
+          ? 'table-selection selection-wrapper'
+          : 'table-selection selection-wrapper hide-element-display'
+      "
     >
       <span>{{ selection?.selected?.length }} Item selected</span>
       <button *ngIf="selection?.selected?.length === 1" [routerLink]="['/admin/overview', 'notable', this.selectedId]">

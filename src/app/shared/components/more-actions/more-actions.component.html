@@ -30,7 +30,7 @@
     </button>
   </mat-menu>
 </ng-container>
-<ng-container *ngIf="this.selection && this.isOnTableView && this.selectedId">
+<ng-container *ngIf="(this.selection && this.isOnTableView) || this.selectedId">
   <section class="selection-wrapper">
     <button
       *ngIf="selection?.selected?.length === 1"

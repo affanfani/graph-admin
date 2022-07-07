@@ -59,7 +59,7 @@ export class OverviewUserBrokerComponent implements OnInit {
           break;
       }
 
-      await this.router.navigate(['/admin/overview'], { fragment: 'concierge' });
+      await this.router.navigate(['/admin/overview'], { fragment: 'brokers' });
     } catch (error) {
       this.error = error;
     } finally {

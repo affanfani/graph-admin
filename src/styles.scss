@@ -155,19 +155,22 @@
   padding: 5px;
 
   .table-selection {
-    width: 100%;
-    display: flex;
-    flex-direction: row;
+    width: fit-content;
+    display: grid;
+    grid-auto-flow: column;
     gap: 16px;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
     padding: 1rem;
     color: var(--color-primary-active);
     height: 56px;
     max-height: 0;
-    overflow: hidden;
     transition: var(--transition-slow);
     font-size: 14px;
+
+    > span {
+      width: max-content;
+    }
 
     .actions {
       > *:not(:last-child) {
@@ -287,4 +290,45 @@
 
 .w100 {
   width: 100%;
+}
+
+.search-and-table-selection {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding-left: 5px;
+}
+
+.selection-wrapper {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 8px;
+
+  button {
+    padding: 8px 12px;
+    background: #e6e6e6;
+    border-radius: 4px;
+    height: 32px;
+
+    display: grid;
+    grid-auto-flow: column;
+    align-content: center;
+    align-items: center;
+    border: none;
+    cursor: pointer;
+  }
+
+  span {
+    font-weight: 500;
+    font-size: 14px;
+    color: #272727;
+  }
+
+  .edit-button {
+    width: 44px;
+  }
+
+  .view-as-button {
+    width: 119px;
+  }
 }
