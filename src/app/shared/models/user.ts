@@ -1,4 +1,5 @@
 import { BaseModel } from './base-model';
+import { Report } from './report';
 
 export enum UserType {
   customer = 'customer',
@@ -10,6 +11,8 @@ export enum UserStatus {
   active = 'active',
   paused = 'paused',
   disabled = 'disabled',
+  blocked = 'blocked',
+  reported = 'reported',
 }
 
 export interface BaseUser extends BaseModel {

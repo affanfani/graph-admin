@@ -37,6 +37,9 @@
     <app-overview-notable
       *ngIf="overviewService.activeLink === links[2] || user.type === adminType.BROKER"
     ></app-overview-notable>
+    <app-overview-customers
+      *ngIf="overviewService.activeLink === links[3] && user.type === adminType.SUPERADMIN"
+    ></app-overview-customers>
   </div>
 
   <mat-tab-nav-panel #tabPanel></mat-tab-nav-panel>

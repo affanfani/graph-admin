@@ -13,6 +13,7 @@ import { OverviewUserBrokerComponent } from './overview-broker/overview-user-bro
 import { OverviewUserProfileBrokerComponent } from './overview-broker/overview-user-profile-broker/overview-user-profile-broker.component';
 import { OverviewUserNotableComponent } from './overview-notable/overview-user-notable/overview-user-notable.component';
 import { OverviewUserProfileNotableComponent } from './overview-notable/overview-user-profile-notable/overview-user-profile-notable.component';
+import { OverviewCustomersComponent } from './overview-customers/overview-customers.component';
 
 @NgModule({
   declarations: [
@@ -26,6 +27,7 @@ import { OverviewUserProfileNotableComponent } from './overview-notable/overview
     OverviewUserProfileBrokerComponent,
     OverviewUserNotableComponent,
     OverviewUserProfileNotableComponent,
+    OverviewCustomersComponent,
   ],
   imports: [CommonModule, OverviewRoutingModule, SharedModule],
 })

@@ -3,8 +3,8 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 import { ToastService } from '../../../shared/services/toast.service';
 import { DataTableComponent } from '../../../shared/components/data-table.component';
-import { User, UserStatus } from '../../../shared/models/user';
-import { UserService } from '../../../shared/services/user.service';
+import { Notable, NotableStatus } from '../../../shared/models/notable';
+import { NotableService } from '../../../shared/services/notable.service';
 import { ConfirmationService } from '../../../shared/services/confirmation.service';
 import { OverviewService } from '../../../shared/services/overview.service';
 
@@ -14,7 +14,7 @@ import { OverviewService } from '../../../shared/services/overview.service';
   templateUrl: './overview-notable.component.html',
   styleUrls: ['./overview-notable.component.scss'],
 })
-export class OverviewNotableComponent extends DataTableComponent<User> implements OnInit, AfterViewInit {
+export class OverviewNotableComponent extends DataTableComponent<Notable> implements OnInit, AfterViewInit {
   displayedColumns = [
     'select',
     'profilePictureUrl',
@@ -26,7 +26,7 @@ export class OverviewNotableComponent extends DataTableComponent<User> implement
     'earnings',
   ];
 
-  userStatuses = Object.values(UserStatus).map((item) => ({
+  userStatuses = Object.values(NotableStatus).map((item) => ({
     label: item,
     value: item,
   }));
@@ -34,12 +34,12 @@ export class OverviewNotableComponent extends DataTableComponent<User> implement
   exportLoading = false;
 
   constructor(
-    private userService: UserService,
+    private notableService: NotableService,
     private confirmationService: ConfirmationService,
     private toast: ToastService,
     public overviewService: OverviewService
   ) {
-    super(userService);
+    super(notableService);
   }
   // Data is fetched from DataTableComponent in the fetchData() method from the base service.
   // Overwrite fetchData() method if you need to show custom data.
@@ -47,7 +47,7 @@ export class OverviewNotableComponent extends DataTableComponent<User> implement
   ngOnInit() {
     super.ngOnInit();
 
-    this.userService
+    this.notableService
       .dataChanged$()
       .pipe(untilDestroyed(this))
       .subscribe(() => {
@@ -60,8 +60,8 @@ export class OverviewNotableComponent extends DataTableComponent<User> implement
       onSuccess: async () => {
         try {
           this.isLoading = true;
-          await this.userService.deleteOne(userId);
-          await this.toast.show('User deleted');
+          await this.notableService.deleteOne(userId);
+          await this.toast.show('Notable deleted');
         } catch (error) {
           this.error = error;
         } finally {

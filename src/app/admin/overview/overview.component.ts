@@ -3,7 +3,7 @@ import { Admin, AdminType } from 'src/app/shared/models/admin';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { OverviewService } from '../../../app/shared/services/overview.service';
 
-export const LINKS_OVERVIEW = ['concierge', 'brokers', 'notables'];
+export const LINKS_OVERVIEW = ['concierge', 'brokers', 'notables', 'customers'];
 
 @Component({
   selector: 'app-overview',
