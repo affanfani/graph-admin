@@ -10,7 +10,6 @@ export const UserTypeAll = Object.values(UserType);
 export enum UserStatus {
   active = 'active',
   paused = 'paused',
-  disabled = 'disabled',
   blocked = 'blocked',
   reported = 'reported',
 }
@@ -29,5 +28,4 @@ export interface BaseUser extends BaseModel {
 export interface User extends BaseUser {
   status: UserStatus;
   type: UserType;
-  occupation?: string;
 }

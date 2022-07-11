@@ -66,13 +66,13 @@
     >
       <span>Activate</span>
     </button>
-    <button *ngIf="selection?.selected?.length > 1" (click)="changeMultipleAdminStatus(this.adminStatuses.PAUSED)">
+    <button *ngIf="selection?.selected?.length > 1" (click)="changeManyAdminStatus(this.adminStatuses.PAUSED)">
       <span>Pause</span>
     </button>
-    <button *ngIf="selection?.selected?.length > 1" (click)="changeMultipleAdminStatus(this.adminStatuses.DISABLED)">
+    <button *ngIf="selection?.selected?.length > 1" (click)="changeManyAdminStatus(this.adminStatuses.DISABLED)">
       <span>Disable</span>
     </button>
-    <button *ngIf="selection?.selected?.length > 1" (click)="changeMultipleAdminStatus(this.adminStatuses.ACTIVE)">
+    <button *ngIf="selection?.selected?.length > 1" (click)="changeManyAdminStatus(this.adminStatuses.ACTIVE)">
       <span>Activate</span>
     </button>
   </section>

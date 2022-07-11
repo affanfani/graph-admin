@@ -2,6 +2,7 @@ import { Component, Input } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { AdminStatus, AdminTypeAll, Concierge } from 'src/app/shared/models/admin';
+import { NotableService } from 'src/app/shared/services/notable.service';
 import { UserService } from 'src/app/shared/services/user.service';
 import { AdminUserService } from '../../../../shared/services/admin-user.service';
 
@@ -23,7 +24,7 @@ export class OverviewUserProfileConciergeComponent {
     public route: ActivatedRoute,
     private adminUserService: AdminUserService,
     public router: Router,
-    private userService: UserService
+    private notableService: NotableService
   ) {}
 
   ngOnInit() {
@@ -37,7 +38,7 @@ export class OverviewUserProfileConciergeComponent {
       .subscribe(async () => {
         await this.refreshUser();
       });
-    this.userService
+    this.notableService
       .dataChanged$()
       .pipe(untilDestroyed(this))
       .subscribe(async () => {

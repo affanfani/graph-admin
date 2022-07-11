@@ -2,7 +2,9 @@ import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { AdminStatus } from 'src/app/shared/models/admin';
+import { Notable, NotableStatus } from 'src/app/shared/models/notable';
 import { User, UserStatus, UserTypeAll } from 'src/app/shared/models/user';
+import { NotableService } from 'src/app/shared/services/notable.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { UserService } from 'src/app/shared/services/user.service';
 
@@ -15,25 +17,26 @@ import { UserService } from 'src/app/shared/services/user.service';
 export class OverviewUserProfileNotableComponent implements OnInit {
   error: any;
   adminStatuses = { ...AdminStatus };
-  userStatuses = { ...UserStatus };
+  userStatuses = { ...NotableStatus };
   userTypes = UserTypeAll.map((item) => ({ label: item, value: item }));
   @Input() isLoading = false;
 
-  user: User;
+  user: Notable;
 
   constructor(
     public route: ActivatedRoute,
     private userService: UserService,
     public router: Router,
-    private toast: ToastService
+    private toast: ToastService,
+    private notableService: NotableService
   ) {}
 
   ngOnInit() {
     this.route.params.pipe(untilDestroyed(this)).subscribe(async (params) => {
-      this.user = await this.userService.getOne(params.id);
+      this.user = await this.notableService.getOne(params.id);
     });
 
-    this.userService
+    this.notableService
       .dataChanged$()
       .pipe(untilDestroyed(this))
       .subscribe(async () => {
@@ -42,15 +45,15 @@ export class OverviewUserProfileNotableComponent implements OnInit {
   }
 
   async refreshUser() {
-    this.user = await this.userService.getOne(this.user._id);
+    this.user = await this.notableService.getOne(this.user._id);
   }
 
-  async changeUserStatus(id: string, status: UserStatus) {
+  async changeUserStatus(id: string, status: NotableStatus) {
     try {
       this.error = null;
       this.isLoading = true;
 
-      await this.userService.updateOne(id, { status });
+      await this.notableService.updateOne(id, { status });
 
       this.toast.show('User updated');
     } catch (error) {

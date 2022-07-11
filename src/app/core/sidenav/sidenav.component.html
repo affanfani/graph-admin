@@ -3,7 +3,7 @@
     <i class="icon">{{ condensed ? 'chevron_right' : 'chevron_left' }}</i>
   </button> -->
 
-  <p class="logo">{{ condensed ? 'G' : 'Graph' }}</p>
+  <img class="logo" src="../../../assets/images/logo.png" />
 
   <button mat-button class="close-icon" (click)="menuToggle.emit()" *ngIf="isMobile">
     <i class="icon">close</i>
@@ -77,17 +77,9 @@
       </div>
     </div>
   </section>
-
-  <!-- <button
-    class="menu-button logout-button loading-dark"
-    mat-button
-    (click)="onLogout()"
-    [appLoading]="isLoggingOut"
-    matTooltip="Logout"
-    [matTooltipDisabled]="!condensed"
-    matTooltipPosition="right"
-  >
-    <i class="icon start-icon">logout</i>
-    <span>Logout</span>
-  </button> -->
+  <img
+    [src]="user?.profilePictureUrl"
+    class="menu-button logout-button loading-dark profile-menu"
+    (click)="openProfileDialog()"
+  />
 </nav>

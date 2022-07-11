@@ -3,6 +3,9 @@ import { HttpClient } from '@angular/common/http';
 import { TableQueryParams } from '../models/table-query-params';
 import { PagedResponse } from '../models/paged-response';
 import { TableUtils } from '../utils/table.utils';
+import { UserStatus } from '../models/user';
+import { AdminStatus } from '../models/admin';
+import { NotableStatus } from '../models/notable';
 
 export abstract class CrudService<T> {
   private dataChangedSubject: Subject<boolean> = new Subject<boolean>();
@@ -36,6 +39,17 @@ export abstract class CrudService<T> {
 
   async addOne(data: Partial<T>) {
     const result = await this.http.post<T>(this.endpoint, data).toPromise();
+    this.dataChangedSubject.next(true);
+    return result;
+  }
+
+  async updateManyStatus(ids: string[], status: UserStatus | AdminStatus | NotableStatus) {
+    const result = await this.http
+      .put<T>(`${this.endpoint}`, {
+        ids,
+        status,
+      })
+      .toPromise();
     this.dataChangedSubject.next(true);
     return result;
   }

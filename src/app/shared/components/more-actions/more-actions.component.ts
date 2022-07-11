@@ -88,14 +88,12 @@ export class MoreActionsComponent implements OnInit {
     }
   }
 
-  async changeMultipleAdminStatus(status: AdminStatus) {
+  async changeManyAdminStatus(status: AdminStatus) {
     try {
       this.error = null;
       this.isLoading = true;
 
-      for (const item of this.selection.selected) {
-        await this.adminUserService.updateOne(item, { status });
-      }
+      await this.adminUserService.updateManyStatus(this.selection.selected, status);
       this.toast.show('Users updated');
     } catch (error) {
       this.error = error;

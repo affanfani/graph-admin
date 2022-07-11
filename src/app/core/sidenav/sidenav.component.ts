@@ -8,10 +8,18 @@ import {
   QueryList,
   ViewChildren,
 } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { MatMenu } from '@angular/material/menu';
 import { Router } from '@angular/router';
-import { AdminType } from 'src/app/shared/models/admin';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import {
+  ProfileDialogComponent,
+  DialogCloseResult,
+} from 'src/app/shared/components/profile-dialog/profile-dialog.component';
+import { Admin, AdminType } from 'src/app/shared/models/admin';
+import { AdminUserService } from 'src/app/shared/services/admin-user.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
+import { ViewAsService } from 'src/app/shared/services/view-as.service';
 import { ToastService } from '../../shared/services/toast.service';
 
 export interface MenuItem {
@@ -44,6 +52,7 @@ const allMenuItems: MenuItem[] = [
   // },
 ];
 
+@UntilDestroy()
 @Component({
   selector: 'app-sidenav',
   templateUrl: './sidenav.component.html',
@@ -60,20 +69,46 @@ export class SidenavComponent implements OnInit {
 
   activeLink: string;
   isLoggingOut = false;
+  user: Admin;
 
   constructor(
     private router: Router,
     private cdr: ChangeDetectorRef,
-    private auth: AuthService,
-    private toast: ToastService
+    private authService: AuthService,
+    private toast: ToastService,
+    public dialog: MatDialog,
+    protected adminUserService: AdminUserService,
+    private viewAsService: ViewAsService
   ) {}
 
   ngOnInit() {
+    this.user = this.authService.user;
+
     this.urlChanged(this.router.url);
+
+    this.viewAsService
+      .dataChanged$()
+      .pipe(untilDestroyed(this))
+      .subscribe(async () => {
+        await this.updateAdminUser();
+      });
+
+    this.adminUserService
+      .dataChanged$()
+      .pipe(untilDestroyed(this))
+      .subscribe(async () => {
+        await this.updateAdminUser();
+      });
+  }
+
+  async updateAdminUser() {
+    if (this.authService.user?._id) {
+      this.user = await this.adminUserService.getOne(this.authService.user._id);
+    }
   }
 
   get menuItems() {
-    return allMenuItems.filter((item) => item.roles.includes(this.auth.user?.type));
+    return allMenuItems.filter((item) => item.roles.includes(this.authService.user?.type));
   }
 
   get condensed() {
@@ -97,7 +132,7 @@ export class SidenavComponent implements OnInit {
   async onLogout() {
     try {
       this.isLoggingOut = true;
-      await this.auth.logout();
+      await this.authService.logout();
       this.logout.emit();
     } catch (error) {
       this.toast.showError(error);
@@ -110,5 +145,29 @@ export class SidenavComponent implements OnInit {
     if (item.submenu && !this.condensed) {
       item.expanded = !item.expanded;
     }
+  }
+
+  openProfileDialog() {
+    let dialogRef = this.dialog.open(ProfileDialogComponent, {
+      width: '560px',
+      height: '588px',
+      data: {
+        profilePictureUrl: this.user.profilePictureUrl,
+        firstName: this.user.firstName,
+        lastName: this.user.lastName,
+        type: this.user.type,
+        email: this.user.email,
+        password: this.user.password,
+      },
+    });
+
+    dialogRef.afterClosed().subscribe(async (result: DialogCloseResult) => {
+      if (!result) return;
+      if (!result.hasUploadedFile) return;
+
+      // when user changes photo we need to update the user
+      await this.authService.updateAdmin(await this.adminUserService.getMe());
+      this.user = this.authService.user;
+    });
   }
 }

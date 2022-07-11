@@ -10,7 +10,7 @@
         <div class="flex-column-wrapper w100">
           <div class="flex-row-wrapper w100">
             <div class="flex-row-wrapper w100 status-and-last-activity">
-              <app-badge [color]="user?.status === this.userStatuses.disabled ? 'warn' : 'primary'">{{
+              <app-badge [color]="user?.status === this.userStatuses.blocked ? 'warn' : 'primary'">{{
                 user?.status
               }}</app-badge>
               <p class="user-last-activity">{{ user?.lastActivity | date: 'medium' }}.</p>
@@ -23,17 +23,10 @@
                 <button mat-menu-item [routerLink]="['/admin/overview/notable', user?._id]">Edit</button>
                 <button
                   mat-menu-item
-                  *ngIf="user?.status !== this.userStatuses.paused"
-                  (click)="changeUserStatus(user?._id, this.userStatuses.paused)"
+                  *ngIf="user?.status !== this.userStatuses.blocked"
+                  (click)="changeUserStatus(user?._id, this.userStatuses.blocked)"
                 >
-                  Pause
-                </button>
-                <button
-                  mat-menu-item
-                  *ngIf="user?.status !== this.userStatuses.disabled"
-                  (click)="changeUserStatus(user?._id, this.userStatuses.disabled)"
-                >
-                  Disable
+                  Block
                 </button>
                 <button
                   mat-menu-item

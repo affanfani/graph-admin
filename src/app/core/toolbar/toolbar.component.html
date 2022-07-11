@@ -8,11 +8,4 @@
       <i class="icon"> menu </i>
     </button>
   </div>
-
-  <div class="toolbar-end">
-    <div class="type-tooltip-wrapper">
-      <p class="type-tooltip">{{ user?.type | textHumanize }}</p>
-    </div>
-    <img [src]="user?.profilePictureUrl" class="profile-menu" (click)="openProfileDialog()" />
-  </div>
 </section>

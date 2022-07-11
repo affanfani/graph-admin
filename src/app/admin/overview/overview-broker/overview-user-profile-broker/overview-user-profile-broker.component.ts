@@ -2,9 +2,9 @@ import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { AdminStatus, AdminTypeAll, Broker } from 'src/app/shared/models/admin';
+import { NotableService } from 'src/app/shared/services/notable.service';
 import { AdminUserService } from '../../../../shared/services/admin-user.service';
 import { ToastService } from '../../../../shared/services/toast.service';
-import { UserService } from '../../../../shared/services/user.service';
 
 @UntilDestroy()
 @Component({
@@ -23,9 +23,9 @@ export class OverviewUserProfileBrokerComponent implements OnInit {
   constructor(
     public route: ActivatedRoute,
     private adminUserService: AdminUserService,
-    private userService: UserService,
     public router: Router,
-    private toast: ToastService
+    private toast: ToastService,
+    private notableService: NotableService
   ) {}
 
   ngOnInit() {
@@ -38,7 +38,8 @@ export class OverviewUserProfileBrokerComponent implements OnInit {
       .subscribe(async () => {
         await this.refreshUser();
       });
-    this.userService
+
+    this.notableService
       .dataChanged$()
       .pipe(untilDestroyed(this))
       .subscribe(async () => {

@@ -100,7 +100,7 @@ export class AuthService {
   private handleLoginViewAsUserResponse(resp: { admin: Admin; authToken: string }, returnUrl: string) {
     const { admin, authToken } = resp;
 
-    sessionStorage.setItem('returnUrlViewAsUser', returnUrl);
+    sessionStorage.setItem('returnUrlViewAsUser', encodeURI(returnUrl));
     sessionStorage.setItem('authTokenViewAsUser', authToken);
     sessionStorage.setItem('adminViewAsUser', JSON.stringify(admin));
     this.tokenSubject.next(authToken);

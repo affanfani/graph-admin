@@ -14,15 +14,9 @@
       </button>
       <button
         *ngIf="selection?.selected?.length === 1"
-        (click)="changeNotableStatus(this.selectedId, this.userStatuses.paused)"
+        (click)="changeNotableStatus(this.selectedId, this.userStatuses.blocked)"
       >
-        Pause
-      </button>
-      <button
-        *ngIf="selection?.selected?.length === 1"
-        (click)="changeNotableStatus(this.selectedId, this.userStatuses.disabled)"
-      >
-        Disable
+        Block
       </button>
       <button
         *ngIf="selection?.selected?.length === 1"
@@ -30,13 +24,10 @@
       >
         Activate
       </button>
-      <button *ngIf="selection?.selected?.length > 1" (click)="changeMultipleNotableStatus(this.userStatuses.paused)">
-        Pause
+      <button *ngIf="selection?.selected?.length > 1" (click)="changeManyNotableStatus(this.userStatuses.blocked)">
+        Block
       </button>
-      <button *ngIf="selection?.selected?.length > 1" (click)="changeMultipleNotableStatus(this.userStatuses.disabled)">
-        Disable
-      </button>
-      <button *ngIf="selection?.selected?.length > 1" (click)="changeMultipleNotableStatus(this.userStatuses.active)">
+      <button *ngIf="selection?.selected?.length > 1" (click)="changeManyNotableStatus(this.userStatuses.active)">
         Activate
       </button>
       <!-- <div class="actions">

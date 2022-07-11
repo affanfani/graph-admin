@@ -14,9 +14,9 @@
         </button>
         <button
           *ngIf="selection?.selected?.length === 1"
-          (click)="changeCustomerStatus(this.selectedId, this.userStatuses.disabled)"
+          (click)="changeCustomerStatus(this.selectedId, this.userStatuses.blocked)"
         >
-          <span>Disable</span>
+          <span>Block</span>
         </button>
         <button
           *ngIf="selection?.selected?.length === 1"
@@ -24,22 +24,13 @@
         >
           <span>Activate</span>
         </button>
-        <button
-          *ngIf="selection?.selected?.length > 1"
-          (click)="changeMultipleCustomersStatus(this.userStatuses.paused)"
-        >
+        <button *ngIf="selection?.selected?.length > 1" (click)="changeManyCustomersStatus(this.userStatuses.paused)">
           <span>Pause</span>
         </button>
-        <button
-          *ngIf="selection?.selected?.length > 1"
-          (click)="changeMultipleCustomersStatus(this.userStatuses.disabled)"
-        >
-          <span>Disable</span>
+        <button *ngIf="selection?.selected?.length > 1" (click)="changeManyCustomersStatus(this.userStatuses.blocked)">
+          <span>Block</span>
         </button>
-        <button
-          *ngIf="selection?.selected?.length > 1"
-          (click)="changeMultipleCustomersStatus(this.userStatuses.active)"
-        >
+        <button *ngIf="selection?.selected?.length > 1" (click)="changeManyCustomersStatus(this.userStatuses.active)">
           <span>Activate</span>
         </button>
       </section>

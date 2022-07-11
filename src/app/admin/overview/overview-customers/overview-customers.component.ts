@@ -5,7 +5,6 @@ import { AdminType } from 'src/app/shared/models/admin';
 import { PagedResponse } from 'src/app/shared/models/paged-response';
 import { TableQueryParams } from 'src/app/shared/models/table-query-params';
 import { Report } from 'src/app/shared/models/report';
-import { NotableService } from 'src/app/shared/services/notable.service';
 import { OverviewService } from 'src/app/shared/services/overview.service';
 import { ReportService } from 'src/app/shared/services/report.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
@@ -26,7 +25,6 @@ export class OverviewCustomersComponent extends DataTableComponent<Report> imple
     public overviewService: OverviewService,
     private toast: ToastService,
     private reportService: ReportService,
-    private notableService: NotableService,
     private userService: UserService
   ) {
     super(reportService);
@@ -49,10 +47,7 @@ export class OverviewCustomersComponent extends DataTableComponent<Report> imple
       adminType: AdminType.CONCIERGE,
     });
 
-    const reports = await this.reportService.getAll(params);
-    console.log('reports :>> ', reports);
-    console.log('data :>> ', data);
-
+    await this.reportService.getAll(params);
     return data;
   }
 
@@ -61,7 +56,7 @@ export class OverviewCustomersComponent extends DataTableComponent<Report> imple
       this.error = null;
       this.isLoading = true;
 
-      await this.userService.updateOne(customerId, { status });
+      await this.reportService.updateOne(customerId, { status });
 
       this.toast.show('User updated');
     } catch (error) {
@@ -71,14 +66,12 @@ export class OverviewCustomersComponent extends DataTableComponent<Report> imple
     }
   }
 
-  async changeMultipleCustomersStatus(status: UserStatus) {
+  async changeManyCustomersStatus(status: UserStatus) {
     try {
       this.error = null;
       this.isLoading = true;
 
-      for (const item of this.selection.selected) {
-        await this.userService.updateOne(item, { status });
-      }
+      await this.reportService.updateManyStatus(this.selection.selected, status);
       this.toast.show('Users updated');
     } catch (error) {
       this.error = error;

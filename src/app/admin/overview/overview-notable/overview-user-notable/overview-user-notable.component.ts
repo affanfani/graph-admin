@@ -1,9 +1,11 @@
+import { Location } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Notable, NotableStatus } from 'src/app/shared/models/notable';
 import { User, UserStatus, UserType, UserTypeAll } from 'src/app/shared/models/user';
+import { NotableService } from 'src/app/shared/services/notable.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
-import { UserService } from 'src/app/shared/services/user.service';
 
 @UntilDestroy()
 @Component({
@@ -19,17 +21,17 @@ export class OverviewUserNotableComponent implements OnInit {
   mode: 'add' | 'edit' = 'edit';
   @Input() isLoading = false;
 
-  @Input() user: User = {
+  @Input() user: Notable = {
     email: '',
-    status: UserStatus.active,
-    type: UserType.customer,
+    status: NotableStatus.active,
   };
 
   constructor(
     private route: ActivatedRoute,
-    private userService: UserService,
+    private notableService: NotableService,
     private router: Router,
-    private toast: ToastService
+    private toast: ToastService,
+    private location: Location
   ) {}
 
   ngOnInit() {
@@ -38,7 +40,7 @@ export class OverviewUserNotableComponent implements OnInit {
         this.mode = 'add';
       } else {
         this.mode = 'edit';
-        this.user = await this.userService.getOne(params.id);
+        this.user = await this.notableService.getOne(params.id);
       }
     });
   }
@@ -50,16 +52,16 @@ export class OverviewUserNotableComponent implements OnInit {
 
       switch (this.mode) {
         case 'edit':
-          await this.userService.updateOne(this.user._id, this.user);
+          await this.notableService.updateOne(this.user._id, this.user);
           await this.toast.show('Notable updated');
           break;
         case 'add':
-          await this.userService.addOne(this.user);
+          await this.notableService.addOne(this.user);
           await this.toast.show('Notable created');
           break;
       }
 
-      await this.router.navigate(['/admin/overview'], { fragment: 'notables' });
+      this.location.back();
     } catch (error) {
       this.error = error;
     } finally {

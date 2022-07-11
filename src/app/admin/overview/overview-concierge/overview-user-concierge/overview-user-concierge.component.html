@@ -7,16 +7,7 @@
 <form #userForm="ngForm" (ngSubmit)="onSubmit()" [appLoading]="isLoading" class="card columns-1 gap">
   <div class="form-group">
     <label for="email">Email</label>
-    <input
-      [(ngModel)]="user.email"
-      type="email"
-      placeholder="Enter email"
-      id="email"
-      name="email"
-      required
-      email
-      [readOnly]="mode === 'edit'"
-    />
+    <input [(ngModel)]="user.email" type="email" placeholder="Enter email" id="email" name="email" required email />
     <app-input-error>Email is invalid.</app-input-error>
   </div>
 
@@ -29,7 +20,6 @@
       id="firstName"
       name="firstName"
       required
-      [readOnly]="mode === 'edit'"
     />
     <app-input-error>First name is invalid.</app-input-error>
   </div>
@@ -43,7 +33,6 @@
       id="lastName"
       name="lastName"
       required
-      [readOnly]="mode === 'edit'"
     />
     <app-input-error>Last name is invalid.</app-input-error>
   </div>

@@ -1,4 +1,5 @@
-import { BaseUser, User } from './user';
+import { BaseUser } from './user';
+import { Notable } from './notable';
 
 export enum AdminType {
   SUPERADMIN = 'superadmin',
@@ -23,12 +24,12 @@ export interface Admin extends BaseUser {
 export interface Concierge extends Admin {
   clients?: number;
   brokers?: number;
-  conciergeClients?: User[];
+  conciergeClients?: Notable[];
   averageTake?: number;
 }
 
 export interface Broker extends Admin {
   clients?: number;
-  brokerClients?: User[];
+  brokerClients?: Notable[];
   averageTake?: number;
 }

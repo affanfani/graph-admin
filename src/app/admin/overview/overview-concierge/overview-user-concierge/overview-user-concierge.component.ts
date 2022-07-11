@@ -59,7 +59,7 @@ export class OverviewUserConciergeComponent {
           break;
       }
 
-      await this.router.navigate(['/admin/overview'], { fragment: 'concierge' });
+      await this.router.navigate([`/admin/overview/concierge/${this.user._id}/profile`]);
     } catch (error) {
       this.error = error;
     } finally {

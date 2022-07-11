@@ -31,12 +31,12 @@ export class ViewAsBannerComponent implements OnInit {
 
   async returnFromViewAs() {
     // log in back admin and retrieve return url
-    const returnUrl = this.authService.handleReturnFromViewAs().split('#');
+    const returnUrl = this.authService.handleReturnFromViewAs().split('?');
 
     // hide banner
     this.viewAsService.updateVisibilityBanner(false);
 
     // and redirect to the profile page admin was viewing
-    await this.router.navigate([returnUrl[0]], { fragment: returnUrl[1] });
+    await this.router.navigate([decodeURI(returnUrl[0])], { fragment: returnUrl[1] });
   }
 }

@@ -51,15 +51,15 @@ export class OverviewUserBrokerComponent implements OnInit {
       switch (this.mode) {
         case 'edit':
           await this.adminUserService.updateOne(this.user._id, this.user);
-          await this.toast.show('Concierge updated');
+          await this.toast.show('Broker updated');
           break;
         case 'add':
           await this.adminUserService.addOne(this.user);
-          await this.toast.show('Concierge created');
+          await this.toast.show('Broker created');
           break;
       }
 
-      await this.router.navigate(['/admin/overview'], { fragment: 'brokers' });
+      await this.router.navigate([`/admin/overview/broker/${this.user._id}/profile`]);
     } catch (error) {
       this.error = error;
     } finally {

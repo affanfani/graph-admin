@@ -6,4 +6,7 @@ export enum NotableStatus {
   pending = 'pending',
 }
 
-export interface Notable extends BaseUser {}
+export interface Notable extends BaseUser {
+  status: NotableStatus;
+  occupation?: string;
+}

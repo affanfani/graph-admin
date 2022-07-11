@@ -4,9 +4,12 @@
   align-items: center;
   align-content: center;
   height: var(--height-toolbar);
-  padding-right: var(--main-section-padding);
-  background-color: #373737;
+  background-color: none;
   width: 100%;
+  margin-top: 24px;
+  margin-bottom: 8px;
+  padding-right: var(--main-section-padding);
+  padding-left: var(--main-section-padding);
 
   > div {
     font-size: 0;
@@ -20,61 +23,11 @@
   border-radius: var(--border-radius);
 }
 
-.menu-button {
-  width: var(--height-input);
-  min-width: unset;
-  padding: 0;
-}
-
-.logout-button {
-  align-self: flex-end;
-}
-
-.profile-menu {
-  width: 40px;
-  height: 40px;
-  background-color: rgb(200, 245, 241);
-  border-radius: 16px;
-  cursor: pointer;
-}
-
 .page-text {
   font-family: 'Inter';
   font-style: normal;
   font-weight: 700;
-  font-size: 24px;
-  line-height: 32px;
-  color: #ffffff;
-  padding-left: var(--main-section-padding);
-}
-
-.toolbar-end {
-  display: flex;
-  align-items: center;
-  gap: 25px;
-}
-
-.type-tooltip-wrapper {
-  display: flex;
-  align-items: center;
-  padding: 2px 4px;
-  width: 83px;
-  height: 20px;
-  background: #515151;
-  border-radius: 8px;
-}
-
-.type-tooltip {
-  width: 75px;
-  height: 16px;
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 400;
-  font-size: 12px;
-  line-height: 16px;
-  color: #dbdbdb;
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-  text-align: center;
+  font-size: 32px;
+  line-height: 40px;
+  color: #272727;
 }

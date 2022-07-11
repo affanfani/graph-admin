@@ -1,10 +1,10 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { User, UserStatus } from '../../models/user';
+import { Notable, NotableStatus } from '../../models/notable';
+import { NotableService } from '../../services/notable.service';
 import { OverviewService } from '../../services/overview.service';
 import { ToastService } from '../../services/toast.service';
-import { UserService } from '../../services/user.service';
 import { DataTableComponent } from '../data-table.component';
 
 export enum NotableTabs {
@@ -19,7 +19,7 @@ export enum NotableTabs {
   templateUrl: './notable-table.component.html',
   styleUrls: ['./notable-table.component.scss'],
 })
-export class NotableTableComponent extends DataTableComponent<User> implements OnInit, OnChanges {
+export class NotableTableComponent extends DataTableComponent<Notable> implements OnInit, OnChanges {
   displayedColumns = [
     'select',
     'profilePictureUrl',
@@ -44,24 +44,25 @@ export class NotableTableComponent extends DataTableComponent<User> implements O
 
   displayedColumnsInternal = ['select', 'profilePictureUrl', 'status', 'lastActivity', 'notes', 'socialLinks'];
 
-  userStatuses = { ...UserStatus };
+  userStatuses = { ...NotableStatus };
 
   @Input() isLoading = false;
-  @Input() data: User[];
+  @Input() data: Notable[];
   @Input() take: number;
   @Input() shouldShowAddButton = true;
+
   tabsTypeAll = Object.values(NotableTabs);
   tabs = NotableTabs;
   activeTab: NotableTabs;
 
   constructor(
     public route: ActivatedRoute,
-    private userService: UserService,
+    private notableService: NotableService,
     public router: Router,
     private toast: ToastService,
     public overviewService: OverviewService
   ) {
-    super(userService);
+    super(notableService);
   }
 
   ngOnInit() {
@@ -93,12 +94,12 @@ export class NotableTableComponent extends DataTableComponent<User> implements O
     }
   }
 
-  async changeNotableStatus(id: string, status: UserStatus) {
+  async changeNotableStatus(id: string, status: NotableStatus) {
     try {
       this.error = null;
       this.isLoading = true;
 
-      await this.userService.updateOne(id, { status });
+      await this.notableService.updateOne(id, { status });
       this.toast.show('User updated');
     } catch (error) {
       this.error = error;
@@ -107,14 +108,12 @@ export class NotableTableComponent extends DataTableComponent<User> implements O
     }
   }
 
-  async changeMultipleNotableStatus(status: UserStatus) {
+  async changeManyNotableStatus(status: NotableStatus) {
     try {
       this.error = null;
       this.isLoading = true;
 
-      for (const item of this.selection.selected) {
-        await this.userService.updateOne(item, { status });
-      }
+      await this.notableService.updateManyStatus(this.selection.selected, status);
       this.toast.show('Users updated');
     } catch (error) {
       this.error = error;
