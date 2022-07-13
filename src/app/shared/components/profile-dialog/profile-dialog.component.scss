@@ -57,6 +57,7 @@ button.mat-button {
   background: #e6e6e6;
   height: 40px;
   border: 1px solid #e6e6e6;
+  margin-bottom: 16px;
 }
 
 .log-out-button {
@@ -71,18 +72,18 @@ button.mat-button {
 
 .log-out-button,
 .save-changes-button {
-  p {
+  span {
     font-weight: 500;
     font-size: 14px;
-    color: #b1b1b1;
+    color: #515151;
   }
 }
 
 .disable-save {
-  p {
+  span {
     font-weight: 500;
     font-size: 14px;
-    color: #515151;
+    color: #ababab;
   }
 }
 
@@ -139,10 +140,17 @@ button.mat-button {
   width: fit-content;
   background-color: transparent;
 
-  p {
+  p,
+  span {
     padding: 0px;
     font-size: 14px;
     font-weight: 500;
     color: #515151;
   }
+}
+
+.change-password-form {
+  display: grid;
+  grid-auto-flow: row;
+  gap: 16px;
 }

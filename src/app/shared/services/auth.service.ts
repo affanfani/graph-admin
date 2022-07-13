@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable, ReplaySubject, Subject } from 'rxjs';
+import { BehaviorSubject, firstValueFrom, Observable, ReplaySubject, Subject } from 'rxjs';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { ViewAsService } from './view-as.service';
@@ -160,5 +160,15 @@ export class AuthService {
     const { ok } = await this.http.post<{ ok: boolean }>('captcha', { token }, { params: queryParams }).toPromise();
 
     return ok;
+  }
+
+  async changeAdminPassword(token: string, newPassword: string) {
+    const res = await firstValueFrom(this.http.post<any>('auth/change-password', { token, newPassword }));
+    return res;
+  }
+
+  async forgotAdminPassword(email: string) {
+    const res = await firstValueFrom(this.http.post<any>('auth/forgot-password', { email }));
+    return res;
   }
 }

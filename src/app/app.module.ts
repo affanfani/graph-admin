@@ -10,11 +10,12 @@ import { JwtInterceptor } from './shared/services/jwt.interceptor';
 import { SharedModule } from './shared/shared.module';
 import { RECAPTCHA_V3_SITE_KEY } from 'ng-recaptcha';
 import { environment } from '../environments/environment';
+import { ForgotPasswordComponent } from './core/forgot-password/forgot-password.component';
 
 export let AppInjector: Injector;
 
 @NgModule({
-  declarations: [AppComponent],
+  declarations: [AppComponent, ForgotPasswordComponent],
   imports: [BrowserModule, AppRoutingModule, BrowserAnimationsModule, SharedModule, CoreModule, AdminModule],
   providers: [
     {

@@ -1,10 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from 'src/app/shared/services/auth.service';
-import { ToastService } from '../../shared/services/toast.service';
 import { environment } from '../../../environments/environment';
 // import { ReCaptchaV3Service } from 'ng-recaptcha';
-import { take } from 'rxjs/operators';
 
 @Component({
   selector: 'app-login',
@@ -67,5 +65,9 @@ export class LoginComponent implements OnInit {
 
   public async setActiveInputId(id: string) {
     this.inputId = id;
+  }
+
+  forgotPassword() {
+    this.router.navigate(['/forgot-password']);
   }
 }
