@@ -1,9 +1,70 @@
 <ng-container *ngIf="this.stats">
-  <p>Clients: {{ this.stats.clientsCount }}</p>
-
-  <p>Brokers: {{ this.stats.brokersCount }}</p>
-
-  <p>Concierges: {{ this.stats.conciergesCount }}</p>
-
-  <p>Graphs sold: {{ this.stats.graphsSoldCount }} (hardcoded)</p>
+  <div class="dashboard-wrapper">
+    <div class="dashboard-first-column column-style">
+      <div class="top-earners">
+        <p>Top earners</p>
+        <span>Last week</span>
+      </div>
+      <div class="user">
+        <div class="details">
+          <img width="40" height="40" />
+          <p>Matt Damon</p>
+        </div>
+        <span> $ 2,300.00 </span>
+      </div>
+      <div class="user">
+        <div class="details">
+          <img width="40" height="40" />
+          <p>Dwayne 'The Rock' Johnson</p>
+        </div>
+        <span> $ 1,820.00 </span>
+      </div>
+      <div class="user">
+        <div class="details">
+          <img width="40" height="40" />
+          <p>Matt Damon</p>
+        </div>
+        <span> $ 1,300.00 </span>
+      </div>
+      <div class="user">
+        <div class="details">
+          <img width="40" height="40" />
+          <p>Dwayne 'The Rock' Johnson</p>
+        </div>
+        <span> $ 1,220.00 </span>
+      </div>
+    </div>
+    <div class="dashboard-second-column">
+      <div class="second-column-stats">
+        <div class="item column-style">
+          <p>
+            {{ this.stats.clientsCount }}
+          </p>
+          <span>Notables</span>
+        </div>
+        <div class="item column-style">
+          <p>
+            {{ this.stats.brokersCount }}
+          </p>
+          <span>Brokers</span>
+        </div>
+        <div class="item column-style">
+          <p>
+            {{ this.stats.conciergesCount }}
+          </p>
+          <span>Concierges</span>
+        </div>
+        <div class="item column-style">
+          <p>{{ this.stats.graphsSoldCount }} (hardcoded)</p>
+          <span>Graphs sold</span>
+        </div>
+      </div>
+      <div class="track-record column-style">
+        <div class="item">
+          <p>Track record</p>
+          <span> Revenue </span>
+        </div>
+      </div>
+    </div>
+  </div>
 </ng-container>

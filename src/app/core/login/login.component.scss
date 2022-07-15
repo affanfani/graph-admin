@@ -102,11 +102,8 @@ input:focus {
 }
 
 .mat-flat-button {
-  background-color: #515151;
-}
-
-.text-hint-active-input {
-  color: #373737;
+  background: var(--color-accent);
+  color: var(--color-secondary-text);
 }
 
 .text-hint {

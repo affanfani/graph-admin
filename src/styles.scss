@@ -12,13 +12,14 @@
   --color-primary-hover: #4b4b4b;
   --color-primary-active: #515151;
   --color-primary-focus: var(--color-primary-active);
-  --color-accent: #ffab40;
+  --color-accent: hsla(32, 46%, 52%, 1);
   --color-warn: #f44336;
   --color-info: #50a5f1;
   --color-success: #54b676;
   --color-border: rgba(0, 0, 0, 0.2);
 
   --color-primary-text: white;
+  --color-secondary-text: hsla(0, 0%, 100%, 1);
   --color-text: hsl(0, 0%, 10%);
   --color-text-fade: hsl(0, 0%, 60%);
   --color-icon-input: #5c5c5c;
@@ -28,10 +29,11 @@
   --color-background-2-hover: hsl(0, 0%, 86%);
   --color-background-accent: #222b45;
   --color-background-accent-hover: #373f58;
+  --color-cell-border: rgb(197, 197, 197);
 
   --shadow: 0px 1px 15px 1px rgba(65, 65, 65, 0.1);
   --shadow-menu: 0px 4px 20px 1px rgba(65, 65, 65, 0.15), 0px 4px 8px -3px rgba(65, 65, 65, 0.3);
-  --border-radius: 4px;
+  --border-radius: 0px;
   --transition: all 150ms ease;
   --transition-slow: all 300ms ease;
 
@@ -152,7 +154,6 @@
 
 .table-wrapper {
   width: 100%;
-  padding: 5px;
 
   .table-selection {
     width: fit-content;
@@ -170,6 +171,9 @@
 
     > span {
       width: max-content;
+      font-weight: 400;
+      color: hsla(0, 0%, 32%, 1);
+      font-size: 12px;
     }
 
     .actions {
@@ -324,11 +328,7 @@
     color: #272727;
   }
 
-  .edit-button {
-    width: 44px;
-  }
-
   .view-as-button {
-    width: 119px;
+    width: max-content;
   }
 }

@@ -49,35 +49,28 @@ button.mat-raised-button {
   tbody td,
   thead th {
     &:first-child {
-      border-radius: 8px 0 0 8px;
-    }
-
-    &:last-child {
-      border-radius: 0 8px 8px 0;
+      border-left: 0px !important;
     }
   }
 
   th.mat-header-cell,
   td.mat-cell,
   td.mat-footer-cell {
-    padding-left: 10px;
-    padding-right: 10px;
-    padding-top: 2px;
-    padding-bottom: 2px;
-    border-bottom-width: 0;
+    padding: 0px 16px;
 
     &:first-of-type {
-      padding-left: 20px;
+      width: 40px;
+      padding: 0px 12px;
     }
 
     &:last-of-type {
-      padding-right: 20px;
+      padding: 0px 12px;
     }
   }
 
   tr.mat-row,
   tr.mat-footer-row {
-    height: 44px;
+    height: 40px;
   }
 
   tbody tr.mat-row {
@@ -89,13 +82,81 @@ button.mat-raised-button {
   }
 
   .mat-header-cell {
-    color: hsl(0, 0%, 40%);
+    border-radius: 0px !important;
+    color: #373737;
+    font-weight: 500;
+    border-left: 1px solid var(--color-cell-border);
+    border-left: 1px solid var(--color-cell-border);
   }
+}
+
+tr.mat-header-row {
+  height: 31px !important;
+}
+
+thead {
+  tr {
+    th {
+      background-color: #f6f6f6 !important;
+    }
+  }
+}
+
+.mat-cell {
+  border-left: 1px solid var(--color-cell-border);
+}
+
+.mat-checkbox-indeterminate.mat-accent .mat-checkbox-background,
+.mat-checkbox-checked.mat-accent .mat-checkbox-background {
+  background-color: var(--color-primary);
+}
+
+.mat-checkbox-frame {
+  border: 1px solid #afafaf !important;
+  border-radius: 4px !important;
+  width: 16px;
+  height: 16px;
+}
+
+.mat-sort-header-arrow {
+  opacity: 1 !important;
+  color: #636363 !important;
+  transform: rotate(180deg) !important;
+}
+
+.mat-sort-header-stem {
+  display: none !important;
+}
+
+.mat-paginator-container {
+  flex-direction: row-reverse;
+  // justify-content: flex-start !important;
+}
+
+.mat-paginator-range-actions {
+  flex-direction: row-reverse;
+}
+
+.mat-paginator-page-size {
+  flex-direction: row-reverse;
+}
+
+.mat-paginator-navigation-next {
+  margin-right: -120px !important;
+}
+
+.mat-paginator-navigation-previous {
+  margin-right: -30px !important;
 }
 
 .mat-paginator {
   border-radius: 8px;
   background: var(--color-background-2);
+  padding-left: 74px;
+}
+
+.mat-paginator-range-label {
+  margin-top: 3px !important;
 }
 
 mat-expansion-panel {
