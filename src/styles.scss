@@ -332,3 +332,132 @@
     width: max-content;
   }
 }
+
+.column-style {
+  background: #ffffff;
+  box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.16);
+  padding: 16px;
+}
+
+.column-style-no-box-shadow {
+  background: #ffffff;
+  padding: 16px;
+}
+
+.column-style-only-box-shadow {
+  box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.16);
+}
+
+.search-bar-add-user-wrapper {
+  padding: 16px 16px 0px 8px;
+}
+
+/*
+  Profile view css
+*/
+
+.section-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.user-details-wrapper {
+  display: flex;
+  justify-content: space-between;
+  background: #ffffff;
+  padding: 20px 0px 20px 24px;
+  min-height: 240px;
+}
+
+.user-photo-and-divided-details {
+  gap: 40px;
+
+  img {
+    align-self: center;
+    border-radius: 240px;
+  }
+}
+
+.user-name {
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 0px;
+  color: #272727;
+}
+
+.user-type {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 0px;
+  color: #858585;
+}
+
+.user-last-activity {
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 0px;
+  color: #858585;
+}
+
+.user-divided-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 32px;
+}
+
+.flex-row-wrapper w100 {
+  img {
+    border-radius: 240px;
+  }
+}
+
+.status-and-last-activity {
+  align-items: center;
+  gap: 12px;
+}
+
+.flex-row-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.flex-row-container > .flex-row-item {
+  flex: 1 1 30%; /*grow | shrink | basis */
+}
+
+.flex-row-item {
+  background: #ffffff;
+  flex-direction: column;
+  gap: 16px;
+
+  p {
+    &:nth-child(1) {
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 32px;
+      color: #373737;
+    }
+    &:nth-child(2) {
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 20px;
+      color: #636363;
+    }
+  }
+}
+
+.menu-wrapper {
+  padding: 0px;
+  background-color: #373737 !important;
+  box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.16);
+  border-radius: 4px;
+}
+
+/*
+  End Profile view css
+*/

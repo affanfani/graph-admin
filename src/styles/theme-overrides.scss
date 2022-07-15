@@ -102,6 +102,23 @@ thead {
   }
 }
 
+.mat-menu-item {
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between !important;
+  padding: 12px;
+  gap: 10px;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 16px;
+  color: #ffffff;
+
+  i {
+    font-size: 16px;
+  }
+}
+
 .mat-cell {
   border-left: 1px solid var(--color-cell-border);
 }
@@ -117,11 +134,18 @@ thead {
   width: 16px;
   height: 16px;
 }
+.mat-sort-header-container {
+  display: flex;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
 
 .mat-sort-header-arrow {
   opacity: 1 !important;
   color: #636363 !important;
   transform: rotate(180deg) !important;
+  align-self: center !important;
+  margin-bottom: 2px !important;
 }
 
 .mat-sort-header-stem {

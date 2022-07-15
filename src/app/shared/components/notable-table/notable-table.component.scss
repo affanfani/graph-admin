@@ -39,10 +39,6 @@
   max-width: 40px;
 }
 
-.mat-column-profilePictureUrl {
-  max-width: 235px;
-}
-
 .mat-column-status {
   max-width: 140px;
 }
@@ -58,4 +54,10 @@
 .mat-column-sold,
 .mat-column-declined {
   max-width: 173.5px;
+}
+
+button {
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 16px;
 }

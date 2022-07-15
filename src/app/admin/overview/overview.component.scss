@@ -61,12 +61,16 @@ main {
   background-color: var(--color-accent) !important;
 }
 
-.actions-wrapper {
-  padding: 16px 16px 0px 8px;
-}
-
 .name-display {
   font-weight: 600;
   font-size: 12px;
   color: #373737;
+}
+
+.mat-column-profilePictureUrl {
+  /*
+    First column of table needs this exact padding top and bottom
+  */
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
 }

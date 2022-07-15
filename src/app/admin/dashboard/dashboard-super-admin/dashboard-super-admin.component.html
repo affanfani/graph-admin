@@ -1,37 +1,61 @@
 <ng-container *ngIf="this.stats">
   <div class="dashboard-wrapper">
-    <div class="dashboard-first-column column-style">
-      <div class="top-earners">
-        <p>Top earners</p>
-        <span>Last week</span>
-      </div>
-      <div class="user">
-        <div class="details">
-          <img width="40" height="40" />
-          <p>Matt Damon</p>
+    <div class="dashboard-first-column">
+      <div class="column-style-only-box-shadow">
+        <div class="top-earners column-style-no-box-shadow">
+          <p>Top earners</p>
+          <div class="actions">
+            <button mat-icon-button [matMenuTriggerFor]="menuEarners">
+              <span>Last week</span>
+              <i class="icon">arrow_drop_down</i>
+            </button>
+            <mat-menu #menuEarners="matMenu" class="menu-wrapper">
+              <button mat-menu-item>
+                <span> Revenue </span>
+                <i class="icon">check</i>
+              </button>
+              <button mat-menu-item>Last month</button>
+              <button mat-menu-item>Last year</button>
+            </mat-menu>
+          </div>
         </div>
-        <span> $ 2,300.00 </span>
-      </div>
-      <div class="user">
-        <div class="details">
-          <img width="40" height="40" />
-          <p>Dwayne 'The Rock' Johnson</p>
+        <div class="users column-style-no-box-shadow">
+          <div class="user">
+            <div class="details">
+              <img width="40" height="40" />
+              <p>Matt Damon</p>
+            </div>
+            <span> $ 2,300.00 </span>
+          </div>
+          <div class="user">
+            <div class="details">
+              <img width="40" height="40" />
+              <p>Dwayne 'The Rock' Johnson</p>
+            </div>
+            <span> $ 1,820.00 </span>
+          </div>
+          <div class="user">
+            <div class="details">
+              <img width="40" height="40" />
+              <p>Matt Damon</p>
+            </div>
+            <span> $ 1,300.00 </span>
+          </div>
+          <div class="user">
+            <div class="details">
+              <img width="40" height="40" />
+              <p>Dwayne 'The Rock' Johnson</p>
+            </div>
+            <span> $ 1,220.00 </span>
+          </div>
+          <div class="user">
+            <div class="details">
+              <img width="40" height="40" />
+              <p>Dwayne 'The Rock' Johnson</p>
+            </div>
+            <span> $ 1,120.00 </span>
+          </div>
         </div>
-        <span> $ 1,820.00 </span>
-      </div>
-      <div class="user">
-        <div class="details">
-          <img width="40" height="40" />
-          <p>Matt Damon</p>
-        </div>
-        <span> $ 1,300.00 </span>
-      </div>
-      <div class="user">
-        <div class="details">
-          <img width="40" height="40" />
-          <p>Dwayne 'The Rock' Johnson</p>
-        </div>
-        <span> $ 1,220.00 </span>
       </div>
     </div>
     <div class="dashboard-second-column">
@@ -59,12 +83,7 @@
           <span>Graphs sold</span>
         </div>
       </div>
-      <div class="track-record column-style">
-        <div class="item">
-          <p>Track record</p>
-          <span> Revenue </span>
-        </div>
-      </div>
+      <app-track-record></app-track-record>
     </div>
   </div>
 </ng-container>

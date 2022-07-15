@@ -27,8 +27,8 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
     'lastActivity',
     'graphPrice',
     'brokerTake',
-    'potentialEarnings',
     'earnings',
+    'potentialEarnings',
   ];
 
   displayedColumnsGraphs = [
@@ -71,6 +71,7 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
 
   ngOnChanges(changes: SimpleChanges): void {
     this.data = changes.data.currentValue;
+    this.dataLength = this.data?.length ?? 0;
   }
 
   changeActiveTab(tab: NotableTabs) {

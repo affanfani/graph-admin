@@ -6,74 +6,61 @@
       <i class="icon">keyboard_arrow_right</i>
     </div>
     <div class="flex-column-wrapper w100 user-image-details-right-side">
-      <div class="flex-column-wrapper w100">
-        <div class="flex-column-wrapper w100">
-          <div class="flex-row-wrapper w100">
-            <div class="flex-row-wrapper w100 status-and-last-activity">
-              <app-badge [color]="user?.status === this.userStatuses.blocked ? 'warn' : 'primary'">{{
-                user?.status
-              }}</app-badge>
-              <p class="user-last-activity">{{ user?.lastActivity | date: 'medium' }}.</p>
-            </div>
-            <ng-container>
-              <button mat-icon-button [matMenuTriggerFor]="menu" matTooltip="More actions">
-                <i class="icon">more_vert</i>
+      <div class="user-bio">
+        <div class="flex-row-wrapper w100 status-and-more-actions">
+          <div class="flex-row-wrapper status-and-last-activity">
+            <app-badge [color]="user?.status">{{ user?.status | textHumanize }}</app-badge>
+            <p class="user-last-activity">{{ user?.lastActivity | date: 'medium' }}.</p>
+          </div>
+          <div>
+            <button mat-icon-button [matMenuTriggerFor]="menu" matTooltip="More actions">
+              <i class="icon">more_vert</i>
+            </button>
+            <mat-menu #menu="matMenu" class="menu-wrapper">
+              <button mat-menu-item [routerLink]="['/admin/overview/notable', user?._id]">Edit</button>
+              <button
+                mat-menu-item
+                *ngIf="user?.status !== this.userStatuses.blocked"
+                (click)="changeUserStatus(user?._id, this.userStatuses.blocked)"
+              >
+                Block
               </button>
-              <mat-menu #menu="matMenu" class="menu-wrapper">
-                <button mat-menu-item [routerLink]="['/admin/overview/notable', user?._id]">Edit</button>
-                <button
-                  mat-menu-item
-                  *ngIf="user?.status !== this.userStatuses.blocked"
-                  (click)="changeUserStatus(user?._id, this.userStatuses.blocked)"
-                >
-                  Block
-                </button>
-                <button
-                  mat-menu-item
-                  *ngIf="user?.status !== this.userStatuses.active"
-                  (click)="changeUserStatus(user?._id, this.userStatuses.active)"
-                >
-                  Activate
-                </button>
-              </mat-menu>
-            </ng-container>
+              <button
+                mat-menu-item
+                *ngIf="user?.status !== this.userStatuses.active"
+                (click)="changeUserStatus(user?._id, this.userStatuses.active)"
+              >
+                Activate
+              </button>
+            </mat-menu>
           </div>
-          <p class="user-name">{{ user?.firstName }} {{ user?.lastName }}</p>
-          <p class="user-type">{{ user?.occupation }}</p>
         </div>
 
-        <div class="flex-row-wrapper w100 stars-and-review">
-          <div class="flex-row-wrapper stars-and-text">
-            <i class="icon">star</i>
-            <p>5.0</p>
-          </div>
-
-          <p>14 Reviews</p>
-        </div>
-
-        <p class="user-description">
-          Matthew Paige Damon is an American actor, film producer, and screenwriter. Ranked among Forbes' most bankable
-          stars, the films in which he has appeared have collectively earned over $3.88 billion at the North American
-          box office, making him one of the highest-grossing actors of all time.
-        </p>
+        <p class="user-name">{{ user?.firstName }} {{ user?.lastName }}</p>
+        <p class="user-type">{{ user?.occupation }}</p>
       </div>
+      <p class="user-description">
+        Matthew Paige Damon is an American actor, film producer, and screenwriter. Ranked among Forbes' most bankable
+        stars, the films in which he has appeared have collectively earned over $3.88 billion at the North American box
+        office, making him one of the highest-grossing actors of all time.
+      </p>
       <div class="flex-row-wrapper">
         <div class="flex-row-wrapper money-details">
           <div class="flex-row-wrapper w100">
-            <div class="flex-column-wrapper w100 money-details-item">
+            <div class="flex-column-wrapper money-details-item">
               <p>Graph price</p>
               <p>$ 450</p>
             </div>
-            <div class="flex-column-wrapper w100 money-details-item">
+            <div class="flex-column-wrapper money-details-item">
               <p>Our Take</p>
               <p>20%</p>
             </div>
-            <div class="flex-column-wrapper w100 money-details-item">
+            <div class="flex-column-wrapper money-details-item">
               <p>Brokers Take</p>
               <p>10%</p>
             </div>
           </div>
-          <div class="flex-column-wrapper w100 money-details-item">
+          <div class="flex-column-wrapper money-details-item">
             <p>Client earns</p>
             <p>$ 315</p>
           </div>
@@ -111,7 +98,7 @@
       <p>Avg. turnover</p>
     </div>
   </div>
-  <p>Track record here...</p>
+  <app-track-record></app-track-record>
   <div class="grid-column-wrapper w100 uploads-wrapper">
     <div class="flex-column-wrapper w100 latest-graph-wrapper">
       <div class="flex-row-wrapper w100 latest-graph-wrapper-text">

@@ -56,6 +56,7 @@ import { ProfileDialogComponent } from './components/profile-dialog/profile-dial
 import { NotableTableComponent } from './components/notable-table/notable-table.component';
 import { MoreActionsComponent } from './components/more-actions/more-actions.component';
 import { ViewAsBannerComponent } from './components/view-as-banner/view-as-banner.component';
+import { TrackRecordComponent } from './components/track-record/track-record.component';
 
 registerLocaleData(localeEnGb);
 
@@ -129,6 +130,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     NotableTableComponent,
     MoreActionsComponent,
     ViewAsBannerComponent,
+    TrackRecordComponent,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -167,6 +169,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     NotableTableComponent,
     MoreActionsComponent,
     ViewAsBannerComponent,
+    TrackRecordComponent,
   ],
   providers: [
     {
