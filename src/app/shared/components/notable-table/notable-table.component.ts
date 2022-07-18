@@ -9,7 +9,7 @@ import { DataTableComponent } from '../data-table.component';
 
 export enum NotableTabs {
   financials = 'Financials',
-  graphs = 'Graphs',
+  requests = 'Requests',
   internal = 'Internal',
 }
 
@@ -86,7 +86,7 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
     switch (this.activeTab) {
       case this.tabs.financials:
         return this.displayedColumns;
-      case this.tabs.graphs:
+      case this.tabs.requests:
         return this.displayedColumnsGraphs;
       case this.tabs.internal:
         return this.displayedColumnsInternal;

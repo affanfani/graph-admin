@@ -11,7 +11,7 @@
   display: grid;
   justify-content: flex-end;
   grid-auto-flow: column;
-  padding-right: 16px;
+  padding-right: 8px;
   gap: 2px;
 }
 
@@ -27,11 +27,16 @@
   border: none;
   text-transform: uppercase;
   flex-grow: 1;
+  width: 230px;
   cursor: pointer;
-  // width: 137px;
 
   &.active {
+    border: 1px solid #e6e6e6;
     background: #e6e6e6;
+  }
+
+  &.inactive {
+    border: 1px solid #ffffff;
   }
 }
 
@@ -47,17 +52,62 @@
   max-width: 200px;
 }
 
+// financials tab
+.mat-column-graphPrice,
+.mat-column-brokerTake,
+.mat-column-earnings,
+.mat-column-potentialEarnings {
+  width: 175.5px;
+}
+
+th.mat-header-cell {
+  &.mat-column-graphPrice,
+  &.mat-column-brokerTake,
+  &.mat-column-earnings,
+  &.mat-column-potentialEarnings,
+  &.mat-column-allRequests,
+  &.mat-column-unfulfilled,
+  &.mat-column-sold,
+  &.mat-column-declined,
+  &.mat-column-notes,
+  &.mat-column-socialLinks {
+    background-color: #e6e6e6 !important;
+  }
+}
+
 // graphs tab
 
 .mat-column-allRequests,
 .mat-column-unfulfilled,
 .mat-column-sold,
 .mat-column-declined {
-  max-width: 173.5px;
+  width: 175.5px;
+}
+
+// internal tab
+
+.mat-column-notes {
+  width: 506px;
+}
+.mat-column-socialLinks {
+  width: 196px;
 }
 
 button {
   font-weight: 600;
   font-size: 12px;
   line-height: 16px;
+}
+
+.social-icons {
+  display: grid;
+  grid-auto-flow: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+
+  i {
+    width: 16px;
+    height: 16px;
+  }
 }

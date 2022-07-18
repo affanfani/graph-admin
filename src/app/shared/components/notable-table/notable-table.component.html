@@ -47,7 +47,7 @@
   <section class="table-tab-button-wrapper">
     <ng-container *ngFor="let tab of tabsTypeAll">
       <button
-        [class]="activeTab === tab ? 'table-tab-button active' : 'table-tab-button'"
+        [class]="activeTab === tab ? 'table-tab-button active' : 'table-tab-button inactive'"
         (click)="changeActiveTab(tab)"
       >
         {{ tab }}
@@ -96,7 +96,7 @@
           </ng-container>
         </ng-container>
         <ng-container matColumnDef="brokerTake">
-          <th mat-header-cell *matHeaderCellDef mat-sort-header>Broker / Concierge Take</th>
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Take</th>
           <ng-container *matCellDef="let row">
             <ng-container *ngIf="row.brokerTake">
               <td mat-cell class="cell-right">{{ row.brokerTake | arraySum }} %</td>
@@ -116,7 +116,7 @@
         </ng-container>
       </ng-container>
 
-      <ng-container *ngIf="isActiveTab(tabs.graphs)">
+      <ng-container *ngIf="isActiveTab(tabs.requests)">
         <ng-container matColumnDef="allRequests">
           <th mat-header-cell *matHeaderCellDef>All Requests</th>
           <td mat-cell *matCellDef="let row">24</td>
@@ -145,9 +145,9 @@
         <ng-container matColumnDef="socialLinks">
           <th mat-header-cell *matHeaderCellDef>Social links</th>
           <td mat-cell *matCellDef="let row">
-            <div class="flex-row-wrapper w100">
-              <button>Twitter icon</button>
-              <button>Instagram icon</button>
+            <div class="flex-row-wrapper w100 social-icons">
+              <i class="fab fa-twitter"></i>
+              <i class="fab fa-instagram"></i>
             </div>
           </td>
         </ng-container>
