@@ -25,7 +25,6 @@ export class ResetPasswordComponent implements OnInit {
   constructor(
     private authService: AuthService,
     private router: Router,
-    // private recaptchaV3Service: ReCaptchaV3Service,
     private route: ActivatedRoute,
     private toastService: ToastService
   ) {}

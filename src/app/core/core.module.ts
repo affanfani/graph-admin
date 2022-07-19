@@ -6,9 +6,10 @@ import { SidenavComponent } from './sidenav/sidenav.component';
 import { ToolbarComponent } from './toolbar/toolbar.component';
 import { RecaptchaV3Module } from 'ng-recaptcha';
 import { ResetPasswordComponent } from './reset-password/reset-password.component';
+import { ForgotPasswordComponent } from './forgot-password/forgot-password.component';
 
 @NgModule({
-  declarations: [LoginComponent, SidenavComponent, ToolbarComponent, ResetPasswordComponent],
+  declarations: [LoginComponent, SidenavComponent, ToolbarComponent, ResetPasswordComponent, ForgotPasswordComponent],
   imports: [CommonModule, SharedModule, RecaptchaV3Module],
   exports: [LoginComponent, SidenavComponent, ToolbarComponent],
 })
