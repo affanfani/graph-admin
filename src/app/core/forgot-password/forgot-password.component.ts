@@ -35,8 +35,4 @@ export class ForgotPasswordComponent implements OnInit {
       this.isLoading = false;
     }
   }
-
-  backToLogin() {
-    this.router.navigate(['/login']);
-  }
 }

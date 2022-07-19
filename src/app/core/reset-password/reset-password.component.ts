@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { AuthService } from 'src/app/shared/services/auth.service';
-import { ToastService } from 'src/app/shared/services/toast.service';
 
 @UntilDestroy()
 @Component({
@@ -18,12 +17,7 @@ export class ResetPasswordComponent implements OnInit {
   error: any;
   token: string;
 
-  constructor(
-    private authService: AuthService,
-    private router: Router,
-    private route: ActivatedRoute,
-    private toastService: ToastService
-  ) {}
+  constructor(private authService: AuthService, private router: Router, private route: ActivatedRoute) {}
 
   ngOnInit(): void {
     this.route.params.pipe(untilDestroyed(this)).subscribe((params) => {
@@ -42,10 +36,9 @@ export class ResetPasswordComponent implements OnInit {
       if (this.password !== this.samepassword) {
         throw new Error('Passwords must match!');
       }
-      await this.authService.changeAdminPassword(this.token, this.password);
 
-      this.toastService.show('Your password has been successfully reset!');
-      this.router.navigate(['/login']);
+      await this.authService.changeAdminPassword(this.token, this.password);
+      this.router.navigate(['/success-password-reset']);
     } catch (error) {
       this.error = error;
     } finally {

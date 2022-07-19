@@ -1,5 +1,5 @@
 <article class="entry-page">
-  <h1 class="logo-text">Graph</h1>
+  <img src="/assets/images/logo.png" class="logo" alt="Logo" />
   <section>
     <div class="form-group">
       <p>Log in to your account</p>
@@ -34,7 +34,7 @@
       </div>
     </div>
 
-    <button mat-flat-button color="primary" (click)="login()" [appLoading]="isLoading">Log in</button>
+    <button (click)="login()" [appLoading]="isLoading">Log in</button>
     <p (click)="forgotPassword()">Forgot password?</p>
 
     <app-error [error]="error"></app-error>
