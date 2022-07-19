@@ -7,14 +7,12 @@
       <label for="email">Email</label>
       <input
         [(ngModel)]="email"
-        [type]="emailId"
-        [id]="emailId"
-        [name]="emailId"
+        type="email"
+        id="email"
+        name="email"
         (keyup.enter)="login()"
         placeholder="Enter your email"
         autocomplete="email"
-        (click)="setActiveInputId(emailId)"
-        (blur)="setActiveInputId('')"
       />
     </div>
 
@@ -24,13 +22,11 @@
         <input
           [(ngModel)]="password"
           [type]="hidePassword ? 'password' : 'text'"
-          [id]="passwordId"
-          [name]="passwordId"
+          id="password"
+          name="password"
           autocomplete="current-password"
           (keyup.enter)="login()"
           placeholder="Enter your password"
-          (click)="setActiveInputId(passwordId)"
-          (blur)="setActiveInputId('')"
         />
         <i class="icon eye-icon" (click)="hidePassword = !hidePassword">{{
           hidePassword ? 'visibility_off' : 'visibility'

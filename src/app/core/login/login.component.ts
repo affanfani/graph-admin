@@ -13,10 +13,6 @@ export class LoginComponent implements OnInit {
   email: string;
   password: string;
   hidePassword: boolean = true;
-  inputId: string;
-  passwordId = 'password';
-  emailId = 'email';
-
   isLoading: boolean;
   error: any;
 
@@ -62,10 +58,6 @@ export class LoginComponent implements OnInit {
   //   const isLegit = await this.authService.verifyCaptcha(token);
   //   if (!isLegit) throw new Error('Captcha failed. Please try again later');
   // }
-
-  public async setActiveInputId(id: string) {
-    this.inputId = id;
-  }
 
   forgotPassword() {
     this.router.navigate(['/forgot-password']);

@@ -163,12 +163,10 @@ export class AuthService {
   }
 
   async changeAdminPassword(token: string, newPassword: string) {
-    const res = await firstValueFrom(this.http.post<any>('auth/change-password', { token, newPassword }));
-    return res;
+    return firstValueFrom(this.http.post<any>('auth/change-password', { token, newPassword }));
   }
 
   async forgotAdminPassword(email: string) {
-    const res = await firstValueFrom(this.http.post<any>('auth/forgot-password', { email }));
-    return res;
+    return firstValueFrom(this.http.post<any>('auth/forgot-password', { email }));
   }
 }

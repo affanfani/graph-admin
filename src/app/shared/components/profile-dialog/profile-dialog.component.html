@@ -113,11 +113,10 @@
       />
     </div>
 
-    <button
-      [class]="data.password ? 'save-changes-button' : 'save-changes-button disable-save'"
-      (click)="changePassword()"
-    >
+    <button class="save-changes-button" [disabled]="!data.password" (click)="changePassword()">
       <span>Change password</span>
     </button>
+
+    <app-error [error]="error"></app-error>
   </div>
 </form>

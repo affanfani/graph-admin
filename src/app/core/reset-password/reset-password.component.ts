@@ -14,10 +14,6 @@ export class ResetPasswordComponent implements OnInit {
   password: string;
   samepassword: string;
   hidePassword: boolean = true;
-  inputId: string;
-  passwordId = 'password';
-  samepasswordId = 'samepassword';
-
   isLoading: boolean;
   error: any;
   token: string;
@@ -28,25 +24,24 @@ export class ResetPasswordComponent implements OnInit {
     private route: ActivatedRoute,
     private toastService: ToastService
   ) {}
+
   ngOnInit(): void {
-    this.route.params.pipe(untilDestroyed(this)).subscribe(async (params) => {
-      const paramsId = params.id;
-      if (paramsId) {
+    this.route.params.pipe(untilDestroyed(this)).subscribe((params) => {
+      if (params.id) {
         this.token = params.id;
       }
     });
   }
 
-  public async setActiveInputId(id: string) {
-    this.inputId = id;
-  }
-
   async resetPassword() {
     if (this.isLoading) return;
-
     try {
       this.error = null;
       this.isLoading = true;
+
+      if (this.password !== this.samepassword) {
+        throw new Error('Passwords must match!');
+      }
       await this.authService.changeAdminPassword(this.token, this.password);
 
       this.toastService.show('Your password has been successfully reset!');

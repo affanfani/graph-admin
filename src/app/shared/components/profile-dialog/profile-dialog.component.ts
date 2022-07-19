@@ -118,7 +118,7 @@ export class ProfileDialogComponent {
       // reset password input field
       this.data.password = '';
     } catch (error) {
-      this.toastService.showError('An error occured while trying to change your password. Please try again later!');
+      this.error = error;
     }
   }
 }

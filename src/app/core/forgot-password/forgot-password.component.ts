@@ -12,20 +12,12 @@ export class ForgotPasswordComponent implements OnInit {
   email: string;
   password: string;
   hidePassword: boolean = true;
-  inputId: string;
-  passwordId = 'password';
-  emailId = 'email';
-
   isLoading: boolean;
   error: any;
 
   constructor(private authService: AuthService, private router: Router, private toastService: ToastService) {}
 
   ngOnInit(): void {}
-
-  public async setActiveInputId(id: string) {
-    this.inputId = id;
-  }
 
   async resetPassword() {
     if (this.isLoading) return;

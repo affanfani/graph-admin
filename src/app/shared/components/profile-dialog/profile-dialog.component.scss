@@ -57,6 +57,20 @@ button.mat-button {
   height: 40px;
   border: 1px solid #e6e6e6;
   margin-bottom: 16px;
+
+  &:disabled {
+    span {
+      font-weight: 500;
+      font-size: 14px;
+      color: #ababab;
+    }
+  }
+
+  span {
+    font-weight: 500;
+    font-size: 14px;
+    color: #ffffff;
+  }
 }
 
 .log-out-button {
@@ -67,22 +81,11 @@ button.mat-button {
   padding: 10px 12px;
   border: 1px solid #dbdbdb;
   height: 40px;
-}
 
-.log-out-button,
-.save-changes-button {
   span {
     font-weight: 500;
     font-size: 14px;
     color: #515151;
-  }
-}
-
-.disable-save {
-  span {
-    font-weight: 500;
-    font-size: 14px;
-    color: #ababab;
   }
 }
 
@@ -91,14 +94,14 @@ button.mat-button {
   margin: 0;
   background-color: transparent;
   border: none;
-}
 
-.close-button:focus {
-  border: none;
-}
+  &:focus {
+    border: none;
+  }
 
-.close-button:focus-visible {
-  outline: none;
+  &:focus-visible {
+    outline: none;
+  }
 }
 
 .user-image-and-details {
