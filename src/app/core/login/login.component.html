@@ -1,51 +1,42 @@
-<h1 class="logo-text">Graph</h1>
+<article class="entry-page">
+  <img src="/assets/images/logo.png" class="logo" alt="Logo" />
+  <section>
+    <div class="form-group">
+      <p>Log in to your account</p>
 
-<section>
-  <!-- <h1>Log in to admin</h1> -->
-
-  <div class="form-group">
-    <p class="login-header-text">Log in to your account</p>
-
-    <label for="email" [class]="inputId === emailId ? 'text-hint text-hint-active-input' : 'text-hint'">Email</label>
-    <input
-      [(ngModel)]="email"
-      [type]="emailId"
-      [id]="emailId"
-      [name]="emailId"
-      (keyup.enter)="login()"
-      placeholder="Enter your email"
-      autocomplete="email"
-      (click)="setActiveInputId(emailId)"
-      (blur)="setActiveInputId('')"
-      [class]="inputId === emailId ? 'active-input' : ''"
-    />
-  </div>
-
-  <div class="form-group">
-    <label for="password" [class]="inputId === passwordId ? 'text-hint text-hint-active-input' : 'text-hint'"
-      >Password</label
-    >
-    <div class="password-box">
+      <label for="email">Email</label>
       <input
-        [(ngModel)]="password"
-        [type]="hidePassword ? 'password' : 'text'"
-        [id]="passwordId"
-        [name]="passwordId"
-        autocomplete="current-password"
+        [(ngModel)]="email"
+        type="email"
+        id="email"
+        name="email"
         (keyup.enter)="login()"
-        placeholder="Enter your password"
-        (click)="setActiveInputId(passwordId)"
-        (blur)="setActiveInputId('')"
-        [class]="inputId === passwordId ? 'active-input' : ''"
+        placeholder="Enter your email"
+        autocomplete="email"
       />
-      <i class="icon eye-icon" matSuffix (click)="hidePassword = !hidePassword">{{
-        hidePassword ? 'visibility_off' : 'visibility'
-      }}</i>
     </div>
-  </div>
 
-  <button mat-flat-button (click)="login()" [appLoading]="isLoading">Log in</button>
-  <p class="forgot-password">Forgot password?</p>
+    <div class="form-group">
+      <label for="password">Password</label>
+      <div class="password-box">
+        <input
+          [(ngModel)]="password"
+          [type]="hidePassword ? 'password' : 'text'"
+          id="password"
+          name="password"
+          autocomplete="current-password"
+          (keyup.enter)="login()"
+          placeholder="Enter your password"
+        />
+        <i class="icon eye-icon" (click)="hidePassword = !hidePassword">{{
+          hidePassword ? 'visibility_off' : 'visibility'
+        }}</i>
+      </div>
+    </div>
 
-  <app-error [error]="error"></app-error>
-</section>
+    <button (click)="login()" [appLoading]="isLoading">Log in</button>
+    <p (click)="forgotPassword()">Forgot password?</p>
+
+    <app-error [error]="error"></app-error>
+  </section>
+</article>

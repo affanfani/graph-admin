@@ -6,7 +6,6 @@
 }
 
 .mat-dialog-title {
-  font-family: 'Inter';
   font-style: normal;
   font-weight: 700;
   font-size: 20px;
@@ -56,6 +55,22 @@ button.mat-button {
   padding: 10px 12px;
   background: var(--color-accent);
   height: 40px;
+  border: 1px solid #e6e6e6;
+  margin-bottom: 16px;
+
+  &:disabled {
+    span {
+      font-weight: 500;
+      font-size: 14px;
+      color: #ababab;
+    }
+  }
+
+  span {
+    font-weight: 500;
+    font-size: 14px;
+    color: #ffffff;
+  }
 }
 
 .log-out-button {
@@ -66,19 +81,8 @@ button.mat-button {
   padding: 10px 12px;
   border-top: 1px solid #dbdbdb;
   height: 40px;
-}
 
-.log-out-button,
-.save-changes-button {
-  p {
-    font-weight: 500;
-    font-size: 14px;
-    color: var(--color-secondary-text);
-  }
-}
-
-.disable-save {
-  p {
+  span {
     font-weight: 500;
     font-size: 14px;
     color: #515151;
@@ -90,14 +94,14 @@ button.mat-button {
   margin: 0;
   background-color: transparent;
   border: none;
-}
 
-.close-button:focus {
-  border: none;
-}
+  &:focus {
+    border: none;
+  }
 
-.close-button:focus-visible {
-  outline: none;
+  &:focus-visible {
+    outline: none;
+  }
 }
 
 .user-image-and-details {
@@ -138,7 +142,8 @@ button.mat-button {
   width: fit-content;
   background-color: transparent;
 
-  p {
+  p,
+  span {
     padding: 0px;
     font-size: 14px;
     font-weight: 600;
@@ -146,7 +151,8 @@ button.mat-button {
   }
 }
 
-input:focus {
-  border-radius: 0px;
-  border-width: 2px;
+.change-password-form {
+  display: grid;
+  grid-auto-flow: row;
+  gap: 16px;
 }

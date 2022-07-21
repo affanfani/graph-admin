@@ -1,6 +1,6 @@
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Component, EventEmitter, Inject, Output } from '@angular/core';
-import { ToastService } from 'src/app/shared/services/toast.service';
+import { ToastService } from '../../services/toast.service';
 import { AuthService } from '../../services/auth.service';
 import { AdminUserService } from '../../services/admin-user.service';
 import { FileDetails } from '../upload/upload.component';
@@ -36,8 +36,8 @@ export class ProfileDialogComponent {
 
   constructor(
     public dialogRef: MatDialogRef<ProfileDialogComponent>,
-    private toast: ToastService,
-    private auth: AuthService,
+    private toastService: ToastService,
+    private authService: AuthService,
     private adminUserService: AdminUserService,
     private uploadService: UploadService,
     private viewAsService: ViewAsService,
@@ -45,7 +45,7 @@ export class ProfileDialogComponent {
   ) {}
 
   getUploadScope() {
-    const userType = this.auth.user.type;
+    const userType = this.authService.user.type;
     if (userType === AdminType.SUPERADMIN || userType === AdminType.CONCIERGE || userType === AdminType.BROKER) {
       return UploadScope.adminProfile;
     }
@@ -53,7 +53,7 @@ export class ProfileDialogComponent {
   }
 
   async onSaveChanges(): Promise<void> {
-    await this.adminUserService.updateOne(this.auth.user._id, this.data);
+    await this.adminUserService.updateOne(this.authService.user._id, this.data);
 
     // Upload new image only if user selected an image
     if (this.fileDetails) {
@@ -62,7 +62,7 @@ export class ProfileDialogComponent {
       await this.uploadService.uploadFile({
         name: 'picture',
         scope: this.getUploadScope(),
-        owner: this.auth.user._id,
+        owner: this.authService.user._id,
         file: this.fileDetails.file,
         metadata: {
           filename: this.fileDetails.filename,
@@ -82,11 +82,11 @@ export class ProfileDialogComponent {
   async onLogout() {
     try {
       this.isLoggingOut = true;
-      await this.auth.logout();
+      await this.authService.logout();
       this.logout.emit();
       this.viewAsService.updateVisibilityBanner(false);
     } catch (error) {
-      this.toast.showError(error);
+      this.toastService.showError(error);
     } finally {
       const dialogCloseResult: DialogCloseResult = {
         hasUploadedFile: this.hasUploadedFile,
@@ -97,7 +97,28 @@ export class ProfileDialogComponent {
   }
 
   togglePasswordField() {
-    // this.isChangingPassword = !this.isChangingPassword;
-    // TODO: implement on backend change password
+    this.isChangingPassword = !this.isChangingPassword;
+  }
+
+  onBack() {
+    this.isChangingPassword = !this.isChangingPassword;
+    this.data.password = '';
+  }
+
+  async changePassword() {
+    try {
+      await this.authService.changeAdminPassword('1234', this.data.password);
+
+      // go back in modal dialog
+      this.isChangingPassword = !this.isChangingPassword;
+
+      // show toast message
+      this.toastService.show('An email has been sent for confirming password change!');
+
+      // reset password input field
+      this.data.password = '';
+    } catch (error) {
+      this.error = error;
+    }
   }
 }
