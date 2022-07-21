@@ -16,34 +16,42 @@ span {
     border: 0px;
     background-color: #f6f6f6;
   }
+
   &.badge-active {
     color: hsla(158, 50%, 34%, 1);
     border-color: hsla(158, 50%, 34%, 0.2);
   }
+
   &.badge-inactive {
     color: hsla(48, 89%, 29%, 1);
     border-color: hsla(48, 63%, 82%, 1);
   }
+
   &.badge-paused {
     color: hsla(0, 0%, 52%, 1);
     border-color: hsla(0, 0%, 90%, 1);
   }
+
   &.badge-disabled {
     color: hsla(0, 0%, 69%, 1);
     border-color: hsla(0, 0%, 90%, 1);
   }
+
   &.badge-away {
     color: hsla(29, 100%, 37%, 1);
     border-color: hsla(29, 100%, 37%, 0.2);
   }
+
   &.badge-pending {
     color: hsla(0, 0%, 52%, 1);
     border-color: hsla(0, 0%, 86%, 1);
   }
+
   &.badge-blocked {
     color: hsla(0, 43%, 47%, 1);
     border-color: hsla(0, 80%, 29%, 0.16);
   }
+
   &.badge-reported {
     color: hsla(0, 0%, 39%, 1);
     border-color: hsla(0, 0%, 90%, 1);

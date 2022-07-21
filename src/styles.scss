@@ -1,6 +1,7 @@
 @import './styles/theme-overrides';
 @import './styles/base-styles';
 @import './styles/helpers';
+@import './styles/components/profile-view';
 @import 'include-media';
 
 // Global variables
@@ -352,63 +353,7 @@
   padding: 16px 16px 0px 8px;
 }
 
-/*
-  Profile view css
-*/
-
-.section-wrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.user-details-wrapper {
-  display: flex;
-  justify-content: space-between;
-  background: #ffffff;
-  padding: 20px 0px 20px 24px;
-  min-height: 240px;
-}
-
-.user-photo-and-divided-details {
-  gap: 40px;
-
-  img {
-    align-self: center;
-    border-radius: 240px;
-  }
-}
-
-.user-name {
-  font-weight: 700;
-  font-size: 32px;
-  line-height: 0px;
-  color: #272727;
-}
-
-.user-type {
-  font-weight: 500;
-  font-size: 14px;
-  line-height: 0px;
-  color: #858585;
-}
-
-.user-last-activity {
-  font-weight: 400;
-  font-size: 12px;
-  line-height: 0px;
-  color: #858585;
-}
-
-.user-divided-details {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 32px;
-}
-
-.flex-row-wrapper w100 {
+.flex-row-wrapper .w100 {
   img {
     border-radius: 240px;
   }

@@ -105,9 +105,20 @@ button {
   align-items: center;
   justify-content: flex-start;
   gap: 8px;
+}
+
+.social-links {
+  display: grid;
+  grid-auto-flow: column;
+  justify-content: space-between;
+  align-items: center;
+
+  p {
+    margin: 8px 0px;
+  }
 
   i {
-    width: 16px;
-    height: 16px;
+    color: #515151;
+    font-size: 18px;
   }
 }
