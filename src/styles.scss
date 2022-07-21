@@ -332,3 +332,154 @@
     width: 119px;
   }
 }
+
+input {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  border: var(--border-login-form) solid var(--color-background-2-hover);
+
+  &::placeholder {
+    color: #afafaf;
+    letter-spacing: 0.5px;
+  }
+
+  &[type='password'] {
+    font-family: 'fontello';
+    color: #272727;
+    letter-spacing: 1px;
+  }
+}
+
+.entry-page {
+  display: grid;
+  place-content: center;
+
+  img {
+    height: 20px;
+    width: 86px;
+    margin: 0 auto 62px;
+  }
+
+  section {
+    display: flex;
+    flex-direction: column;
+    padding-top: 36px;
+    padding-bottom: 36px;
+    padding-right: 40px;
+    padding-left: 40px;
+    width: 440px;
+    background: #ffffff;
+    box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.16);
+
+    > * + * {
+      margin-top: 32px;
+    }
+  }
+
+  input {
+    background: #ffffff;
+    border: 1px solid #dbdbdb;
+    border-radius: 0px;
+  }
+
+  button {
+    height: 48px;
+    padding: 12px 16px;
+    gap: 8px;
+    height: 48px;
+    background: #bd884b !important;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 24px;
+    border: none;
+    cursor: pointer;
+
+    &:disabled {
+      background: #e6e6e6 !important;
+      color: #afafaf;
+      cursor: not-allowed;
+    }
+  }
+
+  & > section {
+    & > .form-group {
+      & p {
+        &:first-child {
+          font-style: normal;
+          font-weight: 700;
+          font-size: 24px;
+          line-height: 32px;
+          text-align: center;
+          color: #373737;
+          margin-top: 0px;
+        }
+      }
+
+      &:focus-within {
+        label {
+          color: #373737;
+        }
+
+        input {
+          border: var(--border-login-form) solid #515151 !important;
+          padding-top: -1px;
+        }
+      }
+
+      label {
+        font-weight: 500;
+        font-size: 12px;
+        line-height: 12px;
+        color: #858585;
+      }
+
+      & ~ p {
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 20px;
+        text-align: center;
+        color: #373737;
+        font-weight: 600;
+        cursor: pointer;
+        margin-bottom: 0px;
+      }
+
+      & + p {
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 20px;
+        color: #858585;
+        cursor: default;
+        text-align: left;
+      }
+
+      i {
+        &.eye-icon {
+          background-color: transparent;
+          height: 100%;
+          padding-right: 8px;
+
+          position: absolute;
+          top: 18px;
+          bottom: 0;
+          height: 24px;
+          font-size: 25px;
+          margin: auto;
+          right: 10px;
+          text-align: right;
+
+          color: #373737;
+          cursor: pointer;
+        }
+      }
+    }
+
+    .password-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+}

@@ -4,7 +4,7 @@
 </div>
 
 <form #userForm="ngForm">
-  <div mat-dialog-content>
+  <div mat-dialog-content *ngIf="!isChangingPassword">
     <div class="flex-row-wrapper w100 user-image-and-details">
       <div class="flex-row-wrapper w100 user-image-camera">
         <div class="form-group">
@@ -69,27 +69,21 @@
         <input [(ngModel)]="data.email" type="email" placeholder="Enter email" id="email" name="email" required email />
         <app-input-error>Email is invalid.</app-input-error>
       </div>
-      <div *ngIf="!isChangingPassword" class="form-group">
-        <button class="change-password" (click)="togglePasswordField()"><p>Change Password (TODO)</p></button>
-      </div>
-      <div *ngIf="isChangingPassword" class="form-group">
-        <label for="password">Password</label>
-        <input
-          [(ngModel)]="data.password"
-          type="password"
-          placeholder="Only fill this in to change it"
-          id="password"
-          name="password"
-          autocomplete="new-password"
-        />
+      <div class="form-group">
+        <button class="change-password" (click)="togglePasswordField()"><span>Change Password</span></button>
       </div>
     </div>
 
     <div mat-dialog-actions>
+      <button mat-button class="loading-dark log-out-button" (click)="onLogout()" [appLoading]="isLoggingOut">
+        <span>Log out</span>
+      </button>
       <button
         mat-button
         [class]="
-          (userForm.invalid || userForm.pristine) && this.fileDetails?.filename == null
+          userForm.pristine || data.password
+            ? 'hide-element-display'
+            : (userForm.invalid || userForm.pristine) && this.fileDetails?.filename == null
             ? 'save-changes-button'
             : 'save-changes-button disable-save'
         "
@@ -98,10 +92,31 @@
       >
         <p>Save changes</p>
       </button>
-      <button mat-button class="loading-dark log-out-button" (click)="onLogout()" [appLoading]="isLoggingOut">
-        <span>Log out</span>
-      </button>
     </div>
+    <app-error [error]="error"></app-error>
+  </div>
+  <div *ngIf="isChangingPassword" class="change-password-form">
+    <button mat-icon-button (click)="onBack()">
+      <i class="icon">arrow_back</i>
+      <span>Back</span>
+    </button>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input
+        [(ngModel)]="data.password"
+        type="password"
+        placeholder="Only fill this in to change it"
+        id="password"
+        name="password"
+        autocomplete="new-password"
+      />
+    </div>
+
+    <button class="save-changes-button" [disabled]="!data.password" (click)="changePassword()">
+      <span>Change password</span>
+    </button>
+
     <app-error [error]="error"></app-error>
   </div>
 </form>
