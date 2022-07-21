@@ -38,18 +38,19 @@ export class ResetPasswordComponent implements OnInit {
       }
 
       /*
-        Password validation
-          - at least 8 characters
-          - must contain at least 1 uppercase letter, 1 lowercase letter, and 1 number
-          - can contain special characters
-
-        Test regex: https://regexr.com/3bfsi
+        ^
+          (?=.*[A-Z])                                    must contain at least one upper case
+          (?=.*[a-z])                                    must contain at least one lower case
+          (?=.*?[0-9])                                   must contain at least one digit
+          (?=.*?[!@#\$&*~`)\%\-(_+=;:,.<>/?"'[{\]}\|^])  must contain at least one special character
+          .{8,}                                          must be at least 8 characters long  
+        $
       */
 
-      const regex = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[a-zA-Z]).{8,}$/;
+      const regex = /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#\$&*~`)\%\-(_+=;:,.<>/?"'[{\]}\|^]).{8,}$/;
       if (!regex.test(this.password)) {
         throw new Error(
-          'Your password must be at least 8 characters long, must contain at least 1 uppercase letter, 1 lowercase letter, 1 number and it can contain special characters.'
+          'Your password must be at least 8 characters long, must contain at least 1 uppercase letter, 1 lowercase letter, 1 number and 1 special character.'
         );
       }
 
