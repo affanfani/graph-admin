@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { untilDestroyed } from '@ngneat/until-destroy';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DataTableComponent } from 'src/app/shared/components/data-table.component';
 import { AdminType } from 'src/app/shared/models/admin';
 import { PagedResponse } from 'src/app/shared/models/paged-response';
@@ -11,6 +11,7 @@ import { ToastService } from 'src/app/shared/services/toast.service';
 import { UserService } from 'src/app/shared/services/user.service';
 import { UserStatus } from 'src/app/shared/models/user';
 
+@UntilDestroy()
 @Component({
   selector: 'app-overview-customers',
   templateUrl: './overview-customers.component.html',
@@ -19,7 +20,7 @@ import { UserStatus } from 'src/app/shared/models/user';
 export class OverviewCustomersComponent extends DataTableComponent<Report> implements OnInit {
   userStatuses = { ...UserStatus };
   error: any;
-  displayedColumns = ['select', 'profilePictureUrl', 'email', 'status', 'comingFrom', 'reason', 'comment'];
+  displayedColumns = ['select', 'firstName', 'email', 'status', 'comingFrom', 'reason', 'comment'];
 
   constructor(
     public overviewService: OverviewService,
@@ -27,7 +28,7 @@ export class OverviewCustomersComponent extends DataTableComponent<Report> imple
     private reportService: ReportService,
     private userService: UserService
   ) {
-    super(reportService);
+    super(reportService, overviewService);
   }
 
   async ngOnInit() {

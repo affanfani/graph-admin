@@ -11,6 +11,7 @@ import { AppInjector } from 'src/app/app.module';
 import { PagedResponse } from '../models/paged-response';
 import { TableQueryParams } from '../models/table-query-params';
 import { CrudService } from '../services/crud.service';
+import { OverviewService } from '../services/overview.service';
 
 import { TableUtils } from '../utils/table.utils';
 
@@ -42,7 +43,7 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
   protected router: Router;
   protected route: ActivatedRoute;
 
-  constructor(private service: CrudService<T>) {
+  constructor(private service: CrudService<T>, public overviewService: OverviewService) {
     this.router = AppInjector.get(Router);
     this.route = AppInjector.get(ActivatedRoute);
   }
@@ -114,6 +115,7 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
   async setQueryParams(queryParams) {
     await this.router.navigate([], {
       relativeTo: this.route,
+      fragment: this.overviewService.activeLink,
       queryParams,
       queryParamsHandling: 'merge',
     });

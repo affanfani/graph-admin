@@ -42,7 +42,7 @@ export class OverviewService {
     });
   }
 
-  getActiveLink() {
+  private getActiveLink() {
     if (!this.viewAsService.shouldShowBanner) {
       return this.user.type === AdminType.BROKER
         ? LINKS_OVERVIEW[2]
@@ -54,7 +54,7 @@ export class OverviewService {
     return RouterUtils.getUrlHash(this.router) || LINKS_OVERVIEW[2];
   }
 
-  updateAdminTypeFromUrlHash() {
+  private updateAdminTypeFromUrlHash() {
     this.adminTypeLowercase = StringUtils.removePlural(this.activeLink) as AdminType;
     this.adminTypeUppercase = StringUtils.capitalizeFirstLetter(this.adminTypeLowercase) as AdminType;
   }

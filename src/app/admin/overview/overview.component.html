@@ -8,7 +8,7 @@
         (click)="overviewService.activeLink = link"
         [active]="overviewService.activeLink === link"
       >
-        {{ link | textHumanize }}
+        {{ link === 'customers' ? 'Reported' : (link | textHumanize) }}
       </a>
     </nav>
   </ng-container>

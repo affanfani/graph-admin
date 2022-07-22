@@ -1,6 +1,5 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Notable, NotableStatus } from '../../models/notable';
 import { NotableService } from '../../services/notable.service';
 import { OverviewService } from '../../services/overview.service';
@@ -13,7 +12,6 @@ export enum NotableTabs {
   internal = 'Internal',
 }
 
-@UntilDestroy()
 @Component({
   selector: 'app-notable-table',
   templateUrl: './notable-table.component.html',
@@ -22,7 +20,7 @@ export enum NotableTabs {
 export class NotableTableComponent extends DataTableComponent<Notable> implements OnInit, OnChanges {
   displayedColumns = [
     'select',
-    'profilePictureUrl',
+    'firstName',
     'status',
     'lastActivity',
     'graphPrice',
@@ -33,7 +31,7 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
 
   displayedColumnsGraphs = [
     'select',
-    'profilePictureUrl',
+    'firstName',
     'status',
     'lastActivity',
     'allRequests',
@@ -42,7 +40,7 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
     'declined',
   ];
 
-  displayedColumnsInternal = ['select', 'profilePictureUrl', 'status', 'lastActivity', 'notes', 'socialLinks'];
+  displayedColumnsInternal = ['select', 'firstName', 'status', 'lastActivity', 'notes', 'socialLinks'];
 
   userStatuses = { ...NotableStatus };
 
@@ -62,7 +60,7 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
     private toast: ToastService,
     public overviewService: OverviewService
   ) {
-    super(notableService);
+    super(notableService, overviewService);
   }
 
   ngOnInit() {

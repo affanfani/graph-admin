@@ -39,7 +39,7 @@ export class OverviewNotableComponent extends DataTableComponent<Notable> implem
     private toast: ToastService,
     public overviewService: OverviewService
   ) {
-    super(notableService);
+    super(notableService, overviewService);
   }
   // Data is fetched from DataTableComponent in the fetchData() method from the base service.
   // Overwrite fetchData() method if you need to show custom data.

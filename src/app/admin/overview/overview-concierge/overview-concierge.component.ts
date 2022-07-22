@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { untilDestroyed } from '@ngneat/until-destroy';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Admin, AdminStatus, AdminType } from 'src/app/shared/models/admin';
 import { DataTableComponent } from '../../../shared/components/data-table.component';
 import { PagedResponse } from '../../../shared/models/paged-response';
@@ -7,6 +7,7 @@ import { TableQueryParams } from '../../../shared/models/table-query-params';
 import { AdminUserService } from '../../../shared/services/admin-user.service';
 import { OverviewService } from '../../../shared/services/overview.service';
 
+@UntilDestroy()
 @Component({
   selector: 'app-overview-concierge',
   templateUrl: './overview-concierge.component.html',
@@ -18,7 +19,7 @@ export class OverviewConciergeComponent extends DataTableComponent<Admin> implem
   displayedColumns = ['select', 'firstName', 'status', 'lastActivity', 'clients', 'averageTake', 'brokers', 'earnings'];
 
   constructor(private adminUserService: AdminUserService, public overviewService: OverviewService) {
-    super(adminUserService);
+    super(adminUserService, overviewService);
   }
 
   async ngOnInit() {
