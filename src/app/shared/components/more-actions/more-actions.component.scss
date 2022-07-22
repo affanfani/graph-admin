@@ -1,21 +1,14 @@
-.mat-menu-item {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 12px;
-  gap: 10px;
-
-  height: 40px;
-
-  font-weight: 500;
-  font-size: 12px;
-  line-height: 16px;
-  color: #ffffff;
-}
-
 ::ng-deep .menu-wrapper {
   padding: 0px;
   background-color: #373737 !important;
   box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.16);
   border-radius: 4px;
+}
+
+.selection-wrapper {
+  button {
+    span {
+      font-weight: 600;
+    }
+  }
 }

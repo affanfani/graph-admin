@@ -56,17 +56,20 @@ main {
   width: 122px;
   height: 40px;
   padding: 0px 12px !important;
-  background: #515151 !important;
   border-radius: 0px !important;
-}
-
-.actions-wrapper {
-  padding: 16px 16px 0px 16px;
+  background-color: var(--color-accent) !important;
 }
 
 .name-display {
-  font-weight: 500;
+  font-weight: 600;
   font-size: 12px;
-  line-height: 16px;
   color: #373737;
+}
+
+.mat-column-profilePictureUrl {
+  /*
+    First column of table needs this exact padding top and bottom
+  */
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
 }

@@ -1,0 +1,18 @@
+.coming-from {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-start;
+
+  img {
+    border-radius: 80px;
+  }
+
+  p {
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 16px;
+    color: #373737;
+  }
+}

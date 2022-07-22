@@ -6,3 +6,138 @@
   @include media('<tablet') {
   }
 }
+
+::ng-deep {
+  .dashboard-wrapper {
+    display: grid;
+    grid-auto-flow: column;
+    gap: 24px;
+    grid-template-columns: 1fr 3fr;
+  }
+
+  .dashboard-first-column {
+    display: grid;
+    gap: 24px;
+    align-items: flex-start;
+    grid-template-rows: min-content 1fr;
+
+    .top-earners {
+      display: grid;
+      grid-auto-flow: column;
+      align-items: flex-start;
+      justify-content: space-between;
+
+      .actions {
+        margin-right: 44px;
+      }
+    }
+
+    .users {
+      display: grid;
+      grid-auto-flow: row;
+      gap: 16px;
+
+      .user {
+        display: grid;
+        grid-auto-flow: column;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #e6e6e6;
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        .details {
+          display: grid;
+          grid-auto-flow: column;
+          align-items: center;
+
+          gap: 16px;
+
+          img {
+            border-radius: 80px;
+            width: 40px;
+            height: 40px;
+          }
+
+          p {
+            font-weight: 600;
+            font-size: 14px;
+            line-height: 20px;
+            color: #272727;
+          }
+        }
+
+        span {
+          font-weight: 400;
+          font-size: 12px;
+          line-height: 16px;
+          color: #858585;
+        }
+      }
+    }
+
+    p {
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 28px;
+      color: #000000;
+      margin: 0px;
+    }
+  }
+
+  .dashboard-second-column {
+    display: grid;
+    grid-auto-flow: row;
+    gap: 24px;
+    grid-template-rows: min-content 1fr;
+
+    .second-column-stats {
+      display: grid;
+      grid-auto-flow: column;
+      gap: 1px;
+      height: 92px;
+
+      &.item {
+        display: grid;
+        grid-auto-flow: row;
+      }
+      p {
+        font-weight: 700;
+        font-size: 24px;
+        line-height: 32px;
+        color: #373737;
+        margin: 0px;
+        padding-bottom: 8px;
+      }
+
+      span {
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 20px;
+        color: #636363;
+      }
+    }
+  }
+
+  .menu-wrapper {
+    padding: 0px;
+    background-color: #373737 !important;
+    box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.16);
+    border-radius: 4px;
+  }
+
+  .actions {
+    & button {
+      span {
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 20px;
+        color: #515151;
+      }
+    }
+  }
+}
