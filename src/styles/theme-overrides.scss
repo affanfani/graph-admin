@@ -140,16 +140,57 @@ thead {
   align-items: center !important;
 }
 
-.mat-sort-header-arrow {
-  opacity: 1 !important;
-  color: #636363 !important;
-  transform: rotate(180deg) !important;
-  align-self: center !important;
-  margin-bottom: 2px !important;
+.mat-sort-header-arrow[style] {
+  // Hide default arrow stem
+  .mat-sort-header-stem {
+    display: none;
+  }
+  .mat-sort-header-indicator {
+    opacity: 1;
+    color: black;
+    font-weight: bold;
+
+    // Hide default arrow as its composed of left, right and middle
+    .mat-sort-header-pointer-left,
+    .mat-sort-header-pointer-right,
+    .mat-sort-header-pointer-middle {
+      display: none;
+    }
+  }
 }
 
-.mat-sort-header-stem {
-  display: none !important;
+// My custom ascending arrow
+[aria-sort='ascending'] {
+  .mat-sort-header-arrow {
+    .mat-sort-header-indicator {
+      &::before {
+        display: block !important;
+        content: '\25B4';
+        top: -0em;
+        position: absolute;
+        color: #004e87;
+        font-size: 24px;
+        line-height: 16px;
+      }
+    }
+  }
+}
+
+// My custom descending arrow
+[aria-sort='descending'] {
+  .mat-sort-header-arrow {
+    .mat-sort-header-indicator {
+      &::before {
+        display: block !important;
+
+        content: '\25BE';
+        top: -15px;
+        position: absolute;
+        color: #004e87;
+        font-size: 24px;
+      }
+    }
+  }
 }
 
 .mat-paginator-container {

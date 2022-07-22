@@ -15,16 +15,7 @@ import { OverviewService } from '../../../shared/services/overview.service';
 export class OverviewConciergeComponent extends DataTableComponent<Admin> implements OnInit {
   adminStatuses = { ...AdminStatus };
   error: any;
-  displayedColumns = [
-    'select',
-    'profilePictureUrl',
-    'status',
-    'lastActivity',
-    'clients',
-    'averageTake',
-    'brokers',
-    'earnings',
-  ];
+  displayedColumns = ['select', 'firstName', 'status', 'lastActivity', 'clients', 'averageTake', 'brokers', 'earnings'];
 
   constructor(private adminUserService: AdminUserService, public overviewService: OverviewService) {
     super(adminUserService);

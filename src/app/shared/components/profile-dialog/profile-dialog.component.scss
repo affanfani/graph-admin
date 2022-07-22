@@ -17,7 +17,7 @@
   display: flex;
   width: 100%;
   flex-direction: column;
-  gap: 16px;
+  gap: 4px;
   margin-bottom: 0px;
 }
 
@@ -54,6 +54,7 @@ button.mat-button {
   align-items: center;
   padding: 10px 12px;
   background: var(--color-accent);
+  color: #ffffff;
   height: 40px;
   border: 1px solid #e6e6e6;
   margin-bottom: 16px;

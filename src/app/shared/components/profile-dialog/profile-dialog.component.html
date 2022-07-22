@@ -14,6 +14,7 @@
             [dataUrl]="data?.profilePictureUrl"
             [dataType]="'image'"
             [uploadKey]="data?.profilePictureKey"
+            [showInfo]="false"
           >
           </app-upload>
         </div>
@@ -75,22 +76,18 @@
     </div>
 
     <div mat-dialog-actions>
-      <button mat-button class="loading-dark log-out-button" (click)="onLogout()" [appLoading]="isLoggingOut">
-        <span>Log out</span>
-      </button>
       <button
         mat-button
         [class]="
-          userForm.pristine || data.password
-            ? 'hide-element-display'
-            : (userForm.invalid || userForm.pristine) && this.fileDetails?.filename == null
-            ? 'save-changes-button'
-            : 'save-changes-button disable-save'
+          (userForm.pristine || data.password) && !this.fileDetails ? 'hide-element-display' : 'save-changes-button'
         "
         [disabled]="(userForm.invalid || userForm.pristine) && this.fileDetails?.filename == null"
         (click)="onSaveChanges()"
       >
         <p>Save changes</p>
+      </button>
+      <button mat-button class="loading-dark log-out-button" (click)="onLogout()" [appLoading]="isLoggingOut">
+        <span>Log out</span>
       </button>
     </div>
     <app-error [error]="error"></app-error>
