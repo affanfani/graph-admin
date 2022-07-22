@@ -1,37 +1,45 @@
 <section class="table-wrapper" [appLoading]="isLoading">
-  <div [class]="selection?.selected?.length ? 'search-and-table-selection' : 'search-and-table-selection'">
+  <div
+    [class]="selection?.selected?.length ? 'search-and-table-selection' : 'search-and-table-selection'"
+    *ngIf="this.selection"
+  >
     <div
       [class.visible]="selection?.selected?.length"
       [class]="selection?.selected?.length ? 'table-selection' : 'table-selection hide-element-display'"
     >
       <span>{{ selection?.selected?.length }} Item selected</span>
-      <section class="selection-wrapper">
+      <section
+        class="selection-wrapper"
+        *ngIf="selection?.selected?.length === 1 && this.selectedId && this.selectedUser"
+      >
         <button
-          *ngIf="selection?.selected?.length === 1"
-          (click)="changeCustomerStatus(this.selectedId, this.userStatuses.paused)"
-        >
-          <span>Pause</span>
-        </button>
-        <button
-          *ngIf="selection?.selected?.length === 1"
+          *ngIf="selection?.selected?.length === 1 && this.selectedUser.status !== this.userStatuses.blocked"
           (click)="changeCustomerStatus(this.selectedId, this.userStatuses.blocked)"
         >
           <span>Block</span>
         </button>
         <button
-          *ngIf="selection?.selected?.length === 1"
+          *ngIf="selection?.selected?.length === 1 && this.selectedUser.status !== this.userStatuses.active"
           (click)="changeCustomerStatus(this.selectedId, this.userStatuses.active)"
         >
-          <span>Activate</span>
+          <span>Unblock</span>
         </button>
-        <button *ngIf="selection?.selected?.length > 1" (click)="changeManyCustomersStatus(this.userStatuses.paused)">
-          <span>Pause</span>
+        <button
+          *ngIf="this.selectedUser.status !== this.userStatuses.suspended"
+          (click)="changeCustomerStatus(this.selectedId, this.userStatuses.suspended)"
+        >
+          <span>Suspend</span>
         </button>
-        <button *ngIf="selection?.selected?.length > 1" (click)="changeManyCustomersStatus(this.userStatuses.blocked)">
+      </section>
+      <section class="selection-wrapper" *ngIf="selection?.selected?.length > 1">
+        <button (click)="changeManyCustomersStatus(this.userStatuses.blocked)">
           <span>Block</span>
         </button>
-        <button *ngIf="selection?.selected?.length > 1" (click)="changeManyCustomersStatus(this.userStatuses.active)">
-          <span>Activate</span>
+        <button (click)="changeManyCustomersStatus(this.userStatuses.active)">
+          <span>Unblock</span>
+        </button>
+        <button (click)="changeManyCustomersStatus(this.userStatuses.suspended)">
+          <span>Suspend</span>
         </button>
       </section>
       <!-- <div class="actions">

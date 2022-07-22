@@ -8,6 +8,7 @@ import { ToastService } from '../../services/toast.service';
 import { ViewAsService } from '../../services/view-as.service';
 import { OverviewService } from '../../services/overview.service';
 import { AdminStatus, AdminType, AdminTypeAll, Admin } from '../../models/admin';
+import { User } from '../../models/user';
 
 @UntilDestroy()
 @Component({
@@ -23,8 +24,9 @@ export class MoreActionsComponent implements OnInit {
   @Input() isLoading = false;
   @Input() viewAsUserId: string;
 
-  @Input() selection?: SelectionModel<string>;
-  @Input() selectedId?: string;
+  @Input() selection: SelectionModel<string>;
+  @Input() selectedId: string;
+  @Input() selectedUser: User | Admin;
   @Input() isOnTableView = false;
 
   showBanner = true;

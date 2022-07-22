@@ -30,48 +30,42 @@
     </button>
   </mat-menu>
 </ng-container>
-<ng-container *ngIf="(this.selection && this.isOnTableView) || this.selectedId">
-  <section class="selection-wrapper">
-    <button
-      *ngIf="selection?.selected?.length === 1"
-      [routerLink]="['/admin/overview', overviewService.adminTypeLowercase, this.selectedId]"
-      class="edit-button"
-    >
+<ng-container *ngIf="this.selection && this.isOnTableView">
+  <section class="selection-wrapper" *ngIf="selection?.selected?.length === 1 && this.selectedId && this.selectedUser">
+    <button [routerLink]="['/admin/overview', overviewService.adminTypeLowercase, this.selectedId]" class="edit-button">
       <span>Edit</span>
     </button>
 
-    <button
-      *ngIf="selection?.selected?.length === 1 && loggedInUser.type === adminTypesEnum.SUPERADMIN"
-      (click)="viewAs()"
-      class="view-as-button"
-    >
+    <button *ngIf="loggedInUser.type === adminTypesEnum.SUPERADMIN" (click)="viewAs()" class="view-as-button">
       <span>View as...</span>
     </button>
     <button
-      *ngIf="selection?.selected?.length === 1"
+      *ngIf="this.selectedUser.status !== this.adminStatuses.PAUSED"
       (click)="changeAdminStatus(this.selectedId, this.adminStatuses.PAUSED)"
     >
       <span>Pause</span>
     </button>
     <button
-      *ngIf="selection?.selected?.length === 1"
+      *ngIf="this.selectedUser.status !== this.adminStatuses.DISABLED"
       (click)="changeAdminStatus(this.selectedId, this.adminStatuses.DISABLED)"
     >
       <span>Disable</span>
     </button>
     <button
-      *ngIf="selection?.selected?.length === 1"
+      *ngIf="this.selectedUser.status !== this.adminStatuses.ACTIVE"
       (click)="changeAdminStatus(this.selectedId, this.adminStatuses.ACTIVE)"
     >
       <span>Activate</span>
     </button>
-    <button *ngIf="selection?.selected?.length > 1" (click)="changeManyAdminStatus(this.adminStatuses.PAUSED)">
+  </section>
+  <section class="selection-wrapper" *ngIf="selection?.selected?.length > 1">
+    <button (click)="changeManyAdminStatus(this.adminStatuses.PAUSED)">
       <span>Pause</span>
     </button>
-    <button *ngIf="selection?.selected?.length > 1" (click)="changeManyAdminStatus(this.adminStatuses.DISABLED)">
+    <button (click)="changeManyAdminStatus(this.adminStatuses.DISABLED)">
       <span>Disable</span>
     </button>
-    <button *ngIf="selection?.selected?.length > 1" (click)="changeManyAdminStatus(this.adminStatuses.ACTIVE)">
+    <button (click)="changeManyAdminStatus(this.adminStatuses.ACTIVE)">
       <span>Activate</span>
     </button>
   </section>
