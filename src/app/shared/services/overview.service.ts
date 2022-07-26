@@ -45,13 +45,13 @@ export class OverviewService {
   private getActiveLink() {
     if (!this.viewAsService.shouldShowBanner) {
       return this.user.type === AdminType.BROKER
-        ? Constants.overviewTabs[2]
+        ? Constants.overviewTabs.notables
         : this.user.type === AdminType.CONCIERGE
-        ? RouterUtils.getUrlHash(this.router) || Constants.overviewTabs[2]
-        : RouterUtils.getUrlHash(this.router) || Constants.overviewTabs[0];
+        ? RouterUtils.getUrlHash(this.router) || Constants.overviewTabs.notables
+        : RouterUtils.getUrlHash(this.router) || Constants.overviewTabs.concierge;
     }
 
-    return RouterUtils.getUrlHash(this.router) || Constants.overviewTabs[2];
+    return RouterUtils.getUrlHash(this.router) || Constants.overviewTabs.notables;
   }
 
   private updateAdminTypeFromUrlHash() {

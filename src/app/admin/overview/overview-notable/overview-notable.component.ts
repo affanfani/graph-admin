@@ -40,7 +40,7 @@ export class OverviewNotableComponent extends DataTableComponent<Notable> implem
     private toast: ToastService,
     public overviewService: OverviewService
   ) {
-    super(notableService, Constants.overviewTabs[2]);
+    super(notableService, Constants.overviewTabs.notables);
   }
 
   ngOnInit() {

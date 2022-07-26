@@ -20,7 +20,7 @@ export class OverviewConciergeComponent extends DataTableComponent<Admin> implem
   displayedColumns = ['select', 'firstName', 'status', 'lastActivity', 'clients', 'averageTake', 'brokers', 'earnings'];
 
   constructor(private adminUserService: AdminUserService, public overviewService: OverviewService) {
-    super(adminUserService, Constants.overviewTabs[0]);
+    super(adminUserService, Constants.overviewTabs.concierge);
   }
 
   async ngOnInit() {

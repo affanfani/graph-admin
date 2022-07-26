@@ -25,7 +25,7 @@ export class OverviewBrokerComponent extends DataTableComponent<Broker> implemen
     public overviewService: OverviewService,
     private toast: ToastService
   ) {
-    super(adminUserService, Constants.overviewTabs[1]);
+    super(adminUserService, Constants.overviewTabs.brokers);
   }
 
   async ngOnInit() {

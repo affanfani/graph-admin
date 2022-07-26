@@ -27,7 +27,7 @@ export class OverviewCustomersComponent extends DataTableComponent<Report> imple
     private toast: ToastService,
     private reportService: ReportService
   ) {
-    super(reportService, Constants.overviewTabs[3]);
+    super(reportService, Constants.overviewTabs.customers);
   }
 
   async ngOnInit() {
