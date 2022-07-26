@@ -73,6 +73,17 @@ export class MoreActionsComponent implements OnInit {
     this.buildUserFullName();
   }
 
+  async resendInvite(id: string) {
+    // TODO: only show resend invite button to admin with status = invited
+    const admin = await this.adminUserService.getOne(id);
+    try {
+      await this.adminUserService.resendInvite(admin.email);
+      this.toast.showSuccess('Invitation resent');
+    } catch (error) {
+      this.toast.showError(error);
+    }
+  }
+
   async changeAdminStatus(id: string, status: AdminStatus) {
     try {
       this.error = null;

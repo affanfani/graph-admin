@@ -55,7 +55,6 @@ export class OverviewConciergeComponent extends DataTableComponent<Admin> implem
         lastName: '',
         type: AdminType.CONCIERGE,
         email: '',
-        status: AdminStatus.INVITED,
       },
     });
   }

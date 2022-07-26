@@ -65,6 +65,9 @@
     >
       <span>Activate</span>
     </button>
+    <button *ngIf="selection?.selected?.length === 1" (click)="resendInvite(this.selectedId)" class="resend-invite">
+      <span>Resend invite</span>
+    </button>
     <button *ngIf="selection?.selected?.length > 1" (click)="changeManyAdminStatus(this.adminStatuses.PAUSED)">
       <span>Pause</span>
     </button>
