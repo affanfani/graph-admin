@@ -9,72 +9,71 @@
     <button mat-menu-item (click)="viewAs()" *ngIf="loggedInUser.type === adminTypesEnum.SUPERADMIN">View as...</button>
     <button
       mat-menu-item
-      *ngIf="viewAsUser.status !== this.adminStatuses.PAUSED"
-      (click)="changeAdminStatus(viewAsUser._id, this.adminStatuses.PAUSED)"
+      *ngIf="viewAsUser.status !== adminStatuses.PAUSED"
+      (click)="changeAdminStatus(viewAsUser._id, adminStatuses.PAUSED)"
     >
       Pause
     </button>
     <button
       mat-menu-item
-      *ngIf="viewAsUser.status !== this.adminStatuses.DISABLED"
-      (click)="changeAdminStatus(viewAsUser._id, this.adminStatuses.DISABLED)"
+      *ngIf="viewAsUser.status !== adminStatuses.DISABLED"
+      (click)="changeAdminStatus(viewAsUser._id, adminStatuses.DISABLED)"
     >
       Disable
     </button>
     <button
       mat-menu-item
-      *ngIf="viewAsUser.status !== this.adminStatuses.ACTIVE"
-      (click)="changeAdminStatus(viewAsUser._id, this.adminStatuses.ACTIVE)"
+      *ngIf="viewAsUser.status !== adminStatuses.ACTIVE"
+      (click)="changeAdminStatus(viewAsUser._id, adminStatuses.ACTIVE)"
     >
       Activate
     </button>
   </mat-menu>
 </ng-container>
-<ng-container *ngIf="(this.selection && this.isOnTableView) || this.selectedId">
-  <section class="selection-wrapper">
-    <button
-      *ngIf="selection?.selected?.length === 1"
-      [routerLink]="['/admin/overview', overviewService.adminTypeLowercase, this.selectedId]"
-      class="edit-button"
-    >
+<ng-container *ngIf="selection && isOnTableView">
+  <section class="selection-wrapper" *ngIf="selection?.selected?.length === 1 && selectedId && selectedUser">
+    <button [routerLink]="['/admin/overview', overviewService.adminTypeLowercase, selectedId]" class="edit-button">
       <span>Edit</span>
     </button>
 
-    <button
-      *ngIf="selection?.selected?.length === 1 && loggedInUser.type === adminTypesEnum.SUPERADMIN"
-      (click)="viewAs()"
-      class="view-as-button"
-    >
+    <button *ngIf="loggedInUser.type === adminTypesEnum.SUPERADMIN" (click)="viewAs()" class="view-as-button">
       <span>View as...</span>
     </button>
     <button
-      *ngIf="selection?.selected?.length === 1"
-      (click)="changeAdminStatus(this.selectedId, this.adminStatuses.PAUSED)"
+      *ngIf="selectedUser.status !== adminStatuses.PAUSED"
+      (click)="changeAdminStatus(selectedId, adminStatuses.PAUSED)"
     >
       <span>Pause</span>
     </button>
     <button
-      *ngIf="selection?.selected?.length === 1"
-      (click)="changeAdminStatus(this.selectedId, this.adminStatuses.DISABLED)"
+      *ngIf="selectedUser.status !== adminStatuses.DISABLED"
+      (click)="changeAdminStatus(selectedId, adminStatuses.DISABLED)"
     >
       <span>Disable</span>
     </button>
     <button
-      *ngIf="selection?.selected?.length === 1"
-      (click)="changeAdminStatus(this.selectedId, this.adminStatuses.ACTIVE)"
+      *ngIf="selectedUser.status !== adminStatuses.ACTIVE"
+      (click)="changeAdminStatus(selectedId, adminStatuses.ACTIVE)"
     >
       <span>Activate</span>
     </button>
-    <button *ngIf="selection?.selected?.length === 1" (click)="resendInvite(this.selectedId)" class="resend-invite">
+    <button
+      *ngIf="selectedUser.status === adminStatuses.INVITED"
+      (click)="resendInvite(this.selectedId)"
+      [appLoading]="isSendingInvite"
+      class="resend-invite"
+    >
       <span>Resend invite</span>
     </button>
-    <button *ngIf="selection?.selected?.length > 1" (click)="changeManyAdminStatus(this.adminStatuses.PAUSED)">
+  </section>
+  <section class="selection-wrapper" *ngIf="selection?.selected?.length > 1">
+    <button (click)="bulkChangeAdminStatus(adminStatuses.PAUSED)">
       <span>Pause</span>
     </button>
-    <button *ngIf="selection?.selected?.length > 1" (click)="changeManyAdminStatus(this.adminStatuses.DISABLED)">
+    <button (click)="bulkChangeAdminStatus(adminStatuses.DISABLED)">
       <span>Disable</span>
     </button>
-    <button *ngIf="selection?.selected?.length > 1" (click)="changeManyAdminStatus(this.adminStatuses.ACTIVE)">
+    <button (click)="bulkChangeAdminStatus(adminStatuses.ACTIVE)">
       <span>Activate</span>
     </button>
   </section>

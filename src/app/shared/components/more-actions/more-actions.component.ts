@@ -8,6 +8,7 @@ import { ToastService } from '../../services/toast.service';
 import { ViewAsService } from '../../services/view-as.service';
 import { OverviewService } from '../../services/overview.service';
 import { AdminStatus, AdminType, AdminTypeAll, Admin } from '../../models/admin';
+import { User } from '../../models/user';
 
 @UntilDestroy()
 @Component({
@@ -23,8 +24,9 @@ export class MoreActionsComponent implements OnInit {
   @Input() isLoading = false;
   @Input() viewAsUserId: string;
 
-  @Input() selection?: SelectionModel<string>;
-  @Input() selectedId?: string;
+  @Input() selection: SelectionModel<string>;
+  @Input() selectedId: string;
+  @Input() selectedUser: User | Admin;
   @Input() isOnTableView = false;
 
   showBanner = true;
@@ -32,6 +34,7 @@ export class MoreActionsComponent implements OnInit {
   viewAsUser: Admin;
   loggedInUser: Admin;
   userFullName: string;
+  isSendingInvite: boolean;
 
   constructor(
     public route: ActivatedRoute,
@@ -74,13 +77,15 @@ export class MoreActionsComponent implements OnInit {
   }
 
   async resendInvite(id: string) {
-    // TODO: only show resend invite button to admin with status = invited
+    this.isSendingInvite = true;
     const admin = await this.adminUserService.getOne(id);
     try {
       await this.adminUserService.resendInvite(admin.email);
       this.toast.showSuccess('Invitation resent');
     } catch (error) {
       this.toast.showError(error);
+    } finally {
+      this.isSendingInvite = false;
     }
   }
 
@@ -99,7 +104,7 @@ export class MoreActionsComponent implements OnInit {
     }
   }
 
-  async changeManyAdminStatus(status: AdminStatus) {
+  async bulkChangeAdminStatus(status: AdminStatus) {
     try {
       this.error = null;
       this.isLoading = true;

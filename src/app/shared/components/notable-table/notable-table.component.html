@@ -1,5 +1,8 @@
 <section class="table-wrapper column-style-only-box-shadow" [appLoading]="isLoading">
-  <div [class]="selection?.selected?.length ? 'search-and-table-selection' : 'search-and-table-selection'">
+  <div
+    [class]="selection?.selected?.length ? 'search-and-table-selection' : 'search-and-table-selection'"
+    *ngIf="selection"
+  >
     <div
       [class.visible]="selection?.selected?.length"
       [class]="
@@ -9,27 +12,42 @@
       "
     >
       <span>{{ selection?.selected?.length }} Item selected</span>
-      <button *ngIf="selection?.selected?.length === 1" [routerLink]="['/admin/overview', 'notable', this.selectedId]">
-        Edit
-      </button>
-      <button
-        *ngIf="selection?.selected?.length === 1"
-        (click)="changeNotableStatus(this.selectedId, this.userStatuses.blocked)"
-      >
-        Block
-      </button>
-      <button
-        *ngIf="selection?.selected?.length === 1"
-        (click)="changeNotableStatus(this.selectedId, this.userStatuses.active)"
-      >
-        Activate
-      </button>
-      <button *ngIf="selection?.selected?.length > 1" (click)="changeManyNotableStatus(this.userStatuses.blocked)">
-        Block
-      </button>
-      <button *ngIf="selection?.selected?.length > 1" (click)="changeManyNotableStatus(this.userStatuses.active)">
-        Activate
-      </button>
+      <section class="selection-wrapper" *ngIf="selection?.selected?.length === 1 && selectedId && selectedUser">
+        <button *ngIf="selection?.selected?.length === 1" [routerLink]="['/admin/overview', 'notable', selectedId]">
+          <span>Edit</span>
+        </button>
+        <button
+          *ngIf="selection?.selected?.length === 1 && selectedUser.status !== userStatuses.paused"
+          (click)="changeNotableStatus(selectedId, userStatuses.paused)"
+        >
+          <span>Pause</span>
+        </button>
+        <button
+          *ngIf="selection?.selected?.length === 1 && selectedUser.status !== userStatuses.disabled"
+          (click)="changeNotableStatus(selectedId, userStatuses.disabled)"
+        >
+          <span>Disable</span>
+        </button>
+        <button
+          *ngIf="selection?.selected?.length === 1 && selectedUser.status !== userStatuses.active"
+          (click)="changeNotableStatus(selectedId, userStatuses.active)"
+        >
+          <span>Activate</span>
+        </button>
+      </section>
+
+      <section class="selection-wrapper" *ngIf="selection?.selected?.length > 1">
+        <button *ngIf="selection?.selected?.length > 1" (click)="bulkChangeNotableStatus(userStatuses.paused)">
+          <span>Pause</span>
+        </button>
+        <button *ngIf="selection?.selected?.length > 1" (click)="bulkChangeNotableStatus(userStatuses.disabled)">
+          <span>Disable</span>
+        </button>
+        <button *ngIf="selection?.selected?.length > 1" (click)="bulkChangeNotableStatus(userStatuses.active)">
+          <span>Activate</span>
+        </button>
+      </section>
+
       <!-- <div class="actions">
         <button mat-icon-button matTooltip="Clear selection" (click)="clearSelection()">
           <i class="icon">close</i>
