@@ -37,6 +37,7 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
 
   selection = new SelectionModel<string>(true, []);
   selectedId: string;
+  selectedUser: T;
   isAllFromPageSelected = false;
 
   protected router: Router;
@@ -135,6 +136,7 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
 
     try {
       this.isLoading = true;
+      await this.reloadSelectedUser();
       const data = await this.fetchData(queryParams);
       this.data = data.data;
       this.dataLength = data.total;
@@ -150,7 +152,14 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
     return this.service.getAll(params);
   }
 
-  handleClickSelect(event, rowId) {
+  async reloadSelectedUser() {
+    // reload user to proper display change status buttons on single selection
+    if (this.selectedId) {
+      this.selectedUser = await this.service.getOne(this.selectedId);
+    }
+  }
+
+  async handleClickSelect(event, rowId) {
     event.stopPropagation();
     this.selectedId = rowId;
 
@@ -161,5 +170,7 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
         this.selectedId = this.selection.selected[index];
       }
     }
+
+    await this.reloadSelectedUser();
   }
 }
