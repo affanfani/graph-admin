@@ -6,16 +6,14 @@ import { AdminUserService } from '../../services/admin-user.service';
 import { FileDetails } from '../upload/upload.component';
 import { UploadService } from '../../services/upload.service';
 import { UploadScope } from '../../models/upload';
-import { UntilDestroy } from '@ngneat/until-destroy';
 import { ViewAsService } from '../../services/view-as.service';
 import { Admin, AdminTypeAll, AdminType } from '../../models/admin';
 
-export interface DialogData extends Partial<Admin> {}
-export interface DialogCloseResult {
+export interface ProfileDialogData extends Partial<Admin> {}
+export interface ProfileDialogCloseResult {
   hasUploadedFile: boolean;
 }
 
-@UntilDestroy()
 @Component({
   selector: 'app-profile-dialog',
   templateUrl: './profile-dialog.component.html',
@@ -41,7 +39,7 @@ export class ProfileDialogComponent {
     private adminUserService: AdminUserService,
     private uploadService: UploadService,
     private viewAsService: ViewAsService,
-    @Inject(MAT_DIALOG_DATA) public data: DialogData
+    @Inject(MAT_DIALOG_DATA) public data: ProfileDialogData
   ) {}
 
   getUploadScope() {
@@ -73,7 +71,7 @@ export class ProfileDialogComponent {
       });
     }
 
-    const closeResult: DialogCloseResult = {
+    const closeResult: ProfileDialogCloseResult = {
       hasUploadedFile: this.hasUploadedFile,
     };
     this.dialogRef.close(closeResult);
@@ -88,7 +86,7 @@ export class ProfileDialogComponent {
     } catch (error) {
       this.toastService.showError(error);
     } finally {
-      const dialogCloseResult: DialogCloseResult = {
+      const dialogCloseResult: ProfileDialogCloseResult = {
         hasUploadedFile: this.hasUploadedFile,
       };
       this.dialogRef.close(dialogCloseResult);

@@ -3,10 +3,10 @@
   <button cdkFocusInitial mat-dialog-close class="close-button"><i class="icon cursor-pointer"> close </i></button>
 </div>
 
-<form #userForm="ngForm">
+<form #userForm="ngForm" class="dialog-form">
   <div mat-dialog-content *ngIf="!isChangingPassword">
-    <div class="flex-row-wrapper w100 user-image-and-details">
-      <div class="flex-row-wrapper w100 user-image-camera">
+    <div class="user-image-and-details">
+      <div class="user-image-camera">
         <div class="form-group">
           <app-upload
             accept="image/png,image/jpeg"
@@ -20,7 +20,7 @@
         </div>
       </div>
       <div class="user-name-details-type">
-        <div class="flex-row-wrapper w100 user-name-details">
+        <div class="user-name-details">
           <div class="form-group">
             <label for="firstName">First name</label>
             <input
@@ -84,7 +84,7 @@
         [disabled]="(userForm.invalid || userForm.pristine) && this.fileDetails?.filename == null"
         (click)="onSaveChanges()"
       >
-        <p>Save changes</p>
+        <span>Save changes</span>
       </button>
       <button mat-button class="loading-dark log-out-button" (click)="onLogout()" [appLoading]="isLoggingOut">
         <span>Log out</span>
