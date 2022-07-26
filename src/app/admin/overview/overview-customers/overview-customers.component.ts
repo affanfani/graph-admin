@@ -8,7 +8,6 @@ import { Report } from 'src/app/shared/models/report';
 import { OverviewService } from 'src/app/shared/services/overview.service';
 import { ReportService } from 'src/app/shared/services/report.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
-import { UserService } from 'src/app/shared/services/user.service';
 import { UserStatus } from 'src/app/shared/models/user';
 
 @UntilDestroy()
@@ -25,10 +24,9 @@ export class OverviewCustomersComponent extends DataTableComponent<Report> imple
   constructor(
     public overviewService: OverviewService,
     private toast: ToastService,
-    private reportService: ReportService,
-    private userService: UserService
+    private reportService: ReportService
   ) {
-    super(reportService, overviewService);
+    super(reportService, 'customers');
   }
 
   async ngOnInit() {
