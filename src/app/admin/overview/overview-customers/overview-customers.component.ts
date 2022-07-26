@@ -9,6 +9,7 @@ import { OverviewService } from 'src/app/shared/services/overview.service';
 import { ReportService } from 'src/app/shared/services/report.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { UserStatus } from 'src/app/shared/models/user';
+import { Constants } from 'src/app/shared/utils/constants';
 
 @UntilDestroy()
 @Component({
@@ -26,7 +27,7 @@ export class OverviewCustomersComponent extends DataTableComponent<Report> imple
     private toast: ToastService,
     private reportService: ReportService
   ) {
-    super(reportService, 'customers');
+    super(reportService, Constants.overviewTabs[3]);
   }
 
   async ngOnInit() {
@@ -65,7 +66,7 @@ export class OverviewCustomersComponent extends DataTableComponent<Report> imple
     }
   }
 
-  async changeManyCustomersStatus(status: UserStatus) {
+  async bulkChangeCustomersStatus(status: UserStatus) {
     try {
       this.error = null;
       this.isLoading = true;

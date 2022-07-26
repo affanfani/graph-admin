@@ -7,6 +7,7 @@ import { Notable, NotableStatus } from '../../../shared/models/notable';
 import { NotableService } from '../../../shared/services/notable.service';
 import { ConfirmationService } from '../../../shared/services/confirmation.service';
 import { OverviewService } from '../../../shared/services/overview.service';
+import { Constants } from 'src/app/shared/utils/constants';
 
 @UntilDestroy()
 @Component({
@@ -39,10 +40,8 @@ export class OverviewNotableComponent extends DataTableComponent<Notable> implem
     private toast: ToastService,
     public overviewService: OverviewService
   ) {
-    super(notableService, 'notables');
+    super(notableService, Constants.overviewTabs[2]);
   }
-  // Data is fetched from DataTableComponent in the fetchData() method from the base service.
-  // Overwrite fetchData() method if you need to show custom data.
 
   ngOnInit() {
     super.ngOnInit();

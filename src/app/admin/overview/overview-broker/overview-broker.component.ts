@@ -7,6 +7,7 @@ import { TableQueryParams } from '../../../shared/models/table-query-params';
 import { AdminUserService } from '../../../shared/services/admin-user.service';
 import { ToastService } from '../../../shared/services/toast.service';
 import { AdminStatus, AdminType, Broker } from 'src/app/shared/models/admin';
+import { Constants } from 'src/app/shared/utils/constants';
 
 @UntilDestroy()
 @Component({
@@ -24,7 +25,7 @@ export class OverviewBrokerComponent extends DataTableComponent<Broker> implemen
     public overviewService: OverviewService,
     private toast: ToastService
   ) {
-    super(adminUserService, 'brokers');
+    super(adminUserService, Constants.overviewTabs[1]);
   }
 
   async ngOnInit() {

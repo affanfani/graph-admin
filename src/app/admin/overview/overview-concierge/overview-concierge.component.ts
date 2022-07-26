@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Admin, AdminStatus, AdminType } from 'src/app/shared/models/admin';
+import { Constants } from 'src/app/shared/utils/constants';
 import { DataTableComponent } from '../../../shared/components/data-table.component';
 import { PagedResponse } from '../../../shared/models/paged-response';
 import { TableQueryParams } from '../../../shared/models/table-query-params';
@@ -19,7 +20,7 @@ export class OverviewConciergeComponent extends DataTableComponent<Admin> implem
   displayedColumns = ['select', 'firstName', 'status', 'lastActivity', 'clients', 'averageTake', 'brokers', 'earnings'];
 
   constructor(private adminUserService: AdminUserService, public overviewService: OverviewService) {
-    super(adminUserService, 'concierge');
+    super(adminUserService, Constants.overviewTabs[0]);
   }
 
   async ngOnInit() {

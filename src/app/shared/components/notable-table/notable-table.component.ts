@@ -4,6 +4,7 @@ import { Notable, NotableStatus } from '../../models/notable';
 import { NotableService } from '../../services/notable.service';
 import { OverviewService } from '../../services/overview.service';
 import { ToastService } from '../../services/toast.service';
+import { Constants } from '../../utils/constants';
 import { DataTableComponent } from '../data-table.component';
 
 export enum NotableTabs {
@@ -60,7 +61,7 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
     private toast: ToastService,
     public overviewService: OverviewService
   ) {
-    super(notableService, 'notables');
+    super(notableService, Constants.overviewTabs[2]);
   }
 
   ngOnInit() {
@@ -107,7 +108,7 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
     }
   }
 
-  async changeManyNotableStatus(status: NotableStatus) {
+  async bulkChangeNotableStatus(status: NotableStatus) {
     try {
       this.error = null;
       this.isLoading = true;
