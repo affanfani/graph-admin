@@ -59,13 +59,13 @@
     </button>
   </section>
   <section class="selection-wrapper" *ngIf="selection?.selected?.length > 1">
-    <button (click)="changeManyAdminStatus(this.adminStatuses.PAUSED)">
+    <button (click)="bulkChangeAdminStatus(this.adminStatuses.PAUSED)">
       <span>Pause</span>
     </button>
-    <button (click)="changeManyAdminStatus(this.adminStatuses.DISABLED)">
+    <button (click)="bulkChangeAdminStatus(this.adminStatuses.DISABLED)">
       <span>Disable</span>
     </button>
-    <button (click)="changeManyAdminStatus(this.adminStatuses.ACTIVE)">
+    <button (click)="bulkChangeAdminStatus(this.adminStatuses.ACTIVE)">
       <span>Activate</span>
     </button>
   </section>

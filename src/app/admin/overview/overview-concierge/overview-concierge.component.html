@@ -6,10 +6,10 @@
     >
       <span>{{ selection?.selected?.length }} Item selected</span>
       <app-more-actions
-        [selection]="this.selection"
-        [selectedId]="this.selectedId"
+        [selection]="selection"
+        [selectedId]="selectedId"
         [isOnTableView]="true"
-        [selectedUser]="this.selectedUser"
+        [selectedUser]="selectedUser"
       ></app-more-actions>
       <!-- <div class="actions">
         <button mat-icon-button matTooltip="Clear selection" (click)="clearSelection()">

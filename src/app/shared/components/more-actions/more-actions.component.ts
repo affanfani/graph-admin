@@ -90,7 +90,7 @@ export class MoreActionsComponent implements OnInit {
     }
   }
 
-  async changeManyAdminStatus(status: AdminStatus) {
+  async bulkChangeAdminStatus(status: AdminStatus) {
     try {
       this.error = null;
       this.isLoading = true;

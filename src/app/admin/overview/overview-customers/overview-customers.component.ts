@@ -66,7 +66,7 @@ export class OverviewCustomersComponent extends DataTableComponent<Report> imple
     }
   }
 
-  async changeManyCustomersStatus(status: UserStatus) {
+  async bulkChangeCustomersStatus(status: UserStatus) {
     try {
       this.error = null;
       this.isLoading = true;

@@ -109,7 +109,7 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
     }
   }
 
-  async changeManyNotableStatus(status: NotableStatus) {
+  async bulkChangeNotableStatus(status: NotableStatus) {
     try {
       this.error = null;
       this.isLoading = true;
