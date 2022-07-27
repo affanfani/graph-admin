@@ -20,7 +20,7 @@ export class MoreActionsComponent implements OnInit {
   error: any;
   adminStatuses = { ...AdminStatus };
   adminTypesEnum = { ...AdminType };
-  admineTypes = AdminTypeAll.map((item) => ({ label: item, value: item }));
+  adminTypes = AdminTypeAll.map((item) => ({ label: item, value: item }));
   @Input() isLoading = false;
   @Input() viewAsUserId: string;
 
@@ -78,8 +78,8 @@ export class MoreActionsComponent implements OnInit {
 
   async resendInvite(id: string) {
     this.isSendingInvite = true;
-    const admin = await this.adminUserService.getOne(id);
     try {
+      const admin = await this.adminUserService.getOne(id);
       await this.adminUserService.resendInvite(admin.email);
       this.toast.showSuccess('Invitation resent');
     } catch (error) {

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Inject, Output } from '@angular/core';
+import { Component, Inject } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { AdminTypeAll, AdminType, Admin } from '../../models/admin';
 import { UploadScope } from '../../models/upload';
@@ -17,12 +17,10 @@ export interface AddAdminDialogData extends Partial<Admin> {}
 })
 export class AddAdminDialogComponent {
   error: any;
-  admineTypes = AdminTypeAll.map((item) => ({ label: item, value: item }));
-  superAdminType = AdminType.SUPERADMIN;
+  adminTypes = AdminTypeAll.map((item) => ({ label: item, value: item }));
   fileDetails: FileDetails;
   filename: string;
-
-  @Output() logout: EventEmitter<void> = new EventEmitter<void>();
+  isLoading: boolean;
 
   constructor(
     public dialogRef: MatDialogRef<AddAdminDialogComponent>,
@@ -42,12 +40,11 @@ export class AddAdminDialogComponent {
   }
 
   async onSaveChanges(): Promise<void> {
+    this.isLoading = true;
     try {
-      const newAdmin = await this.adminUserService.addOne(this.data);
-      await this.uploadService.uploadFile({
-        name: 'picture',
+      const upload = await this.uploadService.uploadFile({
+        name: this.fileDetails.filename,
         scope: this.getUploadScope(),
-        owner: newAdmin._id,
         file: this.fileDetails.file,
         metadata: {
           filename: this.fileDetails.filename,
@@ -56,10 +53,16 @@ export class AddAdminDialogComponent {
           size: this.fileDetails.size,
         },
       });
+
+      this.data.profilePictureKey = upload.key;
+      await this.adminUserService.addOne(this.data);
+
       this.dialogRef.close();
       this.toastService.showSuccess('Concierge added');
     } catch (error) {
       this.toastService.showError(error);
+    } finally {
+      this.isLoading = false;
     }
   }
 }

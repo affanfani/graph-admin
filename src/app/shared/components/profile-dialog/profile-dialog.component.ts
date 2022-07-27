@@ -22,8 +22,7 @@ export interface ProfileDialogCloseResult {
 export class ProfileDialogComponent {
   error: any;
   isLoggingOut = false;
-  admineTypes = AdminTypeAll.map((item) => ({ label: item, value: item }));
-  superAdminType = AdminType.SUPERADMIN;
+  adminTypes = AdminTypeAll.map((item) => ({ label: item, value: item }));
   isChangingPassword = false;
   fileDetails: FileDetails;
 

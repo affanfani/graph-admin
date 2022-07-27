@@ -46,6 +46,7 @@
         [class]="'save-changes-button'"
         [disabled]="userForm.invalid || !data.firstName || !data.lastName || !data.email || !this.fileDetails"
         (click)="onSaveChanges()"
+        [appLoading]="isLoading"
       >
         Done
       </button>
