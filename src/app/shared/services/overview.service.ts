@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
-import { LINKS_OVERVIEW } from '../../admin/overview/overview.component';
 import { AdminType, Admin } from '../models/admin';
+import { Constants } from '../utils/constants';
 import { RouterUtils } from '../utils/router.utils';
 import { StringUtils } from '../utils/string.utils';
 import { AuthService } from './auth.service';
@@ -45,13 +45,13 @@ export class OverviewService {
   getActiveLink() {
     if (!this.viewAsService.shouldShowBanner) {
       return this.user.type === AdminType.BROKER
-        ? LINKS_OVERVIEW[2]
+        ? Constants.overviewTabs[2]
         : this.user.type === AdminType.CONCIERGE
-        ? RouterUtils.getUrlHash(this.router) || LINKS_OVERVIEW[2]
-        : RouterUtils.getUrlHash(this.router) || LINKS_OVERVIEW[0];
+        ? RouterUtils.getUrlHash(this.router) || Constants.overviewTabs[2]
+        : RouterUtils.getUrlHash(this.router) || Constants.overviewTabs[0];
     }
 
-    return RouterUtils.getUrlHash(this.router) || LINKS_OVERVIEW[2];
+    return RouterUtils.getUrlHash(this.router) || Constants.overviewTabs[2];
   }
 
   updateAdminTypeFromUrlHash() {

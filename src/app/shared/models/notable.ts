@@ -1,9 +1,15 @@
 import { BaseUser } from './user';
 
 export enum NotableStatus {
+  approve = 'approve',
   active = 'active',
-  blocked = 'blocked',
+  inactive = 'inactive',
+  paused = 'paused',
+  disabled = 'disabled',
+  away = 'away',
   pending = 'pending',
+  blocked = 'blocked',
+  reported = 'reported',
 }
 
 export interface Notable extends BaseUser {
