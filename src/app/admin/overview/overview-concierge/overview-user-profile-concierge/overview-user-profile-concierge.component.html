@@ -28,7 +28,8 @@
       <p>Notables graph</p>
     </div>
   </div>
-  <app-track-record></app-track-record>
+  <canvas id="track-record-canvas" width="400" height="400">{{ chart }}</canvas>
+  <app-track-record> </app-track-record>
   <app-notable-table
     [data]="user.conciergeClients"
     [take]="user.averageTake"
