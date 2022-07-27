@@ -40,15 +40,13 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
   selectedId: string;
   selectedUser: T;
   isAllFromPageSelected = false;
-  fragmentActiveTab: string;
 
   protected router: Router;
   protected route: ActivatedRoute;
 
-  constructor(private service: CrudService<T>, fragment: string) {
+  constructor(private service: CrudService<T>, private fragment: string | null = null) {
     this.router = AppInjector.get(Router);
     this.route = AppInjector.get(ActivatedRoute);
-    this.fragmentActiveTab = fragment;
   }
 
   ngOnInit() {
@@ -118,7 +116,7 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
   async setQueryParams(queryParams) {
     await this.router.navigate([], {
       relativeTo: this.route,
-      fragment: this.fragmentActiveTab,
+      fragment: this.fragment,
       queryParams,
       queryParamsHandling: 'merge',
     });
