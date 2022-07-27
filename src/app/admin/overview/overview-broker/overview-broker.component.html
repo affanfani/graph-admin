@@ -20,12 +20,7 @@
     <div class="flex-row-wrapper w100 search-bar-add-user-wrapper">
       <app-filters queryParams="status" [(displayedColumns)]="displayedColumns"> </app-filters>
       <div class="header-tools">
-        <button
-          mat-flat-button
-          class="add-button"
-          color="primary"
-          [routerLink]="[overviewService.adminTypeLowercase, 'add']"
-        >
+        <button mat-flat-button class="add-button" color="primary" (click)="openAddAdminDialog()">
           Add {{ overviewService.adminTypeLowercase }}
         </button>
       </div>

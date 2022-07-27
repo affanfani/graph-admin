@@ -4,6 +4,7 @@ import { AdminTypeAll, AdminType, Admin } from '../../models/admin';
 import { UploadScope } from '../../models/upload';
 import { AdminUserService } from '../../services/admin-user.service';
 import { AuthService } from '../../services/auth.service';
+import { OverviewService } from '../../services/overview.service';
 import { ToastService } from '../../services/toast.service';
 import { UploadService } from '../../services/upload.service';
 import { FileDetails } from '../upload/upload.component';
@@ -28,6 +29,7 @@ export class AddAdminDialogComponent {
     private authService: AuthService,
     private adminUserService: AdminUserService,
     private uploadService: UploadService,
+    public overviewService: OverviewService,
     @Inject(MAT_DIALOG_DATA) public data: AddAdminDialogData
   ) {}
 
@@ -58,7 +60,7 @@ export class AddAdminDialogComponent {
       await this.adminUserService.addOne(this.data);
 
       this.dialogRef.close();
-      this.toastService.showSuccess('Concierge added');
+      this.toastService.showSuccess('Broker added');
     } catch (error) {
       this.toastService.showError(error);
     } finally {
