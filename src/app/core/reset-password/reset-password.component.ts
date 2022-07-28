@@ -14,6 +14,7 @@ export class ResetPasswordComponent implements OnInit {
   password: string;
   samepassword: string;
   hidePassword: boolean = true;
+  hideSamePassword: boolean = true;
   isLoading: boolean;
   error: any;
   token: string;
