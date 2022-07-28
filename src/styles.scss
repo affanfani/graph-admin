@@ -373,7 +373,7 @@ input {
   }
 
   &::placeholder {
-    font-family: 'Inter', 'Segoe UI', 'Helvetica', sans-serif;
+    font-family: var(--font-family);
     color: #afafaf;
     letter-spacing: 0.5px;
   }
