@@ -1,25 +1,28 @@
-<div class="track-record column-style">
-  <div class="item">
-    <p>Track record</p>
-    <div class="actions">
-      <button mat-icon-button [matMenuTriggerFor]="menuTrack">
-        <span>Revenue</span>
-        <i class="icon">arrow_drop_down</i>
-      </button>
-      <mat-menu #menuTrack="matMenu" class="menu-wrapper">
-        <button mat-menu-item>
-          <span> Revenue </span>
-          <i class="icon">check</i>
+<div class="track-record-wrapper column-style">
+  <div class="track-record">
+    <div class="item">
+      <p>Track record</p>
+      <div class="actions">
+        <button mat-icon-button [matMenuTriggerFor]="menuTrack">
+          <span>Revenue</span>
+          <i class="icon">arrow_drop_down</i>
         </button>
-        <button mat-menu-item>Graphs sold</button>
-        <button mat-menu-item>Brokers earnings</button>
-        <button mat-menu-item>Concierge earnings</button>
-      </mat-menu>
+        <mat-menu #menuTrack="matMenu" class="menu-wrapper">
+          <button mat-menu-item>
+            <span> Revenue </span>
+            <i class="icon">check</i>
+          </button>
+          <button mat-menu-item>Graphs sold</button>
+          <button mat-menu-item>Brokers earnings</button>
+          <button mat-menu-item>Concierge earnings</button>
+        </mat-menu>
+      </div>
+    </div>
+    <div class="year-navigation">
+      <i class="icon">keyboard_arrow_left</i>
+      <p>2021</p>
+      <i class="icon">keyboard_arrow_right</i>
     </div>
   </div>
-  <div class="year-navigation">
-    <i class="icon">keyboard_arrow_left</i>
-    <p>2021</p>
-    <i class="icon">keyboard_arrow_right</i>
-  </div>
+  <img src="../../../../assets/images/track-record.png" class="track" />
 </div>
