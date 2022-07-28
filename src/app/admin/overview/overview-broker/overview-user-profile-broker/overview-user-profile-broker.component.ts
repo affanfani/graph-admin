@@ -15,7 +15,7 @@ import { ToastService } from '../../../../shared/services/toast.service';
 export class OverviewUserProfileBrokerComponent implements OnInit {
   error: any;
   adminStatuses = { ...AdminStatus };
-  admineTypes = AdminTypeAll.map((item) => ({ label: item, value: item }));
+  adminTypes = AdminTypeAll.map((item) => ({ label: item, value: item }));
   @Input() isLoading = false;
 
   user: Broker;

@@ -47,7 +47,7 @@
   <ng-container *ngIf="mode === 'edit'">
     <div class="form-group">
       <label>Type</label>
-      <ng-select placeholder="Change type" [(ngModel)]="user.type" [items]="admineTypes" name="type" required>
+      <ng-select placeholder="Change type" [(ngModel)]="user.type" [items]="adminTypes" name="type" required>
       </ng-select>
       <app-input-error>Type is invalid.</app-input-error>
     </div>

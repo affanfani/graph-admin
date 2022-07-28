@@ -14,7 +14,7 @@ import { Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import {
   ProfileDialogComponent,
-  DialogCloseResult,
+  ProfileDialogCloseResult,
 } from 'src/app/shared/components/profile-dialog/profile-dialog.component';
 import { Admin, AdminType } from 'src/app/shared/models/admin';
 import { AdminUserService } from 'src/app/shared/services/admin-user.service';
@@ -160,7 +160,7 @@ export class SidenavComponent implements OnInit {
       },
     });
 
-    dialogRef.afterClosed().subscribe(async (result: DialogCloseResult) => {
+    dialogRef.afterClosed().subscribe(async (result: ProfileDialogCloseResult) => {
       if (!result) return;
       if (!result.hasUploadedFile) return;
 

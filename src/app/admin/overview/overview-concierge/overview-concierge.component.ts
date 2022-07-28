@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { Admin, AdminStatus, AdminType } from 'src/app/shared/models/admin';
 import { Constants } from '../../../shared/utils/constants';
+import { MatDialog } from '@angular/material/dialog';
+import { AddAdminDialogComponent } from '../../../shared/components/add-admin-dialog/add-admin-dialog.component';
+import { Admin, AdminStatus, AdminType } from '../../../shared/models/admin';
 import { DataTableComponent } from '../../../shared/components/data-table.component';
 import { PagedResponse } from '../../../shared/models/paged-response';
 import { TableQueryParams } from '../../../shared/models/table-query-params';
@@ -19,7 +21,11 @@ export class OverviewConciergeComponent extends DataTableComponent<Admin> implem
   error: any;
   displayedColumns = ['select', 'firstName', 'status', 'lastActivity', 'clients', 'averageTake', 'brokers', 'earnings'];
 
-  constructor(private adminUserService: AdminUserService, public overviewService: OverviewService) {
+  constructor(
+    private adminUserService: AdminUserService,
+    public overviewService: OverviewService,
+    public dialog: MatDialog
+  ) {
     super(adminUserService, Constants.overviewTabs.concierge);
   }
 
@@ -40,5 +46,18 @@ export class OverviewConciergeComponent extends DataTableComponent<Admin> implem
       adminType: AdminType.CONCIERGE,
     });
     return data;
+  }
+
+  openAddAdminDialog() {
+    this.dialog.open(AddAdminDialogComponent, {
+      width: '560px',
+      data: {
+        profilePictureUrl: '',
+        firstName: '',
+        lastName: '',
+        type: AdminType.CONCIERGE,
+        email: '',
+      },
+    });
   }
 }

@@ -8,6 +8,7 @@ import { RecaptchaV3Module } from 'ng-recaptcha';
 import { ResetPasswordComponent } from './reset-password/reset-password.component';
 import { ForgotPasswordComponent } from './forgot-password/forgot-password.component';
 import { SuccessPasswordResetComponent } from './success-password-reset/success-password-reset.component';
+import { JoinBusinessComponent } from './join-business/join-business.component';
 
 @NgModule({
   declarations: [
@@ -17,6 +18,7 @@ import { SuccessPasswordResetComponent } from './success-password-reset/success-
     ResetPasswordComponent,
     ForgotPasswordComponent,
     SuccessPasswordResetComponent,
+    JoinBusinessComponent,
   ],
   imports: [CommonModule, SharedModule, RecaptchaV3Module],
   exports: [LoginComponent, SidenavComponent, ToolbarComponent],

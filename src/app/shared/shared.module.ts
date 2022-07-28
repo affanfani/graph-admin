@@ -57,6 +57,7 @@ import { NotableTableComponent } from './components/notable-table/notable-table.
 import { MoreActionsComponent } from './components/more-actions/more-actions.component';
 import { ViewAsBannerComponent } from './components/view-as-banner/view-as-banner.component';
 import { TrackRecordComponent } from './components/track-record/track-record.component';
+import { AddAdminDialogComponent } from './components/add-admin-dialog/add-admin-dialog.component';
 
 registerLocaleData(localeEnGb);
 
@@ -131,6 +132,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     MoreActionsComponent,
     ViewAsBannerComponent,
     TrackRecordComponent,
+    AddAdminDialogComponent,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -170,6 +172,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     MoreActionsComponent,
     ViewAsBannerComponent,
     TrackRecordComponent,
+    AddAdminDialogComponent,
   ],
   providers: [
     {
