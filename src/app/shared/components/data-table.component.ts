@@ -116,9 +116,9 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
   async setQueryParams(queryParams) {
     await this.router.navigate([], {
       relativeTo: this.route,
-      fragment: this.fragment,
       queryParams,
       queryParamsHandling: 'merge',
+      ...(this.fragment && { fragment: this.fragment }),
     });
   }
 
