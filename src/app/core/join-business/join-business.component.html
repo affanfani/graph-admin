@@ -1,0 +1,52 @@
+<article class="entry-page">
+  <img src="/assets/images/logo.svg" class="logo" alt="Logo" />
+  <section>
+    <div class="form-group">
+      <p class="title">Invitation to Graph</p>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="password-box">
+          <input
+            [(ngModel)]="password"
+            [type]="hidePassword ? 'password' : 'text'"
+            id="password"
+            name="password"
+            autocomplete="current-password"
+            (keyup.enter)="setPassword()"
+            placeholder="Enter your password"
+          />
+          <i class="icon eye-icon" (click)="hidePassword = !hidePassword">{{
+            hidePassword ? 'visibility_off' : 'visibility'
+          }}</i>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="samepassword">Confirm password</label>
+      <div class="password-box">
+        <input
+          [(ngModel)]="samepassword"
+          [type]="hidePassword ? 'password' : 'text'"
+          id="samepassword"
+          name="samepassword"
+          autocomplete="current-password"
+          (keyup.enter)="setPassword()"
+          placeholder="Enter the same password"
+        />
+        <i class="icon eye-icon" (click)="hidePassword = !hidePassword">{{
+          hidePassword ? 'visibility_off' : 'visibility'
+        }}</i>
+      </div>
+    </div>
+    <p>
+      Make sure your password is at least 8 characters long, uses a combination of numbers, uppercase and lowercase
+      letters and at least one special character.
+    </p>
+
+    <button (click)="setPassword()" [disabled]="this.password == undefined">Set password</button>
+
+    <app-error [error]="error"></app-error>
+  </section>
+</article>

@@ -15,7 +15,7 @@ import { AdminUserService } from '../../../../shared/services/admin-user.service
 export class OverviewUserConciergeComponent {
   error: any;
   userStatuses = Object.values(UserStatus).map((item) => ({ label: item, value: item }));
-  admineTypes = AdminTypeAll.map((item) => ({ label: item, value: item }));
+  adminTypes = AdminTypeAll.map((item) => ({ label: item, value: item }));
   mode: 'add' | 'edit' = 'edit';
   @Input() isLoading = false;
 

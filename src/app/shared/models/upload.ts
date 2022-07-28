@@ -16,7 +16,7 @@ export interface Upload {
 export interface UploadRequest {
   name: string;
   scope: UploadScope;
-  owner: string;
+  owner?: string;
   file: File;
   metadata?: Upload['metadata'];
 }

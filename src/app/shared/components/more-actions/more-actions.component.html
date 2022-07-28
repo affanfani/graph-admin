@@ -57,6 +57,14 @@
     >
       <span>Activate</span>
     </button>
+    <button
+      *ngIf="selectedUser.status === adminStatuses.INVITED"
+      (click)="resendInvite(this.selectedId)"
+      [appLoading]="isSendingInvite"
+      class="resend-invite"
+    >
+      <span>Resend invite</span>
+    </button>
   </section>
   <section class="selection-wrapper" *ngIf="selection?.selected?.length > 1">
     <button (click)="bulkChangeAdminStatus(adminStatuses.PAUSED)">

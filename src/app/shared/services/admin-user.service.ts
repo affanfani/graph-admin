@@ -19,4 +19,8 @@ export class AdminUserService extends CrudService<Admin> {
   public async getMe() {
     return firstValueFrom(this.http.get<any>('admins/me'));
   }
+
+  public async resendInvite(email: string) {
+    return firstValueFrom(this.http.post<any>('admins/resend-invite', { email }));
+  }
 }
