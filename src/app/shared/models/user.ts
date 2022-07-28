@@ -8,15 +8,10 @@ export enum UserType {
 export const UserTypeAll = Object.values(UserType);
 
 export enum UserStatus {
-  approve = 'approve',
   active = 'active',
-  inactive = 'inactive',
-  paused = 'paused',
-  disabled = 'disabled',
-  away = 'away',
-  pending = 'pending',
   blocked = 'blocked',
   reported = 'reported',
+  suspended = 'suspended',
 }
 
 export interface BaseUser extends BaseModel {
