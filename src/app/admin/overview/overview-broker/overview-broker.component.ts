@@ -1,12 +1,14 @@
 import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { MatDialog } from '@angular/material/dialog';
+
 import { OverviewService } from '../../../shared/services/overview.service';
 import { DataTableComponent } from '../../../shared/components/data-table.component';
 import { PagedResponse } from '../../../shared/models/paged-response';
 import { TableQueryParams } from '../../../shared/models/table-query-params';
 import { AdminUserService } from '../../../shared/services/admin-user.service';
-import { ToastService } from '../../../shared/services/toast.service';
-import { AdminStatus, AdminType, Broker } from 'src/app/shared/models/admin';
+import { AddAdminDialogComponent } from '../../../shared/components/add-admin-dialog/add-admin-dialog.component';
+import { AdminStatus, AdminType, Broker } from '../../../shared/models/admin';
 import { Constants } from 'src/app/shared/utils/constants';
 
 @UntilDestroy()
@@ -23,7 +25,7 @@ export class OverviewBrokerComponent extends DataTableComponent<Broker> implemen
   constructor(
     private adminUserService: AdminUserService,
     public overviewService: OverviewService,
-    private toast: ToastService
+    public dialog: MatDialog
   ) {
     super(adminUserService, Constants.overviewTabs.brokers);
   }
@@ -45,5 +47,18 @@ export class OverviewBrokerComponent extends DataTableComponent<Broker> implemen
       adminType: AdminType.BROKER,
     });
     return data;
+  }
+
+  openAddAdminDialog() {
+    this.dialog.open(AddAdminDialogComponent, {
+      width: '560px',
+      data: {
+        profilePictureUrl: '',
+        firstName: '',
+        lastName: '',
+        type: AdminType.BROKER,
+        email: '',
+      },
+    });
   }
 }
