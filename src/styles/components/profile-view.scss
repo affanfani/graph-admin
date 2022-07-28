@@ -47,12 +47,14 @@
   flex-direction: column !important;
   align-items: flex-start !important;
   justify-content: center !important;
-  gap: 32px !important;
+  gap: 36px !important;
+  margin-bottom: 8px;
 }
 
 .status-and-last-activity {
   align-items: center;
   gap: 12px;
+  margin-bottom: -8px;
 }
 
 .flex-row-container {
@@ -62,14 +64,16 @@
   justify-content: center;
   gap: 2px;
 }
+
 .flex-row-container > .flex-row-item {
   flex: 1 1 30%; /*grow | shrink | basis */
 }
 
 .flex-row-item {
+  display: flex;
   background: #ffffff;
   flex-direction: column;
-  gap: 16px;
+  gap: 8px;
 
   p {
     &:nth-child(1) {
