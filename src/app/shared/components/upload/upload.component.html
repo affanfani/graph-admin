@@ -29,7 +29,7 @@
     <img src="../../../../assets/images/icons/choose-photo.svg" />
   </button>
 
-  <div class="center no-file" *ngIf="!fileDetails && !dataUrl" [class.has-image]="dataUrl" [ngClass]="shape">
+  <!-- <div class="center no-file" *ngIf="!fileDetails && !dataUrl" [class.has-image]="dataUrl" [ngClass]="shape">
     <svg
       class="upload-icon"
       xmlns="http://www.w3.org/2000/svg"
@@ -48,7 +48,7 @@
     </svg>
     <p>Drop your file here, or <span class="blue">click to browse</span></p>
     <p class="message" *ngIf="message">{{ message }}</p>
-  </div>
+  </div> -->
 
   <div *ngIf="fileDetails && showInfo" class="file-info" (click)="$event.stopPropagation()">
     <span class="type">{{ fileDetails.extension }}</span>

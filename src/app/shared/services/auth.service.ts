@@ -166,6 +166,10 @@ export class AuthService {
     return firstValueFrom(this.http.post<any>('auth/change-password', { token, newPassword }));
   }
 
+  async joinBusiness(token: string, password: string) {
+    return firstValueFrom(this.http.post<any>('auth/join-business', { token, password }));
+  }
+
   async forgotAdminPassword(email: string) {
     return firstValueFrom(this.http.post<any>('auth/forgot-password', { email }));
   }

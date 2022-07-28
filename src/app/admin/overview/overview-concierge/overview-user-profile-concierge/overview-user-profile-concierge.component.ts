@@ -14,7 +14,7 @@ import { AdminUserService } from '../../../../shared/services/admin-user.service
 export class OverviewUserProfileConciergeComponent implements OnInit {
   error: any;
   adminStatuses = { ...AdminStatus };
-  admineTypes = AdminTypeAll.map((item) => ({ label: item, value: item }));
+  adminTypes = AdminTypeAll.map((item) => ({ label: item, value: item }));
   @Input() isLoading = false;
 
   user: Concierge;

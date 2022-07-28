@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { ForgotPasswordComponent } from './core/forgot-password/forgot-password.component';
+import { JoinBusinessComponent } from './core/join-business/join-business.component';
 import { LoginComponent } from './core/login/login.component';
 import { ResetPasswordComponent } from './core/reset-password/reset-password.component';
 import { SuccessPasswordResetComponent } from './core/success-password-reset/success-password-reset.component';
@@ -31,6 +32,10 @@ const routes: Routes = [
   {
     path: 'success-password-reset',
     component: SuccessPasswordResetComponent,
+  },
+  {
+    path: 'join-business/:id',
+    component: JoinBusinessComponent,
   },
 ];
 

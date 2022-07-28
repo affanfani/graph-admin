@@ -2,6 +2,7 @@
 @import './styles/base-styles';
 @import './styles/helpers';
 @import './styles/components/profile-view';
+@import './styles/components/dialog';
 @import 'include-media';
 
 // Global variables
@@ -415,7 +416,7 @@ input {
     gap: 8px;
     height: 48px;
     background: #bd884b !important;
-    color: #ffffff;
+    color: #ffffff !important;
     font-weight: 600;
     font-size: 16px;
     line-height: 24px;
@@ -424,7 +425,7 @@ input {
 
     &:disabled {
       background: #e6e6e6 !important;
-      color: #afafaf;
+      color: #afafaf !important;
       cursor: not-allowed;
     }
   }

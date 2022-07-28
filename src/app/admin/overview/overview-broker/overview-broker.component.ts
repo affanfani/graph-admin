@@ -1,38 +1,31 @@
 import { AfterViewInit, Component, OnInit } from '@angular/core';
-import { untilDestroyed } from '@ngneat/until-destroy';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { OverviewService } from '../../../shared/services/overview.service';
 import { DataTableComponent } from '../../../shared/components/data-table.component';
 import { PagedResponse } from '../../../shared/models/paged-response';
 import { TableQueryParams } from '../../../shared/models/table-query-params';
 import { AdminUserService } from '../../../shared/services/admin-user.service';
 import { ToastService } from '../../../shared/services/toast.service';
-import { Admin, AdminStatus, AdminType } from 'src/app/shared/models/admin';
+import { AdminStatus, AdminType, Broker } from 'src/app/shared/models/admin';
+import { Constants } from 'src/app/shared/utils/constants';
 
+@UntilDestroy()
 @Component({
   selector: 'app-overview-broker',
   templateUrl: './overview-broker.component.html',
   styleUrls: ['./overview-broker.component.scss'],
 })
-export class OverviewBrokerComponent extends DataTableComponent<Admin> implements OnInit, AfterViewInit {
+export class OverviewBrokerComponent extends DataTableComponent<Broker> implements OnInit, AfterViewInit {
   adminStatuses = { ...AdminStatus };
   error: any;
-  displayedColumns = [
-    'select',
-    'profilePictureUrl',
-    'status',
-    'lastActivity',
-    'clients',
-    'averageTake',
-    'ourTake',
-    'earnings',
-  ];
+  displayedColumns = ['select', 'firstName', 'status', 'lastActivity', 'clients', 'averageTake', 'ourTake', 'earnings'];
 
   constructor(
     private adminUserService: AdminUserService,
     public overviewService: OverviewService,
     private toast: ToastService
   ) {
-    super(adminUserService);
+    super(adminUserService, Constants.overviewTabs.brokers);
   }
 
   async ngOnInit() {
@@ -46,7 +39,7 @@ export class OverviewBrokerComponent extends DataTableComponent<Admin> implement
       });
   }
 
-  async fetchData(params: TableQueryParams): Promise<PagedResponse<Admin>> {
+  async fetchData(params: TableQueryParams): Promise<PagedResponse<Broker>> {
     const data = await this.adminUserService.getAll({
       ...params,
       adminType: AdminType.BROKER,
