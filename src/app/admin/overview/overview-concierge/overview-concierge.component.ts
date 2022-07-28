@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Constants } from '../../../shared/utils/constants';
 import { MatDialog } from '@angular/material/dialog';
-import { untilDestroyed } from '@ngneat/until-destroy';
 import { AddAdminDialogComponent } from '../../../shared/components/add-admin-dialog/add-admin-dialog.component';
 import { Admin, AdminStatus, AdminType } from '../../../shared/models/admin';
 import { DataTableComponent } from '../../../shared/components/data-table.component';
@@ -9,6 +10,7 @@ import { TableQueryParams } from '../../../shared/models/table-query-params';
 import { AdminUserService } from '../../../shared/services/admin-user.service';
 import { OverviewService } from '../../../shared/services/overview.service';
 
+@UntilDestroy()
 @Component({
   selector: 'app-overview-concierge',
   templateUrl: './overview-concierge.component.html',
@@ -24,7 +26,7 @@ export class OverviewConciergeComponent extends DataTableComponent<Admin> implem
     public overviewService: OverviewService,
     public dialog: MatDialog
   ) {
-    super(adminUserService);
+    super(adminUserService, Constants.overviewTabs.concierge);
   }
 
   async ngOnInit() {

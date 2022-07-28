@@ -12,8 +12,8 @@ import { OverviewService } from '../../../app/shared/services/overview.service';
 })
 export class OverviewComponent {
   displayedColumns = ['email', 'type', 'status', 'joinDate', 'actions'];
-  tabs = [...Constants.overviewTabs];
-  tabsConcierge = [Constants.overviewTabs[2], Constants.overviewTabs[1]];
+  tabs = Object.values(Constants.overviewTabs);
+  tabsConcierge = [Constants.overviewTabs.notables, Constants.overviewTabs.brokers];
 
   user: Admin;
   adminType = AdminType;
