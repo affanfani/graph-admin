@@ -6,22 +6,6 @@ p {
 }
 
 .broker-graph-details {
-  p {
-    &:nth-child(1) {
-      font-weight: 400;
-      font-size: 14px;
-      line-height: 20px;
-      color: #636363;
-    }
-
-    &:nth-child(2) {
-      font-weight: 700;
-      font-size: 24px;
-      line-height: 32px;
-      color: #373737;
-    }
-  }
-
   div {
     display: grid;
     grid-auto-flow: row;
@@ -29,5 +13,41 @@ p {
     padding: 12px 16px;
     width: 140px;
     box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.16);
+
+    &.first-column {
+      p {
+        &:nth-child(1) {
+          font-weight: 400;
+          font-size: 14px;
+          line-height: 20px;
+          color: #636363;
+        }
+
+        &:nth-child(2) {
+          font-weight: 700;
+          font-size: 24px;
+          line-height: 32px;
+          color: #373737;
+        }
+      }
+    }
+
+    &.second-column {
+      p {
+        &:nth-child(1) {
+          font-weight: 400;
+          font-size: 14px;
+          line-height: 20px;
+          color: #858585;
+        }
+
+        &:nth-child(2) {
+          font-weight: 700;
+          font-size: 24px;
+          line-height: 32px;
+          color: #858585;
+        }
+      }
+    }
   }
 }
