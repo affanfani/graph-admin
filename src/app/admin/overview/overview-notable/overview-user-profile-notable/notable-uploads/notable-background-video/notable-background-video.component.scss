@@ -1,0 +1,13 @@
+.assets-wrapper {
+  background-color: #fff;
+  padding: 16px;
+  gap: 24px;
+}
+
+.assets-videos {
+  display: grid;
+  grid-auto-flow: row;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 20px;
+  row-gap: 24px;
+}
