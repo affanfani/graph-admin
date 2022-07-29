@@ -8,8 +8,8 @@ export class ImagePreloaderDirective implements OnChanges {
   @HostBinding('attr.src') finalImage;
 
   @Input('imgPreloader') targetSource: string;
-  @Input() defaultImage = 'assets/images/preloader.gif';
-  noImage = 'assets/images/error.png';
+  @Input() defaultImage = '/assets/images/preloader.gif';
+  noImage = '/assets/images/error.png';
 
   downloadingImage: any;
 
