@@ -37,7 +37,7 @@
         </div>
 
         <p class="user-name">{{ user?.firstName }} {{ user?.lastName }}</p>
-        <p class="user-type">{{ user?.occupation }}</p>
+        <p class="user-occupation">{{ user?.occupation }} Actor</p>
       </div>
       <p class="user-description">
         Matthew Paige Damon is an American actor, film producer, and screenwriter. Ranked among Forbes' most bankable
@@ -90,27 +90,59 @@
       <p>Avg. turnover</p>
     </div>
   </div>
-  <app-track-record></app-track-record>
+  <!-- <app-track-record></app-track-record> -->
   <div class="grid-column-wrapper w100 uploads-wrapper">
-    <div class="flex-column-wrapper w100 latest-graph-wrapper">
-      <div class="flex-row-wrapper w100 latest-graph-wrapper-text">
-        <p>Latest graph</p>
-        <p>View all</p>
+    <div class="background-and-latest-graph-wrapper">
+      <div class="flex-column-wrapper w100 assets-wrapper">
+        <div class="flex-row-wrapper w100 section-wrapper-text">
+          <p>Background video</p>
+          <p>Upload</p>
+        </div>
+        <div class="flex-row-wrapper w100 assets-videos">
+          <ng-container *ngFor="let index of [0, 1, 2, 3]">
+            <div class="item">
+              <img src="/assets/images/icons/play.svg" class="play-icon" />
+              <img src="/assets/images/icons/trash-rounded.svg" class="trash-icon" />
+              <div class="video-time-details">
+                <p>2:38</p>
+              </div>
+            </div>
+          </ng-container>
+        </div>
       </div>
-      <div class="flex-column-wrapper">
-        <div class="latest-graph-wrapper-video"></div>
-        <p>Sent 14.03.2022</p>
+      <div class="flex-column-wrapper w100 latest-graph-wrapper">
+        <div class="video-text-wrapper">
+          <div class="flex-row-wrapper w100 section-wrapper-text">
+            <p>Latest graph</p>
+            <p>View all</p>
+          </div>
+          <div class="flex-column-wrapper">
+            <div class="latest-graph-wrapper-video">
+              <div class="latest-graph-video"></div>
+              <div class="video-time-details">
+                <p>2:38</p>
+              </div>
+            </div>
+            <p>Sent 14.03.2022</p>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="flex-column-wrapper w100 assets-wrapper">
-      <div class="flex-row-wrapper w100 latest-graph-wrapper-text">
-        <p>Background video</p>
+    <div class="flex-row-wrapper w100 custom-soundtracks-wrapper">
+      <div class="flex-row-wrapper w100 section-wrapper-text">
+        <p>Custom Soundtracks</p>
         <p>Upload</p>
       </div>
-      <div class="flex-row-wrapper w100 assets-videos">
-        <div></div>
-        <div></div>
-        <div></div>
+      <div class="soundtracks-wrapper">
+        <ng-container *ngFor="let index of [0, 1, 2, 3, 4, 5, 6, 7, 8]">
+          <div class="soundtrack">
+            <div class="details">
+              <img src="/assets/images/icons/player.svg" />
+              <p>Walking on the Wild Side</p>
+            </div>
+            <img src="/assets/images/icons/trash.svg" />
+          </div>
+        </ng-container>
       </div>
     </div>
   </div>
