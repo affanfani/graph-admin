@@ -16,6 +16,7 @@ export enum UserStatus {
 
 export interface BaseUser extends BaseModel {
   email: string;
+  fullName?: string;
   firstName?: string;
   lastName?: string;
   lastActivity?: Date;

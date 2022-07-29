@@ -364,7 +364,7 @@ input {
   font-weight: 400;
   font-size: 14px;
   line-height: 20px;
-  border: var(--border-login-form) solid var(--color-background-2-hover);
+  border: 1px solid var(--color-background-2-hover);
 
   &::placeholder {
     color: #afafaf;
@@ -375,6 +375,10 @@ input {
     font-family: 'fontello';
     color: #272727;
     letter-spacing: 1px;
+  }
+
+  &:focus {
+    border-width: 1px;
   }
 }
 

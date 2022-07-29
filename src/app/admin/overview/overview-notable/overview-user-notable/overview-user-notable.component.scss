@@ -1,0 +1,75 @@
+section {
+  display: grid;
+  margin-top: -96px;
+  gap: 36px;
+
+  .form-header {
+    display: grid;
+    grid-auto-flow: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+
+    h1 {
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 28px;
+      text-align: center;
+      color: #373737;
+      margin: 0px;
+    }
+
+    .close-button {
+      // change font weight of close icon
+      -webkit-text-stroke: 1px rgb(243, 243, 243);
+    }
+  }
+
+  .form-wrapper {
+    display: grid;
+    justify-content: center;
+
+    form {
+      display: grid;
+      width: 640px;
+
+      .form-cluster {
+        display: grid;
+        gap: 32px;
+        grid-auto-flow: row;
+        background: #ffffff;
+        box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.16);
+        padding: 32px 32px 40px;
+
+        p {
+          font-weight: 700;
+          font-size: 20px;
+          line-height: 28px;
+          color: #373737;
+        }
+
+        .item {
+          label {
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 12px;
+            color: #858585;
+          }
+        }
+      }
+
+      .actions {
+        margin-top: 24px;
+        button {
+          width: 100%;
+          padding: 12px 16px;
+          background: #e6e6e6;
+          font-weight: 600;
+          font-size: 16px;
+          line-height: 24px;
+          color: #afafaf;
+        }
+      }
+    }
+  }
+}

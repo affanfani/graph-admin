@@ -2,10 +2,10 @@ import { Location } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { Notable, NotableStatus } from 'src/app/shared/models/notable';
-import { User, UserStatus, UserType, UserTypeAll } from 'src/app/shared/models/user';
+import { Notable, notableProfessions, NotableStatus } from 'src/app/shared/models/notable';
 import { NotableService } from 'src/app/shared/services/notable.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
+import { StringUtils } from 'src/app/shared/utils/string.utils';
 
 @UntilDestroy()
 @Component({
@@ -15,13 +15,19 @@ import { ToastService } from 'src/app/shared/services/toast.service';
 })
 export class OverviewUserNotableComponent implements OnInit {
   error: any;
-  userStatuses = Object.values(UserStatus).map((item) => ({ label: item, value: item }));
-  userTypes = UserTypeAll.map((item) => ({ label: item, value: item }));
+  notableStatuses = Object.values(NotableStatus).map((item) => ({ label: item, value: item }));
+  notableProfessions = Object.values(notableProfessions).map((item) => ({
+    label: item,
+    value: StringUtils.capitalizeFirstLetter(item),
+  }));
 
   mode: 'add' | 'edit' = 'edit';
   @Input() isLoading = false;
 
   @Input() user: Notable = {
+    fullName: '',
+    profession: undefined,
+    phone: '',
     email: '',
     status: NotableStatus.active,
   };

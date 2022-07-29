@@ -14,5 +14,11 @@ export enum NotableStatus {
 
 export interface Notable extends BaseUser {
   status: NotableStatus;
-  occupation?: string;
+  profession: string;
+  phone: string;
+}
+
+export enum notableProfessions {
+  actor = 'actor',
+  artist = 'artist',
 }
