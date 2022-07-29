@@ -11,7 +11,7 @@
           <app-upload
             accept="image/png,image/jpeg"
             (change)="fileDetails = $event"
-            [dataUrl]="data?.profilePictureUrl"
+            [dataUrl]="data?.profilePictureUrl || '/assets/images/user-placeholder.svg'"
             [dataType]="'image'"
             [uploadKey]="data?.profilePictureKey"
             [showInfo]="false"

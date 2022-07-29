@@ -115,8 +115,14 @@
 
   label {
     margin-bottom: 0.3rem;
+    font-weight: 500;
     font-size: 12px;
-    font-weight: 600;
+    line-height: 12px;
+    color: #636363;
+  }
+
+  &:focus-within label {
+    color: #373737 !important;
   }
 }
 
