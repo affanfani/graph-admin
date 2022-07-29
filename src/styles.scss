@@ -115,8 +115,14 @@
 
   label {
     margin-bottom: 0.3rem;
+    font-weight: 500;
     font-size: 12px;
-    font-weight: 600;
+    line-height: 12px;
+    color: #636363;
+  }
+
+  &:focus-within label {
+    color: #373737 !important;
   }
 }
 
@@ -366,11 +372,6 @@ input {
   line-height: 20px;
   border: 1px solid var(--color-background-2-hover);
 
-  &::placeholder {
-    color: #afafaf;
-    letter-spacing: 0.5px;
-  }
-
   &[type='password'] {
     font-family: 'fontello';
     color: #272727;
@@ -379,6 +380,12 @@ input {
 
   &:focus {
     border-width: 1px;
+  }
+
+  &::placeholder {
+    font-family: var(--font-family);
+    color: #afafaf;
+    letter-spacing: 0.5px;
   }
 }
 

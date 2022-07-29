@@ -378,6 +378,10 @@ mat-expansion-panel {
   }
 }
 
+.ng-select-disabled > .ng-select-container {
+  color: #636363;
+}
+
 .ng-dropdown-panel {
   box-shadow: var(--shadow-menu) !important;
   // border-radius: 0 0 var(--border-radius) var(--border-radius) !important;
