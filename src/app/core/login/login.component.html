@@ -5,6 +5,15 @@
       <p>Log in to your account</p>
 
       <label for="email">Email</label>
+      <!-- Fake email field so that browser will not autofill.
+        See full answer here: https://stackoverflow.com/a/15917221/11322237
+
+        If this is not present, then Log in button will be disabled because email will be null, 
+        as autofill doesn't change the value of the input, the text it is just visible to the user.
+
+        See detecting autofill thread: https://stackoverflow.com/questions/11708092/detecting-browser-autofill
+      -->
+      <input class="hide-element-display" type="text" name="email" />
       <input
         [(ngModel)]="email"
         type="email"
@@ -34,7 +43,7 @@
       </div>
     </div>
 
-    <button (click)="login()" [appLoading]="isLoading">Log in</button>
+    <button (click)="login()" [appLoading]="isLoading" [disabled]="!email || !password">Log in</button>
     <p (click)="forgotPassword()">Forgot password?</p>
 
     <app-error [error]="error"></app-error>

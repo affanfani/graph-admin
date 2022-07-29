@@ -62,4 +62,8 @@ export class LoginComponent implements OnInit {
   forgotPassword() {
     this.router.navigate(['/forgot-password']);
   }
+
+  modelChanged(newObj) {
+    console.log('newObj :>> ', newObj);
+  }
 }
