@@ -50,30 +50,34 @@ export class ProfileDialogComponent {
   }
 
   async onSaveChanges(): Promise<void> {
-    await this.adminUserService.updateOne(this.authService.user._id, this.data);
-
-    // Upload new image only if user selected an image
-    if (this.fileDetails) {
-      this.hasUploadedFile = true;
-
-      await this.uploadService.uploadFile({
-        name: 'picture',
-        scope: this.getUploadScope(),
-        owner: this.authService.user._id,
-        file: this.fileDetails.file,
-        metadata: {
-          filename: this.fileDetails.filename,
-          height: this.fileDetails.height,
-          width: this.fileDetails.width,
-          size: this.fileDetails.size,
-        },
-      });
-    }
-
     const closeResult: ProfileDialogCloseResult = {
       hasUploadedFile: this.hasUploadedFile,
     };
-    this.dialogRef.close(closeResult);
+
+    try {
+      // Upload new image only if user selected an image
+      if (this.fileDetails) {
+        this.hasUploadedFile = true;
+        const upload = await this.uploadService.uploadFile({
+          name: 'picture',
+          scope: this.getUploadScope(),
+          owner: this.authService.user._id,
+          file: this.fileDetails.file,
+          metadata: {
+            filename: this.fileDetails.filename,
+            height: this.fileDetails.height,
+            width: this.fileDetails.width,
+            size: this.fileDetails.size,
+          },
+        });
+        this.data.profilePictureKey = upload.key;
+      }
+      await this.adminUserService.updateOne(this.authService.user._id, this.data);
+      this.dialogRef.close(closeResult);
+      this.toastService.showSuccess('Changes were saved');
+    } catch (error) {
+      this.toastService.showError(error);
+    }
   }
 
   async onLogout() {
