@@ -13,8 +13,8 @@ import { CustomValidators } from 'src/app/shared/utils/custom-validators';
 export class ResetPasswordComponent implements OnInit {
   password: string;
   samepassword: string;
-  hidePassword: boolean = true;
-  hideSamePassword: boolean = true;
+  hidePassword = true;
+  hideSamePassword = true;
   isLoading: boolean;
   error: any;
   token: string;
