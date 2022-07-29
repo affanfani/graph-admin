@@ -67,8 +67,7 @@
     <div class="user-email-password">
       <div class="form-group">
         <label for="email">Email</label>
-        <input [(ngModel)]="data.email" type="email" placeholder="Enter email" id="email" name="email" required email />
-        <app-input-error>Email is invalid.</app-input-error>
+        <input [(ngModel)]="data.email" type="email" id="email" name="email" readonly disabled />
       </div>
       <div class="form-group">
         <button class="change-password" (click)="togglePasswordField()"><span>Change Password</span></button>
@@ -81,7 +80,10 @@
         [class]="
           (userForm.pristine || data.password) && !this.fileDetails ? 'hide-element-display' : 'save-changes-button'
         "
-        [disabled]="(userForm.invalid || userForm.pristine) && this.fileDetails?.filename == null"
+        [disabled]="
+          (userForm.invalid || userForm.pristine || !data.firstName || !data.lastName) &&
+          this.fileDetails?.filename == null
+        "
         (click)="onSaveChanges()"
       >
         <span>Save changes</span>
