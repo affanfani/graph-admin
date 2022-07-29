@@ -372,15 +372,16 @@ input {
   line-height: 20px;
   border: var(--border-login-form) solid var(--color-background-2-hover);
 
-  &::placeholder {
-    color: #afafaf;
-    letter-spacing: 0.5px;
-  }
-
   &[type='password'] {
     font-family: 'fontello';
     color: #272727;
     letter-spacing: 1px;
+  }
+
+  &::placeholder {
+    font-family: var(--font-family);
+    color: #afafaf;
+    letter-spacing: 0.5px;
   }
 }
 
