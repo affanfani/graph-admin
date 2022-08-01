@@ -3,7 +3,7 @@ import { Component, EventEmitter, Inject, Output } from '@angular/core';
 import { ToastService } from '../../services/toast.service';
 import { AuthService } from '../../services/auth.service';
 import { AdminUserService } from '../../services/admin-user.service';
-import { FileDetails } from '../upload/upload.component';
+import { AcceptedMimeTypes, FileDetails } from '../upload/upload.component';
 import { UploadService } from '../../services/upload.service';
 import { UploadScope } from '../../models/upload';
 import { ViewAsService } from '../../services/view-as.service';
@@ -25,6 +25,7 @@ export class ProfileDialogComponent {
   adminTypes = AdminTypeAll.map((item) => ({ label: item, value: item }));
   isChangingPassword = false;
   fileDetails: FileDetails;
+  acceptedMimeTypes = { ...AcceptedMimeTypes };
 
   filename: string;
   hasUploadedFile = false;

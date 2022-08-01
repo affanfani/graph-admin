@@ -9,15 +9,10 @@ import { Router } from '@angular/router';
 })
 export class BackComponent implements OnInit {
   @Input() route: string;
-  shouldShowButton = true;
 
   constructor(private router: Router, private location: Location) {}
 
-  ngOnInit(): void {
-    if (this.router.url.includes('notable/add')) {
-      this.shouldShowButton = false;
-    }
-  }
+  ngOnInit(): void {}
 
   onBack() {
     if (this.router.navigated) {

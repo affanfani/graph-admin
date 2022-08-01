@@ -2,6 +2,7 @@ import { Location } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { AcceptedMimeTypes } from 'src/app/shared/components/upload/upload.component';
 import { Notable, notableProfessions, NotableStatus } from 'src/app/shared/models/notable';
 import { NotableService } from 'src/app/shared/services/notable.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
@@ -20,16 +21,21 @@ export class OverviewUserNotableComponent implements OnInit {
     label: item,
     value: StringUtils.capitalizeFirstLetter(item),
   }));
+  acceptedMimeTypes = { ...AcceptedMimeTypes };
 
   mode: 'add' | 'edit' = 'edit';
   @Input() isLoading = false;
 
   @Input() user: Notable = {
-    fullName: '',
+    firstName: '',
+    lastName: '',
     profession: undefined,
     phone: '',
     email: '',
     status: NotableStatus.active,
+    graphPrice: undefined,
+    brokerTake: undefined,
+    graphAssetUrl: '',
   };
 
   constructor(
@@ -73,5 +79,9 @@ export class OverviewUserNotableComponent implements OnInit {
     } finally {
       this.isLoading = false;
     }
+  }
+
+  closeAddNotable() {
+    this.router.navigate(['/admin/overview'], { fragment: 'notables' });
   }
 }

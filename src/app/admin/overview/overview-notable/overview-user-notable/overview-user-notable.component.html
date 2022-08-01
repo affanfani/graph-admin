@@ -3,27 +3,42 @@
     <img src="/assets/images/logo.svg" class="logo" alt="Logo" />
     <h1 *ngIf="mode === 'edit'">Update notable user</h1>
     <h1 *ngIf="mode === 'add'">Add a new notable to your catalog</h1>
-    <button cdkFocusInitial mat-dialog-close class="close-button" [routerLink]="['/admin/overview']">
-      <i class="icon cursor-pointer"> close </i>
+    <button class="close-button cursor-pointer" (click)="closeAddNotable()">
+      <img src="/assets/images/icons/close.svg" />
     </button>
   </div>
 
   <div class="form-wrapper">
     <form #userForm="ngForm" (ngSubmit)="onSubmit()" [appLoading]="isLoading">
-      <div class="form-cluster">
+      <div class="form-box">
         <p>Notable information</p>
-        <div class="item">
-          <label for="fullName">Full name</label>
-          <input
-            [(ngModel)]="user.fullName"
-            type="fullName"
-            placeholder="First & Last Name"
-            id="fullName"
-            name="fullName"
-            required
-          />
-          <app-input-error>Full name is invalid.</app-input-error>
+        <div class="full-name">
+          <div class="item">
+            <label for="firstName">First name</label>
+            <input
+              [(ngModel)]="user.firstName"
+              type="firstName"
+              placeholder="First name"
+              id="firstName"
+              name="firstName"
+              required
+            />
+            <app-input-error>First name is invalid.</app-input-error>
+          </div>
+          <div class="item">
+            <label for="lastName">Last name</label>
+            <input
+              [(ngModel)]="user.lastName"
+              type="lastName"
+              placeholder="Last name"
+              id="lastName"
+              name="lastName"
+              required
+            />
+            <app-input-error>Last name is invalid.</app-input-error>
+          </div>
         </div>
+
         <div class="item">
           <ng-select
             [(ngModel)]="user.profession"
@@ -61,6 +76,72 @@
           <app-input-error>Notable Email is invalid.</app-input-error>
         </div>
       </div>
+      <div class="form-box">
+        <p>Profile photo</p>
+        <div class="item"><label> This will be displayed on the client’s official profile on Graph. </label></div>
+        <div class="width-50">
+          <app-upload
+            [isOnModalDialog]="false"
+            [showInfo]="false"
+            [showActions]="true"
+            message="Upload profile picture"
+            [accept]="acceptedMimeTypes.imageJpeg + ',' + acceptedMimeTypes.imagePng"
+            dataType="image"
+          ></app-upload>
+        </div>
+      </div>
+
+      <div class="form-box">
+        <p>Client bio</p>
+        <div class="item">
+          <textarea id="description" name="description"> </textarea>
+        </div>
+      </div>
+
+      <div class="form-box">
+        <p>Graph price</p>
+        <div class="item">
+          <div class="input-with-icon graph-price-box">
+            <span>$</span>
+            <input [(ngModel)]="user.graphPrice" type="graphPrice" id="graphPrice" name="graphPrice" required />
+            <app-input-error>Graph price is invalid.</app-input-error>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-box">
+        <p>Profit take</p>
+        <div class="item">
+          <div class="input-with-icon profit-take-box">
+            <span>%</span>
+            <input [(ngModel)]="user.brokerTake" type="brokerTake" id="brokerTake" name="brokerTake" required />
+            <app-input-error>Broker take is invalid.</app-input-error>
+          </div>
+          <label> The percentage you take from the sale of each graph. </label>
+        </div>
+      </div>
+
+      <div class="form-box">
+        <p>Upload Graph Asset</p>
+        <div class="item">
+          <label for="graphAssetUrl"
+            >Will be used by the client for creating graphs. Please upload an animated background for your client to
+            sign on to.</label
+          >
+        </div>
+        <div class="width-50">
+          <app-upload
+            [isOnModalDialog]="false"
+            [showInfo]="false"
+            [showActions]="true"
+            message="Upload asset"
+            uploadIcon="video.svg"
+            [accept]="acceptedMimeTypes.videoAll"
+            dataType="video"
+          ></app-upload>
+        </div>
+      </div>
+
       <app-error [error]="error"></app-error>
 
       <div class="actions">

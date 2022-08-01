@@ -9,7 +9,7 @@
       <div class="user-image-camera">
         <div class="form-group">
           <app-upload
-            accept="image/png,image/jpeg"
+            [accept]="acceptedMimeTypes.imageJpeg + ',' + acceptedMimeTypes.imagePng"
             (change)="fileDetails = $event"
             [dataUrl]="data?.profilePictureUrl || '/assets/images/user-placeholder.svg'"
             [dataType]="'image'"

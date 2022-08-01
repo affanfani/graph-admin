@@ -7,7 +7,7 @@ import { AuthService } from '../../services/auth.service';
 import { OverviewService } from '../../services/overview.service';
 import { ToastService } from '../../services/toast.service';
 import { UploadService } from '../../services/upload.service';
-import { FileDetails } from '../upload/upload.component';
+import { AcceptedMimeTypes, FileDetails } from '../upload/upload.component';
 
 export interface AddAdminDialogData extends Partial<Admin> {}
 
@@ -22,6 +22,7 @@ export class AddAdminDialogComponent {
   fileDetails: FileDetails;
   filename: string;
   isLoading: boolean;
+  acceptedMimeTypes = { ...AcceptedMimeTypes };
 
   constructor(
     public dialogRef: MatDialogRef<AddAdminDialogComponent>,

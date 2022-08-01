@@ -1,6 +1,11 @@
+p {
+  margin: 0px;
+  margin-block-start: 0px;
+  margin-block-end: 0px;
+}
+
 section {
   display: grid;
-  margin-top: -96px;
   gap: 36px;
 
   .form-header {
@@ -18,11 +23,6 @@ section {
       color: #373737;
       margin: 0px;
     }
-
-    .close-button {
-      // change font weight of close icon
-      -webkit-text-stroke: 1px rgb(243, 243, 243);
-    }
   }
 
   .form-wrapper {
@@ -32,8 +32,9 @@ section {
     form {
       display: grid;
       width: 640px;
+      gap: 24px;
 
-      .form-cluster {
+      .form-box {
         display: grid;
         gap: 32px;
         grid-auto-flow: row;
@@ -49,11 +50,19 @@ section {
         }
 
         .item {
-          label {
+          label,
+          ~ label {
             font-weight: 500;
             font-size: 12px;
             line-height: 12px;
             color: #858585;
+          }
+        }
+
+        .full-name,
+        .last-name {
+          .item {
+            width: 280.5px;
           }
         }
       }
@@ -72,4 +81,71 @@ section {
       }
     }
   }
+}
+
+textarea {
+  resize: none;
+  height: 160px;
+  padding: 12px;
+  border: 1px solid #afafaf;
+
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  color: #272727;
+}
+
+.input-with-icon {
+  display: grid;
+  grid-auto-flow: row;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+
+  span {
+    margin-left: 16px;
+    margin-bottom: -62px;
+    z-index: 10;
+    width: fit-content;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    color: #858585;
+    padding-right: 8px;
+  }
+
+  input {
+    border: 1px solid #dbdbdb !important;
+    background: #ffffff !important;
+    padding-left: 30px;
+
+    border: none;
+    text-align: right;
+  }
+}
+
+.graph-price-box {
+  width: 180px;
+}
+
+.profit-take-box {
+  display: grid;
+  input {
+    width: 80px;
+  }
+
+  & ~ label {
+    margin-top: 20px;
+    display: block;
+  }
+}
+
+.width-50 {
+  width: 50%;
+}
+
+.full-name {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 16px;
 }

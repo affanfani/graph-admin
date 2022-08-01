@@ -16,6 +16,9 @@ export interface Notable extends BaseUser {
   status: NotableStatus;
   profession: string;
   phone: string;
+  graphPrice: number; // in cents
+  brokerTake: number; // percentage
+  graphAssetUrl: string;
 }
 
 export enum notableProfessions {
