@@ -59,6 +59,7 @@ import { ViewAsBannerComponent } from './components/view-as-banner/view-as-banne
 import { TrackRecordComponent } from './components/track-record/track-record.component';
 import { AddAdminDialogComponent } from './components/add-admin-dialog/add-admin-dialog.component';
 import { VideoComponent } from './components/video/video.component';
+import { NumbersOnlyDirective } from './directives/numbers-only.directive';
 
 registerLocaleData(localeEnGb);
 
@@ -135,6 +136,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     TrackRecordComponent,
     AddAdminDialogComponent,
     VideoComponent,
+    NumbersOnlyDirective,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -176,6 +178,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     TrackRecordComponent,
     AddAdminDialogComponent,
     VideoComponent,
+    NumbersOnlyDirective,
   ],
   providers: [
     {

@@ -1,7 +1,7 @@
-import { Location } from '@angular/common';
 import { Component, Input, OnInit, ViewEncapsulation } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { COMMA, ENTER } from '@angular/cdk/keycodes';
+import { MatChipInputEvent } from '@angular/material/chips';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { AcceptedMimeTypes } from 'src/app/shared/components/upload/upload.component';
@@ -9,7 +9,7 @@ import { Notable, notableProfessions, NotableStatus } from 'src/app/shared/model
 import { NotableService } from 'src/app/shared/services/notable.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { StringUtils } from 'src/app/shared/utils/string.utils';
-import { MatChipInputEvent } from '@angular/material/chips';
+import { CustomValidators } from 'src/app/shared/utils/custom-validators';
 
 @UntilDestroy()
 @Component({
@@ -22,14 +22,16 @@ export class OverviewUserNotableComponent implements OnInit {
   error: any;
   notableStatuses = Object.values(NotableStatus).map((item) => ({ label: item, value: item }));
   notableProfessions = Object.values(notableProfessions).map((item) => ({
-    label: item,
-    value: StringUtils.capitalizeFirstLetter(item),
+    label: StringUtils.capitalizeFirstLetter(item),
+    value: item,
   }));
-  acceptedMimeTypes = { ...AcceptedMimeTypes };
+  AcceptedMimeTypes = AcceptedMimeTypes;
   mode: 'add' | 'edit' = 'edit';
   emails: string[] = [];
   emailCtrl = new FormControl('');
   separatorKeysCodes: number[] = [ENTER, COMMA];
+  invalidEmailsIndexes: number[] = [];
+  isEmailFieldTouched = false;
 
   @Input() isLoading = false;
 
@@ -38,10 +40,11 @@ export class OverviewUserNotableComponent implements OnInit {
     lastName: '',
     profession: undefined,
     phone: '',
-    email: '',
+    emails: [],
+    bio: '',
     status: NotableStatus.active,
-    graphPrice: 0,
-    brokerTake: 0,
+    graphPrice: undefined,
+    brokerTake: undefined,
     graphAssetUrl: '',
   };
 
@@ -49,8 +52,7 @@ export class OverviewUserNotableComponent implements OnInit {
     private route: ActivatedRoute,
     private notableService: NotableService,
     private router: Router,
-    private toast: ToastService,
-    private location: Location
+    private toast: ToastService
   ) {}
 
   ngOnInit() {
@@ -65,6 +67,10 @@ export class OverviewUserNotableComponent implements OnInit {
   }
 
   async onSubmit() {
+    // TODO: change border color on focus for email input, graph price, broker take
+
+    console.log('this.user :>> ', this.user);
+
     try {
       this.error = null;
       this.isLoading = true;
@@ -80,7 +86,7 @@ export class OverviewUserNotableComponent implements OnInit {
           break;
       }
 
-      this.location.back();
+      this.closeAddNotable();
     } catch (error) {
       this.error = error;
     } finally {
@@ -100,6 +106,7 @@ export class OverviewUserNotableComponent implements OnInit {
     event.chipInput!.clear();
 
     this.emailCtrl.setValue(null);
+    this.onBlurEmail();
   }
 
   removeEmail(email: string): void {
@@ -108,9 +115,39 @@ export class OverviewUserNotableComponent implements OnInit {
     if (index >= 0) {
       this.emails.splice(index, 1);
     }
+    this.onBlurEmail();
   }
 
   closeAddNotable() {
     this.router.navigate(['/admin/overview'], { fragment: 'notables' });
+  }
+
+  onBlurEmail() {
+    this.isEmailFieldTouched = true;
+
+    // no emails
+    if (this.emails.length === 0) {
+      return;
+    }
+
+    const invalidEmailsIdx: number[] = [];
+    this.emails.map((email, index) => {
+      console.log('email :>> ', email);
+      console.log('CustomValidators.isEmailValid(email) :>> ', CustomValidators.isEmailValid(email));
+      if (!CustomValidators.isEmailValid(email)) {
+        invalidEmailsIdx.push(index);
+      }
+    });
+
+    this.user.emails = [...this.emails];
+    this.invalidEmailsIndexes = [...invalidEmailsIdx];
+    console.log('this.invalidEmailsIndexes :>> ', this.invalidEmailsIndexes);
+  }
+
+  isOneInvalidEmail() {
+    if ((this.emails.length === 0 || this.invalidEmailsIndexes.length > 0) && this.isEmailFieldTouched) {
+      return true;
+    }
+    return false;
   }
 }

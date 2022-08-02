@@ -19,9 +19,13 @@ export interface Notable extends BaseUser {
   graphPrice: number; // in cents
   brokerTake: number; // percentage
   graphAssetUrl: string;
+  emails: string[];
+  bio: string;
 }
 
 export enum notableProfessions {
   actor = 'actor',
   artist = 'artist',
+  singer = 'singer',
+  producer = 'producer',
 }
