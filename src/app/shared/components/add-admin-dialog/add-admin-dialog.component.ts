@@ -45,7 +45,7 @@ export class AddAdminDialogComponent {
     this.isLoading = true;
     try {
       const upload = await this.uploadService.uploadFile({
-        name: 'picture',
+        name: this.fileDetails.filename,
         scope: this.getUploadScope(),
         file: this.fileDetails.file,
         metadata: {

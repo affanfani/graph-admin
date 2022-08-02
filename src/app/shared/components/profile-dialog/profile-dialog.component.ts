@@ -59,7 +59,7 @@ export class ProfileDialogComponent {
       if (this.fileDetails) {
         this.hasUploadedFile = true;
         const upload = await this.uploadService.uploadFile({
-          name: 'picture',
+          name: this.fileDetails.filename,
           scope: this.getUploadScope(),
           owner: this.authService.user._id,
           file: this.fileDetails.file,
