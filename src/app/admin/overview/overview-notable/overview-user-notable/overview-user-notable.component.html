@@ -112,8 +112,9 @@
             [isOnModalDialog]="false"
             [showInfo]="false"
             [showActions]="true"
-            message="Upload profile picture"
             [accept]="AcceptedMimeTypes.imageJpeg + ',' + AcceptedMimeTypes.imagePng"
+            (change)="profilePictureFile = $event"
+            message="Upload profile picture"
             dataType="image"
           ></app-upload>
         </div>
@@ -189,9 +190,10 @@
             [isOnModalDialog]="false"
             [showInfo]="false"
             [showActions]="true"
+            [accept]="AcceptedMimeTypes.videoAll"
+            (change)="graphAssetsFile = $event"
             message="Upload asset"
             uploadIcon="video.svg"
-            [accept]="AcceptedMimeTypes.videoAll"
             dataType="video"
           ></app-upload>
         </div>
@@ -210,12 +212,14 @@
             !user.lastName ||
             !user.profession ||
             !user.phone ||
+            (invalidEmailsIndexes && invalidEmailsIndexes.length > 0) ||
+            !profilePictureFile ||
             !user.bio ||
             !user.graphPrice ||
             user.graphPrice <= 0 ||
             !user.brokerTake ||
             user.brokerTake < 0 ||
-            (!invalidEmailsIndexes && invalidEmailsIndexes.length > 0)
+            !graphAssetsFile
           "
           [appLoading]="isLoading"
         >

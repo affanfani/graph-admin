@@ -4,7 +4,7 @@ import { COMMA, ENTER } from '@angular/cdk/keycodes';
 import { MatChipInputEvent } from '@angular/material/chips';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { AcceptedMimeTypes } from 'src/app/shared/components/upload/upload.component';
+import { AcceptedMimeTypes, FileDetails } from 'src/app/shared/components/upload/upload.component';
 import { Notable, notableProfessions, NotableStatus } from 'src/app/shared/models/notable';
 import { NotableService } from 'src/app/shared/services/notable.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
@@ -32,6 +32,8 @@ export class OverviewUserNotableComponent implements OnInit {
   separatorKeysCodes: number[] = [ENTER, COMMA];
   invalidEmailsIndexes: number[] = [];
   isEmailFieldTouched = false;
+  profilePictureFile: FileDetails;
+  graphAssetsFile: FileDetails;
 
   @Input() isLoading = false;
 
