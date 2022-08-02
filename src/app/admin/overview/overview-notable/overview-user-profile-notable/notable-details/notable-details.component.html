@@ -19,15 +19,15 @@
             <button mat-menu-item [routerLink]="['/admin/overview/notable', user?._id]">Edit</button>
             <button
               mat-menu-item
-              *ngIf="user?.status !== this.notableStatuses.blocked"
-              (click)="changeUserStatus(user?._id, this.notableStatuses.blocked)"
+              *ngIf="user?.status !== NotableStatus.blocked"
+              (click)="changeUserStatus(user?._id, NotableStatus.blocked)"
             >
               Block
             </button>
             <button
               mat-menu-item
-              *ngIf="user?.status !== this.notableStatuses.active"
-              (click)="changeUserStatus(user?._id, this.notableStatuses.active)"
+              *ngIf="user?.status !== NotableStatus.active"
+              (click)="changeUserStatus(user?._id, NotableStatus.active)"
             >
               Activate
             </button>
