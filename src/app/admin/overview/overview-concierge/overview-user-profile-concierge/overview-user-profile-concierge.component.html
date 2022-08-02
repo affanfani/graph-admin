@@ -8,7 +8,7 @@
           <p class="user-last-activity">{{ user.lastActivity | date: 'medium' }}</p>
         </div>
         <p class="user-name">{{ user.firstName }} {{ user.lastName }}</p>
-        <p class="user-type">{{ user.type | textHumanize }}</p>
+        <p class="user-occupation">{{ user.type | textHumanize }}</p>
       </div>
     </div>
     <app-more-actions [viewAsUserId]="user._id"></app-more-actions>
