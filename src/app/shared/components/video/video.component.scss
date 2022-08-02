@@ -1,0 +1,51 @@
+section {
+  background-color: rgb(78, 78, 78);
+  position: relative;
+
+  .play-icon {
+    position: absolute;
+  }
+
+  .trash-icon {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+  }
+
+  &.video-wrapper-small {
+    height: 160px;
+    border-radius: 8px;
+
+    .play-icon {
+      top: 30%;
+      left: 42%;
+    }
+  }
+
+  &.video-wrapper-large {
+    height: 320px;
+    border-radius: 0px;
+
+    .play-icon {
+      top: 40%;
+      left: 46%;
+    }
+  }
+}
+
+.time-details {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  border-radius: 20px;
+  padding: 2px 8px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(20px); // backdrop-filter has minimal browser support
+
+  p {
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 16px;
+    color: #ffffff;
+  }
+}

@@ -14,7 +14,12 @@ import { OverviewUserProfileBrokerComponent } from './overview-broker/overview-u
 import { OverviewUserNotableComponent } from './overview-notable/overview-user-notable/overview-user-notable.component';
 import { OverviewUserProfileNotableComponent } from './overview-notable/overview-user-profile-notable/overview-user-profile-notable.component';
 import { OverviewCustomersComponent } from './overview-customers/overview-customers.component';
-
+import { NotableDetailsComponent } from './overview-notable/overview-user-profile-notable/notable-details/notable-details.component';
+import { NotableStatsComponent } from './overview-notable/overview-user-profile-notable/notable-stats/notable-stats.component';
+import { NotableSoundtracksComponent } from './overview-notable/overview-user-profile-notable/notable-uploads/notable-soundtracks/notable-soundtracks.component';
+import { NotableBackgroundVideoComponent } from './overview-notable/overview-user-profile-notable/notable-uploads/notable-background-video/notable-background-video.component';
+import { NotableUploadsComponent } from './overview-notable/overview-user-profile-notable/notable-uploads/notable-uploads.component';
+import { NotableLatestGraphComponent } from './overview-notable/overview-user-profile-notable/notable-uploads/notable-latest-graph/notable-latest-graph.component';
 @NgModule({
   declarations: [
     OverviewComponent,
@@ -28,6 +33,12 @@ import { OverviewCustomersComponent } from './overview-customers/overview-custom
     OverviewUserNotableComponent,
     OverviewUserProfileNotableComponent,
     OverviewCustomersComponent,
+    NotableDetailsComponent,
+    NotableStatsComponent,
+    NotableLatestGraphComponent,
+    NotableSoundtracksComponent,
+    NotableBackgroundVideoComponent,
+    NotableUploadsComponent,
   ],
   imports: [CommonModule, OverviewRoutingModule, SharedModule],
 })
