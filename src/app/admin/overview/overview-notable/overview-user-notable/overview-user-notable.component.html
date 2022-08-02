@@ -22,6 +22,7 @@
               id="firstName"
               name="firstName"
               required
+              maxlength="200"
             />
             <app-input-error>First name is invalid.</app-input-error>
           </div>
@@ -34,6 +35,7 @@
               id="lastName"
               name="lastName"
               required
+              maxlength="200"
             />
             <app-input-error>Last name is invalid.</app-input-error>
           </div>
@@ -55,7 +57,7 @@
           <input
             [(ngModel)]="user.phone"
             type="phone"
-            placeholder="i.e. brad.pitt@global.com"
+            placeholder="i.e. 212-456-7890"
             id="phone"
             name="phone"
             required
@@ -64,16 +66,27 @@
         </div>
         <div class="item">
           <label for="email">Notable Email</label>
-          <input
-            [(ngModel)]="user.email"
-            type="email"
-            placeholder="Enter email"
-            id="email"
-            name="email"
-            required
-            email
-          />
-          <app-input-error>Notable Email is invalid.</app-input-error>
+          <mat-chip-list #chipList aria-label="Email selection">
+            <mat-chip *ngFor="let email of emails" (removed)="removeEmail(email)">
+              {{ email }}
+              <i class="icon" matChipRemove>cancel</i>
+            </mat-chip>
+            <input
+              [(ngModel)]="user.email"
+              type="email"
+              placeholder="i.e. brad.pitt@global.com"
+              id="email"
+              name="email"
+              required
+              email
+              #email
+              [formControl]="emailCtrl"
+              [matChipInputFor]="chipList"
+              [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+              (matChipInputTokenEnd)="addEmail($event)"
+            />
+            <!-- <app-input-error>Notable Email is invalid.</app-input-error> -->
+          </mat-chip-list>
         </div>
       </div>
       <div class="form-box">
@@ -92,9 +105,9 @@
       </div>
 
       <div class="form-box">
-        <p>Client bio</p>
+        <p>Notable bio</p>
         <div class="item">
-          <textarea id="description" name="description"> </textarea>
+          <textarea id="description" name="description" placeholder="Write a short summary of the artist..."></textarea>
         </div>
       </div>
 
@@ -149,7 +162,18 @@
           mat-flat-button
           color="primary"
           type="submit"
-          [disabled]="!userForm.form.valid"
+          [disabled]="
+            !userForm.form.valid ||
+            !user.firstName ||
+            !user.lastName ||
+            !user.profession ||
+            !user.phone ||
+            !user.email ||
+            !user.graphPrice ||
+            user.graphPrice <= 0 ||
+            !user.brokerTake ||
+            user.brokerTake <= 0
+          "
           [appLoading]="isLoading"
         >
           <ng-container *ngIf="mode === 'edit'">Update</ng-container>

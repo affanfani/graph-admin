@@ -17,6 +17,7 @@ export interface FileDetails {
 }
 
 export enum AcceptedMimeTypes {
+  all = '*',
   imageAll = 'image/*',
   imagePng = 'image/png',
   imageJpeg = 'image/jpeg',
@@ -36,7 +37,7 @@ export class UploadComponent implements OnChanges {
   @Input() message;
 
   // Accepted file mime types
-  @Input() accept: string = AcceptedMimeTypes.imagePng;
+  @Input() accept: string = AcceptedMimeTypes.all;
 
   // Shape of the drag-and-drop area
   @Input() shape: 'circle' | 'square' = 'square';

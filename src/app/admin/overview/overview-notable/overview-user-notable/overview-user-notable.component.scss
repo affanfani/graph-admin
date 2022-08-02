@@ -42,7 +42,7 @@ section {
         box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.16);
         padding: 32px 32px 40px;
 
-        p {
+        & > p {
           font-weight: 700;
           font-size: 20px;
           line-height: 28px;
@@ -99,12 +99,11 @@ textarea {
   display: grid;
   grid-auto-flow: row;
   align-items: center;
-  gap: 10px;
   background: #ffffff;
 
   span {
     margin-left: 16px;
-    margin-bottom: -62px;
+    margin-bottom: -42px;
     z-index: 10;
     width: fit-content;
     font-weight: 400;
@@ -148,4 +147,45 @@ textarea {
   display: grid;
   grid-auto-flow: column;
   gap: 16px;
+}
+
+input#email {
+  border: none;
+  width: 100%;
+}
+
+div.mat-chip-list {
+  padding: 0px;
+}
+
+div.mat-chip-list-wrapper {
+  display: grid;
+  grid-auto-flow: column;
+  align-items: center;
+  justify-content: flex-start;
+  border: 1px solid #dbdbdb;
+  margin: 2px 0 0 0;
+  width: 100%;
+
+  .mat-chip {
+    background-color: #f6f6f6;
+    color: #272727;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    width: fit-content;
+  }
+}
+
+.mat-chip.mat-standard-chip .mat-chip-remove {
+  background-color: #272727;
+  color: #ffffff;
+  font-size: 18px;
+  opacity: 1 !important;
+  border: 0px solid #ffffff;
+  border-radius: 80px;
+}
+
+.mat-chip-list-wrapper input.mat-input-element {
+  margin: 0px !important;
 }

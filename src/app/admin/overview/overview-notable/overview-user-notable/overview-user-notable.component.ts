@@ -1,5 +1,7 @@
 import { Location } from '@angular/common';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ViewEncapsulation } from '@angular/core';
+import { FormControl } from '@angular/forms';
+import { COMMA, ENTER } from '@angular/cdk/keycodes';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { AcceptedMimeTypes } from 'src/app/shared/components/upload/upload.component';
@@ -7,12 +9,14 @@ import { Notable, notableProfessions, NotableStatus } from 'src/app/shared/model
 import { NotableService } from 'src/app/shared/services/notable.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { StringUtils } from 'src/app/shared/utils/string.utils';
+import { MatChipInputEvent } from '@angular/material/chips';
 
 @UntilDestroy()
 @Component({
   selector: 'app-overview-user-notable',
   templateUrl: './overview-user-notable.component.html',
   styleUrls: ['./overview-user-notable.component.scss'],
+  encapsulation: ViewEncapsulation.None,
 })
 export class OverviewUserNotableComponent implements OnInit {
   error: any;
@@ -22,8 +26,11 @@ export class OverviewUserNotableComponent implements OnInit {
     value: StringUtils.capitalizeFirstLetter(item),
   }));
   acceptedMimeTypes = { ...AcceptedMimeTypes };
-
   mode: 'add' | 'edit' = 'edit';
+  emails: string[] = [];
+  emailCtrl = new FormControl('');
+  separatorKeysCodes: number[] = [ENTER, COMMA];
+
   @Input() isLoading = false;
 
   @Input() user: Notable = {
@@ -33,8 +40,8 @@ export class OverviewUserNotableComponent implements OnInit {
     phone: '',
     email: '',
     status: NotableStatus.active,
-    graphPrice: undefined,
-    brokerTake: undefined,
+    graphPrice: 0,
+    brokerTake: 0,
     graphAssetUrl: '',
   };
 
@@ -78,6 +85,28 @@ export class OverviewUserNotableComponent implements OnInit {
       this.error = error;
     } finally {
       this.isLoading = false;
+    }
+  }
+
+  addEmail(event: MatChipInputEvent): void {
+    const value = (event.value || '').trim();
+
+    // Add email
+    if (value) {
+      this.emails.push(value);
+    }
+
+    // Clear the input value
+    event.chipInput!.clear();
+
+    this.emailCtrl.setValue(null);
+  }
+
+  removeEmail(email: string): void {
+    const index = this.emails.indexOf(email);
+
+    if (index >= 0) {
+      this.emails.splice(index, 1);
     }
   }
 
