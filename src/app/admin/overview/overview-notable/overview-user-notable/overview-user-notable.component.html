@@ -1,4 +1,4 @@
-<section>
+<section class="section-wrapper">
   <div class="form-header">
     <img src="/assets/images/logo.svg" class="logo" alt="Logo" />
     <h1 *ngIf="mode === 'edit'">Update notable user</h1>
@@ -191,7 +191,7 @@
             [showInfo]="false"
             [showActions]="true"
             [accept]="AcceptedMimeTypes.videoAll"
-            (change)="graphAssetsFile = $event"
+            (change)="graphVideoFile = $event"
             message="Upload asset"
             uploadIcon="video.svg"
             dataType="video"
@@ -219,7 +219,7 @@
             user.graphPrice <= 0 ||
             !user.brokerTake ||
             user.brokerTake < 0 ||
-            !graphAssetsFile
+            !graphVideoFile
           "
           [appLoading]="isLoading"
         >

@@ -10,6 +10,8 @@ import { NotableService } from 'src/app/shared/services/notable.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { StringUtils } from 'src/app/shared/utils/string.utils';
 import { CustomValidators } from 'src/app/shared/utils/custom-validators';
+import { UploadService } from 'src/app/shared/services/upload.service';
+import { UploadScope } from 'src/app/shared/models/upload';
 
 @UntilDestroy()
 @Component({
@@ -33,7 +35,7 @@ export class OverviewUserNotableComponent implements OnInit {
   invalidEmailsIndexes: number[] = [];
   isEmailFieldTouched = false;
   profilePictureFile: FileDetails;
-  graphAssetsFile: FileDetails;
+  graphVideoFile: FileDetails;
 
   @Input() isLoading = false;
 
@@ -47,14 +49,15 @@ export class OverviewUserNotableComponent implements OnInit {
     status: NotableStatus.active,
     graphPrice: undefined,
     brokerTake: undefined,
-    graphAssetUrl: '',
+    graphVideoKey: '',
   };
 
   constructor(
     private route: ActivatedRoute,
     private notableService: NotableService,
     private router: Router,
-    private toast: ToastService
+    private toast: ToastService,
+    private uploadService: UploadService
   ) {}
 
   ngOnInit() {
@@ -69,10 +72,6 @@ export class OverviewUserNotableComponent implements OnInit {
   }
 
   async onSubmit() {
-    // TODO: change border color on focus for email input, graph price, broker take
-
-    console.log('this.user :>> ', this.user);
-
     try {
       this.error = null;
       this.isLoading = true;
@@ -83,6 +82,33 @@ export class OverviewUserNotableComponent implements OnInit {
           await this.toast.show('Notable updated');
           break;
         case 'add':
+          const uploadProfilePicture = await this.uploadService.uploadFile({
+            name: this.profilePictureFile.filename,
+            scope: UploadScope.userProfile,
+            file: this.profilePictureFile.file,
+            metadata: {
+              filename: this.profilePictureFile.filename,
+              height: this.profilePictureFile.height,
+              width: this.profilePictureFile.width,
+              size: this.profilePictureFile.size,
+            },
+          });
+
+          const uploadGraphVideo = await this.uploadService.uploadFile({
+            name: this.profilePictureFile.filename,
+            scope: UploadScope.userProfile,
+            file: this.profilePictureFile.file,
+            metadata: {
+              filename: this.profilePictureFile.filename,
+              height: this.profilePictureFile.height,
+              width: this.profilePictureFile.width,
+              size: this.profilePictureFile.size,
+            },
+          });
+
+          this.user.profilePictureKey = uploadProfilePicture.key;
+          this.user.graphVideoKey = uploadGraphVideo.key;
+
           await this.notableService.addOne(this.user);
           await this.toast.show('Notable created');
           break;
@@ -134,8 +160,6 @@ export class OverviewUserNotableComponent implements OnInit {
 
     const invalidEmailsIdx: number[] = [];
     this.emails.map((email, index) => {
-      console.log('email :>> ', email);
-      console.log('CustomValidators.isEmailValid(email) :>> ', CustomValidators.isEmailValid(email));
       if (!CustomValidators.isEmailValid(email)) {
         invalidEmailsIdx.push(index);
       }
@@ -143,7 +167,6 @@ export class OverviewUserNotableComponent implements OnInit {
 
     this.user.emails = [...this.emails];
     this.invalidEmailsIndexes = [...invalidEmailsIdx];
-    console.log('this.invalidEmailsIndexes :>> ', this.invalidEmailsIndexes);
   }
 
   isOneInvalidEmail() {
