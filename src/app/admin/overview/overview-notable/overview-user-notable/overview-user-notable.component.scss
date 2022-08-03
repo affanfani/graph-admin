@@ -229,3 +229,7 @@ div.mat-chip-list-wrapper {
     border: none !important;
   }
 }
+
+.mat-button-disabled {
+  background-color: rgba(0, 0, 0, 0.12) !important;
+}

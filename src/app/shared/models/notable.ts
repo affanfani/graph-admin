@@ -21,9 +21,10 @@ export interface Notable extends BaseUser {
   emails: string[];
   bio: string;
   graphVideoKey: string;
+  graphVideoUrls: string[];
 }
 
-export enum notableProfessions {
+export enum NotableProfessions {
   actor = 'actor',
   artist = 'artist',
   singer = 'singer',

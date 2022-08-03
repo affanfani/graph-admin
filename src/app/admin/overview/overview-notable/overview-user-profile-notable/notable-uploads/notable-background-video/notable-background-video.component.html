@@ -1,11 +1,11 @@
 <div class="flex-column-wrapper w100 assets-wrapper">
   <div class="flex-row-wrapper w100 section-wrapper-text">
-    <p>Background video</p>
+    <p>Background videos</p>
     <p>Upload</p>
   </div>
-  <div class="flex-row-wrapper w100 assets-videos">
-    <ng-container *ngFor="let index of [0, 1, 2, 3]">
-      <app-video></app-video>
+  <div class="flex-row-wrapper w100 assets-videos" *ngIf="user?.graphVideoUrls">
+    <ng-container *ngFor="let videoUrl of user.graphVideoUrls">
+      <app-video [videoUrl]="videoUrl"></app-video>
     </ng-container>
   </div>
 </div>

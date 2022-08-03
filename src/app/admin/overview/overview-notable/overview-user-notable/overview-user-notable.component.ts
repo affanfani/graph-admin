@@ -5,7 +5,7 @@ import { MatChipInputEvent } from '@angular/material/chips';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { AcceptedMimeTypes, FileDetails } from 'src/app/shared/components/upload/upload.component';
-import { Notable, notableProfessions, NotableStatus } from 'src/app/shared/models/notable';
+import { Notable, NotableProfessions, NotableStatus } from 'src/app/shared/models/notable';
 import { NotableService } from 'src/app/shared/services/notable.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { StringUtils } from 'src/app/shared/utils/string.utils';
@@ -23,7 +23,7 @@ import { UploadScope } from 'src/app/shared/models/upload';
 export class OverviewUserNotableComponent implements OnInit {
   error: any;
   notableStatuses = Object.values(NotableStatus).map((item) => ({ label: item, value: item }));
-  notableProfessions = Object.values(notableProfessions).map((item) => ({
+  notableProfessions = Object.values(NotableProfessions).map((item) => ({
     label: StringUtils.capitalizeFirstLetter(item),
     value: item,
   }));
@@ -39,17 +39,15 @@ export class OverviewUserNotableComponent implements OnInit {
 
   @Input() isLoading = false;
 
-  @Input() user: Notable = {
+  @Input() user: Partial<Notable> = {
     firstName: '',
     lastName: '',
     profession: undefined,
     phone: '',
     emails: [],
     bio: '',
-    status: NotableStatus.active,
     graphPrice: undefined,
     brokerTake: undefined,
-    graphVideoKey: '',
   };
 
   constructor(
@@ -95,19 +93,22 @@ export class OverviewUserNotableComponent implements OnInit {
           });
 
           const uploadGraphVideo = await this.uploadService.uploadFile({
-            name: this.profilePictureFile.filename,
-            scope: UploadScope.userProfile,
-            file: this.profilePictureFile.file,
+            name: this.graphVideoFile.filename,
+            scope: UploadScope.graphVideo,
+            file: this.graphVideoFile.file,
             metadata: {
-              filename: this.profilePictureFile.filename,
-              height: this.profilePictureFile.height,
-              width: this.profilePictureFile.width,
-              size: this.profilePictureFile.size,
+              filename: this.graphVideoFile.filename,
+              height: this.graphVideoFile.height,
+              width: this.graphVideoFile.width,
+              size: this.graphVideoFile.size,
+              duration: this.graphVideoFile.duration,
             },
           });
 
           this.user.profilePictureKey = uploadProfilePicture.key;
           this.user.graphVideoKey = uploadGraphVideo.key;
+          this.user.brokerTake = parseInt(this.user.brokerTake.toString());
+          this.user.graphPrice = parseInt(this.user.graphPrice.toString());
 
           await this.notableService.addOne(this.user);
           await this.toast.show('Notable created');
