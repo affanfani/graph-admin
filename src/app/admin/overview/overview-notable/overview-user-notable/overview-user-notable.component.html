@@ -112,7 +112,7 @@
             [isOnModalDialog]="false"
             [showInfo]="false"
             [showActions]="true"
-            [accept]="AcceptedMimeTypes.imageJpeg + ',' + AcceptedMimeTypes.imagePng"
+            [accept]="acceptedMimeTypes.imageJpeg + ',' + acceptedMimeTypes.imagePng"
             (change)="profilePictureFile = $event"
             message="Upload profile picture"
             dataType="image"
@@ -190,7 +190,7 @@
             [isOnModalDialog]="false"
             [showInfo]="false"
             [showActions]="true"
-            [accept]="AcceptedMimeTypes.videoAll"
+            [accept]="acceptedMimeTypes.videoAll"
             (change)="graphVideoFile = $event"
             message="Upload asset"
             uploadIcon="video.svg"
@@ -202,7 +202,27 @@
       <app-error [error]="error"></app-error>
 
       <div class="actions">
-        <button mat-flat-button color="primary" type="submit" [appLoading]="isLoading">
+        <button
+          mat-flat-button
+          color="primary"
+          type="submit"
+          [appLoading]="isLoading"
+          [disabled]="
+            !userForm.form.valid ||
+            !user.firstName ||
+            !user.lastName ||
+            !user.profession ||
+            !user.phone ||
+            (invalidEmailsIndexes && invalidEmailsIndexes.length > 0) ||
+            !profilePictureFile ||
+            !user.bio ||
+            !user.graphPrice ||
+            user.graphPrice <= 0 ||
+            !user.brokerTake ||
+            user.brokerTake < 0 ||
+            !graphVideoFile
+          "
+        >
           <ng-container *ngIf="mode === 'edit'">Update</ng-container>
           <ng-container *ngIf="mode === 'add'">Add notable</ng-container>
         </button>

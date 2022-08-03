@@ -26,12 +26,12 @@ export class ToolbarComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.isOnNotableAddPage = this.router.url.includes('notable/add');
+    this.isOnNotableAddPage = this.isRouteOnNotableAddPage();
     this.updatePageNameInHeader();
 
     this.router.events.subscribe(() => {
       this.updatePageNameInHeader();
-      this.isOnNotableAddPage = this.router.url.includes('notable/add');
+      this.isOnNotableAddPage = this.isRouteOnNotableAddPage();
     });
   }
 
@@ -41,6 +41,10 @@ export class ToolbarComponent implements OnInit {
         this.isMobile = state.matches;
       });
     });
+  }
+
+  isRouteOnNotableAddPage() {
+    return this.router.url.includes('notable/add');
   }
 
   updatePageNameInHeader() {

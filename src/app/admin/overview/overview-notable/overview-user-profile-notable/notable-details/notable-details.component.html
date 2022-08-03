@@ -36,10 +36,10 @@
       </div>
 
       <p class="user-name">{{ user?.firstName }} {{ user?.lastName }}</p>
-      <p class="user-occupation">{{ user?.profession }}</p>
+      <p class="user-occupation">{{ user?.profession | textHumanize }}</p>
     </div>
     <p class="user-description">
-      {{ user.bio }}
+      {{ user.bio ?? 'Bio is missing.'}}
     </p>
     <div class="flex-row-wrapper">
       <div class="flex-row-wrapper money-details">

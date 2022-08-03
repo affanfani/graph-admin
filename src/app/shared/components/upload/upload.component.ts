@@ -172,8 +172,6 @@ export class UploadComponent implements OnChanges {
       };
       reader.readAsDataURL(event);
     }
-
-    this.emitChanges();
   }
 
   onCancel(event) {

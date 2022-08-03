@@ -25,7 +25,7 @@ export class ProfileDialogComponent {
   adminTypes = AdminTypeAll.map((item) => ({ label: item, value: item }));
   isChangingPassword = false;
   fileDetails: FileDetails;
-  acceptedMimeTypes = { ...AcceptedMimeTypes };
+  acceptedMimeTypes = AcceptedMimeTypes;
 
   filename: string;
   hasUploadedFile = false;

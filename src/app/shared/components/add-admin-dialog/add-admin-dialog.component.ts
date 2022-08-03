@@ -22,7 +22,7 @@ export class AddAdminDialogComponent {
   fileDetails: FileDetails;
   filename: string;
   isLoading: boolean;
-  acceptedMimeTypes = { ...AcceptedMimeTypes };
+  acceptedMimeTypes = AcceptedMimeTypes;
 
   constructor(
     public dialogRef: MatDialogRef<AddAdminDialogComponent>,

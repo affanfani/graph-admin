@@ -27,7 +27,7 @@ export class OverviewUserNotableComponent implements OnInit {
     label: StringUtils.capitalizeFirstLetter(item),
     value: item,
   }));
-  AcceptedMimeTypes = AcceptedMimeTypes;
+  acceptedMimeTypes = AcceptedMimeTypes;
   mode: 'add' | 'edit' = 'edit';
   emails: string[] = [];
   emailCtrl = new FormControl('');
