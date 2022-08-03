@@ -11,10 +11,6 @@
     </video>
     <img src="/assets/images/icons/play.svg" class="control-icon" (click)="playVideo()" *ngIf="!isVideoPlaying()" />
     <img src="/assets/images/icons/pause.svg" class="control-icon" (click)="pauseVideo()" *ngIf="isVideoPlaying()" />
-
-    <div class="time-details">
-      <p>{{ videoDurationTime }}</p>
-    </div>
     <p>{{ video.name }}</p>
   </div>
   <img src="/assets/images/icons/trash-rounded.svg" class="trash-icon" *ngIf="showDelete" />
