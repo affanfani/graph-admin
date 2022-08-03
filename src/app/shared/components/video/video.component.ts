@@ -1,4 +1,5 @@
-import { AfterViewInit, Component, Input, OnInit } from '@angular/core';
+import { AfterViewInit, Component, Input } from '@angular/core';
+import { GraphVideo } from '../../models/notable';
 
 @Component({
   selector: 'app-video',
@@ -8,18 +9,18 @@ import { AfterViewInit, Component, Input, OnInit } from '@angular/core';
 export class VideoComponent implements AfterViewInit {
   @Input() showDelete = true;
   @Input() videoSize: 'small' | 'large' = 'small';
-  @Input() videoUrl: string;
+  @Input() video: GraphVideo;
   videoDurationTime: string;
-  video: HTMLVideoElement;
+  videoElement: HTMLVideoElement;
 
   ngAfterViewInit() {
-    this.video = document.getElementById('video ' + this.videoUrl) as HTMLVideoElement;
+    this.videoElement = document.getElementById('video ' + this.video?.url) as HTMLVideoElement;
     this.calculateVideoDurationTime();
   }
 
   calculateVideoDurationTime() {
-    this.video?.addEventListener('loadedmetadata', () => {
-      const videoDuration = this.video.duration;
+    this.videoElement?.addEventListener('loadedmetadata', () => {
+      const videoDuration = this.videoElement.duration;
       const minutes = parseInt((videoDuration / 60).toString());
       const seconds =
         videoDuration % 60 < 10
@@ -30,14 +31,17 @@ export class VideoComponent implements AfterViewInit {
   }
 
   isVideoPlaying() {
-    return !!(this.video.currentTime > 0 && !this.video.paused && !this.video.ended && this.video.readyState > 2);
+    if (!this.videoElement) {
+      return false;
+    }
+    return !this.videoElement.paused;
   }
 
   playVideo() {
-    this.video.play();
+    this.videoElement.play();
   }
 
   pauseVideo() {
-    this.video.pause();
+    this.videoElement.pause();
   }
 }

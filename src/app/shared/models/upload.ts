@@ -49,4 +49,5 @@ export enum UploadScope {
   userProfile = 'userProfilePicture',
   adminProfile = 'adminProfilePicture',
   graphVideo = 'notableGraphVideo',
+  notableProfilePicture = 'notableProfilePicture',
 }

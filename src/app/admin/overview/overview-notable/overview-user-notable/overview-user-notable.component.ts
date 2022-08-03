@@ -48,6 +48,7 @@ export class OverviewUserNotableComponent implements OnInit {
     bio: '',
     graphPrice: undefined,
     brokerTake: undefined,
+    graphVideoName: '',
   };
 
   constructor(
@@ -82,7 +83,7 @@ export class OverviewUserNotableComponent implements OnInit {
         case 'add':
           const uploadProfilePicture = await this.uploadService.uploadFile({
             name: this.profilePictureFile.filename,
-            scope: UploadScope.userProfile,
+            scope: UploadScope.notableProfilePicture,
             file: this.profilePictureFile.file,
             metadata: {
               filename: this.profilePictureFile.filename,
@@ -107,6 +108,7 @@ export class OverviewUserNotableComponent implements OnInit {
 
           this.user.profilePictureKey = uploadProfilePicture.key;
           this.user.graphVideoKey = uploadGraphVideo.key;
+          this.user.graphVideoName = uploadGraphVideo.upload.metadata.filename;
           this.user.brokerTake = parseInt(this.user.brokerTake.toString());
           this.user.graphPrice = parseInt(this.user.graphPrice.toString());
 

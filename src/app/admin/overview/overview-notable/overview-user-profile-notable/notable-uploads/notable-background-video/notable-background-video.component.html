@@ -3,9 +3,10 @@
     <p>Background videos</p>
     <p>Upload</p>
   </div>
-  <div class="flex-row-wrapper w100 assets-videos" *ngIf="user?.graphVideoUrls">
-    <ng-container *ngFor="let videoUrl of user.graphVideoUrls">
-      <app-video [videoUrl]="videoUrl"></app-video>
+  <div class="flex-row-wrapper w100 assets-videos" *ngIf="user?.graphVideos">
+    <ng-container *ngFor="let video of user.graphVideos">
+      <app-video [video]="video"></app-video>
     </ng-container>
   </div>
+  <p class="no-videos" *ngIf="!user.graphVideos || user.graphVideos.length === 0">There are no background videos.</p>
 </div>

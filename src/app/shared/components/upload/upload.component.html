@@ -25,9 +25,7 @@
       <source [src]="fileDetails?.dataUrl || dataUrl" />
     </audio>
     <div class="actions" *ngIf="showActions">
-      <button mat-icon-button color="warn" (click)="onCancel($event)" matTooltip="Remove file">
-        <img src="/assets/images/icons/trash.svg" />
-      </button>
+      <img src="/assets/images/icons/trash-rounded.svg" matTooltip="Remove file" (click)="onCancel($event)" />
     </div>
   </div>
   <ng-container *ngIf="isOnModalDialog">

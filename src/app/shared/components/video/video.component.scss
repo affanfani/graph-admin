@@ -1,5 +1,7 @@
 section {
   width: fit-content;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e6e6e6;
 
   &.video-wrapper-small {
     display: grid;
@@ -8,10 +10,6 @@ section {
     align-items: center;
     width: 100%;
 
-    video {
-      border-radius: 8px;
-    }
-
     .video-details {
       position: relative;
       display: grid;
@@ -19,10 +17,19 @@ section {
       align-items: center;
       gap: 16px;
 
-      .play-icon {
+      .control-icon {
         position: absolute;
-        top: 30%;
-        left: 42%;
+        top: 18px;
+        left: 42px;
+        width: 40px;
+        height: 40px;
+      }
+
+      p {
+        font-weight: 400;
+        font-size: 12px;
+        line-height: 16px;
+        color: #515151;
       }
     }
   }
@@ -31,7 +38,7 @@ section {
     height: 320px;
     border-radius: 0px;
 
-    .play-icon {
+    .control-icon {
       top: 40%;
       left: 46%;
     }
