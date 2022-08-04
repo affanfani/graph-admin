@@ -1,6 +1,5 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Notable, NotableStatus } from '../../models/notable';
 import { NotableService } from '../../services/notable.service';
 import { OverviewService } from '../../services/overview.service';
@@ -13,7 +12,6 @@ export enum NotableTabs {
   requests = 'Requests',
   internal = 'Internal',
 }
-@UntilDestroy()
 @Component({
   selector: 'app-notable-table',
   templateUrl: './notable-table.component.html',
