@@ -12,7 +12,6 @@ export enum NotableTabs {
   requests = 'Requests',
   internal = 'Internal',
 }
-
 @Component({
   selector: 'app-notable-table',
   templateUrl: './notable-table.component.html',
@@ -43,7 +42,7 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
 
   displayedColumnsInternal = ['select', 'firstName', 'status', 'lastActivity', 'notes', 'socialLinks'];
 
-  userStatuses = { ...NotableStatus };
+  userStatuses = NotableStatus;
 
   @Input() isLoading = false;
   @Input() data: Notable[];
@@ -100,6 +99,7 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
       this.isLoading = true;
 
       await this.notableService.updateOne(id, { status });
+      await this.reloadSelectedUser();
       this.toast.show('User updated');
     } catch (error) {
       this.error = error;
