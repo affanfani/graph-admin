@@ -61,6 +61,7 @@ import { AddAdminDialogComponent } from './components/add-admin-dialog/add-admin
 import { VideoComponent } from './components/video/video.component';
 import { NumbersOnlyDirective } from './directives/numbers-only.directive';
 import { ValidPhoneNumberDirective } from './directives/valid-phone-number.directive';
+import { GreaterThanZeroDirective } from './directives/greater-than-zero-directive';
 registerLocaleData(localeEnGb);
 
 export const DATE_FORMATS: MatDateFormats = {
@@ -138,6 +139,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     VideoComponent,
     NumbersOnlyDirective,
     ValidPhoneNumberDirective,
+    GreaterThanZeroDirective,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -181,6 +183,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     VideoComponent,
     NumbersOnlyDirective,
     ValidPhoneNumberDirective,
+    GreaterThanZeroDirective,
   ],
   providers: [
     {

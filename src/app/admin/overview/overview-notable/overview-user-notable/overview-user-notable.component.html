@@ -57,7 +57,7 @@
           <input
             [(ngModel)]="user.phone"
             type="phone"
-            placeholder="i.e. 2124567890"
+            placeholder="i.e. +2124567890"
             id="phone"
             name="phone"
             required
@@ -146,6 +146,7 @@
               name="graphPrice"
               required
               numbersOnly
+              greaterThanZero
               placeholder="0"
               min="1"
               maxlength="20"
@@ -211,7 +212,6 @@
             !isEmailFieldTouched ||
             invalidEmailsIndexes.length > 0 ||
             !profilePictureFile ||
-            user.graphPrice === 0 ||
             !graphVideoFile
           "
         >
