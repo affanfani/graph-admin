@@ -88,7 +88,7 @@
           background: #bd884b;
           color: #ffffff;
 
-          :disabled {
+          &:disabled {
             background: #e6e6e6;
             color: #afafaf;
           }
@@ -224,10 +224,6 @@
       input {
         border: none !important;
       }
-    }
-
-    .mat-button-disabled {
-      background-color: rgba(0, 0, 0, 0.12) !important;
     }
   }
 }

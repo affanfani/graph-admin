@@ -1,6 +1,6 @@
 import { Directive } from '@angular/core';
 import { AbstractControl, NG_VALIDATORS, ValidationErrors, Validator } from '@angular/forms';
-import { parsePhoneNumber } from 'libphonenumber-js';
+import { isValidPhoneNumber } from 'libphonenumber-js';
 
 @Directive({
   selector: 'input[validPhoneNumber]',
@@ -21,8 +21,8 @@ export class ValidPhoneNumberDirective implements Validator {
   validate(control: AbstractControl): ValidationErrors | null {
     if (!control.value) return null;
 
-    const parsedNumber = parsePhoneNumber(this.addPlusSign(control.value));
-    return !parsedNumber.isValid()
+    const plusSignedNumber = this.addPlusSign(control.value);
+    return !isValidPhoneNumber(plusSignedNumber)
       ? {
           invalidPhoneNumber: 'Phone number is invalid.',
         }
