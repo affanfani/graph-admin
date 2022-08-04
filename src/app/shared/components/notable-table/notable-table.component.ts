@@ -1,5 +1,6 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Notable, NotableStatus } from '../../models/notable';
 import { NotableService } from '../../services/notable.service';
 import { OverviewService } from '../../services/overview.service';
@@ -12,7 +13,7 @@ export enum NotableTabs {
   requests = 'Requests',
   internal = 'Internal',
 }
-
+@UntilDestroy()
 @Component({
   selector: 'app-notable-table',
   templateUrl: './notable-table.component.html',
@@ -43,7 +44,7 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
 
   displayedColumnsInternal = ['select', 'firstName', 'status', 'lastActivity', 'notes', 'socialLinks'];
 
-  userStatuses = { ...NotableStatus };
+  userStatuses = NotableStatus;
 
   @Input() isLoading = false;
   @Input() data: Notable[];
@@ -100,6 +101,7 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
       this.isLoading = true;
 
       await this.notableService.updateOne(id, { status });
+      await this.reloadSelectedUser();
       this.toast.show('User updated');
     } catch (error) {
       this.error = error;
