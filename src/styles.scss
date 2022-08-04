@@ -24,7 +24,7 @@
   --color-secondary-text: hsla(0, 0%, 100%, 1);
   --color-text: hsl(0, 0%, 10%);
   --color-text-fade: hsl(0, 0%, 60%);
-  --color-icon-input: #5c5c5c;
+  --color-icon-input: #636363;
 
   --color-background: #f6f6f6;
   --color-background-2: hsl(0, 0%, 100%);
@@ -370,12 +370,16 @@ input {
   font-weight: 400;
   font-size: 14px;
   line-height: 20px;
-  border: var(--border-login-form) solid var(--color-background-2-hover);
+  border: 1px solid var(--color-background-2-hover);
 
   &[type='password'] {
     font-family: 'fontello';
     color: #272727;
     letter-spacing: 1px;
+  }
+
+  &:focus {
+    border-width: 1px;
   }
 
   &::placeholder {

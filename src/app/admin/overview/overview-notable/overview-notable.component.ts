@@ -1,11 +1,8 @@
 import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-
-import { ToastService } from '../../../shared/services/toast.service';
 import { DataTableComponent } from '../../../shared/components/data-table.component';
-import { Notable, NotableStatus } from '../../../shared/models/notable';
+import { Notable } from '../../../shared/models/notable';
 import { NotableService } from '../../../shared/services/notable.service';
-import { ConfirmationService } from '../../../shared/services/confirmation.service';
 import { OverviewService } from '../../../shared/services/overview.service';
 import { Constants } from 'src/app/shared/utils/constants';
 
@@ -16,30 +13,7 @@ import { Constants } from 'src/app/shared/utils/constants';
   styleUrls: ['./overview-notable.component.scss'],
 })
 export class OverviewNotableComponent extends DataTableComponent<Notable> implements OnInit, AfterViewInit {
-  displayedColumns = [
-    'select',
-    'profilePictureUrl',
-    'status',
-    'lastActivity',
-    'graphPrice',
-    'brokerTake',
-    'potentialEarnings',
-    'earnings',
-  ];
-
-  userStatuses = Object.values(NotableStatus).map((item) => ({
-    label: item,
-    value: item,
-  }));
-
-  exportLoading = false;
-
-  constructor(
-    private notableService: NotableService,
-    private confirmationService: ConfirmationService,
-    private toast: ToastService,
-    public overviewService: OverviewService
-  ) {
+  constructor(private notableService: NotableService, public overviewService: OverviewService) {
     super(notableService, Constants.overviewTabs.notables);
   }
 
@@ -52,21 +26,5 @@ export class OverviewNotableComponent extends DataTableComponent<Notable> implem
       .subscribe(() => {
         this.reloadData();
       });
-  }
-
-  deleteUser(userId) {
-    this.confirmationService.confirm({
-      onSuccess: async () => {
-        try {
-          this.isLoading = true;
-          await this.notableService.deleteOne(userId);
-          await this.toast.show('Notable deleted');
-        } catch (error) {
-          this.error = error;
-        } finally {
-          this.isLoading = false;
-        }
-      },
-    });
   }
 }

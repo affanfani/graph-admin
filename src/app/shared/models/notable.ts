@@ -12,7 +12,27 @@ export enum NotableStatus {
   reported = 'reported',
 }
 
+export interface GraphVideo {
+  url: string;
+  name: string;
+}
+
 export interface Notable extends BaseUser {
   status: NotableStatus;
-  occupation?: string;
+  profession: string;
+  phone: string;
+  graphPrice: number; // in cents
+  brokerTake: number; // percentage
+  emails: string[];
+  bio: string;
+  graphVideoKey: string;
+  graphVideos: GraphVideo[];
+  graphVideoName?: string; // only for adding
+}
+
+export enum NotableProfession {
+  actor = 'actor',
+  artist = 'artist',
+  singer = 'singer',
+  producer = 'producer',
 }

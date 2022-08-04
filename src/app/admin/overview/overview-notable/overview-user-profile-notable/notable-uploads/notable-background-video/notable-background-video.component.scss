@@ -7,7 +7,12 @@
 .assets-videos {
   display: grid;
   grid-auto-flow: row;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 20px;
-  row-gap: 24px;
+  row-gap: 8px;
+}
+
+.no-videos {
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  color: #515151;
 }

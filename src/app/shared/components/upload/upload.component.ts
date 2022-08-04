@@ -16,6 +16,17 @@ export interface FileDetails {
   type?: string;
 }
 
+export enum AcceptedMimeTypes {
+  all = '*',
+  imageAll = 'image/*',
+  imagePng = 'image/png',
+  imageJpeg = 'image/jpeg',
+  videoAll = 'video/*,.mkv',
+  videoMp4 = '.mp4',
+  videoMov = '.mov',
+  videoMkv = '.mkv',
+}
+
 @Component({
   selector: 'app-upload',
   templateUrl: './upload.component.html',
@@ -26,7 +37,7 @@ export class UploadComponent implements OnChanges {
   @Input() message;
 
   // Accepted file mime types
-  @Input() accept = '*';
+  @Input() accept: string = AcceptedMimeTypes.all;
 
   // Shape of the drag-and-drop area
   @Input() shape: 'circle' | 'square' = 'square';
@@ -55,8 +66,17 @@ export class UploadComponent implements OnChanges {
   // Should show file details or not
   @Input() showInfo = true;
 
+  // Should show file details or not
+  @Input() showActions = false;
+
   // Condense paddings
   @Input() condensed = false;
+
+  // Show different upload photo experience on modal dialog
+  @Input() isOnModalDialog = true;
+
+  // Default upload icon
+  @Input() uploadIcon = 'upload-picture.svg';
 
   // emits when file upload is finished and when file is canceled
   // emits an object with two properties
@@ -161,7 +181,7 @@ export class UploadComponent implements OnChanges {
     this.finalFileDetails = null;
     this.dataUrl = null;
     this.uploadKey = null;
-    this.dataType = null;
+    // this.dataType = null;
     this.emitChanges();
   }
 

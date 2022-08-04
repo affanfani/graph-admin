@@ -15,7 +15,14 @@
   font-size: 12px;
   line-height: 16px;
   color: #515151;
+}
+
+.section-wrapper-text p:last-child {
   padding-top: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: #bd884b;
 }
 
 .latest-graph-video {
