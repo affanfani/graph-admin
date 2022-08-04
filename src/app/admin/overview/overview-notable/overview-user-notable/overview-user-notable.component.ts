@@ -4,8 +4,10 @@ import { COMMA, ENTER } from '@angular/cdk/keycodes';
 import { MatChipInputEvent } from '@angular/material/chips';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { format } from 'libphonenumber-js';
+
 import { AcceptedMimeTypes, FileDetails } from 'src/app/shared/components/upload/upload.component';
-import { Notable, NotableProfessions, NotableStatus } from 'src/app/shared/models/notable';
+import { Notable, NotableProfession, NotableStatus } from 'src/app/shared/models/notable';
 import { NotableService } from 'src/app/shared/services/notable.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { StringUtils } from 'src/app/shared/utils/string.utils';
@@ -23,7 +25,7 @@ import { UploadScope } from 'src/app/shared/models/upload';
 export class OverviewUserNotableComponent implements OnInit {
   error: any;
   notableStatuses = Object.values(NotableStatus).map((item) => ({ label: item, value: item }));
-  notableProfessions = Object.values(NotableProfessions).map((item) => ({
+  notableProfession = Object.values(NotableProfession).map((item) => ({
     label: StringUtils.capitalizeFirstLetter(item),
     value: item,
   }));
@@ -111,6 +113,7 @@ export class OverviewUserNotableComponent implements OnInit {
           this.user.graphVideoName = uploadGraphVideo.upload.metadata.filename;
           this.user.brokerTake = parseInt(this.user.brokerTake.toString());
           this.user.graphPrice = parseInt(this.user.graphPrice.toString());
+          this.user.phone = format(this.user.phone, 'E.164');
 
           await this.notableService.addOne(this.user);
           await this.toast.show('Notable created');

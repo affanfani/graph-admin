@@ -60,7 +60,7 @@ import { TrackRecordComponent } from './components/track-record/track-record.com
 import { AddAdminDialogComponent } from './components/add-admin-dialog/add-admin-dialog.component';
 import { VideoComponent } from './components/video/video.component';
 import { NumbersOnlyDirective } from './directives/numbers-only.directive';
-
+import { ValidPhoneNumberDirective } from './directives/valid-phone-number.directive';
 registerLocaleData(localeEnGb);
 
 export const DATE_FORMATS: MatDateFormats = {
@@ -137,6 +137,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     AddAdminDialogComponent,
     VideoComponent,
     NumbersOnlyDirective,
+    ValidPhoneNumberDirective,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -179,6 +180,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     AddAdminDialogComponent,
     VideoComponent,
     NumbersOnlyDirective,
+    ValidPhoneNumberDirective,
   ],
   providers: [
     {

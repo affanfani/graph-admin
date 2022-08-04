@@ -44,7 +44,7 @@
         <div class="item">
           <ng-select
             [(ngModel)]="user.profession"
-            [items]="notableProfessions"
+            [items]="notableProfession"
             placeholder="Select profession"
             name="profession"
             required
@@ -60,11 +60,10 @@
             placeholder="i.e. 2124567890"
             id="phone"
             name="phone"
-            minlength="10"
-            maxlength="10"
             required
-            numbersOnly
+            validPhoneNumber
           />
+
           <app-input-error>Phone number is invalid.</app-input-error>
         </div>
         <div class="item overflow-auto">
@@ -209,17 +208,10 @@
           [appLoading]="isLoading"
           [disabled]="
             !userForm.form.valid ||
-            !user.firstName ||
-            !user.lastName ||
-            !user.profession ||
-            !user.phone ||
-            (invalidEmailsIndexes && invalidEmailsIndexes.length > 0) ||
+            !isEmailFieldTouched ||
+            invalidEmailsIndexes.length > 0 ||
             !profilePictureFile ||
-            !user.bio ||
-            !user.graphPrice ||
-            user.graphPrice <= 0 ||
-            !user.brokerTake ||
-            user.brokerTake < 0 ||
+            user.graphPrice === 0 ||
             !graphVideoFile
           "
         >

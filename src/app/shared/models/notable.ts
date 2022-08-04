@@ -30,7 +30,7 @@ export interface Notable extends BaseUser {
   graphVideoName?: string; // only for adding
 }
 
-export enum NotableProfessions {
+export enum NotableProfession {
   actor = 'actor',
   artist = 'artist',
   singer = 'singer',

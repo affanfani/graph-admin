@@ -21,7 +21,7 @@ export enum AcceptedMimeTypes {
   imageAll = 'image/*',
   imagePng = 'image/png',
   imageJpeg = 'image/jpeg',
-  videoAll = 'video/*',
+  videoAll = 'video/*,.mkv',
   videoMp4 = '.mp4',
   videoMov = '.mov',
   videoMkv = '.mkv',
