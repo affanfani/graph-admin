@@ -36,32 +36,30 @@
       </div>
 
       <p class="user-name">{{ user?.firstName }} {{ user?.lastName }}</p>
-      <p class="user-occupation">{{ user?.occupation }}</p>
+      <p class="user-occupation">{{ user?.profession | textHumanize }}</p>
     </div>
     <p class="user-description">
-      Matthew Paige Damon is an American actor, film producer, and screenwriter. Ranked among Forbes' most bankable
-      stars, the films in which he has appeared have collectively earned over $3.88 billion at the North American box
-      office, making him one of the highest-grossing actors of all time.
+      {{ user.bio ?? 'Bio is missing.'}}
     </p>
     <div class="flex-row-wrapper">
       <div class="flex-row-wrapper money-details">
         <div class="flex-row-wrapper w100">
           <div class="flex-column-wrapper item item-variant-1">
             <p>Graph price</p>
-            <p>$ 450</p>
+            <p>$ {{ user.graphPrice }}</p>
           </div>
           <div class="flex-column-wrapper item item-variant-1">
             <p>Our Take</p>
-            <p>20%</p>
+            <p>20% (hardcoded)</p>
           </div>
           <div class="flex-column-wrapper item item-variant-2">
             <p>Brokers Take</p>
-            <p>10%</p>
+            <p>{{ user?.brokerTake ?? '?' }}%</p>
           </div>
         </div>
         <div class="flex-column-wrapper item item-variant-3">
-          <p>Client earns</p>
-          <p>$ 315</p>
+          <p>Notable earns</p>
+          <p>$ 315 (hardcoded)</p>
         </div>
       </div>
     </div>

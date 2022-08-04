@@ -1,81 +1,224 @@
-<header class="page-header">
-  <!-- <app-back [route]="'/admin/overview/notable/' + this.user._id + '/profile'"></app-back> -->
-  <h1 *ngIf="mode === 'edit'">Update notable user</h1>
-  <h1 *ngIf="mode === 'add'">Add notable user</h1>
-</header>
-
-<form #userForm="ngForm" (ngSubmit)="onSubmit()" [appLoading]="isLoading" class="card columns-1 gap">
-  <div class="form-group">
-    <label for="email">Email</label>
-    <input [(ngModel)]="user.email" type="email" placeholder="Enter email" id="email" name="email" required email />
-    <app-input-error>Email is invalid.</app-input-error>
-  </div>
-
-  <div class="form-group">
-    <label for="firstName">First name</label>
-    <input
-      [(ngModel)]="user.firstName"
-      type="firstName"
-      placeholder="Enter first name"
-      id="firstName"
-      name="firstName"
-      required
-    />
-    <app-input-error>First name is invalid.</app-input-error>
-  </div>
-
-  <div class="form-group">
-    <label for="lastName">Last name</label>
-    <input
-      [(ngModel)]="user.lastName"
-      type="lastName"
-      placeholder="Enter last name"
-      id="lastName"
-      name="lastName"
-      required
-    />
-    <app-input-error>Last name is invalid.</app-input-error>
-  </div>
-
-  <div class="form-group">
-    <label for="occupation">Occupation</label>
-    <input
-      [(ngModel)]="user.occupation"
-      type="occupation"
-      placeholder="Enter occupation"
-      id="occupation"
-      name="occupation"
-    />
-    <app-input-error>Last name is invalid.</app-input-error>
-  </div>
-
-  <div class="form-group">
-    <label>Status</label>
-    <ng-select placeholder="Change status" [(ngModel)]="user.status" [items]="userStatuses" name="status" required>
-    </ng-select>
-    <app-input-error>Status is invalid.</app-input-error>
-  </div>
-
-  <ng-container *ngIf="mode === 'edit'">
-    <div class="form-group">
-      <label for="password">Password</label>
-      <input
-        [(ngModel)]="user.password"
-        type="password"
-        placeholder="Only fill this in to change it"
-        id="password"
-        name="password"
-        autocomplete="new-password"
-      />
-    </div>
-  </ng-container>
-
-  <app-error [error]="error"></app-error>
-
-  <div class="actions">
-    <button mat-flat-button color="primary" type="submit" [disabled]="!userForm.form.valid" [appLoading]="isLoading">
-      <ng-container *ngIf="mode === 'edit'">Update</ng-container>
-      <ng-container *ngIf="mode === 'add'">Save</ng-container>
+<section class="section-wrapper">
+  <div class="form-header">
+    <img src="/assets/images/logo.svg" class="logo" alt="Logo" />
+    <h1 *ngIf="mode === 'edit'">Update notable user</h1>
+    <h1 *ngIf="mode === 'add'">Add a new notable to your catalog</h1>
+    <button class="close-button cursor-pointer" (click)="closeAddNotable()">
+      <img src="/assets/images/icons/close.svg" />
     </button>
   </div>
-</form>
+
+  <div class="form-wrapper">
+    <form #userForm="ngForm" (ngSubmit)="onSubmit()" [appLoading]="isLoading">
+      <div class="form-box">
+        <p>Notable information</p>
+        <div class="full-name">
+          <div class="item">
+            <label for="firstName">First name</label>
+            <input
+              [(ngModel)]="user.firstName"
+              type="firstName"
+              placeholder="First name"
+              id="firstName"
+              name="firstName"
+              required
+              maxlength="200"
+            />
+            <app-input-error>First name is invalid.</app-input-error>
+          </div>
+          <div class="item">
+            <label for="lastName">Last name</label>
+            <input
+              [(ngModel)]="user.lastName"
+              type="lastName"
+              placeholder="Last name"
+              id="lastName"
+              name="lastName"
+              required
+              maxlength="200"
+            />
+            <app-input-error>Last name is invalid.</app-input-error>
+          </div>
+        </div>
+
+        <div class="item">
+          <ng-select
+            [(ngModel)]="user.profession"
+            [items]="notableProfession"
+            placeholder="Select profession"
+            name="profession"
+            required
+          >
+          </ng-select>
+          <app-input-error>Profession is invalid.</app-input-error>
+        </div>
+        <div class="item">
+          <label for="phone">Phone number</label>
+          <input
+            [(ngModel)]="user.phone"
+            type="phone"
+            placeholder="i.e. +2124567890"
+            id="phone"
+            name="phone"
+            required
+            validPhoneNumber
+          />
+
+          <app-input-error>Phone number is invalid.</app-input-error>
+        </div>
+        <div class="item overflow-auto">
+          <label for="email">Notable Email</label>
+          <mat-chip-list #chipList aria-label="Email selection" [class]="isOneInvalidEmail() ? 'invalid-field' : ''">
+            <mat-chip
+              *ngFor="let email of emails; index as emailsIndex"
+              (removed)="removeEmail(email)"
+              [class]="invalidEmailsIndexes.includes(emailsIndex) ? 'invalid-field' : ''"
+            >
+              {{ email }}
+              <img src="/assets/images/icons/close-round.svg" matChipRemove />
+            </mat-chip>
+
+            <input
+              type="email"
+              placeholder="i.e. brad.pitt@global.com"
+              id="emails"
+              name="emails"
+              required
+              maxlength="100"
+              email
+              matChipInputAddOnBlur
+              [formControl]="emailCtrl"
+              [matChipInputFor]="chipList"
+              [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+              (matChipInputTokenEnd)="addEmail($event)"
+              (blur)="onBlurEmail()"
+            />
+          </mat-chip-list>
+          <app-input-error [class]="isOneInvalidEmail() ? '' : 'hide-element-display'">
+            {{
+              invalidEmailsIndexes.length > 1
+                ? 'Please enter valid email addresses.'
+                : 'Please enter valid email address.'
+            }}
+          </app-input-error>
+        </div>
+      </div>
+      <div class="form-box">
+        <p>Profile photo</p>
+        <div class="item"><label> This will be displayed on the client’s official profile on Graph. </label></div>
+        <div class="width-50">
+          <app-upload
+            [isOnModalDialog]="false"
+            [showInfo]="false"
+            [showActions]="true"
+            [accept]="acceptedMimeTypes.imageJpeg + ',' + acceptedMimeTypes.imagePng"
+            (change)="profilePictureFile = $event"
+            message="Upload profile picture"
+            dataType="image"
+          ></app-upload>
+        </div>
+      </div>
+
+      <div class="form-box">
+        <p>Notable bio</p>
+        <div class="item">
+          <textarea
+            [(ngModel)]="user.bio"
+            id="bio"
+            name="bio"
+            placeholder="Write a short summary of the artist..."
+            maxlength="500"
+            required
+          ></textarea>
+          <app-input-error>Notable bio is invalid.</app-input-error>
+        </div>
+      </div>
+
+      <div class="form-box">
+        <p>Graph price</p>
+        <div class="item">
+          <div class="input-with-icon graph-price-box">
+            <span>$</span>
+            <input
+              [(ngModel)]="user.graphPrice"
+              type="graphPrice"
+              id="graphPrice"
+              name="graphPrice"
+              required
+              numbersOnly
+              greaterThanZero
+              placeholder="0"
+              min="1"
+              maxlength="20"
+            />
+            <app-input-error>Graph price is invalid.</app-input-error>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-box">
+        <p>Profit take</p>
+        <div class="item">
+          <div class="input-with-icon profit-take-box">
+            <span>%</span>
+            <input
+              [(ngModel)]="user.brokerTake"
+              type="brokerTake"
+              id="brokerTake"
+              name="brokerTake"
+              required
+              numbersOnly
+              placeholder="0"
+              maxlength="2"
+            />
+            <app-input-error>Broker take is invalid.</app-input-error>
+          </div>
+          <label> The percentage you take from the sale of each graph. </label>
+        </div>
+      </div>
+
+      <div class="form-box">
+        <p>Upload Graph Asset</p>
+        <div class="item">
+          <label for="graphAssetUrl"
+            >Will be used by the client for creating graphs. Please upload an animated background for your client to
+            sign on to.</label
+          >
+        </div>
+        <div class="width-50">
+          <app-upload
+            [isOnModalDialog]="false"
+            [showInfo]="false"
+            [showActions]="true"
+            [accept]="acceptedMimeTypes.videoAll"
+            (change)="graphVideoFile = $event"
+            message="Upload asset"
+            uploadIcon="video.svg"
+            dataType="video"
+          ></app-upload>
+        </div>
+      </div>
+
+      <app-error [error]="error"></app-error>
+
+      <div class="actions">
+        <button
+          mat-flat-button
+          color="primary"
+          type="submit"
+          [appLoading]="isLoading"
+          [disabled]="
+            !userForm.form.valid ||
+            !isEmailFieldTouched ||
+            invalidEmailsIndexes.length > 0 ||
+            !profilePictureFile ||
+            !graphVideoFile
+          "
+        >
+          <ng-container *ngIf="mode === 'edit'">Update</ng-container>
+          <ng-container *ngIf="mode === 'add'">Add notable</ng-container>
+        </button>
+      </div>
+    </form>
+  </div>
+</section>

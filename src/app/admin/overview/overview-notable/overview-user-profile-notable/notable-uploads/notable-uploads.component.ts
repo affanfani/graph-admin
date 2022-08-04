@@ -1,8 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
+import { Notable } from 'src/app/shared/models/notable';
 
 @Component({
   selector: 'app-notable-uploads',
   templateUrl: './notable-uploads.component.html',
   styleUrls: ['./notable-uploads.component.scss'],
 })
-export class NotableUploadsComponent {}
+export class NotableUploadsComponent {
+  @Input() user: Notable;
+}

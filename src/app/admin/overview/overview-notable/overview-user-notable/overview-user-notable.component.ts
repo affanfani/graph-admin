@@ -1,29 +1,56 @@
-import { Location } from '@angular/common';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ViewEncapsulation } from '@angular/core';
+import { FormControl } from '@angular/forms';
+import { COMMA, ENTER } from '@angular/cdk/keycodes';
+import { MatChipInputEvent } from '@angular/material/chips';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { Notable, NotableStatus } from 'src/app/shared/models/notable';
-import { User, UserStatus, UserType, UserTypeAll } from 'src/app/shared/models/user';
+import { format } from 'libphonenumber-js';
+
+import { AcceptedMimeTypes, FileDetails } from 'src/app/shared/components/upload/upload.component';
+import { Notable, NotableProfession, NotableStatus } from 'src/app/shared/models/notable';
 import { NotableService } from 'src/app/shared/services/notable.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
+import { StringUtils } from 'src/app/shared/utils/string.utils';
+import { CustomValidators } from 'src/app/shared/utils/custom-validators';
+import { UploadService } from 'src/app/shared/services/upload.service';
+import { UploadScope } from 'src/app/shared/models/upload';
 
 @UntilDestroy()
 @Component({
   selector: 'app-overview-user-notable',
   templateUrl: './overview-user-notable.component.html',
   styleUrls: ['./overview-user-notable.component.scss'],
+  encapsulation: ViewEncapsulation.None,
 })
 export class OverviewUserNotableComponent implements OnInit {
   error: any;
-  userStatuses = Object.values(UserStatus).map((item) => ({ label: item, value: item }));
-  userTypes = UserTypeAll.map((item) => ({ label: item, value: item }));
-
+  notableStatuses = Object.values(NotableStatus).map((item) => ({ label: item, value: item }));
+  notableProfession = Object.values(NotableProfession).map((item) => ({
+    label: StringUtils.capitalizeFirstLetter(item),
+    value: item,
+  }));
+  acceptedMimeTypes = AcceptedMimeTypes;
   mode: 'add' | 'edit' = 'edit';
+  emails: string[] = [];
+  emailCtrl = new FormControl('');
+  separatorKeysCodes: number[] = [ENTER, COMMA];
+  invalidEmailsIndexes: number[] = [];
+  isEmailFieldTouched = false;
+  profilePictureFile: FileDetails;
+  graphVideoFile: FileDetails;
+
   @Input() isLoading = false;
 
-  @Input() user: Notable = {
-    email: '',
-    status: NotableStatus.active,
+  @Input() user: Partial<Notable> = {
+    firstName: '',
+    lastName: '',
+    profession: undefined,
+    phone: '',
+    emails: [],
+    bio: '',
+    graphPrice: undefined,
+    brokerTake: undefined,
+    graphVideoName: '',
   };
 
   constructor(
@@ -31,7 +58,7 @@ export class OverviewUserNotableComponent implements OnInit {
     private notableService: NotableService,
     private router: Router,
     private toast: ToastService,
-    private location: Location
+    private uploadService: UploadService
   ) {}
 
   ngOnInit() {
@@ -56,16 +83,102 @@ export class OverviewUserNotableComponent implements OnInit {
           await this.toast.show('Notable updated');
           break;
         case 'add':
+          const uploadProfilePicture = await this.uploadService.uploadFile({
+            name: this.profilePictureFile.filename,
+            scope: UploadScope.notableProfilePicture,
+            file: this.profilePictureFile.file,
+            metadata: {
+              filename: this.profilePictureFile.filename,
+              height: this.profilePictureFile.height,
+              width: this.profilePictureFile.width,
+              size: this.profilePictureFile.size,
+            },
+          });
+
+          const uploadGraphVideo = await this.uploadService.uploadFile({
+            name: this.graphVideoFile.filename,
+            scope: UploadScope.graphVideo,
+            file: this.graphVideoFile.file,
+            metadata: {
+              filename: this.graphVideoFile.filename,
+              height: this.graphVideoFile.height,
+              width: this.graphVideoFile.width,
+              size: this.graphVideoFile.size,
+              duration: this.graphVideoFile.duration,
+            },
+          });
+
+          this.user.profilePictureKey = uploadProfilePicture.key;
+          this.user.graphVideoKey = uploadGraphVideo.key;
+          this.user.graphVideoName = uploadGraphVideo.upload.metadata.filename;
+          this.user.brokerTake = parseInt(this.user.brokerTake.toString());
+          this.user.graphPrice = parseInt(this.user.graphPrice.toString());
+          this.user.phone = format(this.user.phone, 'E.164');
+
           await this.notableService.addOne(this.user);
           await this.toast.show('Notable created');
           break;
       }
 
-      this.location.back();
+      this.closeAddNotable();
     } catch (error) {
       this.error = error;
     } finally {
       this.isLoading = false;
     }
+  }
+
+  addEmail(event: MatChipInputEvent): void {
+    const value = (event.value || '').trim();
+
+    // Add email
+    if (value) {
+      this.emails.push(value);
+    }
+
+    // Clear the input value
+    event.chipInput!.clear();
+
+    this.emailCtrl.setValue(null);
+    this.onBlurEmail();
+  }
+
+  removeEmail(email: string): void {
+    const index = this.emails.indexOf(email);
+
+    if (index >= 0) {
+      this.emails.splice(index, 1);
+    }
+    this.onBlurEmail();
+  }
+
+  closeAddNotable() {
+    this.router.navigate(['/admin/overview'], { fragment: 'notables' });
+  }
+
+  onBlurEmail() {
+    this.isEmailFieldTouched = true;
+
+    // no emails
+    if (this.emails.length === 0) {
+      return;
+    }
+
+    const invalidEmailsIdx: number[] = [];
+    this.emails.map((email, index) => {
+      if (!CustomValidators.isEmailValid(email)) {
+        invalidEmailsIdx.push(index);
+      }
+    });
+
+    this.user.emails = [...this.emails];
+    this.invalidEmailsIndexes = [...invalidEmailsIdx];
+  }
+
+  isOneInvalidEmail() {
+    if ((this.emails.length === 0 || this.invalidEmailsIndexes.length > 0) && this.isEmailFieldTouched) {
+      return true;
+    }
+    return false;
   }
 }

@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
+import { Notable } from 'src/app/shared/models/notable';
 
 @Component({
   selector: 'app-notable-background-video',
@@ -6,6 +7,8 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./notable-background-video.component.scss'],
 })
 export class NotableBackgroundVideoComponent implements OnInit {
+  @Input() user: Notable;
+
   constructor() {}
 
   ngOnInit(): void {}
