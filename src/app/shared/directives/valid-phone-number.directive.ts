@@ -1,6 +1,6 @@
 import { Directive } from '@angular/core';
 import { AbstractControl, NG_VALIDATORS, ValidationErrors, Validator } from '@angular/forms';
-import { parsePhoneNumber, format } from 'libphonenumber-js';
+import { parsePhoneNumber } from 'libphonenumber-js';
 
 @Directive({
   selector: 'input[validPhoneNumber]',
