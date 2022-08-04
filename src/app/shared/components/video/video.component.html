@@ -1,7 +1,17 @@
 <section class="video-wrapper-{{ videoSize }}">
-  <img src="/assets/images/icons/play.svg" class="play-icon" />
-  <img src="/assets/images/icons/trash-rounded.svg" class="trash-icon" *ngIf="showDelete" />
-  <div class="time-details">
-    <p>2:38</p>
+  <div class="video-details" *ngIf="video">
+    <video
+      [width]="videoSize === 'small' ? 120 : 604"
+      [height]="videoSize === 'small' ? 72 : 320"
+      *ngIf="video"
+      [id]="'video ' + video.url"
+    >
+      <source [src]="video.url" type="video/mp4" />
+      Cannot play video
+    </video>
+    <img src="/assets/images/icons/play.svg" class="control-icon" (click)="playVideo()" *ngIf="!isVideoPlaying()" />
+    <img src="/assets/images/icons/pause.svg" class="control-icon" (click)="pauseVideo()" *ngIf="isVideoPlaying()" />
+    <p>{{ video.name }}</p>
   </div>
+  <img src="/assets/images/icons/trash-rounded.svg" class="trash-icon" *ngIf="showDelete" />
 </section>

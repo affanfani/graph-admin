@@ -57,4 +57,14 @@ export class CustomValidators {
 
     return true;
   }
+
+  static isEmailValid(email: string) {
+    // W3 Resource: https://www.w3resource.com/javascript/form/email-validation.php
+    const regex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
+    if (!regex.test(email)) {
+      return false;
+    }
+
+    return true;
+  }
 }

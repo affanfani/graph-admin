@@ -59,7 +59,9 @@ import { ViewAsBannerComponent } from './components/view-as-banner/view-as-banne
 import { TrackRecordComponent } from './components/track-record/track-record.component';
 import { AddAdminDialogComponent } from './components/add-admin-dialog/add-admin-dialog.component';
 import { VideoComponent } from './components/video/video.component';
-
+import { NumbersOnlyDirective } from './directives/numbers-only.directive';
+import { ValidPhoneNumberDirective } from './directives/valid-phone-number.directive';
+import { GreaterThanZeroDirective } from './directives/greater-than-zero-directive';
 registerLocaleData(localeEnGb);
 
 export const DATE_FORMATS: MatDateFormats = {
@@ -135,6 +137,9 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     TrackRecordComponent,
     AddAdminDialogComponent,
     VideoComponent,
+    NumbersOnlyDirective,
+    ValidPhoneNumberDirective,
+    GreaterThanZeroDirective,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -176,6 +181,9 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     TrackRecordComponent,
     AddAdminDialogComponent,
     VideoComponent,
+    NumbersOnlyDirective,
+    ValidPhoneNumberDirective,
+    GreaterThanZeroDirective,
   ],
   providers: [
     {

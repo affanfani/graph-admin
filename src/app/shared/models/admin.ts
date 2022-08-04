@@ -19,6 +19,7 @@ export const AdminTypeAll = Object.values(AdminType);
 export interface Admin extends BaseUser {
   status: AdminStatus;
   type: AdminType;
+  email: string;
 }
 
 export interface Concierge extends Admin {
