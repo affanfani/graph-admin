@@ -109,10 +109,10 @@ export class AuthService {
   }
 
   handleReturnFromViewAs() {
-    // get admin from session storage
+    // get admin from session storage or local storage
     const admin: Admin = JSON.parse(sessionStorage.getItem('admin')) || JSON.parse(localStorage.getItem('admin'));
 
-    // get authToken from session storage
+    // get authToken from session storage or local storage
     const authToken: string = sessionStorage.getItem('authToken') || localStorage.getItem('authToken');
 
     // update token subject
