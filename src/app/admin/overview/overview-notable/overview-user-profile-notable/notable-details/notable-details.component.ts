@@ -10,7 +10,7 @@ import { ToastService } from 'src/app/shared/services/toast.service';
 })
 export class NotableDetailsComponent {
   error: any;
-  NotableStatus = NotableStatus;
+  notableStatus = NotableStatus;
 
   @Input() user: Notable;
 
