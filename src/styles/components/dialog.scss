@@ -38,6 +38,7 @@
     border-top: 1px solid #dbdbdb;
     height: 40px;
     width: 100%;
+    margin-left: 0px !important;
 
     span {
       font-weight: 500;
@@ -74,8 +75,9 @@
   .user-email-password {
     display: flex;
     flex-direction: column;
-    gap: 24px;
-    margin-bottom: 20px;
+    gap: 16px;
+    margin-bottom: 24px;
+    margin-top: 36px;
   }
 
   & ~ .mat-dialog-actions {
@@ -126,19 +128,20 @@
   display: initial !important;
 }
 
-.mat-dialog-title {
-  font-style: normal;
-  font-weight: 700;
-  font-size: 20px;
-  color: #373737;
-  flex: none;
-}
-
 .dialog-header {
   display: flex;
   flex-direction: row;
   align-items: baseline;
   justify-content: space-between;
+  margin-bottom: 32px;
+
+  h1 {
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 28px;
+    color: #373737;
+    margin-bottom: 0px;
+  }
 }
 
 .close-button {

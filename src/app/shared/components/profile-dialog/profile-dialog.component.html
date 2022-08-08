@@ -1,5 +1,11 @@
 <div class="dialog-header">
-  <h1 mat-dialog-title>Profile settings</h1>
+  <h1 mat-dialog-title *ngIf="!isChangingPassword">Profile settings</h1>
+  <div class="change-password-top" *ngIf="isChangingPassword">
+    <button mat-icon-button (click)="onBack()">
+      <i class="icon">arrow_back</i>
+    </button>
+    <h1 mat-dialog-title>Change password</h1>
+  </div>
   <button cdkFocusInitial mat-dialog-close class="close-button"><i class="icon cursor-pointer"> close </i></button>
 </div>
 
@@ -77,9 +83,7 @@
     <div mat-dialog-actions>
       <button
         mat-button
-        [class]="
-          (userForm.pristine || data.password) && !this.fileDetails ? 'hide-element-display' : 'save-changes-button'
-        "
+        class="save-changes-button"
         [disabled]="
           (userForm.invalid || userForm.pristine || !data.firstName || !data.lastName) &&
           this.fileDetails?.filename == null
@@ -94,28 +98,36 @@
     </div>
     <app-error [error]="error"></app-error>
   </div>
-  <div *ngIf="isChangingPassword" class="change-password-form">
-    <button mat-icon-button (click)="onBack()">
-      <i class="icon">arrow_back</i>
-      <span>Back</span>
-    </button>
+  <div *ngIf="isChangingPassword">
+    <form #changePasswordForm="ngForm" class="change-password-form">
+      <div class="form-group">
+        <label for="password">Current password</label>
+        <input [(ngModel)]="data.password" type="password" id="password" name="password" required />
+        <app-input-error>Current password is required.</app-input-error>
+      </div>
 
-    <div class="form-group">
-      <label for="password">Password</label>
-      <input
-        [(ngModel)]="data.password"
-        type="password"
-        placeholder="Only fill this in to change it"
-        id="password"
-        name="password"
-        autocomplete="new-password"
-      />
-    </div>
+      <div class="form-group">
+        <label for="newPassword">New password</label>
+        <input [(ngModel)]="data.newPassword" type="password" id="newPassword" name="newPassword" required />
+        <app-input-error>New password is required.</app-input-error>
+      </div>
 
-    <button class="save-changes-button" [disabled]="!data.password" (click)="changePassword()">
-      <span>Change password</span>
-    </button>
+      <div class="form-group">
+        <label for="confirmPassword">Confirm password</label>
+        <input
+          [(ngModel)]="data.confirmPassword"
+          type="password"
+          id="confirmPassword"
+          name="confirmPassword"
+          required
+        />
+        <app-input-error>Confirm password is required.</app-input-error>
+      </div>
 
-    <app-error [error]="error"></app-error>
+      <button class="save-changes-button" [disabled]="changePasswordForm.invalid" (click)="changePassword()">
+        <span>Set new password</span>
+      </button>
+      <app-error [error]="error"></app-error>
+    </form>
   </div>
 </form>

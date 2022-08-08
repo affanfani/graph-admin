@@ -9,7 +9,10 @@ import { UploadScope } from '../../models/upload';
 import { ViewAsService } from '../../services/view-as.service';
 import { Admin, AdminTypeAll, AdminType } from '../../models/admin';
 
-export interface ProfileDialogData extends Partial<Admin> {}
+export interface ProfileDialogData extends Partial<Admin> {
+  newPassword?: string;
+  confirmPassword?: string;
+}
 export interface ProfileDialogCloseResult {
   hasUploadedFile: boolean;
 }

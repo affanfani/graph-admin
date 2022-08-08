@@ -376,6 +376,11 @@ input {
     font-family: 'fontello';
     color: #272727;
     letter-spacing: 1px;
+    font-size: 10px;
+
+    &::placeholder {
+      font-size: 14px;
+    }
   }
 
   &:focus {
