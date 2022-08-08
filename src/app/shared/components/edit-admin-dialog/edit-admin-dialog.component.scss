@@ -1,0 +1,20 @@
+.action-buttons {
+  display: grid;
+  grid-auto-flow: row;
+  gap: 0px;
+  align-items: center;
+  background-color: transparent;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  padding-top: 48px;
+
+  .change-status-button {
+    border-top: 1px solid #e6e6e6;
+    color: #515151;
+  }
+
+  .delete-account-button {
+    color: #f05252;
+  }
+}
