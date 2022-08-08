@@ -2,11 +2,13 @@
   <h1 mat-dialog-title *ngIf="!isChangingPassword">Profile settings</h1>
   <div class="change-password-top" *ngIf="isChangingPassword">
     <button mat-icon-button (click)="onBack()">
-      <i class="icon">arrow_back</i>
+      <img src="/assets/images/icons/arrow-back.svg" />
     </button>
     <h1 mat-dialog-title>Change password</h1>
   </div>
-  <button cdkFocusInitial mat-dialog-close class="close-button"><i class="icon cursor-pointer"> close </i></button>
+  <button cdkFocusInitial mat-dialog-close class="close-button" *ngIf="!isChangingPassword">
+    <img src="/assets/images/icons/close.svg" />
+  </button>
 </div>
 
 <form #userForm="ngForm" class="dialog-form">
@@ -102,8 +104,22 @@
     <form #changePasswordForm="ngForm" class="change-password-form">
       <div class="form-group">
         <label for="password">Current password</label>
-        <input [(ngModel)]="data.password" type="password" id="password" name="password" required />
-        <app-input-error>Current password is required.</app-input-error>
+        <div class="password-box current-password">
+          <input
+            [(ngModel)]="data.password"
+            [type]="hidePassword ? 'password' : 'text'"
+            class="current-password-input"
+            id="password"
+            name="password"
+            required
+          />
+          <app-input-error>Current password is required.</app-input-error>
+          <img
+            [src]="hidePassword ? '/assets/images/icons/eye-off.svg' : '/assets/images/icons/eye.svg'"
+            class="icon eye-icon"
+            (click)="hidePassword = !hidePassword"
+          />
+        </div>
       </div>
 
       <div class="form-group">
@@ -122,8 +138,8 @@
           required
         />
         <app-input-error>Confirm password is required.</app-input-error>
+        <app-password-constraints></app-password-constraints>
       </div>
-
       <button class="save-changes-button" [disabled]="changePasswordForm.invalid" (click)="changePassword()">
         <span>Set new password</span>
       </button>

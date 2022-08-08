@@ -45,7 +45,7 @@ export class ResetPasswordComponent implements OnInit {
         );
       }
 
-      await this.authService.changeAdminPassword(this.token, this.password);
+      await this.authService.changeAdminPasswordByEmailToken(this.token, this.password);
       this.router.navigate(['/success-password-reset']);
     } catch (error) {
       this.error = error;

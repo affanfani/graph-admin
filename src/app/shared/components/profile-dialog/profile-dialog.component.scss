@@ -15,3 +15,25 @@
     }
   }
 }
+
+.change-password-form {
+  .current-password-input {
+    &.ng-untouched {
+      & ~ img {
+        opacity: 0.3;
+      }
+    }
+
+    &.ng-touched.ng-invalid {
+      & ~ img {
+        top: 0px;
+      }
+    }
+
+    &:focus-within {
+      & ~ img {
+        opacity: 1;
+      }
+    }
+  }
+}

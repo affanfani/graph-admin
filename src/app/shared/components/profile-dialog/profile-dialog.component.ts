@@ -8,6 +8,7 @@ import { UploadService } from '../../services/upload.service';
 import { UploadScope } from '../../models/upload';
 import { ViewAsService } from '../../services/view-as.service';
 import { Admin, AdminTypeAll, AdminType } from '../../models/admin';
+import { Router } from '@angular/router';
 
 export interface ProfileDialogData extends Partial<Admin> {
   newPassword?: string;
@@ -24,6 +25,8 @@ export interface ProfileDialogCloseResult {
 })
 export class ProfileDialogComponent {
   error: any;
+  changePasswordError: any;
+  hidePassword: boolean;
   isLoggingOut = false;
   adminTypes = AdminTypeAll.map((item) => ({ label: item, value: item }));
   isChangingPassword = false;
@@ -42,7 +45,8 @@ export class ProfileDialogComponent {
     private adminUserService: AdminUserService,
     private uploadService: UploadService,
     private viewAsService: ViewAsService,
-    @Inject(MAT_DIALOG_DATA) public data: ProfileDialogData
+    @Inject(MAT_DIALOG_DATA) public data: ProfileDialogData,
+    private router: Router
   ) {}
 
   getUploadScope() {
@@ -106,22 +110,19 @@ export class ProfileDialogComponent {
   }
 
   onBack() {
+    this.error = '';
     this.isChangingPassword = !this.isChangingPassword;
     this.data.password = '';
+    this.data.newPassword = '';
+    this.data.confirmPassword = '';
   }
 
   async changePassword() {
     try {
-      await this.authService.changeAdminPassword('1234', this.data.password);
-
-      // go back in modal dialog
-      this.isChangingPassword = !this.isChangingPassword;
-
-      // show toast message
-      this.toastService.show('An email has been sent for confirming password change!');
-
-      // reset password input field
-      this.data.password = '';
+      this.dialogRef.close();
+      // await this.authService.changeAdminPasswordFromModal(this.data.newPassword);
+      await this.authService.logout();
+      this.router.navigate(['/success-password-reset']);
     } catch (error) {
       this.error = error;
     }
