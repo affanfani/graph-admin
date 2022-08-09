@@ -25,7 +25,6 @@ export interface ProfileDialogCloseResult {
 })
 export class ProfileDialogComponent {
   error: any;
-  changePasswordError: any;
   hidePassword: boolean = true;
   isLoggingOut = false;
   adminTypes = AdminTypeAll.map((item) => ({ label: item, value: item }));
