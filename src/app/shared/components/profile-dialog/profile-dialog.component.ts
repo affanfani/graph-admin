@@ -26,7 +26,7 @@ export interface ProfileDialogCloseResult {
 export class ProfileDialogComponent {
   error: any;
   changePasswordError: any;
-  hidePassword: boolean;
+  hidePassword: boolean = true;
   isLoggingOut = false;
   adminTypes = AdminTypeAll.map((item) => ({ label: item, value: item }));
   isChangingPassword = false;
@@ -119,8 +119,16 @@ export class ProfileDialogComponent {
 
   async changePassword() {
     try {
+      if (this.data.newPassword !== this.data.confirmPassword) {
+        throw Error('New password and confirm password must match.');
+      }
+
+      if (this.data.password === this.data.newPassword) {
+        throw Error('Your new password must be different than your current password.');
+      }
+
+      await this.authService.changeAdminPasswordFromModal(this.data._id, this.data.password, this.data.newPassword);
       this.dialogRef.close();
-      // await this.authService.changeAdminPasswordFromModal(this.data.newPassword);
       await this.authService.logout();
       this.router.navigate(['/success-password-reset']);
     } catch (error) {

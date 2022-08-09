@@ -166,8 +166,8 @@ export class AuthService {
     return firstValueFrom(this.http.post<any>('auth/change-password/email', { token, newPassword }));
   }
 
-  async changeAdminPasswordFromModal(newPassword: string) {
-    return firstValueFrom(this.http.post<any>('auth/change-password/modal', { newPassword }));
+  async changeAdminPasswordFromModal(userId: string, currentPassword: string, newPassword: string) {
+    return firstValueFrom(this.http.post<any>('auth/change-password/modal', { userId, currentPassword, newPassword }));
   }
 
   async joinBusiness(token: string, password: string) {
