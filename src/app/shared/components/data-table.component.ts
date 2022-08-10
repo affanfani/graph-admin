@@ -97,7 +97,8 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
         containsAllFromPage = false;
       }
     }
-    this.masterToggleCheckbox.checked = containsAllFromPage;
+    // if no data is available in table, this condition prevents master checkbox to be checked
+    this.masterToggleCheckbox.checked = pageIds.length ? containsAllFromPage : false;
     this.masterToggleCheckbox.indeterminate = intersect && !containsAllFromPage;
     this.isAllFromPageSelected = containsAllFromPage;
   }
