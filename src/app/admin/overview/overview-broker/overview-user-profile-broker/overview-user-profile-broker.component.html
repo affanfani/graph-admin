@@ -1,7 +1,7 @@
 <section *ngIf="user" class="section-wrapper">
   <div class="user-details-wrapper column-style-only-box-shadow">
     <div class="flex-row-wrapper w100 user-photo-and-divided-details">
-      <img [src]="user.profilePictureUrl" width="180px" height="180px" />
+      <img [src]="user.profilePictureUrl || '/assets/images/user-placeholder.svg'" width="180px" height="180px" />
       <div class="flex-column-wrapper w100 user-divided-details-wrapper">
         <div class="user-divided-details">
           <div class="flex-row-wrapper w100 status-and-last-activity">

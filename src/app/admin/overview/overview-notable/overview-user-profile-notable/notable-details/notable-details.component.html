@@ -1,7 +1,7 @@
 <div class="flex-row-wrapper w100 user-details-wrapper">
   <div class="flex-row-wrapper user-image-arrows">
     <i class="icon">keyboard_arrow_left</i>
-    <img [src]="user?.profilePictureUrl" class="user-image" />
+    <img [src]="user?.profilePictureUrl || '/assets/images/user-placeholder.svg'" class="user-image" />
     <i class="icon">keyboard_arrow_right</i>
   </div>
   <div class="flex-column-wrapper w100 user-image-details-right-side">

@@ -44,7 +44,7 @@
 
         <td mat-cell *matCellDef="let row; let i = index">
           <div class="user-image">
-            <app-avatar width="32" [src]="row.profilePictureUrl"> </app-avatar>
+            <app-avatar width="32" [src]="row.profilePictureUrl || '/assets/images/user-placeholder.svg'"> </app-avatar>
             <p class="name-display">{{ row.firstName }} {{ row.lastName }}</p>
           </div>
         </td>
