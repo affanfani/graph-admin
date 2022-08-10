@@ -12,6 +12,6 @@ export class SuccessPasswordResetComponent implements OnInit {
   ngOnInit(): void {
     setTimeout(() => {
       this.router.navigate(['/login']);
-    }, 300);
+    }, 3000);
   }
 }

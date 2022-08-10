@@ -22,7 +22,16 @@
       <div class="user-name-details-type">
         <div class="form-group">
           <label for="email">Email address</label>
-          <input [(ngModel)]="data.email" type="text" id="email" name="email" maxlength="40" #email required />
+          <input
+            [(ngModel)]="data.email"
+            type="text"
+            id="email"
+            name="email"
+            placeholder="Enter email"
+            maxlength="40"
+            #email
+            required
+          />
           <app-input-error>{{ email.validationMessage }}</app-input-error>
         </div>
         <div class="user-name-details">
@@ -33,6 +42,7 @@
               type="text"
               id="firstName"
               name="firstName"
+              placeholder="Enter first name"
               maxlength="40"
               #firstName
               required
@@ -46,6 +56,7 @@
               type="text"
               id="lastName"
               name="lastName"
+              placeholder="Enter last name"
               maxlength="40"
               #lastName
               required
