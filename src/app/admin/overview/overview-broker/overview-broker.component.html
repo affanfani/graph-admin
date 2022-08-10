@@ -57,7 +57,7 @@
       </ng-container>
 
       <ng-container matColumnDef="lastActivity">
-        <th mat-header-cell *matHeaderCellDef>Last seen</th>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Last seen</th>
         <td mat-cell *matCellDef="let row">{{ row.lastActivity | date: 'medium' }}</td>
       </ng-container>
 

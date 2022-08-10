@@ -15,9 +15,7 @@ export class ErrorComponent implements OnChanges {
   @Input() error: any;
   @Input() margin = true; // Optional - specify if the component should have a margin-bottom of 1 rem or not
 
-  errorMessage: ErrorMessageComponent = {
-    message: '',
-  };
+  errorMessage: string;
 
   ngOnChanges(changes: SimpleChanges): void {
     this.handleError(changes.error.currentValue);
@@ -26,12 +24,11 @@ export class ErrorComponent implements OnChanges {
   handleError(error: any) {
     if (error == null) return;
 
-    this.errorMessage.message = ErrorUtils.toString(error);
-    if (error.error?.errors) this.errorMessage.errors = error.error.errors;
+    this.errorMessage = error.error?.errors ? error.error.errors[0] : ErrorUtils.toString(error);
   }
 
   @HostBinding('class.hidden')
   get isHidden() {
-    return !this.error || !this.errorMessage.message;
+    return !this.error || !this.errorMessage;
   }
 }
