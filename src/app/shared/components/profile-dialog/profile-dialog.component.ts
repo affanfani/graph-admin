@@ -8,8 +8,12 @@ import { UploadService } from '../../services/upload.service';
 import { UploadScope } from '../../models/upload';
 import { ViewAsService } from '../../services/view-as.service';
 import { Admin, AdminTypeAll, AdminType } from '../../models/admin';
+import { Router } from '@angular/router';
 
-export interface ProfileDialogData extends Partial<Admin> {}
+export interface ProfileDialogData extends Partial<Admin> {
+  newPassword?: string;
+  confirmPassword?: string;
+}
 export interface ProfileDialogCloseResult {
   hasUploadedFile: boolean;
 }
@@ -21,6 +25,7 @@ export interface ProfileDialogCloseResult {
 })
 export class ProfileDialogComponent {
   error: any;
+  hidePassword: boolean = true;
   isLoggingOut = false;
   adminTypes = AdminTypeAll.map((item) => ({ label: item, value: item }));
   isChangingPassword = false;
@@ -39,7 +44,8 @@ export class ProfileDialogComponent {
     private adminUserService: AdminUserService,
     private uploadService: UploadService,
     private viewAsService: ViewAsService,
-    @Inject(MAT_DIALOG_DATA) public data: ProfileDialogData
+    @Inject(MAT_DIALOG_DATA) public data: ProfileDialogData,
+    private router: Router
   ) {}
 
   getUploadScope() {
@@ -103,22 +109,27 @@ export class ProfileDialogComponent {
   }
 
   onBack() {
+    this.error = '';
     this.isChangingPassword = !this.isChangingPassword;
     this.data.password = '';
+    this.data.newPassword = '';
+    this.data.confirmPassword = '';
   }
 
   async changePassword() {
     try {
-      await this.authService.changeAdminPassword('1234', this.data.password);
+      if (this.data.newPassword !== this.data.confirmPassword) {
+        throw Error('New password and confirm password must match.');
+      }
 
-      // go back in modal dialog
-      this.isChangingPassword = !this.isChangingPassword;
+      if (this.data.password === this.data.newPassword) {
+        throw Error('Your new password must be different than your current password.');
+      }
 
-      // show toast message
-      this.toastService.show('An email has been sent for confirming password change!');
-
-      // reset password input field
-      this.data.password = '';
+      await this.authService.changeAdminPasswordFromModal(this.data._id, this.data.password, this.data.newPassword);
+      this.dialogRef.close();
+      await this.authService.logout();
+      this.router.navigate(['/success-password-reset']);
     } catch (error) {
       this.error = error;
     }
