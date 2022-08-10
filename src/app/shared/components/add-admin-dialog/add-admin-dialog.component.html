@@ -22,18 +22,34 @@
       <div class="user-name-details-type">
         <div class="form-group">
           <label for="email">Email address</label>
-          <input [(ngModel)]="data.email" type="text" id="email" name="email" maxlength="40" #email />
+          <input [(ngModel)]="data.email" type="text" id="email" name="email" maxlength="40" #email required />
           <app-input-error>{{ email.validationMessage }}</app-input-error>
         </div>
         <div class="user-name-details">
           <div class="form-group">
             <label for="firstName">First name</label>
-            <input [(ngModel)]="data.firstName" type="text" id="firstName" name="firstName" maxlength="40" #firstName />
+            <input
+              [(ngModel)]="data.firstName"
+              type="text"
+              id="firstName"
+              name="firstName"
+              maxlength="40"
+              #firstName
+              required
+            />
             <app-input-error>{{ firstName.validationMessage }}</app-input-error>
           </div>
           <div class="form-group">
             <label for="lastName">Last name</label>
-            <input [(ngModel)]="data.lastName" type="text" id="lastName" name="lastName" maxlength="40" #lastName />
+            <input
+              [(ngModel)]="data.lastName"
+              type="text"
+              id="lastName"
+              name="lastName"
+              maxlength="40"
+              #lastName
+              required
+            />
             <app-input-error>{{ lastName.validationMessage }}</app-input-error>
           </div>
         </div>
@@ -44,7 +60,7 @@
       <button
         mat-button
         [class]="'save-changes-button'"
-        [disabled]="userForm.invalid || !data.firstName || !data.lastName || !data.email || !this.fileDetails"
+        [disabled]="userForm.invalid"
         (click)="onSaveChanges()"
         [appLoading]="isLoading"
       >
