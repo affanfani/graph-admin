@@ -3,19 +3,62 @@
     <div class="item">
       <p>Track record</p>
       <div class="actions">
-        <button mat-flat-button [matMenuTriggerFor]="menuTrack">
-          <span>Revenue</span>
-          <i class="icon">arrow_drop_down</i>
-        </button>
-        <mat-menu #menuTrack="matMenu" class="menu-wrapper">
-          <button mat-menu-item>
-            <span> Revenue </span>
-            <i class="icon">check</i>
+        <ng-container *ngIf="inputUserType === adminType.SUPERADMIN">
+          <button mat-flat-button [matMenuTriggerFor]="menuTrack">
+            <span>Revenue</span>
+            <i class="icon">arrow_drop_down</i>
           </button>
-          <button mat-menu-item>Graphs sold</button>
-          <button mat-menu-item>Brokers earnings</button>
-          <button mat-menu-item>Concierge earnings</button>
-        </mat-menu>
+          <mat-menu #menuTrack="matMenu" class="menu-wrapper">
+            <button mat-menu-item>
+              <span> Revenue </span>
+              <i class="icon">check</i>
+            </button>
+            <button mat-menu-item>Graphs sold</button>
+            <button mat-menu-item>Brokers earnings</button>
+            <button mat-menu-item>Concierge earnings</button>
+          </mat-menu>
+        </ng-container>
+        <ng-container *ngIf="inputUserType === adminType.CONCIERGE">
+          <button mat-flat-button [matMenuTriggerFor]="menuTrack">
+            <span>Notables earnings</span>
+            <i class="icon">arrow_drop_down</i>
+          </button>
+          <mat-menu #menuTrack="matMenu" class="menu-wrapper">
+            <button mat-menu-item>
+              <span> Notables earnings </span>
+              <i class="icon">check</i>
+            </button>
+            <button mat-menu-item>Graphs sold</button>
+            <button mat-menu-item>Show all</button>
+          </mat-menu>
+        </ng-container>
+        <ng-container *ngIf="inputUserType === adminType.BROKER">
+          <button mat-flat-button [matMenuTriggerFor]="menuTrack">
+            <span>My earnings</span>
+            <i class="icon">arrow_drop_down</i>
+          </button>
+          <mat-menu #menuTrack="matMenu" class="menu-wrapper">
+            <button mat-menu-item>
+              <span> My earnings </span>
+              <i class="icon">check</i>
+            </button>
+            <button mat-menu-item>Graphs sold</button>
+            <button mat-menu-item>Notables earnings</button>
+          </mat-menu>
+        </ng-container>
+        <ng-container *ngIf="inputUserType === userType.notable">
+          <button mat-flat-button [matMenuTriggerFor]="menuTrack">
+            <span>Earnings</span>
+            <i class="icon">arrow_drop_down</i>
+          </button>
+          <mat-menu #menuTrack="matMenu" class="menu-wrapper">
+            <button mat-menu-item>
+              <span> Earnings </span>
+              <i class="icon">check</i>
+            </button>
+            <button mat-menu-item>Fullfiled requests</button>
+          </mat-menu>
+        </ng-container>
       </div>
     </div>
     <div class="year-navigation">
