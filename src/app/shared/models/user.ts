@@ -1,8 +1,7 @@
 import { BaseModel } from './base-model';
-import { Report } from './report';
 
 export enum UserType {
-  customer = 'customer',
+  notable = 'notable',
 }
 
 export const UserTypeAll = Object.values(UserType);
