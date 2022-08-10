@@ -45,23 +45,25 @@ export class AddAdminDialogComponent {
   async onSaveChanges(): Promise<void> {
     this.isLoading = true;
     try {
-      const upload = await this.uploadService.uploadFile({
-        name: this.fileDetails.filename,
-        scope: this.getUploadScope(),
-        file: this.fileDetails.file,
-        metadata: {
-          filename: this.fileDetails.filename,
-          height: this.fileDetails.height,
-          width: this.fileDetails.width,
-          size: this.fileDetails.size,
-        },
-      });
+      if (this.fileDetails) {
+        const upload = await this.uploadService.uploadFile({
+          name: this.fileDetails.filename,
+          scope: this.getUploadScope(),
+          file: this.fileDetails.file,
+          metadata: {
+            filename: this.fileDetails.filename,
+            height: this.fileDetails.height,
+            width: this.fileDetails.width,
+            size: this.fileDetails.size,
+          },
+        });
+        this.data.profilePictureKey = upload.key;
+      }
 
-      this.data.profilePictureKey = upload.key;
       await this.adminUserService.addOne(this.data);
 
       this.dialogRef.close();
-      this.toastService.showSuccess('Broker added');
+      this.toastService.showSuccess('User added');
     } catch (error) {
       this.toastService.showError(error);
     } finally {
