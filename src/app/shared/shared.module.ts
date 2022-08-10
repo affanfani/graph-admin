@@ -63,6 +63,7 @@ import { NumbersOnlyDirective } from './directives/numbers-only.directive';
 import { ValidPhoneNumberDirective } from './directives/valid-phone-number.directive';
 import { GreaterThanZeroDirective } from './directives/greater-than-zero-directive';
 import { TimeDisplayPipe } from './pipes/time-display.pipe';
+import { PasswordConstraintsComponent } from './components/password-constraints/password-constraints.component';
 registerLocaleData(localeEnGb);
 
 export const DATE_FORMATS: MatDateFormats = {
@@ -142,6 +143,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     ValidPhoneNumberDirective,
     GreaterThanZeroDirective,
     TimeDisplayPipe,
+    PasswordConstraintsComponent,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -187,6 +189,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     ValidPhoneNumberDirective,
     GreaterThanZeroDirective,
     TimeDisplayPipe,
+    PasswordConstraintsComponent,
   ],
   providers: [
     {

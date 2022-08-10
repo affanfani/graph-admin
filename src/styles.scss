@@ -376,6 +376,11 @@ input {
     font-family: 'fontello';
     color: #272727;
     letter-spacing: 1px;
+    font-size: 10px;
+
+    &::placeholder {
+      font-size: 14px;
+    }
   }
 
   &:focus {
@@ -492,32 +497,33 @@ input {
         cursor: default;
         text-align: left;
       }
-
-      i {
-        &.eye-icon {
-          background-color: transparent;
-          height: 100%;
-          padding-right: 8px;
-
-          position: absolute;
-          top: 18px;
-          bottom: 0;
-          height: 24px;
-          font-size: 25px;
-          margin: auto;
-          right: 10px;
-          text-align: right;
-
-          color: #373737;
-          cursor: pointer;
-        }
-      }
     }
+  }
+}
 
-    .password-box {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+.password-box {
+  display: flex;
+  flex-direction: column;
+}
+
+i,
+img {
+  &.eye-icon,
+  img.eye-icon {
+    background-color: transparent;
+    height: 100%;
+    padding-right: 8px;
+
+    position: absolute;
+    top: 18px;
+    bottom: 0;
+    height: 24px;
+    font-size: 25px;
+    margin: auto;
+    right: 10px;
+    text-align: right;
+
+    color: #373737;
+    cursor: pointer;
   }
 }
