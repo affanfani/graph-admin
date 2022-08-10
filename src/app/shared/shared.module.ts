@@ -62,6 +62,7 @@ import { VideoComponent } from './components/video/video.component';
 import { NumbersOnlyDirective } from './directives/numbers-only.directive';
 import { ValidPhoneNumberDirective } from './directives/valid-phone-number.directive';
 import { GreaterThanZeroDirective } from './directives/greater-than-zero-directive';
+import { TimeDisplayPipe } from './pipes/time-display.pipe';
 registerLocaleData(localeEnGb);
 
 export const DATE_FORMATS: MatDateFormats = {
@@ -140,6 +141,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     NumbersOnlyDirective,
     ValidPhoneNumberDirective,
     GreaterThanZeroDirective,
+    TimeDisplayPipe,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -184,6 +186,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     NumbersOnlyDirective,
     ValidPhoneNumberDirective,
     GreaterThanZeroDirective,
+    TimeDisplayPipe,
   ],
   providers: [
     {

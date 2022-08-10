@@ -9,7 +9,7 @@
       <div class="flex-row-wrapper w100 status-and-more-actions">
         <div class="flex-row-wrapper status-and-last-activity">
           <app-badge [color]="user?.status">{{ user?.status | textHumanize }}</app-badge>
-          <p class="user-last-activity">{{ user?.lastActivity | date: 'medium' }}.</p>
+          <p class="user-last-activity">{{ user?.lastActivity | timeDisplay }}.</p>
         </div>
         <div>
           <button mat-icon-button [matMenuTriggerFor]="menu" matTooltip="More actions">
