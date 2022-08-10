@@ -1,8 +1,1 @@
-<div class="alert" *ngIf="error && errorMessage.message">
-  <p>{{ errorMessage.message }}</p>
-  <ng-container *ngIf="errorMessage.errors && errorMessage.errors.length > 0">
-    <ul *ngFor="let err of errorMessage.errors">
-      <li>{{ err }}</li>
-    </ul>
-  </ng-container>
-</div>
+<div class="alert" *ngIf="error && errorMessage">{{ errorMessage }}</div>
