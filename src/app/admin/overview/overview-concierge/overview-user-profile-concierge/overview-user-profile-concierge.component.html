@@ -1,7 +1,13 @@
 <section *ngIf="user" class="section-wrapper">
   <div class="user-details-wrapper column-style-only-box-shadow">
     <div class="flex-row-wrapper w100 user-photo-and-divided-details">
-      <img [src]="user.profilePictureUrl || '/assets/images/user-placeholder.svg'" width="180px" height="180px" />
+      <app-avatar
+        width="180"
+        [src]="user.profilePictureUrl"
+        [type]="'square'"
+        [userFullName]="user.fullName || user.firstName.concat(' ').concat(user.lastName)"
+        [initialsFontSize]="'60px'"
+      ></app-avatar>
       <div class="flex-row-wrapper w100 user-divided-details">
         <div class="flex-row-wrapper w100 status-and-last-activity">
           <app-badge [color]="user.status">{{ user.status | textHumanize }}</app-badge>
