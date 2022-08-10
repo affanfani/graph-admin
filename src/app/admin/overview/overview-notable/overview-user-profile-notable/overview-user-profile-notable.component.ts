@@ -3,7 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { AdminStatus } from 'src/app/shared/models/admin';
 import { Notable } from 'src/app/shared/models/notable';
-import { UserTypeAll } from 'src/app/shared/models/user';
+import { UserType, UserTypeAll } from 'src/app/shared/models/user';
 import { NotableService } from 'src/app/shared/services/notable.service';
 
 @UntilDestroy()
@@ -17,6 +17,7 @@ export class OverviewUserProfileNotableComponent implements OnInit {
   userTypes = UserTypeAll.map((item) => ({ label: item, value: item }));
 
   user: Notable;
+  userType = UserType;
 
   constructor(public route: ActivatedRoute, public router: Router, private notableService: NotableService) {}
 

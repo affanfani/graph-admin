@@ -1,4 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
+import { AdminType } from '../../models/admin';
+import { UserType } from '../../models/user';
 
 @Component({
   selector: 'app-track-record',
@@ -6,6 +8,10 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./track-record.component.scss'],
 })
 export class TrackRecordComponent implements OnInit {
+  @Input() inputUserType: AdminType | UserType;
+  adminType = AdminType;
+  userType = UserType;
+
   constructor() {}
 
   ngOnInit(): void {}

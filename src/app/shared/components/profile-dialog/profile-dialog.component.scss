@@ -2,3 +2,38 @@
   color: #636363;
   background-color: #f9f9f9;
 }
+
+.dialog-header {
+  .change-password-top {
+    display: grid;
+    grid-auto-flow: column;
+    align-items: center;
+    gap: 20px;
+
+    button {
+      margin-left: -10px;
+    }
+  }
+}
+
+.change-password-form {
+  .current-password-input {
+    &.ng-untouched {
+      & ~ img {
+        opacity: 0.3;
+      }
+    }
+
+    &.ng-touched.ng-invalid {
+      & ~ img {
+        top: 0px;
+      }
+    }
+
+    &:focus-within {
+      & ~ img {
+        opacity: 1;
+      }
+    }
+  }
+}

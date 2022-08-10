@@ -149,8 +149,8 @@ export class SidenavComponent implements OnInit {
 
   openProfileDialog() {
     let dialogRef = this.dialog.open(ProfileDialogComponent, {
-      width: '560px',
       data: {
+        _id: this.user._id,
         profilePictureUrl: this.user.profilePictureUrl,
         firstName: this.user.firstName,
         lastName: this.user.lastName,

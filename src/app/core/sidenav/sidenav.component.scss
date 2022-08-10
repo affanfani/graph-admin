@@ -211,9 +211,12 @@ nav {
 }
 
 ::ng-deep .mat-menu-content {
-  padding: 0.3rem;
   border-radius: 8px;
   min-width: 200px;
+
+  &:not(:empty) {
+    padding: 0px !important;
+  }
 }
 
 .logout-button {
@@ -227,6 +230,7 @@ nav {
   background-color: rgb(200, 245, 241);
   border-radius: 16px;
   cursor: pointer;
+  object-fit: contain;
 }
 
 .mat-button {

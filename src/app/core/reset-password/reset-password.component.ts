@@ -41,11 +41,11 @@ export class ResetPasswordComponent implements OnInit {
 
       if (!CustomValidators.isPasswordValid(this.password)) {
         throw new Error(
-          'Your password must be at least 8 characters long, must contain at least 1 uppercase letter, 1 lowercase letter, 1 number and 1 special character.'
+          'Your password must be at least 8 characters long, must contain at least 1 number, 1 lowercase letter, 1 uppercase letter and 1 special character.'
         );
       }
 
-      await this.authService.changeAdminPassword(this.token, this.password);
+      await this.authService.changeAdminPasswordByEmailToken(this.token, this.password);
       this.router.navigate(['/success-password-reset']);
     } catch (error) {
       this.error = error;
