@@ -30,6 +30,7 @@
             placeholder="Enter email"
             maxlength="40"
             #email
+            required
           />
           <app-input-error>{{ email.validationMessage }}</app-input-error>
         </div>
@@ -44,6 +45,7 @@
               placeholder="Enter first name"
               maxlength="40"
               #firstName
+              required
             />
             <app-input-error>{{ firstName.validationMessage }}</app-input-error>
           </div>
@@ -57,6 +59,7 @@
               placeholder="Enter last name"
               maxlength="40"
               #lastName
+              required
             />
             <app-input-error>{{ lastName.validationMessage }}</app-input-error>
           </div>
@@ -68,7 +71,7 @@
       <button
         mat-button
         [class]="'save-changes-button'"
-        [disabled]="userForm.invalid || !data.firstName || !data.lastName || !data.email || !this.fileDetails"
+        [disabled]="userForm.invalid"
         (click)="onSaveChanges()"
         [appLoading]="isLoading"
       >
