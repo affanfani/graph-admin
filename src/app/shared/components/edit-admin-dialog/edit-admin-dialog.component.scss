@@ -1,20 +1,24 @@
-.action-buttons {
-  display: grid;
-  grid-auto-flow: row;
-  gap: 0px;
-  align-items: center;
-  background-color: transparent;
-  font-weight: 600;
-  font-size: 14px;
-  line-height: 20px;
-  padding-top: 48px;
+.profile-edit-wrapper {
+  padding: 20px 24px 18px 24px;
 
-  .change-status-button {
-    border-top: 1px solid #e6e6e6;
-    color: #515151;
-  }
+  .action-buttons {
+    display: grid;
+    grid-auto-flow: row;
+    gap: 0px;
+    align-items: center;
+    background-color: transparent;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
+    padding-top: 48px;
 
-  .delete-account-button {
-    color: #f05252;
+    .change-status-button {
+      border-top: 1px solid #e6e6e6;
+      color: #515151;
+    }
+
+    .delete-account-button {
+      color: #f05252;
+    }
   }
 }

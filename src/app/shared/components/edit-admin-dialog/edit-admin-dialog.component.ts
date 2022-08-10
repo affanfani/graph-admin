@@ -1,5 +1,5 @@
 import { Component, Inject } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { AdminTypeAll, AdminType, Admin, Concierge, AdminStatus } from '../../models/admin';
 import { UploadScope } from '../../models/upload';
 import { AdminUserService } from '../../services/admin-user.service';
@@ -7,6 +7,7 @@ import { AuthService } from '../../services/auth.service';
 import { OverviewService } from '../../services/overview.service';
 import { ToastService } from '../../services/toast.service';
 import { UploadService } from '../../services/upload.service';
+import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
 import { AcceptedMimeTypes, FileDetails } from '../upload/upload.component';
 
 export interface EditConciergeDialogData extends Partial<Concierge> {}
@@ -32,7 +33,8 @@ export class EditAdminDialogComponent {
     private adminUserService: AdminUserService,
     private uploadService: UploadService,
     public overviewService: OverviewService,
-    @Inject(MAT_DIALOG_DATA) public data: EditConciergeDialogData
+    @Inject(MAT_DIALOG_DATA) public data: EditConciergeDialogData,
+    public dialogConfirmation: MatDialog
   ) {}
 
   getUploadScope() {
@@ -72,13 +74,38 @@ export class EditAdminDialogComponent {
   }
 
   async changeAdminStatus(status: AdminStatus) {
+    if (status !== this.adminStatus.DISABLED) {
+      return this.updateAdminStatus(status);
+    }
+
+    const title = 'Disable '.concat(this.data.fullName || this.data.firstName.concat(' ').concat(this.data.lastName));
+    const message = 'Disabling an account will restrict the user from logging in.';
+    const actionMessage = 'Disable account';
+    this.openConfirmationDialog(title, message, actionMessage, status);
+  }
+
+  openConfirmationDialog(title: string, message: string, actionMessage: string, status: AdminStatus) {
+    let dialogConfirmationRef = this.dialogConfirmation.open(ConfirmationDialogComponent, {
+      data: {
+        title,
+        message,
+        actionMessage,
+      },
+    });
+    dialogConfirmationRef.afterClosed().subscribe(async (result: boolean) => {
+      if (result === true) {
+        await this.updateAdminStatus(status);
+      }
+    });
+  }
+
+  async updateAdminStatus(status: AdminStatus) {
     try {
       this.error = null;
       this.isLoading = true;
-
       await this.adminUserService.updateOne(this.data._id, { status });
-      this.dialogRef.close();
       this.toastService.show('User updated');
+      this.dialogRef.close();
     } catch (error) {
       this.error = error;
     } finally {
