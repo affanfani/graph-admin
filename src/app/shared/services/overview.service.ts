@@ -43,14 +43,6 @@ export class OverviewService {
   }
 
   private getActiveLink() {
-    if (!this.viewAsService.shouldShowBanner) {
-      return this.user.type === AdminType.BROKER
-        ? Constants.overviewTabs.notables
-        : this.user.type === AdminType.CONCIERGE
-        ? RouterUtils.getUrlHash(this.router) || Constants.overviewTabs.notables
-        : RouterUtils.getUrlHash(this.router) || Constants.overviewTabs.concierge;
-    }
-
     return RouterUtils.getUrlHash(this.router) || Constants.overviewTabs.notables;
   }
 
