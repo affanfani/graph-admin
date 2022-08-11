@@ -9,13 +9,6 @@
     <button mat-menu-item (click)="viewAs()" *ngIf="loggedInUser.type === adminTypesEnum.SUPERADMIN">View as...</button>
     <button
       mat-menu-item
-      *ngIf="viewAsUser.status !== adminStatuses.PAUSED"
-      (click)="changeAdminStatus(viewAsUser._id, adminStatuses.PAUSED)"
-    >
-      Pause
-    </button>
-    <button
-      mat-menu-item
       *ngIf="viewAsUser.status !== adminStatuses.DISABLED"
       (click)="changeAdminStatus(viewAsUser._id, adminStatuses.DISABLED)"
     >
@@ -40,12 +33,6 @@
       <span>View as...</span>
     </button>
     <button
-      *ngIf="selectedUser.status !== adminStatuses.PAUSED"
-      (click)="changeAdminStatus(selectedId, adminStatuses.PAUSED)"
-    >
-      <span>Pause</span>
-    </button>
-    <button
       *ngIf="selectedUser.status !== adminStatuses.DISABLED"
       (click)="changeAdminStatus(selectedId, adminStatuses.DISABLED)"
     >
@@ -67,9 +54,6 @@
     </button>
   </section>
   <section class="selection-wrapper" *ngIf="selection?.selected?.length > 1">
-    <button (click)="bulkChangeAdminStatus(adminStatuses.PAUSED)">
-      <span>Pause</span>
-    </button>
     <button (click)="bulkChangeAdminStatus(adminStatuses.DISABLED)">
       <span>Disable</span>
     </button>
