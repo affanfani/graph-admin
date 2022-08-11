@@ -10,7 +10,6 @@ export enum AdminType {
 export enum AdminStatus {
   ACTIVE = 'active',
   DISABLED = 'disabled',
-  PAUSED = 'paused',
   INVITED = 'invited',
 }
 
