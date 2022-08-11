@@ -77,9 +77,14 @@
       </div>
     </div>
   </section>
-  <img
-    [src]="user?.profilePictureUrl || '/assets/images/user-placeholder.svg'"
-    class="menu-button logout-button loading-dark profile-menu"
-    (click)="openProfileDialog()"
-  />
+  <div class="menu-button logout-button loading-dark profile-menu" (click)="openProfileDialog()">
+    <app-avatar
+      width="40"
+      height="40"
+      [src]="user?.profilePictureUrl"
+      [type]="'circle'"
+      [userFullName]="user.fullName || user.firstName.concat(' ').concat(user.lastName)"
+      [initialsFontSize]="'16px'"
+    ></app-avatar>
+  </div>
 </nav>
