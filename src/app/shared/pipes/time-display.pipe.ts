@@ -1,15 +1,13 @@
 import { DatePipe } from '@angular/common';
 import { Pipe, PipeTransform } from '@angular/core';
+import * as dayjs from 'dayjs';
 
 @Pipe({
   name: 'timeDisplay',
 })
 export class TimeDisplayPipe extends DatePipe implements PipeTransform {
   daysSinceGivenDate(date: Date) {
-    const dateInSeconds = Math.floor((new Date().valueOf() - new Date(date).valueOf()) / 1000);
-    const oneDayInSeconds = 86400;
-
-    return (dateInSeconds / oneDayInSeconds) | 0; // casted to int
+    return dayjs(new Date()).diff(dayjs(date), 'days');
   }
 
   uppercaseTimeFormat(time: string) {
