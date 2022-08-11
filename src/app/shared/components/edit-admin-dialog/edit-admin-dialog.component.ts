@@ -78,14 +78,14 @@ export class EditAdminDialogComponent {
       return this.updateAdminStatus(status);
     }
 
-    const title = 'Disable '.concat(this.data.fullName || this.data.firstName.concat(' ').concat(this.data.lastName));
+    const title = `Disable ${this.data.fullName || this.data.firstName + ' ' + this.data.lastName}`;
     const message = 'Disabling an account will restrict the user from logging in.';
     const actionMessage = 'Disable account';
     this.openConfirmationDialog(title, message, actionMessage, 'info', status);
   }
 
   async clickDeleteButton() {
-    const title = 'Delete '.concat(this.data.fullName || this.data.firstName.concat(' ').concat(this.data.lastName));
+    const title = `Delete ${this.data.fullName || this.data.firstName + ' ' + this.data.lastName}`;
     const message = 'Deleting an account will remove all data attached to it.';
     const actionMessage = 'Delete account';
     this.openConfirmationDialog(title, message, actionMessage, 'warn');
