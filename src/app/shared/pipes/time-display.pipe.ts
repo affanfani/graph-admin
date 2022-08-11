@@ -7,7 +7,7 @@ import * as dayjs from 'dayjs';
 })
 export class TimeDisplayPipe extends DatePipe implements PipeTransform {
   daysSinceGivenDate(date: Date) {
-    return dayjs(new Date()).diff(dayjs(date), 'days');
+    return dayjs().diff(dayjs(date), 'days');
   }
 
   uppercaseTimeFormat(time: string) {
