@@ -7,17 +7,28 @@ const DEFAULT_SIZE = '40px';
   templateUrl: './avatar.component.html',
   styleUrls: ['./avatar.component.scss'],
 })
-export class AvatarComponent implements OnChanges {
+export class AvatarComponent implements OnInit, OnChanges {
   @Input() src: string;
   @Input() width: string;
   @Input() height: string;
   @Input() alt: string;
   @Input() type: 'square' | 'circle' = 'circle';
+  @Input() userFullName: string;
+  @Input() initialsFontSize: string;
 
   imgWidth: string = DEFAULT_SIZE;
   imgHeight: string = DEFAULT_SIZE;
+  userInitials: string;
 
   constructor() {}
+
+  ngOnInit() {
+    if (this.userFullName) {
+      this.userInitials = (
+        this.userFullName[0] + this.userFullName.split(' ')[this.userFullName.split(' ').length - 1][0]
+      ).toUpperCase();
+    }
+  }
 
   ngOnChanges(): void {
     if (!this.width && !this.height) {
@@ -25,7 +36,11 @@ export class AvatarComponent implements OnChanges {
       this.imgHeight = DEFAULT_SIZE;
     }
 
-    if (this.width && !this.height) {
+    if (this.initialsFontSize) {
+      this.imgHeight = '100%';
+    }
+
+    if (this.width && !this.height && !this.initialsFontSize) {
       this.height = this.width;
     }
 
