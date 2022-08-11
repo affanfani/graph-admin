@@ -34,16 +34,15 @@
         </ng-container>
         <ng-container *ngIf="inputUserType === adminType.BROKER">
           <button mat-flat-button [matMenuTriggerFor]="menuTrack">
-            <span>My earnings</span>
+            <span>Notables earnings</span>
             <i class="icon">arrow_drop_down</i>
           </button>
           <mat-menu #menuTrack="matMenu" class="menu-wrapper">
             <button mat-menu-item>
-              <span> My earnings </span>
+              <span> Notables earnings </span>
               <i class="icon">check</i>
             </button>
             <button mat-menu-item>Graphs sold</button>
-            <button mat-menu-item>Notables earnings</button>
           </mat-menu>
         </ng-container>
         <ng-container *ngIf="inputUserType === userType.notable">
