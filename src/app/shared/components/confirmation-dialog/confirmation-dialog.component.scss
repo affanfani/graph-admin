@@ -1,24 +1,56 @@
-::ng-deep .mat-dialog-title {
-  font-weight: 600;
-  font-size: 22px;
-  margin-bottom: 0;
-  margin: 0;
-}
+.confirmation-dialog {
+  width: 370px;
+  height: 236px;
+  padding: 36px 28px 32px 24px;
 
-p {
-  margin: 1.5rem 0 1.8rem;
-}
+  .mat-dialog-title {
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 28px;
+    color: #373737;
+    margin: 0 0 24px;
+    text-align: center;
+  }
 
-::ng-deep .mat-dialog-actions {
-  padding: 0;
-  margin-bottom: -2px;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: flex-end;
-  min-height: unset;
+  .mat-dialog-content {
+    padding: 0px;
+    margin: 0px;
+  }
 
-  button {
-    min-width: 86px;
+  p {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    color: #636363;
+    margin: 0 0 36px;
+    text-align: center;
+    padding: 0 16px;
+  }
+
+  .mat-dialog-actions {
+    display: grid;
+    grid-auto-flow: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0;
+
+    button {
+      padding: 10px 12px;
+      width: 151px;
+      border-radius: 0px;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 20px;
+      color: #515151;
+
+      &:nth-child(1) {
+        background-color: transparent;
+        border: 1px solid #dbdbdb;
+      }
+
+      &:nth-child(2) {
+        color: #ffffff;
+      }
+    }
   }
 }
