@@ -136,8 +136,10 @@ export class AuthService {
   }
 
   async logout() {
-    await this.http.post('auth/logout', {}, { responseType: 'text' }).toPromise();
-    this.clearLocalStorage();
+    try {
+      await firstValueFrom(this.http.post('auth/logout', {}, { responseType: 'text' }));
+      this.clearLocalStorage();
+    } catch (error) {}
   }
 
   async clearLocalStorage() {
