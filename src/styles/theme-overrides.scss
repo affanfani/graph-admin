@@ -8,6 +8,14 @@ button.mat-raised-button {
   line-height: var(--height-input);
   min-width: 100px;
   // font-size: 13px;
+
+  &.mat-info {
+    background-color: var(--color-info);
+  }
+
+  &.mat-warn {
+    background-color: var(--color-warn);
+  }
 }
 
 .mat-simple-snackbar-action button.mat-button {

@@ -73,7 +73,7 @@ export class EditAdminDialogComponent {
     }
   }
 
-  async changeAdminStatus(status: AdminStatus) {
+  async clickUpdateStatus(status: AdminStatus) {
     if (status !== this.adminStatus.DISABLED) {
       return this.updateAdminStatus(status);
     }
@@ -81,21 +81,38 @@ export class EditAdminDialogComponent {
     const title = 'Disable '.concat(this.data.fullName || this.data.firstName.concat(' ').concat(this.data.lastName));
     const message = 'Disabling an account will restrict the user from logging in.';
     const actionMessage = 'Disable account';
-    this.openConfirmationDialog(title, message, actionMessage, status);
+    this.openConfirmationDialog(title, message, actionMessage, 'info', status);
   }
 
-  openConfirmationDialog(title: string, message: string, actionMessage: string, status: AdminStatus) {
+  async clickDeleteButton() {
+    const title = 'Delete '.concat(this.data.fullName || this.data.firstName.concat(' ').concat(this.data.lastName));
+    const message = 'Deleting an account will remove all data attached to it.';
+    const actionMessage = 'Delete account';
+    this.openConfirmationDialog(title, message, actionMessage, 'warn');
+  }
+
+  openConfirmationDialog(
+    title: string,
+    message: string,
+    actionMessage: string,
+    color: 'warn' | 'info',
+    status?: AdminStatus
+  ) {
     let dialogConfirmationRef = this.dialogConfirmation.open(ConfirmationDialogComponent, {
       data: {
         title,
         message,
         actionMessage,
+        color,
       },
+      autoFocus: false,
+      restoreFocus: false,
     });
+
     dialogConfirmationRef.afterClosed().subscribe(async (result: boolean) => {
-      if (result === true) {
-        await this.updateAdminStatus(status);
-      }
+      if (!result) return;
+      if (status) return this.updateAdminStatus(status);
+      return this.deleteAccount();
     });
   }
 
@@ -117,10 +134,9 @@ export class EditAdminDialogComponent {
     try {
       this.error = null;
       this.isLoading = true;
-
-      // await this.adminUserService.deleteOne(this.data._id);
-      this.dialogRef.close();
+      await this.adminUserService.deleteOne(this.data._id);
       this.toastService.show('User deleted');
+      this.dialogRef.close();
     } catch (error) {
       this.error = error;
     } finally {

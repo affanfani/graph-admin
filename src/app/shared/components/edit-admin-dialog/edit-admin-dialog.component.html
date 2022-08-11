@@ -62,7 +62,7 @@
         <button
           mat-button
           class="change-status-button"
-          (click)="changeAdminStatus(adminStatus.DISABLED)"
+          (click)="clickUpdateStatus(adminStatus.DISABLED)"
           [appLoading]="isLoading"
           *ngIf="this.data.status !== adminStatus.DISABLED"
         >
@@ -71,13 +71,13 @@
         <button
           mat-button
           class="change-status-button"
-          (click)="changeAdminStatus(adminStatus.ACTIVE)"
+          (click)="clickUpdateStatus(adminStatus.ACTIVE)"
           [appLoading]="isLoading"
           *ngIf="this.data.status !== adminStatus.ACTIVE"
         >
           Activate
         </button>
-        <button mat-button class="delete-account-button" (click)="deleteAccount()" [appLoading]="isLoading">
+        <button mat-button class="delete-account-button" (click)="clickDeleteButton()" [appLoading]="isLoading">
           Delete account
         </button>
       </div>

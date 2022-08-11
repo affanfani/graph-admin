@@ -5,6 +5,8 @@
   </div>
   <div mat-dialog-actions>
     <button mat-flat-button (click)="dialogRef.close(false)">No</button>
-    <button mat-flat-button color="warn" (click)="dialogRef.close(true)">{{ actionMessage }}</button>
+    <button mat-flat-button color="{{ color }}" (click)="dialogRef.close(true)">
+      {{ actionMessage }}
+    </button>
   </div>
 </section>
