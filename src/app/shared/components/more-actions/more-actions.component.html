@@ -25,7 +25,7 @@
 </ng-container>
 <ng-container *ngIf="selection && isOnTableView">
   <section class="selection-wrapper" *ngIf="selection?.selected?.length === 1 && selectedId && selectedUser">
-    <button [routerLink]="['/admin/overview', overviewService.adminTypeLowercase, selectedId]" class="edit-button">
+    <button class="edit-button" (click)="openEditAdminDialog()">
       <span>Edit</span>
     </button>
 

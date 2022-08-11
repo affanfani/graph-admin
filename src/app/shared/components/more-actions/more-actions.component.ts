@@ -9,6 +9,8 @@ import { ViewAsService } from '../../services/view-as.service';
 import { OverviewService } from '../../services/overview.service';
 import { AdminStatus, AdminType, AdminTypeAll, Admin } from '../../models/admin';
 import { User } from '../../models/user';
+import { MatDialog } from '@angular/material/dialog';
+import { EditAdminDialogComponent } from '../edit-admin-dialog/edit-admin-dialog.component';
 
 @UntilDestroy()
 @Component({
@@ -43,7 +45,8 @@ export class MoreActionsComponent implements OnInit {
     private toast: ToastService,
     private authService: AuthService,
     private viewAsService: ViewAsService,
-    public overviewService: OverviewService
+    public overviewService: OverviewService,
+    public dialog: MatDialog
   ) {}
 
   async ngOnInit() {
@@ -137,5 +140,19 @@ export class MoreActionsComponent implements OnInit {
 
     // redirect to dashboard
     await this.router.navigate(['/']);
+  }
+
+  openEditAdminDialog() {
+    this.dialog.open(EditAdminDialogComponent, {
+      width: '560px',
+      data: {
+        _id: this.selectedUser._id,
+        profilePictureUrl: this.selectedUser.profilePictureUrl,
+        firstName: this.selectedUser.firstName,
+        lastName: this.selectedUser.lastName,
+        type: this.selectedUser.type,
+        status: this.selectedUser.status,
+      },
+    });
   }
 }
