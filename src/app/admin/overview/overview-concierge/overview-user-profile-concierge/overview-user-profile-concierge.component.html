@@ -11,7 +11,7 @@
       <div class="flex-row-wrapper w100 user-divided-details">
         <div class="flex-row-wrapper w100 status-and-last-activity">
           <app-badge [color]="user.status">{{ user.status | textHumanize }}</app-badge>
-          <p class="user-last-activity">{{ user.lastActivity | date: 'medium' }}</p>
+          <p class="user-last-activity">{{ user.lastActivity | timeDisplay }}</p>
         </div>
         <p class="user-name">{{ user.firstName }} {{ user.lastName }}</p>
         <p class="user-occupation">{{ user.type | textHumanize }}</p>
