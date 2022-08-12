@@ -187,6 +187,7 @@ nav {
   font-weight: 400 !important;
   color: #575757;
   transition: var(--transition-slow) !important;
+  background-color: inherit;
 
   ::ng-deep .mat-button-wrapper {
     display: flex !important;
