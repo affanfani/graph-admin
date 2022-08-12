@@ -64,12 +64,19 @@ export class EditAdminDialogComponent {
       }
 
       await this.adminUserService.updateOne(this.data._id, this.data);
-      this.dialogRef.close();
       this.toastService.showSuccess('Profile updated');
+      if (this.data.type) {
+        // Changing admin role must reload page to reset table selection
+        // Wait 1.5 seconds, in order to display and read toast message
+        setTimeout(() => {
+          window.location.reload();
+        }, 1500);
+      } else {
+        this.dialogRef.close();
+        this.isLoading = false;
+      }
     } catch (error) {
       this.toastService.showError(error);
-    } finally {
-      this.isLoading = false;
     }
   }
 
