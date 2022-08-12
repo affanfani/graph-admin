@@ -212,8 +212,8 @@
             !userForm.form.valid ||
             !isEmailFieldTouched ||
             invalidEmailsIndexes.length > 0 ||
-            !profilePictureFile ||
-            !graphVideoFile
+            !profilePictureFile.file ||
+            !graphVideoFile.file
           "
         >
           <ng-container *ngIf="mode === 'edit'">Update</ng-container>
