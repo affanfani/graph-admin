@@ -26,7 +26,7 @@ export class OverviewConciergeComponent extends DataTableComponent<Admin> implem
     public overviewService: OverviewService,
     public dialog: MatDialog
   ) {
-    super(adminUserService, Constants.overviewTabs.concierge);
+    super(adminUserService, Constants.overviewTabs.concierges);
   }
 
   async ngOnInit() {

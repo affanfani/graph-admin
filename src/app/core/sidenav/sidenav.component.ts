@@ -67,7 +67,7 @@ export class SidenavComponent implements OnInit {
   @Output() menuToggle: EventEmitter<void> = new EventEmitter<void>();
   @Output() logout: EventEmitter<void> = new EventEmitter<void>();
 
-  activeLink: string;
+  userEntity: string;
   isLoggingOut = false;
   user: Admin;
 
@@ -116,7 +116,7 @@ export class SidenavComponent implements OnInit {
   }
 
   urlChanged(url) {
-    this.activeLink = url.split('?')[0];
+    this.userEntity = url.split('?')[0];
     this.setExpanded();
     this.cdr.detectChanges();
   }
@@ -125,7 +125,7 @@ export class SidenavComponent implements OnInit {
     this.menuItems
       .filter((item) => item.submenu != null)
       .forEach((item) => {
-        item.expanded = item.submenu.map((i) => i.link).includes(this.activeLink);
+        item.expanded = item.submenu.map((i) => i.link).includes(this.userEntity);
       });
   }
 
