@@ -21,7 +21,7 @@
       <app-filters queryParams="status" [(displayedColumns)]="displayedColumns"> </app-filters>
       <div class="header-tools">
         <button mat-flat-button class="add-button" color="primary" (click)="openAddAdminDialog()">
-          Add {{ overviewService.adminTypeLowercase }}
+          Add {{ overviewService.userEntity }}
         </button>
       </div>
     </div>
@@ -42,7 +42,12 @@
       <ng-container matColumnDef="firstName">
         <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
 
-        <td mat-cell *matCellDef="let row; let i = index">
+        <td
+          mat-cell
+          *matCellDef="let row; let i = index"
+          [routerLink]="['/admin/overview', overviewService.userEntity, row._id, 'profile']"
+          class="cursor-pointer"
+        >
           <div class="user-image">
             <app-avatar
               width="32"
@@ -90,11 +95,7 @@
       </ng-container>
 
       <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-      <tr
-        mat-row
-        *matRowDef="let row; columns: displayedColumns; let i = index"
-        [routerLink]="['/admin/overview', overviewService.adminTypeLowercase, row._id, 'profile']"
-      ></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns; let i = index"></tr>
       <tr class="mat-row empty-table-row" *matNoDataRow>
         <td class="mat-cell" [attr.colspan]="displayedColumns.length">No data available in table</td>
       </tr>

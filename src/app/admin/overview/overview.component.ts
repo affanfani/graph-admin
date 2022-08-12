@@ -12,7 +12,7 @@ import { OverviewService } from '../../../app/shared/services/overview.service';
 })
 export class OverviewComponent {
   displayedColumns = ['email', 'type', 'status', 'joinDate', 'actions'];
-  tabs = [Constants.overviewTabs.concierge, Constants.overviewTabs.brokers, Constants.overviewTabs.notables];
+  tabs = [Constants.overviewTabs.concierges, Constants.overviewTabs.brokers, Constants.overviewTabs.notables];
   tabsConcierge = [Constants.overviewTabs.notables, Constants.overviewTabs.brokers];
 
   user: Admin;

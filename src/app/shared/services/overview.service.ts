@@ -11,19 +11,16 @@ import { ViewAsService } from './view-as.service';
   providedIn: 'root',
 })
 export class OverviewService {
-  activeLink: string;
-  adminTypeLowercase: AdminType;
-  adminTypeUppercase: AdminType;
+  userEntity: string;
   user: Admin;
 
   constructor(private router: Router, private authService: AuthService, private viewAsService: ViewAsService) {
     this.user = this.authService.user;
-    this.activeLink = this.getActiveLink();
-    this.updateAdminTypeFromUrlHash();
+    this.refreshActiveUserEntity();
 
     router.events.subscribe((s) => {
-      this.activeLink = this.getActiveLink();
-      this.updateAdminTypeFromUrlHash();
+      this.user = this.authService.user;
+      this.refreshActiveUserEntity();
 
       // if needed, uncomment to scroll into view of the href # in the page
       // if (s instanceof NavigationEnd) {
@@ -39,19 +36,20 @@ export class OverviewService {
 
     viewAsService.dataChanged$().subscribe(() => {
       this.user = this.authService.user;
-      this.activeLink = this.getActiveLink();
+      this.refreshActiveUserEntity();
     });
   }
 
-  private getActiveLink() {
-    if (this.user.type === AdminType.CONCIERGE) {
-      return RouterUtils.getUrlHash(this.router) || Constants.overviewTabs.notables;
+  private refreshActiveUserEntity() {
+    if (!this.user) {
+      this.userEntity = '';
+    } else if (this.router.url.includes('profile')) {
+      this.userEntity = Constants.overviewTabs.notables;
+    } else if (this.user.type === AdminType.SUPERADMIN) {
+      this.userEntity = RouterUtils.getUrlHash(this.router) || Constants.overviewTabs.concierges;
+    } else {
+      this.userEntity = RouterUtils.getUrlHash(this.router) || Constants.overviewTabs.notables;
     }
-    return RouterUtils.getUrlHash(this.router) || Constants.overviewTabs.concierge;
-  }
-
-  private updateAdminTypeFromUrlHash() {
-    this.adminTypeLowercase = StringUtils.removePlural(this.activeLink) as AdminType;
-    this.adminTypeUppercase = StringUtils.capitalizeFirstLetter(this.adminTypeLowercase) as AdminType;
+    this.userEntity = StringUtils.removePlural(this.userEntity);
   }
 }
