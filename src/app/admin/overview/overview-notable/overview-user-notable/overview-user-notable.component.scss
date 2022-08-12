@@ -86,11 +86,17 @@
           font-size: 16px;
           line-height: 24px;
           background: #bd884b;
-          color: #ffffff;
+
+          span {
+            color: #ffffff;
+          }
 
           &:disabled {
             background: #e6e6e6;
-            color: #afafaf;
+
+            span {
+              color: #afafaf;
+            }
           }
         }
       }
