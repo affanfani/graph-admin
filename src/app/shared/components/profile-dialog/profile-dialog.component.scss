@@ -20,7 +20,7 @@
   }
 
   .change-password-form {
-    .current-password-input {
+    .password-input {
       &.ng-untouched {
         & ~ img {
           opacity: 0.3;
