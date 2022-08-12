@@ -105,42 +105,58 @@
       <form #changePasswordForm="ngForm" class="change-password-form">
         <div class="form-group">
           <label for="password">Current password</label>
-          <div class="password-box current-password">
-            <input
-              [(ngModel)]="data.password"
-              [type]="hidePassword ? 'password' : 'text'"
-              class="current-password-input"
-              id="password"
-              name="password"
-              required
-            />
-            <app-input-error>Current password is required.</app-input-error>
-            <img
-              [src]="hidePassword ? '/assets/images/icons/eye.svg' : '/assets/images/icons/eye-off.svg'"
-              class="icon eye-icon"
-              (click)="hidePassword = !hidePassword"
-            />
-          </div>
+          <input
+            [(ngModel)]="data.password"
+            [type]="hidePassword ? 'password' : 'text'"
+            class="password-input"
+            id="password"
+            name="password"
+            required
+          />
+          <app-input-error>Current password is required.</app-input-error>
+          <img
+            [src]="hidePassword ? '/assets/images/icons/eye.svg' : '/assets/images/icons/eye-off.svg'"
+            class="icon eye-icon"
+            (click)="hidePassword = !hidePassword"
+          />
         </div>
 
         <div class="form-group">
           <label for="newPassword">New password</label>
-          <input [(ngModel)]="data.newPassword" type="password" id="newPassword" name="newPassword" required />
+          <input
+            [(ngModel)]="data.newPassword"
+            [type]="hideNewPassword ? 'password' : 'text'"
+            class="password-input"
+            id="newPassword"
+            name="newPassword"
+            required
+          />
           <app-input-error>New password is required.</app-input-error>
+          <img
+            [src]="hideNewPassword ? '/assets/images/icons/eye.svg' : '/assets/images/icons/eye-off.svg'"
+            class="icon eye-icon"
+            (click)="hideNewPassword = !hideNewPassword"
+          />
         </div>
 
         <div class="form-group">
           <label for="confirmPassword">Confirm password</label>
           <input
             [(ngModel)]="data.confirmPassword"
-            type="password"
+            [type]="hideConfirmPassword ? 'password' : 'text'"
+            class="password-input"
             id="confirmPassword"
             name="confirmPassword"
             required
           />
           <app-input-error>Confirm password is required.</app-input-error>
-          <app-password-constraints></app-password-constraints>
+          <img
+            [src]="hideConfirmPassword ? '/assets/images/icons/eye.svg' : '/assets/images/icons/eye-off.svg'"
+            class="icon eye-icon"
+            (click)="hideConfirmPassword = !hideConfirmPassword"
+          />
         </div>
+        <app-password-constraints></app-password-constraints>
         <button class="save-changes-button" [disabled]="changePasswordForm.invalid" (click)="changePassword()">
           <span>Set new password</span>
         </button>
