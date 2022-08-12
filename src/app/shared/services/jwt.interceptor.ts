@@ -40,7 +40,7 @@ export class JwtInterceptor implements HttpInterceptor {
         const { status, error } = err;
         if (status === 401) {
           this.auth.clearLocalStorage();
-          if (error.code === 'AccountDisabled') {
+          if (error.code === 'DisabledAccount') {
             try {
               await this.auth.logout();
             } catch (error) {}
