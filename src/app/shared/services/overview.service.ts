@@ -22,6 +22,7 @@ export class OverviewService {
     this.updateAdminTypeFromUrlHash();
 
     router.events.subscribe((s) => {
+      this.user = this.authService.user;
       this.activeLink = this.getActiveLink();
       this.updateAdminTypeFromUrlHash();
 
@@ -44,10 +45,16 @@ export class OverviewService {
   }
 
   private getActiveLink() {
-    if (this.user.type === AdminType.CONCIERGE) {
-      return RouterUtils.getUrlHash(this.router) || Constants.overviewTabs.notables;
+    if (!this.user) {
+      return '';
     }
-    return RouterUtils.getUrlHash(this.router) || Constants.overviewTabs.concierge;
+    if (this.router.url.includes('profile')) {
+      return Constants.overviewTabs.notables;
+    }
+    if (this.user.type === AdminType.SUPERADMIN) {
+      return RouterUtils.getUrlHash(this.router) || Constants.overviewTabs.concierge;
+    }
+    return RouterUtils.getUrlHash(this.router) || Constants.overviewTabs.notables;
   }
 
   private updateAdminTypeFromUrlHash() {
