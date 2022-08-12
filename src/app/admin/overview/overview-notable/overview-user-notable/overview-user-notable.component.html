@@ -81,7 +81,7 @@
 
             <input
               type="email"
-              placeholder="i.e. brad.pitt@global.com"
+              [placeholder]="emails.length === 1 ? '' : 'i.e. brad.pitt@global.com'"
               id="emails"
               name="emails"
               required
