@@ -38,12 +38,16 @@ export class OverviewService {
     });
 
     viewAsService.dataChanged$().subscribe(() => {
+      this.user = this.authService.user;
       this.activeLink = this.getActiveLink();
     });
   }
 
   private getActiveLink() {
-    return RouterUtils.getUrlHash(this.router) || Constants.overviewTabs.notables;
+    if (this.user.type === AdminType.CONCIERGE) {
+      return RouterUtils.getUrlHash(this.router) || Constants.overviewTabs.notables;
+    }
+    return RouterUtils.getUrlHash(this.router) || Constants.overviewTabs.concierge;
   }
 
   private updateAdminTypeFromUrlHash() {
