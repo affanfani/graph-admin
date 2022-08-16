@@ -17,7 +17,7 @@
         <p class="user-occupation">{{ user.type | textHumanize }}</p>
       </div>
     </div>
-    <app-more-actions [viewAsUserId]="user._id"></app-more-actions>
+    <app-more-actions [selectedUser]="user"></app-more-actions>
   </div>
 
   <div class="flex-row-wrapper w100 flex-row-container">
