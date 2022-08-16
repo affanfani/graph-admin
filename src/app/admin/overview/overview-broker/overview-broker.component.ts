@@ -47,7 +47,7 @@ export class OverviewBrokerComponent extends DataTableComponent<Broker> implemen
     const data = await this.adminUserService.getAll({
       ...params,
       adminType: AdminType.BROKER,
-      isImpersonate: this.viewAsService.shouldShowBanner,
+      isImpersonate: this.viewAsService.shouldShowBanner || false,
     });
     return data;
   }
