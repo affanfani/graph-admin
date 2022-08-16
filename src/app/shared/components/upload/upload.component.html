@@ -8,7 +8,7 @@
 >
   <div
     *ngIf="fileDetails?.dataUrl || dataUrl"
-    [class]="isOnModalDialog ? 'img-wrapper center' : 'page-photo-upload'"
+    [class]="showLargeUploadArea ? 'img-wrapper center' : 'page-photo-upload'"
     [class.initial-image]="(!!dataUrl && !fileDetails) || !showInfo"
     [ngClass]="shape"
   >
@@ -28,13 +28,13 @@
       <img src="/assets/images/icons/trash-rounded.svg" matTooltip="Remove file" (click)="onCancel($event)" />
     </div>
   </div>
-  <ng-container *ngIf="isOnModalDialog">
+  <ng-container *ngIf="showLargeUploadArea">
     <button class="photo-button">
       <img src="/assets/images/icons/choose-photo.svg" />
     </button>
   </ng-container>
 
-  <ng-container *ngIf="!isOnModalDialog">
+  <ng-container *ngIf="!showLargeUploadArea">
     <div
       class="center no-file {{ dataType }}"
       *ngIf="!fileDetails && !dataUrl"

@@ -1,0 +1,56 @@
+.upload-sountracks-dialog {
+  padding: 24px 20px;
+
+  p {
+    &:first-child {
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 28px;
+      color: #373737;
+      margin-bottom: 32px;
+    }
+  }
+
+  .upload-box {
+    height: 324px;
+    background: #fbfbfb;
+    border: 1px dashed #dbdbdb;
+    border-radius: 8px;
+    margin: 24px 0 37px 0;
+  }
+
+  .actions {
+    display: grid;
+    grid-auto-flow: column;
+    gap: 16px;
+
+    button {
+      padding: 12px 16px;
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 24px;
+      background: transparent;
+
+      &:nth-child(1) {
+        width: 179px;
+        border: 1px solid #dbdbdb;
+
+        span {
+          color: #515151;
+        }
+      }
+
+      &:nth-child(2) {
+        width: 313px;
+        background: #bd884b;
+        color: #ffffff;
+        border: none;
+
+        &:disabled {
+          background: #e6e6e6;
+          color: #afafaf;
+        }
+      }
+    }
+  }
+}

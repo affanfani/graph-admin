@@ -1,7 +1,7 @@
 <div class="flex-row-wrapper w100 custom-soundtracks-wrapper">
   <div class="flex-row-wrapper w100 section-wrapper-text">
     <p>Custom Soundtracks</p>
-    <p>Upload</p>
+    <p class="cursor-pointer" (click)="openUploadDialog()">Upload</p>
   </div>
   <div class="soundtracks-wrapper">
     <ng-container *ngFor="let index of [0, 1, 2, 3, 4, 5, 6, 7, 8]">

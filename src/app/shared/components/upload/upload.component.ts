@@ -72,8 +72,8 @@ export class UploadComponent implements OnChanges {
   // Condense paddings
   @Input() condensed = false;
 
-  // Show different upload photo experience on modal dialog
-  @Input() isOnModalDialog = true;
+  // Show different upload photo experience
+  @Input() showLargeUploadArea = true;
 
   // Default upload icon
   @Input() uploadIcon = 'upload-picture.svg';

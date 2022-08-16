@@ -1,0 +1,33 @@
+<div class="upload-sountracks-dialog">
+  <p>Upload soundtrack</p>
+
+  <div class="form-group">
+    <label for="type">Category</label>
+    <ng-select
+      [(ngModel)]="data.category"
+      [items]="soundtrackCategories"
+      class="text-capitalize"
+      placeholder="Select a category"
+      name="type"
+      required
+    >
+    </ng-select>
+    <app-input-error>Role is invalid.</app-input-error>
+  </div>
+
+  <div class="upload-box">
+    <app-upload
+      [showLargeUploadArea]="false"
+      [showInfo]="false"
+      [showActions]="true"
+      (change)="soundtrack = $event"
+      message="Drop your soundtracks here"
+      dataType="audio"
+    ></app-upload>
+  </div>
+
+  <div class="actions">
+    <button><span>Cancel</span></button>
+    <button><span>Upload</span></button>
+  </div>
+</div>
