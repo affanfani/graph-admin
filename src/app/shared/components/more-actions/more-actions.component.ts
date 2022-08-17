@@ -23,16 +23,14 @@ export class MoreActionsComponent implements OnInit {
   adminStatuses = { ...AdminStatus };
   adminTypesEnum = { ...AdminType };
   adminTypes = AdminTypeAll.map((item) => ({ label: item, value: item }));
-  @Input() isLoading = false;
-  @Input() viewAsUserId: string;
 
+  @Input() isLoading = false;
   @Input() selection: SelectionModel<string>;
   @Input() selectedId: string;
   @Input() selectedUser: User | Admin;
   @Input() isOnTableView = false;
 
   showBanner = true;
-
   viewAsUser: Admin;
   loggedInUser: Admin;
   userFullName: string;
@@ -125,12 +123,11 @@ export class MoreActionsComponent implements OnInit {
     // get return route
     const returnUrl = this.router.routerState.snapshot.url;
 
-    if (this.isOnTableView) {
-      this.viewAsUser = await this.adminUserService.getOne(this.selectedId);
-      this.buildUserFullName();
-    }
+    this.viewAsUser = this.selectedUser as Admin;
+    this.buildUserFullName();
+
     // log in as view user
-    await this.authService.loginViewAsUser(this.viewAsUser.email, returnUrl);
+    await this.authService.impersonate(this.viewAsUser._id, returnUrl);
 
     // show user name on banner
     this.viewAsService.updateUserFullName(this.userFullName);
