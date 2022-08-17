@@ -1,6 +1,6 @@
 import { Component, Inject } from '@angular/core';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { AdminTypeAll, AdminType, Admin, Concierge, AdminStatus } from '../../models/admin';
+import { AdminTypeAll, AdminType, Concierge, AdminStatus } from '../../models/admin';
 import { UploadScope } from '../../models/upload';
 import { AdminUserService } from '../../services/admin-user.service';
 import { AuthService } from '../../services/auth.service';
@@ -10,7 +10,12 @@ import { UploadService } from '../../services/upload.service';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
 import { AcceptedMimeTypes, FileDetails } from '../upload/upload.component';
 
-export interface EditConciergeDialogData extends Partial<Concierge> {}
+export interface EditConciergeDialogData extends Partial<Concierge> {
+  initialType: AdminType;
+}
+export interface CloseEditAdminDialogComponent {
+  hasChangedRole?: boolean;
+}
 
 @Component({
   selector: 'app-edit-admin-dialog',
@@ -64,7 +69,10 @@ export class EditAdminDialogComponent {
       }
 
       await this.adminUserService.updateOne(this.data._id, this.data);
-      this.dialogRef.close();
+      const closeResult: CloseEditAdminDialogComponent = {
+        hasChangedRole: this.data.type !== this.data.initialType,
+      };
+      this.dialogRef.close(closeResult);
       this.toastService.showSuccess('Profile updated');
     } catch (error) {
       this.toastService.showError(error);
@@ -78,14 +86,14 @@ export class EditAdminDialogComponent {
       return this.updateAdminStatus(status);
     }
 
-    const title = `Disable ${this.data.fullName || this.data.firstName + ' ' + this.data.lastName}`;
+    const title = `Disable ${this.data.fullName || this.data.firstName + ' ' + this.data.lastName}?`;
     const message = 'Disabling an account will restrict the user from logging in.';
     const actionMessage = 'Disable account';
     this.openConfirmationDialog(title, message, actionMessage, 'info', status);
   }
 
   async clickDeleteButton() {
-    const title = `Delete ${this.data.fullName || this.data.firstName + ' ' + this.data.lastName}`;
+    const title = `Delete ${this.data.fullName || this.data.firstName + ' ' + this.data.lastName}?`;
     const message = 'Deleting an account will remove all data attached to it.';
     const actionMessage = 'Delete account';
     this.openConfirmationDialog(title, message, actionMessage, 'warn');
