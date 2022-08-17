@@ -155,6 +155,7 @@ export class MoreActionsComponent implements OnInit {
           status: this.selectedUser.status,
           type: this.selectedUser.type,
           initialType: this.selectedUser.type,
+          fullName: this.selectedUser.fullName || this.selectedUser.firstName + ' ' + this.selectedUser.lastName,
         },
       })
       .afterClosed()
