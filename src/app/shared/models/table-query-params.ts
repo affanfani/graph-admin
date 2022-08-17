@@ -7,6 +7,5 @@ export interface TableQueryParams {
   sortOrder?: '' | 'asc' | 'desc';
   search?: string;
   adminType?: AdminType;
-  isImpersonate?: boolean;
   [key: string]: any;
 }
