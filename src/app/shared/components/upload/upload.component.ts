@@ -73,13 +73,15 @@ export class UploadComponent implements OnChanges {
   @Input() condensed = false;
 
   // Show different upload photo experience
-  @Input() showLargeUploadArea = true;
+  @Input() showSmallUploadArea = true;
 
   // Default upload icon
   @Input() uploadIcon = 'upload-picture.svg';
 
   // User full name for displaying initials when empty dataUrl image
   @Input() userFullName: string;
+
+  @Input() allowBrowseFiles = false;
 
   // emits when file upload is finished and when file is canceled
   // emits an object with two properties

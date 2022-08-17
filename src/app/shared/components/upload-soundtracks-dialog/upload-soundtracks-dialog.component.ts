@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { FileDetails } from '../upload/upload.component';
 
 export enum SoundtrackCategories {
@@ -23,8 +23,17 @@ export class UploadSoundtracksDialogComponent implements OnInit {
   soundtrackCategories = Object.values(SoundtrackCategories);
   soundtrack: FileDetails;
   soundtracks: FileDetails[];
+  error: any;
+  isEditingCategories = false;
 
-  constructor(@Inject(MAT_DIALOG_DATA) public data: UploadSoundtracksDialog) {}
+  constructor(
+    public dialogRef: MatDialogRef<UploadSoundtracksDialogComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: UploadSoundtracksDialog
+  ) {}
 
   ngOnInit(): void {}
+
+  cancel() {
+    this.dialogRef.close();
+  }
 }

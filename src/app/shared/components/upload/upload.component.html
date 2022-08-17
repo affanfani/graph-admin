@@ -8,7 +8,7 @@
 >
   <div
     *ngIf="fileDetails?.dataUrl || dataUrl"
-    [class]="showLargeUploadArea ? 'img-wrapper center' : 'page-photo-upload'"
+    [class]="showSmallUploadArea ? 'img-wrapper center' : 'page-photo-upload'"
     [class.initial-image]="(!!dataUrl && !fileDetails) || !showInfo"
     [ngClass]="shape"
   >
@@ -28,10 +28,10 @@
       <img src="/assets/images/icons/trash-rounded.svg" matTooltip="Remove file" (click)="onCancel($event)" />
     </div>
   </div>
-  <ng-container *ngIf="showLargeUploadArea">
+  <ng-container *ngIf="showSmallUploadArea">
     <div
       *ngIf="!fileDetails?.dataUrl && !dataUrl"
-      [class]="showLargeUploadArea ? 'img-wrapper center' : 'page-photo-upload'"
+      [class]="showSmallUploadArea ? 'img-wrapper center' : 'page-photo-upload'"
       [class.initial-image]="(!!dataUrl && !fileDetails) || !showInfo"
       [ngClass]="shape"
     >
@@ -43,14 +43,12 @@
         [userFullName]="userFullName"
       ></app-avatar>
     </div>
-  </ng-container>
-  <ng-container *ngIf="showLargeUploadArea">
     <button class="photo-button">
       <img src="/assets/images/icons/choose-photo.svg" />
     </button>
   </ng-container>
 
-  <ng-container *ngIf="!showLargeUploadArea">
+  <ng-container *ngIf="!showSmallUploadArea">
     <div
       class="center no-file {{ dataType }}"
       *ngIf="!fileDetails && !dataUrl"
@@ -59,7 +57,15 @@
     >
       <div class="upload-text-and-icon">
         <p class="message" *ngIf="message">{{ message }}</p>
-        <img [src]="'/assets/images/icons/' + uploadIcon" />
+        <ng-container *ngIf="!allowBrowseFiles">
+          <img [src]="'/assets/images/icons/' + uploadIcon" />
+        </ng-container>
+        <ng-container *ngIf="allowBrowseFiles">
+          <p>or</p>
+          <div class="browse-files-text">
+            <p>Browse files</p>
+          </div>
+        </ng-container>
       </div>
     </div>
   </ng-container>

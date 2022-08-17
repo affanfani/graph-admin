@@ -24,6 +24,7 @@ export class NotableSoundtracksComponent implements OnInit {
     this.dialog.open(UploadSoundtracksDialogComponent, {
       width: '560px',
       data,
+      autoFocus: false,
     });
   }
 }

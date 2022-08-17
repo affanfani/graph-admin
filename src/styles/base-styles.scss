@@ -102,3 +102,7 @@ select {
 .ng-untouched + app-input-error {
   display: none;
 }
+
+button {
+  cursor: pointer;
+}
