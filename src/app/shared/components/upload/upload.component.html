@@ -29,6 +29,22 @@
     </div>
   </div>
   <ng-container *ngIf="showLargeUploadArea">
+    <div
+      *ngIf="!fileDetails?.dataUrl && !dataUrl"
+      [class]="showLargeUploadArea ? 'img-wrapper center' : 'page-photo-upload'"
+      [class.initial-image]="(!!dataUrl && !fileDetails) || !showInfo"
+      [ngClass]="shape"
+    >
+      <app-avatar
+        width="140"
+        height="140"
+        [type]="'circle'"
+        [initialsFontSize]="'48px'"
+        [userFullName]="userFullName"
+      ></app-avatar>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="showLargeUploadArea">
     <button class="photo-button">
       <img src="/assets/images/icons/choose-photo.svg" />
     </button>

@@ -203,33 +203,30 @@ thead {
 
 .mat-paginator-container {
   flex-direction: row-reverse;
-  // justify-content: flex-start !important;
 }
 
+/* Paginate css classes
+
 .mat-paginator-range-actions {
-  flex-direction: row-reverse;
 }
 
 .mat-paginator-page-size {
-  flex-direction: row-reverse;
 }
 
 .mat-paginator-navigation-next {
-  margin-right: -120px !important;
 }
 
 .mat-paginator-navigation-previous {
-  margin-right: -30px !important;
 }
+*/
 
 .mat-paginator {
   border-radius: 8px;
   background: var(--color-background-2);
-  padding-left: 74px;
 }
 
 .mat-paginator-range-label {
-  margin-top: 3px !important;
+  margin: 3px 0 0 4px !important;
 }
 
 mat-expansion-panel {
