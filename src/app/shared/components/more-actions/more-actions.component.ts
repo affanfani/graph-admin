@@ -149,6 +149,7 @@ export class MoreActionsComponent implements OnInit {
         lastName: this.selectedUser.lastName,
         type: this.selectedUser.type,
         status: this.selectedUser.status,
+        fullName: this.selectedUser.fullName || this.selectedUser.firstName + ' ' + this.selectedUser.lastName,
       },
     });
   }
