@@ -10,7 +10,10 @@ import { OverviewService } from '../../services/overview.service';
 import { AdminStatus, AdminType, AdminTypeAll, Admin } from '../../models/admin';
 import { User } from '../../models/user';
 import { MatDialog } from '@angular/material/dialog';
-import { EditAdminDialogComponent } from '../edit-admin-dialog/edit-admin-dialog.component';
+import {
+  CloseEditAdminDialogComponent,
+  EditAdminDialogComponent,
+} from '../edit-admin-dialog/edit-admin-dialog.component';
 
 @UntilDestroy()
 @Component({
@@ -29,6 +32,7 @@ export class MoreActionsComponent implements OnInit {
   @Input() selectedId: string;
   @Input() selectedUser: User | Admin;
   @Input() isOnTableView = false;
+  @Input('clearSelection') clearSelection: () => void;
 
   showBanner = true;
   viewAsUser: Admin;
@@ -140,16 +144,25 @@ export class MoreActionsComponent implements OnInit {
   }
 
   openEditAdminDialog() {
-    this.dialog.open(EditAdminDialogComponent, {
-      width: '560px',
-      data: {
-        _id: this.selectedUser._id,
-        profilePictureUrl: this.selectedUser.profilePictureUrl,
-        firstName: this.selectedUser.firstName,
-        lastName: this.selectedUser.lastName,
-        type: this.selectedUser.type,
-        status: this.selectedUser.status,
-      },
-    });
+    this.dialog
+      .open(EditAdminDialogComponent, {
+        width: '560px',
+        data: {
+          _id: this.selectedUser._id,
+          profilePictureUrl: this.selectedUser.profilePictureUrl,
+          firstName: this.selectedUser.firstName,
+          lastName: this.selectedUser.lastName,
+          status: this.selectedUser.status,
+          type: this.selectedUser.type,
+          initialType: this.selectedUser.type,
+          fullName: this.selectedUser.fullName || this.selectedUser.firstName + ' ' + this.selectedUser.lastName,
+        },
+      })
+      .afterClosed()
+      .subscribe((result: CloseEditAdminDialogComponent) => {
+        if (result.hasChangedRole) {
+          this.clearSelection();
+        }
+      });
   }
 }
