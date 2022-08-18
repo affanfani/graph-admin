@@ -13,11 +13,16 @@
 }
 
 .user-photo-and-divided-details {
+  display: flex;
+  align-items: center;
   gap: 40px;
 
   img {
     align-self: center !important;
     border-radius: 240px !important;
+    width: 180px !important;
+    height: 180px !important;
+    object-fit: cover !important;
   }
 }
 
