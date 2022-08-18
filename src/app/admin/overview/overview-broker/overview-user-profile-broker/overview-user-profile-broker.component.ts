@@ -17,7 +17,10 @@ export class OverviewUserProfileBrokerComponent implements OnInit {
   adminStatuses = { ...AdminStatus };
   adminTypes = AdminTypeAll.map((item) => ({ label: item, value: item }));
   @Input() isLoading = false;
-
+  @Input() dataLengthPaginator: number;
+  @Input() activePagePaginator: number;
+  @Input() activeLengthPaginator: number;
+  @Input() pageSizeOptionsPaginator: number[];
   user: Broker;
 
   constructor(
