@@ -46,6 +46,12 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
 
   @Input() isLoading = false;
   @Input() data: Notable[];
+  @Input() dataTable: Notable[];
+  @Input() dataLengthPaginator: number;
+  @Input() activePagePaginator: number;
+  @Input() activeLengthPaginator: number;
+  @Input() pageSizeOptionsPaginator: number[];
+  @Input() showDefaultPaginator = true;
   @Input() take: number;
   @Input() shouldShowAddButton = true;
 
