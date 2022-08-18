@@ -15,6 +15,7 @@ export interface EditConciergeDialogData extends Partial<Concierge> {
 }
 export interface CloseEditAdminDialogComponent {
   hasChangedRole?: boolean;
+  hasDeletedUser?: boolean;
 }
 
 @Component({
@@ -120,7 +121,12 @@ export class EditAdminDialogComponent {
     dialogConfirmationRef.afterClosed().subscribe(async (result: boolean) => {
       if (!result) return;
       if (status) return this.updateAdminStatus(status);
-      return this.deleteAccount();
+
+      const closeResult: CloseEditAdminDialogComponent = {
+        hasDeletedUser: true,
+      };
+      await this.deleteAccount();
+      this.dialogRef.close(closeResult);
     });
   }
 
