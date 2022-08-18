@@ -9,6 +9,11 @@ import { ViewAsService } from '../../services/view-as.service';
 import { OverviewService } from '../../services/overview.service';
 import { AdminStatus, AdminType, AdminTypeAll, Admin } from '../../models/admin';
 import { User } from '../../models/user';
+import { MatDialog } from '@angular/material/dialog';
+import {
+  CloseEditAdminDialogComponent,
+  EditAdminDialogComponent,
+} from '../edit-admin-dialog/edit-admin-dialog.component';
 
 @UntilDestroy()
 @Component({
@@ -21,16 +26,15 @@ export class MoreActionsComponent implements OnInit {
   adminStatuses = { ...AdminStatus };
   adminTypesEnum = { ...AdminType };
   adminTypes = AdminTypeAll.map((item) => ({ label: item, value: item }));
-  @Input() isLoading = false;
-  @Input() viewAsUserId: string;
 
+  @Input() isLoading = false;
   @Input() selection: SelectionModel<string>;
   @Input() selectedId: string;
   @Input() selectedUser: User | Admin;
   @Input() isOnTableView = false;
+  @Input('clearSelection') clearSelection: () => void;
 
   showBanner = true;
-
   viewAsUser: Admin;
   loggedInUser: Admin;
   userFullName: string;
@@ -43,7 +47,8 @@ export class MoreActionsComponent implements OnInit {
     private toast: ToastService,
     private authService: AuthService,
     private viewAsService: ViewAsService,
-    public overviewService: OverviewService
+    public overviewService: OverviewService,
+    public dialog: MatDialog
   ) {}
 
   async ngOnInit() {
@@ -122,12 +127,11 @@ export class MoreActionsComponent implements OnInit {
     // get return route
     const returnUrl = this.router.routerState.snapshot.url;
 
-    if (this.isOnTableView) {
-      this.viewAsUser = await this.adminUserService.getOne(this.selectedId);
-      this.buildUserFullName();
-    }
+    this.viewAsUser = this.selectedUser as Admin;
+    this.buildUserFullName();
+
     // log in as view user
-    await this.authService.loginViewAsUser(this.viewAsUser.email, returnUrl);
+    await this.authService.impersonate(this.viewAsUser._id, returnUrl);
 
     // show user name on banner
     this.viewAsService.updateUserFullName(this.userFullName);
@@ -137,5 +141,28 @@ export class MoreActionsComponent implements OnInit {
 
     // redirect to dashboard
     await this.router.navigate(['/']);
+  }
+
+  openEditAdminDialog() {
+    this.dialog
+      .open(EditAdminDialogComponent, {
+        width: '560px',
+        data: {
+          _id: this.selectedUser._id,
+          profilePictureUrl: this.selectedUser.profilePictureUrl,
+          firstName: this.selectedUser.firstName,
+          lastName: this.selectedUser.lastName,
+          status: this.selectedUser.status,
+          type: this.selectedUser.type,
+          initialType: this.selectedUser.type,
+          fullName: this.selectedUser.fullName || this.selectedUser.firstName + ' ' + this.selectedUser.lastName,
+        },
+      })
+      .afterClosed()
+      .subscribe((result: CloseEditAdminDialogComponent) => {
+        if (result.hasChangedRole) {
+          this.clearSelection();
+        }
+      });
   }
 }

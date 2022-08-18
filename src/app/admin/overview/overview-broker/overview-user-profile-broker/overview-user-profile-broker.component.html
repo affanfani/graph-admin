@@ -29,7 +29,7 @@
         </div>
       </div>
     </div>
-    <app-more-actions [viewAsUserId]="user._id"></app-more-actions>
+    <app-more-actions [selectedUser]="user"></app-more-actions>
   </div>
 
   <div class="flex-row-wrapper w100 flex-row-container">
@@ -46,7 +46,7 @@
       <p>Notables graphs</p>
     </div>
   </div>
-  <app-track-record></app-track-record>
+  <app-track-record [inputUserType]="user.type"></app-track-record>
   <app-notable-table
     [data]="user.brokerClients"
     [take]="user.averageTake"

@@ -5,6 +5,11 @@ import { HttpClient } from '@angular/common/http';
 import { ViewAsService } from './view-as.service';
 import { Admin } from '../models/admin';
 
+interface AuthResponse {
+  admin: Admin;
+  authToken: string;
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -61,13 +66,11 @@ export class AuthService {
       throw new Error('Invalid email or password');
     }
 
-    const resp = await this.http
-      .post<{ admin: Admin; authToken: string }>('auth/login', { email, password })
-      .toPromise();
+    const resp = await this.http.post<AuthResponse>('auth/login', { email, password }).toPromise();
     this.handleLoginResponse(resp, rememberMe);
   }
 
-  private handleLoginResponse(resp: { admin: Admin; authToken: string }, rememberMe = true) {
+  private handleLoginResponse(resp: AuthResponse, rememberMe = true) {
     const { admin, authToken } = resp;
 
     if (rememberMe) {
@@ -86,19 +89,12 @@ export class AuthService {
     this.userSubject.next(admin);
   }
 
-  async loginViewAsUser(email: string, returnUrl: string) {
-    if (!email) {
-      throw new Error('Invalid email');
+  async impersonate(adminId: string, returnUrl: string) {
+    if (!adminId) {
+      throw new Error('Please provide a user id to impersonate');
     }
 
-    const resp = await this.http
-      .post<{ admin: Admin; authToken: string }>('auth/login-view-as-user', { email })
-      .toPromise();
-    this.handleLoginViewAsUserResponse(resp, returnUrl);
-  }
-
-  private handleLoginViewAsUserResponse(resp: { admin: Admin; authToken: string }, returnUrl: string) {
-    const { admin, authToken } = resp;
+    const { admin, authToken } = await firstValueFrom(this.http.post<AuthResponse>('auth/impersonate', { adminId }));
 
     sessionStorage.setItem('returnUrlViewAsUser', encodeURI(returnUrl));
     sessionStorage.setItem('authTokenViewAsUser', authToken);

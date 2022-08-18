@@ -81,7 +81,7 @@
 
             <input
               type="email"
-              placeholder="i.e. brad.pitt@global.com"
+              [placeholder]="emails.length === 1 ? '' : 'i.e. brad.pitt@global.com'"
               id="emails"
               name="emails"
               required
@@ -212,8 +212,8 @@
             !userForm.form.valid ||
             !isEmailFieldTouched ||
             invalidEmailsIndexes.length > 0 ||
-            !profilePictureFile ||
-            !graphVideoFile
+            !profilePictureFile.file ||
+            !graphVideoFile.file
           "
         >
           <ng-container *ngIf="mode === 'edit'">Update</ng-container>

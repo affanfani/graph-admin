@@ -10,6 +10,7 @@ import { AdminUserService } from '../../../shared/services/admin-user.service';
 import { AddAdminDialogComponent } from '../../../shared/components/add-admin-dialog/add-admin-dialog.component';
 import { AdminStatus, AdminType, Broker } from '../../../shared/models/admin';
 import { Constants } from 'src/app/shared/utils/constants';
+import { ViewAsService } from 'src/app/shared/services/view-as.service';
 
 @UntilDestroy()
 @Component({
@@ -25,7 +26,8 @@ export class OverviewBrokerComponent extends DataTableComponent<Broker> implemen
   constructor(
     private adminUserService: AdminUserService,
     public overviewService: OverviewService,
-    public dialog: MatDialog
+    public dialog: MatDialog,
+    private viewAsService: ViewAsService
   ) {
     super(adminUserService, Constants.overviewTabs.brokers);
   }

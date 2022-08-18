@@ -62,6 +62,7 @@ import { VideoComponent } from './components/video/video.component';
 import { NumbersOnlyDirective } from './directives/numbers-only.directive';
 import { ValidPhoneNumberDirective } from './directives/valid-phone-number.directive';
 import { GreaterThanZeroDirective } from './directives/greater-than-zero-directive';
+import { EditAdminDialogComponent } from './components/edit-admin-dialog/edit-admin-dialog.component';
 import { TimeDisplayPipe } from './pipes/time-display.pipe';
 import { PasswordConstraintsComponent } from './components/password-constraints/password-constraints.component';
 registerLocaleData(localeEnGb);
@@ -142,6 +143,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     NumbersOnlyDirective,
     ValidPhoneNumberDirective,
     GreaterThanZeroDirective,
+    EditAdminDialogComponent,
     TimeDisplayPipe,
     PasswordConstraintsComponent,
   ],
@@ -188,6 +190,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     NumbersOnlyDirective,
     ValidPhoneNumberDirective,
     GreaterThanZeroDirective,
+    EditAdminDialogComponent,
     TimeDisplayPipe,
     PasswordConstraintsComponent,
   ],

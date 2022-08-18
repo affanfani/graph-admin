@@ -46,7 +46,7 @@ export class OverviewUserNotableComponent implements OnInit {
     lastName: '',
     profession: undefined,
     phone: '',
-    emails: [],
+    email: '',
     bio: '',
     graphPrice: undefined,
     brokerTake: undefined,
@@ -132,9 +132,11 @@ export class OverviewUserNotableComponent implements OnInit {
     const value = (event.value || '').trim();
 
     // Add email
-    if (value) {
+    if (value && this.emails.length < 1) {
       this.emails.push(value);
     }
+
+    this.emailCtrl.disable({ onlySelf: true });
 
     // Clear the input value
     event.chipInput!.clear();
@@ -149,6 +151,11 @@ export class OverviewUserNotableComponent implements OnInit {
     if (index >= 0) {
       this.emails.splice(index, 1);
     }
+
+    if (this.emails.length === 0) {
+      this.emailCtrl.enable({ onlySelf: true });
+    }
+
     this.onBlurEmail();
   }
 
@@ -171,7 +178,7 @@ export class OverviewUserNotableComponent implements OnInit {
       }
     });
 
-    this.user.emails = [...this.emails];
+    this.user.email = this.emails[0];
     this.invalidEmailsIndexes = [...invalidEmailsIdx];
   }
 
