@@ -1,14 +1,17 @@
 <form #soundtrackForm="ngForm" class="upload-sountracks-dialog" *ngIf="!isEditingCategories">
-  <p>Upload custom soundtrack</p>
+  <div>
+    <div class="header-row">
+      <p>Upload custom soundtrack</p>
+      <img src="/assets/images/icons/close.svg" matTooltip="Cancel" (click)="cancel()" class="'cursor-pointer'" />
+    </div>
 
-  <div [class]="soundtracks?.length ? 'upload-box form-group' : 'upload-box form-group empty-box'">
-    <app-upload-audio (changeAudio)="soundtracks = $event" message="Drop your soundtracks here"> </app-upload-audio>
+    <div>
+      <app-upload-audio (changeAudio)="soundtracks = $event" message="Drop your soundtracks here"> </app-upload-audio>
+    </div>
+    <app-error [error]="error"></app-error>
   </div>
-  <app-error [error]="error"></app-error>
-
-  <div class="actions">
-    <button (click)="cancel()"><span>Cancel</span></button>
-    <button [disabled]="!soundtrackForm.form.valid || !soundtracks?.length" (click)="upload()" [appLoading]="isLoading">
+  <div *ngIf="soundtracks?.length" class="actions">
+    <button (click)="upload()" [appLoading]="isLoading">
       <span>Upload</span>
     </button>
   </div>

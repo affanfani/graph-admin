@@ -1,4 +1,38 @@
 <section class="upload-audio">
+  <div
+    appDragDrop
+    [appLoading]="isLoading"
+    (click)="multipleAudioFilesInput.click()"
+    (fileDropped)="onMultipleAudioFilesSelected($event)"
+    [class]="
+      multipleAudioFileDetails.length
+        ? 'placeholder-sound cursor-pointer small-box'
+        : 'placeholder-sound cursor-pointer large-box'
+    "
+  >
+    <div [class]="multipleAudioFileDetails.length ? 'upload-text-and-icon resize' : 'upload-text-and-icon'">
+      <div class="center">
+        <img src="/assets/images/icons/music.svg" />
+      </div>
+      <p class="message">Drag and drop soundtracks or</p>
+      <div class="browse-files-text">
+        <div class="text-wrapper">
+          <p>Browse files</p>
+        </div>
+      </div>
+    </div>
+
+    <input
+      type="file"
+      #multipleAudioFilesInput
+      multiple
+      style="display: none"
+      accept="audio/*"
+      (change)="onMultipleAudioFilesSelected($event.target.files)"
+      (click)="$event.target.value = null"
+    />
+  </div>
+
   <div *ngIf="multipleAudioFileDetails.length" class="uploaded-files">
     <ng-container *ngFor="let audioFile of multipleAudioFileDetails; index as i">
       <audio id="{{ getAudioFileIndex(i) }}" preload="metadata">
@@ -17,32 +51,5 @@
         <img src="/assets/images/icons/trash-rounded.svg" matTooltip="Remove file" (click)="onRemove($event, i)" />
       </div>
     </ng-container>
-  </div>
-
-  <div
-    *ngIf="!multipleAudioFileDetails.length"
-    appDragDrop
-    [appLoading]="isLoading"
-    (click)="multipleAudioFilesInput.click()"
-    (fileDropped)="onMultipleAudioFilesSelected($event)"
-    class="placeholder-sound cursor-pointer"
-  >
-    <div class="upload-text-and-icon">
-      <p class="message">Drop your soundtracks here</p>
-      <p>or</p>
-      <div class="browse-files-text">
-        <p>Browse files</p>
-      </div>
-    </div>
-
-    <input
-      type="file"
-      #multipleAudioFilesInput
-      multiple
-      style="display: none"
-      accept="audio/*"
-      (change)="onMultipleAudioFilesSelected($event.target.files)"
-      (click)="$event.target.value = null"
-    />
   </div>
 </section>

@@ -1,0 +1,31 @@
+:host {
+  border-bottom: 1px solid #e6e6e6;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.soundtrack {
+  display: grid;
+  grid-auto-flow: column;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  padding-left: 16px;
+  padding-right: 16px;
+
+  & > .details {
+    display: grid;
+    grid-auto-flow: column;
+    gap: 12px;
+    align-items: center;
+
+    p {
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 20px;
+      color: #373737;
+    }
+  }
+}

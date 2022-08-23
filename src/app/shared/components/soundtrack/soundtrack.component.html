@@ -1,0 +1,18 @@
+<div [appLoading]="isLoading" class="soundtrack">
+  <audio [id]="getSoundtrackId(soundtrack.url)">
+    <source [src]="soundtrack.url" />
+    <p class="hide-display">{{ getAudioData(soundtrack.url) }}</p>
+  </audio>
+  <div class="details">
+    <img
+      [src]="
+        isAudioPlaying(soundtrack.url) ? '/assets/images/icons/round-pause.svg' : '/assets/images/icons/round-play.svg'
+      "
+      [matTooltip]="isAudioPlaying(soundtrack.url) ? 'Pause audio' : 'Play audio'"
+      (click)="playPauseAudio(soundtrack.url)"
+      class="cursor-pointer"
+    />
+    <p>{{ soundtrack?.name?.split('.').slice(0, -1).join('.') || soundtrack?.name }}</p>
+  </div>
+  <img src="/assets/images/icons/trash.svg" class="cursor-pointer" (click)="onRemove($event, soundtrack.url)" />
+</div>

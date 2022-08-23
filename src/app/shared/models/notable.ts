@@ -12,11 +12,15 @@ export enum NotableStatus {
   reported = 'reported',
 }
 
-export interface GraphVideo {
+export interface NotableAsset {
   url: string;
   name: string;
 }
 
+export interface NotableAssetKey {
+  key: string;
+  name: string;
+}
 export interface Notable extends BaseUser {
   status: NotableStatus;
   profession: string;
@@ -26,10 +30,10 @@ export interface Notable extends BaseUser {
   email: string;
   bio: string;
   graphVideoKey: string;
-  graphVideos: GraphVideo[];
+  graphVideos: NotableAsset[];
   graphVideoName?: string; // only for adding
-  soundtracksKeys?: string[]; // only for adding
-  soundtracksUrls?: string[];
+  soundtracksKeys?: NotableAssetKey[]; // only for adding
+  soundtracks?: NotableAsset[];
 }
 
 export enum NotableProfession {

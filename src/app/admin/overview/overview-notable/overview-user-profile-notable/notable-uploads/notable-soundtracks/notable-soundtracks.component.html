@@ -3,32 +3,10 @@
     <p>Custom Soundtracks</p>
     <p class="cursor-pointer" (click)="openUploadDialog()">Upload</p>
   </div>
-  <div *ngIf="user?.soundtracksUrls?.length" class="soundtracks-wrapper">
-    <ng-container *ngFor="let soundtrack of user.soundtracksUrls; index as i">
-      <!-- <audio id="{{ getAudioFileIndex(i) }}" preload="metadata">
-        <span>{{ appendDurationToAudio(i) }}</span>
-      </audio>
-      <div class="soundtrack">
-        <div class="details">
-          <img src="/assets/images/icons/player.svg" />
-          <p>Walking on the Wild Side</p>
-        </div>
-        <img src="/assets/images/icons/trash.svg" />
-      </div>
-
-      <div class="soundtrack-wrapper">
-        <div class="item">
-          <img
-            [src]="audioFile.isPlaying ? '/assets/images/icons/round-pause.svg' : '/assets/images/icons/round-play.svg'"
-            [matTooltip]="audioFile.isPlaying ? 'Pause audio' : 'Play audio'"
-            (click)="playPauseAudio(i)"
-            class="'cursor-pointer'"
-          />
-          <p>{{ audioFile?.filename?.split('.').slice(0, -1).join('.') || audioFile.filename }}</p>
-        </div>
-        <img src="/assets/images/icons/trash-rounded.svg" matTooltip="Remove file" (click)="onRemove($event, i)" />
-      </div> -->
+  <div *ngIf="user?.soundtracks?.length" class="soundtracks-wrapper">
+    <ng-container *ngFor="let soundtrack of user.soundtracks">
+      <app-soundtrack [soundtrack]="soundtrack"></app-soundtrack>
     </ng-container>
   </div>
-  <p class="no-videos" *ngIf="!user?.soundtracksUrls?.length">There are no custom soundtracks.</p>
+  <p class="no-videos" *ngIf="!user?.soundtracks?.length">There are no custom soundtracks.</p>
 </div>

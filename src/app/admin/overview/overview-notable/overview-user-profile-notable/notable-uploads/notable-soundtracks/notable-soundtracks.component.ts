@@ -22,6 +22,7 @@ export class NotableSoundtracksComponent implements OnInit {
   openUploadDialog() {
     const data: UploadSoundtracksDialog = {
       category: SoundtrackCategories.cinematic,
+      user: this.user,
     };
 
     this.dialog.open(UploadSoundtracksDialogComponent, {
