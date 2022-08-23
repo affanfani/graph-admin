@@ -67,6 +67,7 @@ import { TimeDisplayPipe } from './pipes/time-display.pipe';
 import { PasswordConstraintsComponent } from './components/password-constraints/password-constraints.component';
 import { UploadSoundtracksDialogComponent } from './components/upload-soundtracks-dialog/upload-soundtracks-dialog.component';
 import { UploadAudioComponent } from './components/upload-audio/upload-audio.component';
+import { UploadVideoComponent } from './components/upload-video/upload-video.component';
 registerLocaleData(localeEnGb);
 
 export const DATE_FORMATS: MatDateFormats = {
@@ -150,6 +151,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     PasswordConstraintsComponent,
     UploadSoundtracksDialogComponent,
     UploadAudioComponent,
+    UploadVideoComponent,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -199,6 +201,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     PasswordConstraintsComponent,
     UploadSoundtracksDialogComponent,
     UploadAudioComponent,
+    UploadVideoComponent,
   ],
   providers: [
     {
