@@ -1,52 +1,15 @@
 <form #soundtrackForm="ngForm" class="upload-sountracks-dialog" *ngIf="!isEditingCategories">
-  <p>Upload soundtrack</p>
-  <p (click)="isEditingCategories = true">Edit categories</p>
-  <div class="form-group">
-    <label for="type">Category</label>
-    <ng-select
-      [(ngModel)]="data.category"
-      [items]="soundtrackCategories"
-      class="text-capitalize"
-      placeholder="Select a category"
-      name="type"
-      required
-    >
-    </ng-select>
-    <app-input-error>Role is invalid.</app-input-error>
-  </div>
+  <p>Upload custom soundtrack</p>
 
-  <div class="upload-box form-group">
-    <app-upload
-      [showSmallUploadArea]="false"
-      [showInfo]="false"
-      [showActions]="true"
-      (change)="soundtrack = $event"
-      [allowBrowseFiles]="true"
-      message="Drop your soundtracks here"
-      dataType="audio"
-    >
-    </app-upload>
+  <div [class]="soundtracks?.length ? 'upload-box form-group' : 'upload-box form-group empty-box'">
+    <app-upload-audio (changeAudio)="soundtracks = $event" message="Drop your soundtracks here"> </app-upload-audio>
   </div>
   <app-error [error]="error"></app-error>
 
   <div class="actions">
     <button (click)="cancel()"><span>Cancel</span></button>
-    <button [disabled]="!soundtrackForm.form.valid || !soundtrack?.file"><span>Upload</span></button>
-  </div>
-</form>
-
-<form #editCategoriesForm="ngForm" class="edit-categories-form" *ngIf="isEditingCategories">
-  <p>Edit categories</p>
-  <div class="add-category-wrapper">
-    <div class="add-category-text">
-      <img src="/assets/images/icons/add.svg" />
-      <p>Add category</p>
-    </div>
-    <ng-container *ngFor="let category of soundtrackCategories">
-      <div class="order-category">
-        <img src="/assets/images/icons/double-line.svg" />
-        <p class="text-capitalize">{{ category }}</p>
-      </div>
-    </ng-container>
+    <button [disabled]="!soundtrackForm.form.valid || !soundtracks?.length" (click)="upload()" [appLoading]="isLoading">
+      <span>Upload</span>
+    </button>
   </div>
 </form>

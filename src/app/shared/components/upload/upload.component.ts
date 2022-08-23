@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChange, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 // import getBlobDuration from 'get-blob-duration';
 import { UploadService } from '../../services/upload.service';
@@ -25,6 +25,10 @@ export enum AcceptedMimeTypes {
   videoMp4 = '.mp4',
   videoMov = '.mov',
   videoMkv = '.mkv',
+  audioAll = 'audio/*',
+  audioMpeg = 'audio/mpeg', // .mp3, .mp2
+  audioMp4 = 'audio/mp4', // .m4a
+  audioXWav = 'audio/x-wav', // .wav
 }
 
 @Component({

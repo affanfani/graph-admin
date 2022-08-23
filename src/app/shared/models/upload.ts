@@ -50,4 +50,5 @@ export enum UploadScope {
   adminProfile = 'adminProfilePicture',
   graphVideo = 'notableGraphVideo',
   notableProfilePicture = 'notableProfilePicture',
+  notableCustomSoundtrack = 'notableCustomSoundtrack',
 }

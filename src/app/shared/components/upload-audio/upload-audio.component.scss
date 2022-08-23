@@ -1,0 +1,90 @@
+:host {
+  display: grid;
+  align-items: center;
+  height: 100%;
+}
+
+.upload-audio {
+  height: 100%;
+
+  .uploaded-files {
+    display: grid;
+    gap: 16px;
+
+    .soundtrack-wrapper {
+      display: grid;
+      grid-auto-flow: column;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #e6e6e6;
+
+      .item {
+        display: grid;
+        grid-auto-flow: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 12px;
+
+        p {
+          font-weight: 600;
+          font-size: 14px;
+          line-height: 20px;
+          color: #373737;
+        }
+
+        img {
+          border: 2px solid rgba(0, 0, 0, 0.06);
+          border-radius: 50%;
+
+          &:hover {
+            border-color: rgba(0, 0, 0, 0.1);
+          }
+        }
+      }
+    }
+  }
+
+  .placeholder-sound {
+    display: grid;
+    align-items: center;
+    height: 100%;
+    text-align: center;
+
+    .upload-text-and-icon {
+      display: grid;
+      grid-auto-flow: row;
+      justify-content: center;
+      gap: 12px;
+
+      .browse-files-text {
+        display: grid;
+        grid-auto-flow: column;
+        justify-content: center;
+
+        p {
+          padding: 10px 12px;
+          border: 1px solid #dbdbdb;
+          font-weight: 600;
+          font-size: 14px;
+          line-height: 20px;
+          color: #515151;
+        }
+      }
+    }
+
+    p {
+      color: var(--color-icon-input);
+      margin: 0px;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    .message {
+      font-weight: 400;
+      font-size: 14px;
+      color: var(--color-icon-input);
+    }
+  }
+}

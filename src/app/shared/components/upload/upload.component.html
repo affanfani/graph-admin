@@ -1,8 +1,8 @@
 <div
   class="container"
+  appDragDrop
   [appLoading]="isLoading"
   [class.condensed]="condensed"
-  appDragDrop
   (click)="fileInput.click()"
   (fileDropped)="onFileSelected($event['0'])"
 >

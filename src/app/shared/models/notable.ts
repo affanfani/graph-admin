@@ -28,6 +28,8 @@ export interface Notable extends BaseUser {
   graphVideoKey: string;
   graphVideos: GraphVideo[];
   graphVideoName?: string; // only for adding
+  soundtracksKeys?: string[]; // only for adding
+  soundtracksUrls?: string[];
 }
 
 export enum NotableProfession {
