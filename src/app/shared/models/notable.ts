@@ -1,3 +1,4 @@
+import { SafeResourceUrl } from '@angular/platform-browser';
 import { BaseUser } from './user';
 
 export enum NotableStatus {
@@ -13,7 +14,7 @@ export enum NotableStatus {
 }
 
 export interface NotableAsset {
-  url: string;
+  url: string | ArrayBuffer | SafeResourceUrl;
   name: string;
 }
 

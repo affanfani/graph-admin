@@ -6,26 +6,104 @@
   }
 }
 
-.soundtrack {
+.soundtrack-wrapper {
   display: grid;
   grid-auto-flow: column;
-  justify-content: space-between;
   align-items: center;
-  padding-bottom: 16px;
-  padding-left: 16px;
-  padding-right: 16px;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid #e6e6e6;
 
-  & > .details {
+  &:last-child {
+    border-bottom: none;
+  }
+
+  .item {
     display: grid;
     grid-auto-flow: column;
-    gap: 12px;
     align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
 
-    p {
+    input {
+      border: none;
+      padding: 8px 4px;
+      border: 1px solid #fbfbfb;
       font-weight: 600;
       font-size: 14px;
       line-height: 20px;
       color: #373737;
+
+      &:focus-within {
+        border: 1px solid #636363;
+        box-shadow: inset 0px 2px 1px rgba(0, 0, 0, 0.12);
+        border-radius: 4px;
+      }
+    }
+
+    img {
+      border: 2px solid rgba(0, 0, 0, 0.06);
+      border-radius: 50%;
+
+      &:hover {
+        border-color: rgba(0, 0, 0, 0.1);
+      }
+    }
+  }
+
+  .audio-name-wrapper {
+    display: grid;
+    grid-auto-flow: column;
+    align-items: center;
+    gap: 32px;
+
+    & ~ img {
+      visibility: hidden;
+    }
+
+    .rename-buttons {
+      display: grid;
+      grid-auto-flow: column;
+      align-items: center;
+      gap: 16px;
+      display: none;
+
+      p {
+        padding: 0px;
+        cursor: pointer;
+
+        &:nth-child(1) {
+          font-weight: 600;
+          font-size: 11px;
+          line-height: 12px;
+          text-align: right;
+          letter-spacing: 1px;
+          text-transform: uppercase;
+          color: #bd884b;
+        }
+
+        &:nth-child(2) {
+          font-weight: 600;
+          font-size: 11px;
+          line-height: 12px;
+          text-align: right;
+          letter-spacing: 1px;
+          text-transform: uppercase;
+          color: #636363;
+        }
+      }
+    }
+
+    &:focus-within {
+      .rename-buttons {
+        display: grid;
+      }
+    }
+  }
+
+  &:hover {
+    img {
+      visibility: visible !important;
     }
   }
 }

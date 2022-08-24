@@ -5,7 +5,7 @@
       <img src="/assets/images/icons/close.svg" matTooltip="Cancel" (click)="cancel()" class="'cursor-pointer'" />
     </div>
 
-    <div>
+    <div [appLoading]="isLoading">
       <app-upload-audio (changeAudio)="soundtracks = $event" message="Drop your soundtracks here"> </app-upload-audio>
     </div>
     <app-error [error]="error"></app-error>

@@ -30,6 +30,18 @@
         justify-content: flex-start;
         gap: 12px;
 
+        input {
+          border: none;
+          padding: 8px 4px;
+          border: 1px solid #fbfbfb;
+
+          &:focus-within {
+            border: 1px solid #636363;
+            box-shadow: inset 0px 2px 1px rgba(0, 0, 0, 0.12);
+            border-radius: 4px;
+          }
+        }
+
         p {
           font-weight: 600;
           font-size: 14px;
@@ -44,6 +56,62 @@
           &:hover {
             border-color: rgba(0, 0, 0, 0.1);
           }
+        }
+      }
+
+      .audio-name-wrapper {
+        display: grid;
+        grid-auto-flow: column;
+        align-items: center;
+        gap: 32px;
+
+        & ~ img {
+          visibility: hidden;
+        }
+
+        .rename-buttons {
+          display: grid;
+          grid-auto-flow: column;
+          align-items: center;
+          gap: 16px;
+          display: none;
+
+          p {
+            padding: 0px;
+            cursor: pointer;
+
+            &:nth-child(1) {
+              font-weight: 600;
+              font-size: 11px;
+              line-height: 12px;
+              text-align: right;
+              letter-spacing: 1px;
+              text-transform: uppercase;
+              color: #bd884b;
+            }
+
+            &:nth-child(2) {
+              font-weight: 600;
+              font-size: 11px;
+              line-height: 12px;
+              text-align: right;
+              letter-spacing: 1px;
+              text-transform: uppercase;
+              color: #636363;
+            }
+          }
+        }
+
+        &:focus-within {
+          .rename-buttons {
+            display: grid;
+          }
+        }
+      }
+
+      &:hover {
+        img {
+          visibility: visible !important;
         }
       }
     }

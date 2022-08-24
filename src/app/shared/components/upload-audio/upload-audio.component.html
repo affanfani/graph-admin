@@ -34,22 +34,8 @@
   </div>
 
   <div *ngIf="multipleAudioFileDetails.length" class="uploaded-files">
-    <ng-container *ngFor="let audioFile of multipleAudioFileDetails; index as i">
-      <audio id="{{ getAudioFileIndex(i) }}" preload="metadata">
-        <span>{{ appendDurationToAudio(i) }}</span>
-      </audio>
-      <div class="soundtrack-wrapper">
-        <div class="item">
-          <img
-            [src]="audioFile.isPlaying ? '/assets/images/icons/round-pause.svg' : '/assets/images/icons/round-play.svg'"
-            [matTooltip]="audioFile.isPlaying ? 'Pause audio' : 'Play audio'"
-            (click)="playPauseAudio(i)"
-            class="'cursor-pointer'"
-          />
-          <p>{{ audioFile?.filename?.split('.').slice(0, -1).join('.') || audioFile.filename }}</p>
-        </div>
-        <img src="/assets/images/icons/trash-rounded.svg" matTooltip="Remove file" (click)="onRemove($event, i)" />
-      </div>
+    <ng-container *ngFor="let pendingSoundtrack of pendingUploadSoundtracks; index as i">
+      <app-soundtrack [soundtrack]="pendingSoundtrack"></app-soundtrack>
     </ng-container>
   </div>
 </section>
