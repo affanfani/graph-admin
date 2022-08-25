@@ -14,14 +14,14 @@ export enum NotableStatus {
 }
 
 export interface NotableAsset {
-  url: string | ArrayBuffer | SafeResourceUrl;
+  key: string | ArrayBuffer | SafeResourceUrl;
   name: string;
 }
 
-export interface NotableAssetKey {
-  key: string;
-  name: string;
+export interface NotableAssetForUpdate extends NotableAsset {
+  action: 'update' | 'delete';
 }
+
 export interface Notable extends BaseUser {
   status: NotableStatus;
   profession: string;
@@ -33,8 +33,9 @@ export interface Notable extends BaseUser {
   graphVideoKey: string;
   graphVideos: NotableAsset[];
   graphVideoName?: string; // only for adding
-  soundtracksKeys?: NotableAssetKey[]; // only for adding
+  soundtracksKeys?: NotableAsset[]; // only for adding
   soundtracks?: NotableAsset[];
+  soundtrack?: NotableAsset; // only for update
 }
 
 export enum NotableProfession {

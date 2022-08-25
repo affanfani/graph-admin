@@ -1,7 +1,7 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { ToastService } from '../../services/toast.service';
 import { FileUtils } from '../../utils/file.utils';
-import { FileDetails } from '../upload/upload.component';
+import { AcceptedMimeTypes, FileDetails } from '../upload/upload.component';
 import { DomSanitizer } from '@angular/platform-browser';
 import { NotableAsset } from '../../models/notable';
 @Component({
@@ -15,8 +15,7 @@ export class UploadAudioComponent implements OnInit {
   multipleAudioFileDetails: FileDetails[] = [];
   fileName: string;
   pendingUploadSoundtracks: NotableAsset[] = [];
-
-  @Input() isAudioUpload = false;
+  audioAccepted = AcceptedMimeTypes.audioAccepted;
   @Output() changeAudio: EventEmitter<FileDetails[]> = new EventEmitter();
 
   constructor(private toastService: ToastService, private sanitizer: DomSanitizer) {}
@@ -42,16 +41,17 @@ export class UploadAudioComponent implements OnInit {
       });
       this.pendingUploadSoundtracks.push({
         name: this.audioFileDetails.filename,
-        url: this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(this.audioFileDetails.file)),
+        key: this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(this.audioFileDetails.file)),
       });
     }
+    this.emitChanges();
   }
 
-  isFileAlreadyPendingUpload(filename: string) {
+  private isFileAlreadyPendingUpload(filename: string) {
     return this.multipleAudioFileDetails.findIndex((item) => item.filename === filename) !== -1;
   }
 
-  putAudioEventDetails(event: File) {
+  private putAudioEventDetails(event: File) {
     this.audioFileDetails = {
       file: event,
       filename: event.name,
@@ -61,39 +61,16 @@ export class UploadAudioComponent implements OnInit {
     };
   }
 
-  emitChanges() {
+  private emitChanges() {
     this.changeAudio.emit(this.multipleAudioFileDetails);
   }
 
   onRemove(event, index: number) {
     this.multipleAudioFileDetails.splice(index, 1);
-
-    // event.stopPropagation();
-    // event.preventDefault();
-    // this.audioFileDetails = null;
-    // this.audioFileDetails = null;
-    // this.emitChanges();
+    this.pendingUploadSoundtracks.splice(index, 1);
   }
 
-  onFocusFileName() {}
-
-  onBlurFileName(index: number) {
-    console.log('this.fileName :>> ', this.fileName);
-    this.fileName = 'ceva';
-    // if (this.fileName === '') {
-    //   this.assignFileName(this.multipleAudioFileDetails[index].filename);
-    //   return;
-    // }
-    // this.multipleAudioFileDetails[index].filename = this.fileName;
-  }
-
-  onSaveRename(index: number) {
-    this.multipleAudioFileDetails[index].filename = this.fileName;
-  }
-
-  onCancelRename() {}
-
-  removeFileNameExtension(audioFileName: string) {
-    return audioFileName?.split('.').slice(0, -1).join('.') || audioFileName;
+  onSaveRename(newName: string, index: number) {
+    this.multipleAudioFileDetails[index].filename = newName;
   }
 }

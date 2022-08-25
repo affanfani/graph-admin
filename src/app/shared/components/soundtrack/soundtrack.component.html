@@ -1,38 +1,42 @@
 <div [appLoading]="isLoading" class="soundtrack-wrapper">
   <audio [id]="soundtrackId">
-    <source [src]="soundtrack.url" />
+    <source [src]="soundtrackAsset.key" />
   </audio>
 
   <div class="audio-name-wrapper">
     <div class="item">
-      <img
-        [src]="
-          !isLoading && !soundAudio.paused
-            ? '/assets/images/icons/round-pause.svg'
-            : '/assets/images/icons/round-play.svg'
-        "
-        [matTooltip]="!isLoading && !soundAudio.paused ? 'Pause audio' : 'Play audio'"
-        (click)="playPauseAudio()"
-        class="cursor-pointer"
-      />
+      <button>
+        <img
+          [src]="
+            !isLoading && !soundtrackAudio.paused
+              ? '/assets/images/icons/round-pause.svg'
+              : '/assets/images/icons/round-play.svg'
+          "
+          [matTooltip]="!isLoading && !soundtrackAudio.paused ? 'Pause audio' : 'Play audio'"
+          (click)="playPauseAudio()"
+          [class]="hasError ? 'cursor-not-allowed' : 'cursor-pointer'"
+        />
+      </button>
+
       <input
         [(ngModel)]="soundtrackName"
-        type="text"
-        id="filename"
-        name="filename"
-        placeholder="Enter file name"
-        maxlength="50"
-        #filename
-        required
+        [id]="soundtrackId"
+        [name]="soundtrackId"
+        (keydown.enter)="onSaveRename($event)"
+        (click)="onClickInput()"
         (blur)="onBlurFileName()"
-        (focus)="onFocusFileName()"
+        [disabled]="hasError"
+        type="text"
+        placeholder="Enter file name"
+        maxlength="80"
+        required
       />
-    </div>
-    <div class="rename-buttons">
-      <p (click)="onSaveRename()">Save</p>
-      <p (click)="onCancelRename()">Cancel</p>
+      <div class="rename-buttons">
+        <button (click)="onSaveRename($event)" [disabled]="!soundtrackName">Save</button>
+        <button (click)="onCancelRename($event)">Cancel</button>
+      </div>
     </div>
   </div>
 
-  <img src="/assets/images/icons/trash.svg" class="cursor-pointer" (click)="onRemove($event, soundtrack.url)" />
+  <img src="/assets/images/icons/trash.svg" class="cursor-pointer" (click)="onRemove($event)" />
 </div>

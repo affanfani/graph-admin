@@ -2,11 +2,13 @@
   <div>
     <div class="header-row">
       <p>Upload custom soundtrack</p>
-      <img src="/assets/images/icons/close.svg" matTooltip="Cancel" (click)="cancel()" class="'cursor-pointer'" />
+      <button>
+        <img src="/assets/images/icons/close.svg" matTooltip="Cancel" (click)="cancel()" class="'cursor-pointer'" />
+      </button>
     </div>
 
     <div [appLoading]="isLoading">
-      <app-upload-audio (changeAudio)="soundtracks = $event" message="Drop your soundtracks here"> </app-upload-audio>
+      <app-upload-audio (changeAudio)="soundtracks = $event"> </app-upload-audio>
     </div>
     <app-error [error]="error"></app-error>
   </div>

@@ -14,7 +14,7 @@ export class VideoComponent implements AfterViewInit {
   videoElement: HTMLVideoElement;
 
   ngAfterViewInit() {
-    this.videoElement = document.getElementById('video ' + this.video?.url) as HTMLVideoElement;
+    this.videoElement = document.getElementById('video ' + this.video?.key) as HTMLVideoElement;
   }
 
   isVideoPlaying() {

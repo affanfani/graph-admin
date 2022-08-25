@@ -1,5 +1,4 @@
-import { AfterViewInit, Component, Input, OnInit } from '@angular/core';
-import { SafeResourceUrl } from '@angular/platform-browser';
+import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { NotableAsset } from '../../models/notable';
 
 @Component({
@@ -9,53 +8,85 @@ import { NotableAsset } from '../../models/notable';
 })
 export class SoundtrackComponent implements OnInit, AfterViewInit {
   isLoading = true;
-  soundtrackId: string | ArrayBuffer | SafeResourceUrl;
+  soundtrackId: string;
   soundtrackName: string;
-  soundAudio: HTMLAudioElement;
-  @Input() soundtrack: NotableAsset;
+  beforeRenameSoundtrackName: string;
+  beforeBlurSoundtrackName: string;
+  soundtrackAudio: HTMLAudioElement;
+  hasError = false;
+  // https://dom.spec.whatwg.org/#interface-abortcontroller
+  abortController = new AbortController();
+  @Input() soundtrackAsset: NotableAsset;
+  @Output() saveRenameChange: EventEmitter<string> = new EventEmitter();
+  @Output() removeItemChange: EventEmitter<string> = new EventEmitter();
 
   constructor() {}
 
   ngOnInit(): void {
-    this.soundtrackId = this.soundtrack.url;
-    this.soundtrackName = this.soundtrack?.name?.split('.').slice(0, -1).join('.') || this.soundtrack?.name;
+    this.soundtrackId = this.soundtrackAsset.key.toString();
+    this.soundtrackName = this.soundtrackAsset?.name?.split('.').slice(0, -1).join('.') || this.soundtrackAsset?.name;
+    this.beforeBlurSoundtrackName = this.beforeRenameSoundtrackName = this.soundtrackName;
   }
 
   ngAfterViewInit() {
-    this.soundAudio = document.getElementById(this.soundtrackId.toString()) as HTMLAudioElement;
-    this.soundAudio.addEventListener('loadedmetadata', async () => {
-      this.isLoading = false;
-    });
+    this.soundtrackAudio = document.getElementById(this.soundtrackId) as HTMLAudioElement;
+    this.soundtrackAudio.addEventListener(
+      'loadedmetadata',
+      async () => {
+        this.isLoading = false;
+      },
+      {
+        signal: this.abortController.signal,
+      }
+    );
+
+    // After 60 seconds, if audio didn't load, remove listener and raise error
+    setTimeout(() => {
+      if (this.isLoading) {
+        this.abortController.abort();
+        this.hasError = true;
+        this.isLoading = false;
+      }
+    }, 60000);
   }
 
-  private isAudioPlaying() {
-    return this.soundAudio && !this.soundAudio.paused;
+  private isSoundtrackPlaying() {
+    return this.soundtrackAudio && !this.soundtrackAudio.paused;
   }
-
-  onRemove(event, soundtrackUrl: string | ArrayBuffer | SafeResourceUrl) {}
 
   playPauseAudio() {
-    if (this.isAudioPlaying()) {
-      this.soundAudio.pause();
+    if (this.hasError) {
       return;
     }
-    this.soundAudio.play();
+    if (this.isSoundtrackPlaying()) {
+      this.soundtrackAudio.pause();
+      return;
+    }
+    this.soundtrackAudio.play();
   }
-
-  onFocusFileName() {}
-
-  onSaveRename() {
-    // this.multipleAudioFileDetails[index].filename = this.fileName;
-  }
-
-  onCancelRename() {}
 
   onBlurFileName() {
-    console.log('this.fileName :>> ', this.soundtrackName);
-    // if (this.fileName === '') {
-    //   this.assignFileName(this.multipleAudioFileDetails[index].filename);
-    //   return;
-    // }
-    // this.multipleAudioFileDetails[index].filename = this.fileName;
+    this.beforeBlurSoundtrackName = this.soundtrackName;
+    this.soundtrackName = this.beforeRenameSoundtrackName;
+  }
+
+  onSaveRename(event) {
+    event.target.blur();
+    this.soundtrackName = this.beforeBlurSoundtrackName;
+    this.saveRenameChange.emit(this.soundtrackName);
+  }
+
+  onRemove(event) {
+    event.target.blur();
+    this.removeItemChange.emit(this.soundtrackId);
+  }
+
+  onCancelRename(event) {
+    event.target.blur();
+    this.soundtrackName = this.beforeRenameSoundtrackName;
+  }
+
+  onClickInput() {
+    this.beforeRenameSoundtrackName = this.soundtrackName;
   }
 }

@@ -27,7 +27,7 @@
       #multipleAudioFilesInput
       multiple
       style="display: none"
-      accept="audio/*"
+      [accept]="audioAccepted"
       (change)="onMultipleAudioFilesSelected($event.target.files)"
       (click)="$event.target.value = null"
     />
@@ -35,7 +35,11 @@
 
   <div *ngIf="multipleAudioFileDetails.length" class="uploaded-files">
     <ng-container *ngFor="let pendingSoundtrack of pendingUploadSoundtracks; index as i">
-      <app-soundtrack [soundtrack]="pendingSoundtrack"></app-soundtrack>
+      <app-soundtrack
+        [soundtrackAsset]="pendingSoundtrack"
+        (saveRenameChange)="onSaveRename($event, i)"
+        (removeItemChange)="onRemove($event, i)"
+      ></app-soundtrack>
     </ng-container>
   </div>
 </section>

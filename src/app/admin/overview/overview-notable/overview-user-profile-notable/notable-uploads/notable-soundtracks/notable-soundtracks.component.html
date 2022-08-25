@@ -1,11 +1,17 @@
 <div class="flex-row-wrapper w100 custom-soundtracks-wrapper">
   <div class="flex-row-wrapper w100 section-wrapper-text">
     <p>Custom Soundtracks</p>
-    <p class="cursor-pointer" (click)="openUploadDialog()">Upload</p>
+    <button (click)="openUploadDialog()">
+      <span>Upload</span>
+    </button>
   </div>
   <div *ngIf="user?.soundtracks?.length" class="soundtracks-wrapper">
-    <ng-container *ngFor="let soundtrack of user.soundtracks">
-      <app-soundtrack [soundtrack]="soundtrack"></app-soundtrack>
+    <ng-container *ngFor="let soundtrack of user.soundtracks; index as i">
+      <app-soundtrack
+        [soundtrackAsset]="soundtrack"
+        (saveRenameChange)="saveRenameChangeSoundtrack($event, i)"
+        (removeItemChange)="removeItem($event, i)"
+      ></app-soundtrack>
     </ng-container>
   </div>
   <p class="no-videos" *ngIf="!user?.soundtracks?.length">There are no custom soundtracks.</p>

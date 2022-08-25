@@ -5,115 +5,25 @@
 }
 
 .upload-audio {
-  height: 100%;
-
   .uploaded-files {
     display: grid;
-    gap: 16px;
+    align-content: flex-start;
+    overflow: auto;
+    height: 240px;
+    scrollbar-width: thin;
 
-    .soundtrack-wrapper {
-      display: grid;
-      grid-auto-flow: column;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 12px;
-      border-bottom: 1px solid #e6e6e6;
+    &::-webkit-scrollbar {
+      height: 2px; /* height of horizontal scrollbar */
+      width: 2px; /* width of vertical scrollbar */
+    }
 
-      &:last-child {
-        border-bottom: none;
-      }
+    &::-webkit-scrollbar-track {
+      background: #ffffff;
+    }
 
-      .item {
-        display: grid;
-        grid-auto-flow: column;
-        align-items: center;
-        justify-content: flex-start;
-        gap: 12px;
-
-        input {
-          border: none;
-          padding: 8px 4px;
-          border: 1px solid #fbfbfb;
-
-          &:focus-within {
-            border: 1px solid #636363;
-            box-shadow: inset 0px 2px 1px rgba(0, 0, 0, 0.12);
-            border-radius: 4px;
-          }
-        }
-
-        p {
-          font-weight: 600;
-          font-size: 14px;
-          line-height: 20px;
-          color: #373737;
-        }
-
-        img {
-          border: 2px solid rgba(0, 0, 0, 0.06);
-          border-radius: 50%;
-
-          &:hover {
-            border-color: rgba(0, 0, 0, 0.1);
-          }
-        }
-      }
-
-      .audio-name-wrapper {
-        display: grid;
-        grid-auto-flow: column;
-        align-items: center;
-        gap: 32px;
-
-        & ~ img {
-          visibility: hidden;
-        }
-
-        .rename-buttons {
-          display: grid;
-          grid-auto-flow: column;
-          align-items: center;
-          gap: 16px;
-          display: none;
-
-          p {
-            padding: 0px;
-            cursor: pointer;
-
-            &:nth-child(1) {
-              font-weight: 600;
-              font-size: 11px;
-              line-height: 12px;
-              text-align: right;
-              letter-spacing: 1px;
-              text-transform: uppercase;
-              color: #bd884b;
-            }
-
-            &:nth-child(2) {
-              font-weight: 600;
-              font-size: 11px;
-              line-height: 12px;
-              text-align: right;
-              letter-spacing: 1px;
-              text-transform: uppercase;
-              color: #636363;
-            }
-          }
-        }
-
-        &:focus-within {
-          .rename-buttons {
-            display: grid;
-          }
-        }
-      }
-
-      &:hover {
-        img {
-          visibility: visible !important;
-        }
-      }
+    &::-webkit-scrollbar-thumb {
+      border-radius: 6px;
+      border: 3px solid #dbdbdb;
     }
   }
 
@@ -127,13 +37,13 @@
     border-radius: 8px;
 
     &.large-box {
-      height: 460px;
+      height: 396px;
       grid-auto-flow: row;
     }
 
     &.small-box {
       height: 60px;
-      margin-bottom: 30px;
+      margin-bottom: 18px;
       grid-auto-flow: column;
     }
 

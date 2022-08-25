@@ -1,6 +1,6 @@
-import { Component, Inject, Input, OnInit } from '@angular/core';
+import { Component, Inject, OnInit } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { Notable, NotableAssetKey } from '../../models/notable';
+import { Notable, NotableAsset } from '../../models/notable';
 import { UploadScope } from '../../models/upload';
 import { NotableService } from '../../services/notable.service';
 import { ToastService } from '../../services/toast.service';
@@ -16,7 +16,6 @@ export enum SoundtrackCategories {
 }
 
 export interface UploadSoundtracksDialog {
-  category: SoundtrackCategories;
   user: Notable;
 }
 
@@ -51,7 +50,7 @@ export class UploadSoundtracksDialogComponent implements OnInit {
   async upload() {
     this.isLoading = true;
     try {
-      const soundtracksKeys: NotableAssetKey[] = [];
+      const soundtracksKeys: NotableAsset[] = [];
       await Promise.all(
         this.soundtracks.map(async (item) => {
           const upload = await this.uploadService.uploadFile({
