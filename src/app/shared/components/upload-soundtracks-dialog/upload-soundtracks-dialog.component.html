@@ -8,7 +8,7 @@
     </div>
 
     <div [appLoading]="isLoading">
-      <app-upload-audio (changeAudio)="soundtracks = $event"> </app-upload-audio>
+      <app-upload-audio (changeFiles)="soundtracks = $event"> </app-upload-audio>
     </div>
     <app-error [error]="error"></app-error>
   </div>

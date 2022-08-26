@@ -11,18 +11,18 @@ import { NotableAsset } from '../../models/notable';
 })
 export class UploadAudioComponent implements OnInit {
   isLoading = false;
-  audioFileDetails: FileDetails;
-  multipleAudioFileDetails: FileDetails[] = [];
+  fileDetails: FileDetails;
+  multipleFilesDetails: FileDetails[] = [];
   fileName: string;
-  pendingUploadSoundtracks: NotableAsset[] = [];
+  pendingUploadFiles: NotableAsset[] = [];
   audioAccepted = AcceptedMimeTypes.audioAccepted;
-  @Output() changeAudio: EventEmitter<FileDetails[]> = new EventEmitter();
+  @Output() changeFiles: EventEmitter<FileDetails[]> = new EventEmitter();
 
   constructor(private toastService: ToastService, private sanitizer: DomSanitizer) {}
 
   ngOnInit(): void {}
 
-  onMultipleAudioFilesSelected(events: File[]) {
+  onMultipleFilesSelected(events: File[]) {
     if (!events) return;
 
     for (const event of events) {
@@ -30,29 +30,29 @@ export class UploadAudioComponent implements OnInit {
         return;
       }
 
-      if (this.multipleAudioFileDetails.length && this.isFileAlreadyPendingUpload(event.name)) {
+      if (this.multipleFilesDetails.length && this.isFileAlreadyPendingUpload(event.name)) {
         this.toastService.show('Soundtrack is already in the list');
         return;
       }
 
       this.putAudioEventDetails(event);
-      this.multipleAudioFileDetails.push({
-        ...this.audioFileDetails,
+      this.multipleFilesDetails.push({
+        ...this.fileDetails,
       });
-      this.pendingUploadSoundtracks.push({
-        name: this.audioFileDetails.filename,
-        key: this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(this.audioFileDetails.file)),
+      this.pendingUploadFiles.push({
+        name: this.fileDetails.filename,
+        key: this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(this.fileDetails.file)),
       });
     }
     this.emitChanges();
   }
 
   private isFileAlreadyPendingUpload(filename: string) {
-    return this.multipleAudioFileDetails.findIndex((item) => item.filename === filename) !== -1;
+    return this.multipleFilesDetails.findIndex((item) => item.filename === filename) !== -1;
   }
 
   private putAudioEventDetails(event: File) {
-    this.audioFileDetails = {
+    this.fileDetails = {
       file: event,
       filename: event.name,
       size: event.size,
@@ -62,15 +62,15 @@ export class UploadAudioComponent implements OnInit {
   }
 
   private emitChanges() {
-    this.changeAudio.emit(this.multipleAudioFileDetails);
+    this.changeFiles.emit(this.multipleFilesDetails);
   }
 
   onRemove(event, index: number) {
-    this.multipleAudioFileDetails.splice(index, 1);
-    this.pendingUploadSoundtracks.splice(index, 1);
+    this.multipleFilesDetails.splice(index, 1);
+    this.pendingUploadFiles.splice(index, 1);
   }
 
   onSaveRename(newName: string, index: number) {
-    this.multipleAudioFileDetails[index].filename = newName;
+    this.multipleFilesDetails[index].filename = newName;
   }
 }

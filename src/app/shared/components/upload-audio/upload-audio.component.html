@@ -3,14 +3,14 @@
     appDragDrop
     [appLoading]="isLoading"
     (click)="multipleAudioFilesInput.click()"
-    (fileDropped)="onMultipleAudioFilesSelected($event)"
+    (fileDropped)="onMultipleFilesSelected($event)"
     [class]="
-      multipleAudioFileDetails.length
+      multipleFilesDetails.length
         ? 'placeholder-sound cursor-pointer small-box'
         : 'placeholder-sound cursor-pointer large-box'
     "
   >
-    <div [class]="multipleAudioFileDetails.length ? 'upload-text-and-icon resize' : 'upload-text-and-icon'">
+    <div [class]="multipleFilesDetails.length ? 'upload-text-and-icon resize' : 'upload-text-and-icon'">
       <div class="center">
         <img src="/assets/images/icons/music.svg" />
       </div>
@@ -28,13 +28,13 @@
       multiple
       style="display: none"
       [accept]="audioAccepted"
-      (change)="onMultipleAudioFilesSelected($event.target.files)"
+      (change)="onMultipleFilesSelected($event.target.files)"
       (click)="$event.target.value = null"
     />
   </div>
 
-  <div *ngIf="multipleAudioFileDetails.length" class="uploaded-files">
-    <ng-container *ngFor="let pendingSoundtrack of pendingUploadSoundtracks; index as i">
+  <div *ngIf="multipleFilesDetails.length" class="uploaded-files">
+    <ng-container *ngFor="let pendingSoundtrack of pendingUploadFiles; index as i">
       <app-soundtrack
         [soundtrackAsset]="pendingSoundtrack"
         (saveRenameChange)="onSaveRename($event, i)"
