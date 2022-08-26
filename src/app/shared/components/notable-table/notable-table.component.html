@@ -74,7 +74,13 @@
   </section>
 
   <div class="table-container">
-    <table mat-table matSort [dataSource]="data" [matSortActive]="activeSort" [matSortDirection]="activeSortDirection">
+    <table
+      mat-table
+      matSort
+      [dataSource]="dataTable || data"
+      [matSortActive]="activeSort"
+      [matSortDirection]="activeSortDirection"
+    >
       <ng-container matColumnDef="select">
         <th mat-header-cell *matHeaderCellDef>
           <mat-checkbox (change)="$event ? masterToggle($event) : null" #masterToggleCheckbox></mat-checkbox>
@@ -201,6 +207,16 @@
     [pageIndex]="activePage"
     [pageSize]="activeLength"
     [pageSizeOptions]="pageSizeOptions"
+    *ngIf="showDefaultPaginator"
+  >
+  </mat-paginator>
+
+  <mat-paginator
+    [length]="dataLengthPaginator"
+    [pageIndex]="activePagePaginator"
+    [pageSize]="activeLengthPaginator"
+    [pageSizeOptions]="pageSizeOptionsPaginator"
+    *ngIf="!showDefaultPaginator"
   >
   </mat-paginator>
 </section>
