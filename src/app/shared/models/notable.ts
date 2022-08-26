@@ -1,3 +1,4 @@
+import { SafeResourceUrl } from '@angular/platform-browser';
 import { BaseUser } from './user';
 
 export enum NotableStatus {
@@ -12,9 +13,13 @@ export enum NotableStatus {
   reported = 'reported',
 }
 
-export interface GraphVideo {
-  url: string;
+export interface NotableAsset {
+  key: string | ArrayBuffer | SafeResourceUrl;
   name: string;
+}
+
+export interface NotableAssetForUpdate extends NotableAsset {
+  action: 'update' | 'delete';
 }
 
 export interface Notable extends BaseUser {
@@ -26,10 +31,11 @@ export interface Notable extends BaseUser {
   email: string;
   bio: string;
   graphVideoKey: string;
-  graphVideos: GraphVideo[];
+  graphVideos: NotableAsset[];
   graphVideoName?: string; // only for adding
-  soundtracksKeys?: string[]; // only for adding
-  soundtracksUrls?: string[];
+  soundtracksKeys?: NotableAsset[]; // only for adding
+  soundtracks?: NotableAsset[];
+  soundtrack?: NotableAsset; // only for update
 }
 
 export enum NotableProfession {

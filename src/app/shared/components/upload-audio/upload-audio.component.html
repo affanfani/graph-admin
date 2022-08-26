@@ -1,37 +1,24 @@
 <section class="upload-audio">
-  <div *ngIf="multipleAudioFileDetails.length" class="uploaded-files">
-    <ng-container *ngFor="let audioFile of multipleAudioFileDetails; index as i">
-      <audio id="{{ getAudioFileIndex(i) }}" preload="metadata">
-        <span>{{ appendDurationToAudio(i) }}</span>
-      </audio>
-      <div class="soundtrack-wrapper">
-        <div class="item">
-          <img
-            [src]="audioFile.isPlaying ? '/assets/images/icons/round-pause.svg' : '/assets/images/icons/round-play.svg'"
-            [matTooltip]="audioFile.isPlaying ? 'Pause audio' : 'Play audio'"
-            (click)="playPauseAudio(i)"
-            class="'cursor-pointer'"
-          />
-          <p>{{ audioFile?.filename?.split('.').slice(0, -1).join('.') || audioFile.filename }}</p>
-        </div>
-        <img src="/assets/images/icons/trash-rounded.svg" matTooltip="Remove file" (click)="onRemove($event, i)" />
-      </div>
-    </ng-container>
-  </div>
-
   <div
-    *ngIf="!multipleAudioFileDetails.length"
     appDragDrop
     [appLoading]="isLoading"
     (click)="multipleAudioFilesInput.click()"
-    (fileDropped)="onMultipleAudioFilesSelected($event)"
-    class="placeholder-sound cursor-pointer"
+    (fileDropped)="onMultipleFilesSelected($event)"
+    [class]="
+      multipleFilesDetails.length
+        ? 'placeholder-sound cursor-pointer small-box'
+        : 'placeholder-sound cursor-pointer large-box'
+    "
   >
-    <div class="upload-text-and-icon">
-      <p class="message">Drop your soundtracks here</p>
-      <p>or</p>
+    <div [class]="multipleFilesDetails.length ? 'upload-text-and-icon resize' : 'upload-text-and-icon'">
+      <div class="center">
+        <img src="/assets/images/icons/music.svg" />
+      </div>
+      <p class="message">Drag and drop soundtracks or</p>
       <div class="browse-files-text">
-        <p>Browse files</p>
+        <div class="text-wrapper">
+          <p>Browse files</p>
+        </div>
       </div>
     </div>
 
@@ -40,9 +27,19 @@
       #multipleAudioFilesInput
       multiple
       style="display: none"
-      accept="audio/*"
-      (change)="onMultipleAudioFilesSelected($event.target.files)"
+      [accept]="audioAccepted"
+      (change)="onMultipleFilesSelected($event.target.files)"
       (click)="$event.target.value = null"
     />
+  </div>
+
+  <div *ngIf="multipleFilesDetails.length" class="uploaded-files">
+    <ng-container *ngFor="let pendingSoundtrack of pendingUploadFiles; index as i">
+      <app-soundtrack
+        [soundtrackAsset]="pendingSoundtrack"
+        (saveRenameChange)="onSaveRename($event, i)"
+        (removeItemChange)="onRemove($event, i)"
+      ></app-soundtrack>
+    </ng-container>
   </div>
 </section>

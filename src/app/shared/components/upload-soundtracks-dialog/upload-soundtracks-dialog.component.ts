@@ -1,6 +1,6 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { Router } from '@angular/router';
+import { Notable, NotableAsset } from '../../models/notable';
 import { UploadScope } from '../../models/upload';
 import { NotableService } from '../../services/notable.service';
 import { ToastService } from '../../services/toast.service';
@@ -16,7 +16,7 @@ export enum SoundtrackCategories {
 }
 
 export interface UploadSoundtracksDialog {
-  category: SoundtrackCategories;
+  user: Notable;
 }
 
 @Component({
@@ -30,11 +30,9 @@ export class UploadSoundtracksDialogComponent implements OnInit {
   error: any;
   isEditingCategories = false;
   acceptedMimeTypes = AcceptedMimeTypes;
-  userId: string;
   isLoading = false;
 
   constructor(
-    private router: Router,
     public dialogRef: MatDialogRef<UploadSoundtracksDialogComponent>,
     private uploadService: UploadService,
     private notableService: NotableService,
@@ -42,9 +40,7 @@ export class UploadSoundtracksDialogComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: UploadSoundtracksDialog
   ) {}
 
-  ngOnInit() {
-    this.userId = this.router.url.split('/')[this.router.url.split('/').length - 2];
-  }
+  ngOnInit() {}
 
   cancel() {
     this.soundtracks = [];
@@ -54,7 +50,7 @@ export class UploadSoundtracksDialogComponent implements OnInit {
   async upload() {
     this.isLoading = true;
     try {
-      const soundtracksKeys: string[] = [];
+      const soundtracksKeys: NotableAsset[] = [];
       await Promise.all(
         this.soundtracks.map(async (item) => {
           const upload = await this.uploadService.uploadFile({
@@ -67,10 +63,11 @@ export class UploadSoundtracksDialogComponent implements OnInit {
               duration: item.duration,
             },
           });
-          soundtracksKeys.push(upload.key);
+          soundtracksKeys.push({ key: upload.key, name: upload.upload.metadata.filename });
         })
       );
-      await this.notableService.updateOne(this.userId, { soundtracksKeys });
+
+      await this.notableService.updateOne(this.data.user._id, { soundtracksKeys });
       this.dialogRef.close();
       this.toastService.showSuccess('Profile updated');
     } catch (error) {

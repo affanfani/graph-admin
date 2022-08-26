@@ -1,13 +1,9 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { ToastService } from '../../services/toast.service';
 import { FileUtils } from '../../utils/file.utils';
-import { FileDetails } from '../upload/upload.component';
+import { AcceptedMimeTypes, FileDetails } from '../upload/upload.component';
 import { DomSanitizer } from '@angular/platform-browser';
-
-export interface FileDetailsAudio extends FileDetails {
-  isPlaying: boolean;
-}
-
+import { NotableAsset } from '../../models/notable';
 @Component({
   selector: 'app-upload-audio',
   templateUrl: './upload-audio.component.html',
@@ -15,18 +11,18 @@ export interface FileDetailsAudio extends FileDetails {
 })
 export class UploadAudioComponent implements OnInit {
   isLoading = false;
-  fileDetails: FileDetails; // Shown on the upload component
-  finalFileDetails: FileDetails; // Emitted to the parent component on change (includes resize metadata)
-  multipleAudioFileDetails: FileDetailsAudio[] = [];
-
-  @Input() isAudioUpload = false;
-  @Output() changeAudio: EventEmitter<FileDetailsAudio[]> = new EventEmitter();
+  fileDetails: FileDetails;
+  multipleFilesDetails: FileDetails[] = [];
+  fileName: string;
+  pendingUploadFiles: NotableAsset[] = [];
+  audioAccepted = AcceptedMimeTypes.audioAccepted;
+  @Output() changeFiles: EventEmitter<FileDetails[]> = new EventEmitter();
 
   constructor(private toastService: ToastService, private sanitizer: DomSanitizer) {}
 
   ngOnInit(): void {}
 
-  onMultipleAudioFilesSelected(events: File[]) {
+  onMultipleFilesSelected(events: File[]) {
     if (!events) return;
 
     for (const event of events) {
@@ -34,25 +30,28 @@ export class UploadAudioComponent implements OnInit {
         return;
       }
 
-      if (this.multipleAudioFileDetails.length && this.isFileAlreadyPendingUpload(event.name)) {
+      if (this.multipleFilesDetails.length && this.isFileAlreadyPendingUpload(event.name)) {
         this.toastService.show('Soundtrack is already in the list');
         return;
       }
 
-      this.onAudioFileSelected(event);
-
-      this.multipleAudioFileDetails.push({
-        ...this.finalFileDetails,
-        isPlaying: false,
+      this.putAudioEventDetails(event);
+      this.multipleFilesDetails.push({
+        ...this.fileDetails,
+      });
+      this.pendingUploadFiles.push({
+        name: this.fileDetails.filename,
+        key: this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(this.fileDetails.file)),
       });
     }
+    this.emitChanges();
   }
 
-  isFileAlreadyPendingUpload(filename: string) {
-    return this.multipleAudioFileDetails.findIndex((item) => item.filename === filename) !== -1;
+  private isFileAlreadyPendingUpload(filename: string) {
+    return this.multipleFilesDetails.findIndex((item) => item.filename === filename) !== -1;
   }
 
-  onAudioFileSelected(event: File) {
+  private putAudioEventDetails(event: File) {
     this.fileDetails = {
       file: event,
       filename: event.name,
@@ -60,54 +59,18 @@ export class UploadAudioComponent implements OnInit {
       extension: /(?:\.([^.]+))?$/.exec(event.name)[0],
       type: event.type,
     };
-    this.finalFileDetails = { ...this.fileDetails };
   }
 
-  appendDurationToAudio(index: number) {
-    const soundAudio = document.getElementById(this.getAudioFileIndex(index)) as HTMLAudioElement;
-    const source = document.createElement('source');
-
-    source.type = this.multipleAudioFileDetails[index].type;
-    source.src = URL.createObjectURL(this.multipleAudioFileDetails[index].file);
-
-    soundAudio.appendChild(source);
-    soundAudio.addEventListener('loadedmetadata', async () => {
-      this.fileDetails.dataUrl = this.sanitizer.bypassSecurityTrustResourceUrl(soundAudio.src);
-      this.fileDetails.duration = soundAudio.duration;
-      this.finalFileDetails = { ...this.fileDetails };
-      this.multipleAudioFileDetails[index].duration = soundAudio.duration;
-      this.multipleAudioFileDetails[index].dataUrl = this.sanitizer.bypassSecurityTrustResourceUrl(soundAudio.src);
-      this.isLoading = false;
-      this.emitChanges();
-    });
-  }
-
-  getAudioFileIndex(index: number) {
-    return this.multipleAudioFileDetails[index].filename.concat(index.toString());
-  }
-
-  emitChanges() {
-    this.changeAudio.emit(this.multipleAudioFileDetails);
+  private emitChanges() {
+    this.changeFiles.emit(this.multipleFilesDetails);
   }
 
   onRemove(event, index: number) {
-    this.multipleAudioFileDetails.splice(index, 1);
-
-    // event.stopPropagation();
-    // event.preventDefault();
-    // this.fileDetails = null;
-    // this.finalFileDetails = null;
-    // this.emitChanges();
+    this.multipleFilesDetails.splice(index, 1);
+    this.pendingUploadFiles.splice(index, 1);
   }
 
-  playPauseAudio(index: number) {
-    const soundAudio = document.getElementById(this.getAudioFileIndex(index)) as HTMLAudioElement;
-    if (this.multipleAudioFileDetails[index].isPlaying) {
-      soundAudio.pause();
-      this.multipleAudioFileDetails[index].isPlaying = false;
-      return;
-    }
-    // soundAudio.play();
-    this.multipleAudioFileDetails[index].isPlaying = true;
+  onSaveRename(newName: string, index: number) {
+    this.multipleFilesDetails[index].filename = newName;
   }
 }

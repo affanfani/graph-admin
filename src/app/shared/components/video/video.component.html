@@ -4,9 +4,9 @@
       [width]="videoSize === 'small' ? 120 : 604"
       [height]="videoSize === 'small' ? 72 : 320"
       *ngIf="video"
-      [id]="'video ' + video.url"
+      [id]="'video ' + video.key"
     >
-      <source [src]="video.url" type="video/mp4" />
+      <source [src]="video.key" type="video/mp4" />
       Cannot play video
     </video>
     <img src="/assets/images/icons/play.svg" class="control-icon" (click)="playVideo()" *ngIf="!isVideoPlaying()" />

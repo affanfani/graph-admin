@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { FileDetails } from '../upload/upload.component';
 
 @Component({
   selector: 'app-upload-video',
@@ -6,6 +7,8 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./upload-video.component.scss'],
 })
 export class UploadVideoComponent implements OnInit {
+  @Output() changeFiles: EventEmitter<FileDetails[]> = new EventEmitter();
+
   constructor() {}
 
   ngOnInit(): void {}

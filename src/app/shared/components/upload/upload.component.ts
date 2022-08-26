@@ -25,10 +25,11 @@ export enum AcceptedMimeTypes {
   videoMp4 = '.mp4',
   videoMov = '.mov',
   videoMkv = '.mkv',
-  audioAll = 'audio/*',
+  audioAccepted = 'audio/mpeg, audio/mp4, audio/x-wav, audio/ogg',
   audioMpeg = 'audio/mpeg', // .mp3, .mp2
   audioMp4 = 'audio/mp4', // .m4a
   audioXWav = 'audio/x-wav', // .wav
+  audioOgg = 'audio/ogg', // .ogg
 }
 
 @Component({

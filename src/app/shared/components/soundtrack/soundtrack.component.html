@@ -1,0 +1,42 @@
+<div [appLoading]="isLoading" class="soundtrack-wrapper">
+  <audio [id]="soundtrackId">
+    <source [src]="soundtrackAsset.key" />
+  </audio>
+
+  <div class="audio-name-wrapper">
+    <div class="item">
+      <button>
+        <img
+          [src]="
+            !isLoading && !soundtrackAudio.paused
+              ? '/assets/images/icons/round-pause.svg'
+              : '/assets/images/icons/round-play.svg'
+          "
+          [matTooltip]="!isLoading && !soundtrackAudio.paused ? 'Pause audio' : 'Play audio'"
+          (click)="playPauseAudio()"
+          [class]="hasError ? 'cursor-not-allowed' : 'cursor-pointer'"
+        />
+      </button>
+
+      <input
+        [(ngModel)]="soundtrackName"
+        [id]="soundtrackId"
+        [name]="soundtrackId"
+        (keydown.enter)="onSaveRename($event)"
+        (click)="onClickInput()"
+        (blur)="onBlurFileName()"
+        [disabled]="hasError"
+        type="text"
+        placeholder="Enter file name"
+        maxlength="80"
+        required
+      />
+      <div class="rename-buttons">
+        <button (click)="onSaveRename($event)" [disabled]="!soundtrackName">Save</button>
+        <button (click)="onCancelRename($event)">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <img src="/assets/images/icons/trash.svg" class="cursor-pointer" (click)="onRemove($event)" />
+</div>

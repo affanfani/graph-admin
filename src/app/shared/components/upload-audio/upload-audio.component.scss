@@ -5,43 +5,25 @@
 }
 
 .upload-audio {
-  height: 100%;
-
   .uploaded-files {
     display: grid;
-    gap: 16px;
+    align-content: flex-start;
+    overflow: auto;
+    height: 240px;
+    scrollbar-width: thin;
 
-    .soundtrack-wrapper {
-      display: grid;
-      grid-auto-flow: column;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 20px;
-      border-bottom: 1px solid #e6e6e6;
+    &::-webkit-scrollbar {
+      height: 2px; /* height of horizontal scrollbar */
+      width: 2px; /* width of vertical scrollbar */
+    }
 
-      .item {
-        display: grid;
-        grid-auto-flow: column;
-        align-items: center;
-        justify-content: flex-start;
-        gap: 12px;
+    &::-webkit-scrollbar-track {
+      background: #ffffff;
+    }
 
-        p {
-          font-weight: 600;
-          font-size: 14px;
-          line-height: 20px;
-          color: #373737;
-        }
-
-        img {
-          border: 2px solid rgba(0, 0, 0, 0.06);
-          border-radius: 50%;
-
-          &:hover {
-            border-color: rgba(0, 0, 0, 0.1);
-          }
-        }
-      }
+    &::-webkit-scrollbar-thumb {
+      border-radius: 6px;
+      border: 3px solid #dbdbdb;
     }
   }
 
@@ -50,25 +32,67 @@
     align-items: center;
     height: 100%;
     text-align: center;
+    background: #fbfbfb !important;
+    border: 1px dashed #dbdbdb;
+    border-radius: 8px;
+
+    &.large-box {
+      height: 396px;
+      grid-auto-flow: row;
+    }
+
+    &.small-box {
+      height: 60px;
+      margin-bottom: 18px;
+      grid-auto-flow: column;
+    }
 
     .upload-text-and-icon {
       display: grid;
       grid-auto-flow: row;
+      align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 20px;
+
+      &.resize {
+        display: grid;
+        grid-auto-flow: column;
+        gap: 16px;
+
+        img {
+          width: 20px;
+          height: 20px;
+        }
+
+        .browse-files-text {
+          .text-wrapper {
+            margin-left: -8px;
+          }
+        }
+      }
 
       .browse-files-text {
         display: grid;
         grid-auto-flow: column;
         justify-content: center;
 
-        p {
-          padding: 10px 12px;
-          border: 1px solid #dbdbdb;
-          font-weight: 600;
-          font-size: 14px;
-          line-height: 20px;
-          color: #515151;
+        .text-wrapper {
+          padding: 4px 8px;
+          border: 1px solid #fbfbfb;
+          border-radius: 4px;
+
+          p {
+            padding: 0;
+            font-weight: 600;
+            font-size: 14px;
+            line-height: 20px;
+            text-align: center;
+            color: #272727;
+          }
+
+          &:hover {
+            border: 1px solid #dbdbdb;
+          }
         }
       }
     }

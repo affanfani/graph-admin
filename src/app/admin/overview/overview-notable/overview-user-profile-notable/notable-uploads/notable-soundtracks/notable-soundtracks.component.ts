@@ -1,11 +1,11 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import {
-  SoundtrackCategories,
   UploadSoundtracksDialog,
   UploadSoundtracksDialogComponent,
 } from 'src/app/shared/components/upload-soundtracks-dialog/upload-soundtracks-dialog.component';
-import { Notable } from 'src/app/shared/models/notable';
+import { Notable, NotableAsset, NotableAssetForUpdate } from 'src/app/shared/models/notable';
+import { NotableService } from 'src/app/shared/services/notable.service';
 
 @Component({
   selector: 'app-notable-soundtracks',
@@ -15,13 +15,13 @@ import { Notable } from 'src/app/shared/models/notable';
 export class NotableSoundtracksComponent implements OnInit {
   @Input() user: Notable;
 
-  constructor(public dialog: MatDialog) {}
+  constructor(public dialog: MatDialog, private notableService: NotableService) {}
 
   ngOnInit() {}
 
   openUploadDialog() {
     const data: UploadSoundtracksDialog = {
-      category: SoundtrackCategories.cinematic,
+      user: this.user,
     };
 
     this.dialog.open(UploadSoundtracksDialogComponent, {
@@ -29,5 +29,23 @@ export class NotableSoundtracksComponent implements OnInit {
       data,
       autoFocus: false,
     });
+  }
+
+  async saveRenameChangeSoundtrack(newName: string, index: number) {
+    const updatedSoundtrack: NotableAssetForUpdate = {
+      key: this.user.soundtracksKeys[index].key,
+      name: newName,
+      action: 'update',
+    };
+    await this.notableService.updateOne(this.user._id, { soundtrack: updatedSoundtrack });
+  }
+
+  async removeItem(soundtrackKey: string, index: number) {
+    const updatedSoundtrack: NotableAssetForUpdate = {
+      key: this.user.soundtracksKeys[index].key,
+      name: this.user.soundtracksKeys[index].name,
+      action: 'delete',
+    };
+    await this.notableService.updateOne(this.user._id, { soundtrack: updatedSoundtrack });
   }
 }
