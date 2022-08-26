@@ -55,12 +55,22 @@
     display: grid;
     grid-auto-flow: column;
     align-items: center;
-    gap: 32px;
 
     button {
-      padding: 0px;
+      display: grid;
+      align-items: center;
+      padding: 0px 12px 0px 0px;
       background-color: transparent;
       border: none;
+    }
+
+    .item {
+      &:focus-within {
+        .rename-buttons {
+          display: grid;
+          visibility: visible;
+        }
+      }
     }
 
     & ~ img {
@@ -97,15 +107,6 @@
 
         &:nth-child(2) {
           color: #636363;
-        }
-      }
-    }
-
-    input {
-      &:focus-within {
-        & ~ .rename-buttons {
-          display: grid;
-          visibility: visible;
         }
       }
     }

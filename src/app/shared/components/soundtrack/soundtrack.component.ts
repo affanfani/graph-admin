@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { NotableAsset } from '../../models/notable';
 
 @Component({
@@ -7,18 +7,20 @@ import { NotableAsset } from '../../models/notable';
   styleUrls: ['./soundtrack.component.scss'],
 })
 export class SoundtrackComponent implements OnInit, AfterViewInit {
+  @Input() givenAsset: NotableAsset;
+  @Output() saveRenameChange: EventEmitter<string> = new EventEmitter();
+  @Output() removeItemChange: EventEmitter<string> = new EventEmitter();
+
+  @ViewChild('audioElement') assetElement: ElementRef<HTMLAudioElement>;
+
   isLoading = true;
   assetId: string;
   assetName: string;
   beforeRenameAssetName: string;
   beforeBlurAssetName: string;
-  assetElement: HTMLAudioElement;
   hasError = false;
   // https://dom.spec.whatwg.org/#interface-abortcontroller
   abortController = new AbortController();
-  @Input() givenAsset: NotableAsset;
-  @Output() saveRenameChange: EventEmitter<string> = new EventEmitter();
-  @Output() removeItemChange: EventEmitter<string> = new EventEmitter();
 
   constructor() {}
 
@@ -30,8 +32,7 @@ export class SoundtrackComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit() {
-    this.assetElement = document.getElementById(this.assetId) as HTMLAudioElement;
-    this.assetElement.addEventListener(
+    this.assetElement.nativeElement.addEventListener(
       'loadedmetadata',
       async () => {
         this.isLoading = false;
@@ -52,7 +53,7 @@ export class SoundtrackComponent implements OnInit, AfterViewInit {
   }
 
   private isAssetPlaying() {
-    return this.assetElement && !this.assetElement.paused;
+    return this.assetElement && !this.assetElement.nativeElement.paused;
   }
 
   playPauseAsset() {
@@ -60,10 +61,10 @@ export class SoundtrackComponent implements OnInit, AfterViewInit {
       return;
     }
     if (this.isAssetPlaying()) {
-      this.assetElement.pause();
+      this.assetElement.nativeElement.pause();
       return;
     }
-    this.assetElement.play();
+    this.assetElement.nativeElement.play();
   }
 
   onBlurFileName() {

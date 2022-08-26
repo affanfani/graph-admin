@@ -1,23 +1,22 @@
 <div [appLoading]="isLoading" class="asset-wrapper">
-  <audio [id]="assetId">
+  <audio [id]="assetId" #audioElement>
     <source [src]="givenAsset.key" />
   </audio>
 
   <div class="asset-name-wrapper">
+    <button>
+      <img
+        [src]="
+          !isLoading && !audioElement.paused
+            ? '/assets/images/icons/round-pause.svg'
+            : '/assets/images/icons/round-play.svg'
+        "
+        [matTooltip]="!isLoading && !audioElement.paused ? 'Pause audio' : 'Play audio'"
+        (click)="playPauseAsset()"
+        [class]="hasError ? 'cursor-not-allowed' : 'cursor-pointer'"
+      />
+    </button>
     <div class="item">
-      <button>
-        <img
-          [src]="
-            !isLoading && !assetElement.paused
-              ? '/assets/images/icons/round-pause.svg'
-              : '/assets/images/icons/round-play.svg'
-          "
-          [matTooltip]="!isLoading && !assetElement.paused ? 'Pause audio' : 'Play audio'"
-          (click)="playPauseAsset()"
-          [class]="hasError ? 'cursor-not-allowed' : 'cursor-pointer'"
-        />
-      </button>
-
       <input
         [(ngModel)]="assetName"
         [id]="assetId"
