@@ -10,13 +10,14 @@ import { NotableAsset } from '../../models/notable';
   styleUrls: ['./upload-audio.component.scss'],
 })
 export class UploadAudioComponent implements OnInit {
+  @Output() changeFiles: EventEmitter<FileDetails[]> = new EventEmitter();
+
   isLoading = false;
   fileDetails: FileDetails;
   multipleFilesDetails: FileDetails[] = [];
   fileName: string;
   pendingUploadFiles: NotableAsset[] = [];
   audioAccepted = AcceptedMimeTypes.audioAccepted;
-  @Output() changeFiles: EventEmitter<FileDetails[]> = new EventEmitter();
 
   constructor(private toastService: ToastService, private sanitizer: DomSanitizer) {}
 
@@ -27,12 +28,12 @@ export class UploadAudioComponent implements OnInit {
 
     for (const event of events) {
       if (!FileUtils.isAudio(event.type)) {
-        return;
+        continue;
       }
 
       if (this.multipleFilesDetails.length && this.isFileAlreadyPendingUpload(event.name)) {
-        this.toastService.show('Soundtrack is already in the list');
-        return;
+        this.toastService.show(`Soundtrack ${event.name} is already in the list`);
+        continue;
       }
 
       this.putAudioEventDetails(event);

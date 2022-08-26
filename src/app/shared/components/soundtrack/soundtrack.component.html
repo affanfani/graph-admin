@@ -1,27 +1,26 @@
-<div [appLoading]="isLoading" class="soundtrack-wrapper">
-  <audio [id]="soundtrackId">
-    <source [src]="soundtrackAsset.key" />
+<div [appLoading]="isLoading" class="asset-wrapper">
+  <audio [id]="assetId" #audioElement>
+    <source [src]="givenAsset.key" />
   </audio>
 
-  <div class="audio-name-wrapper">
+  <div class="asset-name-wrapper">
+    <button>
+      <img
+        [src]="
+          !isLoading && !audioElement.paused
+            ? '/assets/images/icons/round-pause.svg'
+            : '/assets/images/icons/round-play.svg'
+        "
+        [matTooltip]="!isLoading && !audioElement.paused ? 'Pause audio' : 'Play audio'"
+        (click)="playPauseAsset()"
+        [class]="hasError ? 'cursor-not-allowed' : 'cursor-pointer'"
+      />
+    </button>
     <div class="item">
-      <button>
-        <img
-          [src]="
-            !isLoading && !soundtrackAudio.paused
-              ? '/assets/images/icons/round-pause.svg'
-              : '/assets/images/icons/round-play.svg'
-          "
-          [matTooltip]="!isLoading && !soundtrackAudio.paused ? 'Pause audio' : 'Play audio'"
-          (click)="playPauseAudio()"
-          [class]="hasError ? 'cursor-not-allowed' : 'cursor-pointer'"
-        />
-      </button>
-
       <input
-        [(ngModel)]="soundtrackName"
-        [id]="soundtrackId"
-        [name]="soundtrackId"
+        [(ngModel)]="assetName"
+        [id]="assetId"
+        [name]="assetId"
         (keydown.enter)="onSaveRename($event)"
         (click)="onClickInput()"
         (blur)="onBlurFileName()"
@@ -32,7 +31,7 @@
         required
       />
       <div class="rename-buttons">
-        <button (click)="onSaveRename($event)" [disabled]="!soundtrackName">Save</button>
+        <button (click)="onSaveRename($event)" [disabled]="!assetName">Save</button>
         <button (click)="onCancelRename($event)">Cancel</button>
       </div>
     </div>

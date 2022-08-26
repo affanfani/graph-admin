@@ -8,7 +8,7 @@
   <div *ngIf="user?.soundtracks?.length" class="soundtracks-wrapper">
     <ng-container *ngFor="let soundtrack of user.soundtracks; index as i">
       <app-soundtrack
-        [soundtrackAsset]="soundtrack"
+        [givenAsset]="soundtrack"
         (saveRenameChange)="saveRenameChangeSoundtrack($event, i)"
         (removeItemChange)="removeItem($event, i)"
       ></app-soundtrack>

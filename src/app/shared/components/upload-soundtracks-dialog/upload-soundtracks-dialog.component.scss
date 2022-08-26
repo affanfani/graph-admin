@@ -1,4 +1,4 @@
-.upload-sountracks-dialog {
+.upload-assets-dialog {
   padding: 20px 24px 24px 24px;
   width: 560px;
   min-height: 504px;
@@ -54,52 +54,6 @@
             color: #afafaf;
           }
         }
-      }
-    }
-  }
-}
-
-.edit-categories-form {
-  padding: 24px 20px;
-
-  p {
-    &:first-child {
-      font-weight: 700;
-      font-size: 20px;
-      line-height: 28px;
-      color: #373737;
-    }
-  }
-
-  .add-category-wrapper {
-    display: grid;
-    grid-auto-flow: row;
-    justify-content: flex-start;
-    gap: 16px;
-
-    .add-category-text {
-      display: grid;
-      grid-auto-flow: column;
-      gap: 16px;
-
-      p {
-        font-weight: 600;
-        font-size: 14px;
-        line-height: 20px;
-        color: #373737;
-      }
-    }
-
-    .order-category {
-      display: grid;
-      grid-auto-flow: column;
-      gap: 16px;
-
-      p {
-        font-weight: 400;
-        font-size: 14px;
-        line-height: 20px;
-        color: #373737;
       }
     }
   }
