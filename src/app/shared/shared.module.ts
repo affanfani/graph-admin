@@ -68,7 +68,6 @@ import { PasswordConstraintsComponent } from './components/password-constraints/
 import { UploadSoundtracksDialogComponent } from './components/upload-soundtracks-dialog/upload-soundtracks-dialog.component';
 import { UploadAudioComponent } from './components/upload-audio/upload-audio.component';
 import { SoundtrackComponent } from './components/soundtrack/soundtrack.component';
-import { UploadVideoComponent } from './components/upload-video/upload-video.component';
 registerLocaleData(localeEnGb);
 
 export const DATE_FORMATS: MatDateFormats = {
@@ -153,7 +152,6 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     UploadSoundtracksDialogComponent,
     UploadAudioComponent,
     SoundtrackComponent,
-    UploadVideoComponent,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -204,7 +202,6 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     UploadSoundtracksDialogComponent,
     UploadAudioComponent,
     SoundtrackComponent,
-    UploadVideoComponent,
   ],
   providers: [
     {
