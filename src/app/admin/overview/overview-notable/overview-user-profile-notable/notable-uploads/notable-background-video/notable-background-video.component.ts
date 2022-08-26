@@ -12,4 +12,15 @@ export class NotableBackgroundVideoComponent implements OnInit {
   constructor() {}
 
   ngOnInit(): void {}
+
+  openUploadDialog() {
+    // const data: UploadSoundtracksDialog = {
+    //   user: this.user,
+    // };
+    // this.dialog.open(UploadSoundtracksDialogComponent, {
+    //   width: '560px',
+    //   data,
+    //   autoFocus: false,
+    // });
+  }
 }
