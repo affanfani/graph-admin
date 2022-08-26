@@ -1,9 +1,10 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import {
+  UploadAssetsDialogComponent,
+  UploadAssetType,
   UploadSoundtracksDialog,
-  UploadSoundtracksDialogComponent,
-} from 'src/app/shared/components/upload-soundtracks-dialog/upload-soundtracks-dialog.component';
+} from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
 import { Notable, NotableAsset, NotableAssetForUpdate } from 'src/app/shared/models/notable';
 import { NotableService } from 'src/app/shared/services/notable.service';
 
@@ -22,9 +23,10 @@ export class NotableSoundtracksComponent implements OnInit {
   openUploadDialog() {
     const data: UploadSoundtracksDialog = {
       user: this.user,
+      uploadAssetType: UploadAssetType.audio,
     };
 
-    this.dialog.open(UploadSoundtracksDialogComponent, {
+    this.dialog.open(UploadAssetsDialogComponent, {
       width: '560px',
       data,
       autoFocus: false,

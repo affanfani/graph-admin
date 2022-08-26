@@ -1,5 +1,7 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { NotableAsset } from '../../models/notable';
+import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
 
 @Component({
   selector: 'app-soundtrack',
@@ -22,7 +24,7 @@ export class SoundtrackComponent implements OnInit, AfterViewInit {
   // https://dom.spec.whatwg.org/#interface-abortcontroller
   abortController = new AbortController();
 
-  constructor() {}
+  constructor(public dialogConfirmation: MatDialog) {}
 
   ngOnInit(): void {
     this.assetId = this.givenAsset.key.toString();
@@ -80,7 +82,28 @@ export class SoundtrackComponent implements OnInit, AfterViewInit {
 
   onRemove(event) {
     event.target.blur();
-    this.removeItemChange.emit(this.assetId);
+    const title = `Remove ${this.assetName} from soundtracks?`;
+    const message = 'This action cannot be undone.';
+    const actionMessage = 'Delete soundtrack';
+    this.openConfirmationDialog(title, message, actionMessage, 'warn');
+  }
+
+  openConfirmationDialog(title: string, message: string, actionMessage: string, color: 'warn' | 'info') {
+    let dialogConfirmationRef = this.dialogConfirmation.open(ConfirmationDialogComponent, {
+      data: {
+        title,
+        message,
+        actionMessage,
+        color,
+      },
+      autoFocus: false,
+      restoreFocus: false,
+    });
+
+    dialogConfirmationRef.afterClosed().subscribe(async (result: boolean) => {
+      if (!result) return;
+      this.removeItemChange.emit(this.assetId);
+    });
   }
 
   onCancelRename(event) {
