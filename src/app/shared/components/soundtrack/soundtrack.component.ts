@@ -8,29 +8,30 @@ import { NotableAsset } from '../../models/notable';
 })
 export class SoundtrackComponent implements OnInit, AfterViewInit {
   isLoading = true;
-  soundtrackId: string;
-  soundtrackName: string;
-  beforeRenameSoundtrackName: string;
-  beforeBlurSoundtrackName: string;
-  soundtrackAudio: HTMLAudioElement;
+  assetId: string;
+  assetName: string;
+  beforeRenameAssetName: string;
+  beforeBlurAssetName: string;
+  assetElement: HTMLAudioElement;
   hasError = false;
   // https://dom.spec.whatwg.org/#interface-abortcontroller
   abortController = new AbortController();
-  @Input() soundtrackAsset: NotableAsset;
+  @Input() givenAsset: NotableAsset;
   @Output() saveRenameChange: EventEmitter<string> = new EventEmitter();
   @Output() removeItemChange: EventEmitter<string> = new EventEmitter();
 
   constructor() {}
 
   ngOnInit(): void {
-    this.soundtrackId = this.soundtrackAsset.key.toString();
-    this.soundtrackName = this.soundtrackAsset?.name?.split('.').slice(0, -1).join('.') || this.soundtrackAsset?.name;
-    this.beforeBlurSoundtrackName = this.beforeRenameSoundtrackName = this.soundtrackName;
+    this.assetId = this.givenAsset.key.toString();
+    // Trim file extension
+    this.assetName = this.givenAsset?.name?.split('.').slice(0, -1).join('.') || this.givenAsset?.name;
+    this.beforeBlurAssetName = this.beforeRenameAssetName = this.assetName;
   }
 
   ngAfterViewInit() {
-    this.soundtrackAudio = document.getElementById(this.soundtrackId) as HTMLAudioElement;
-    this.soundtrackAudio.addEventListener(
+    this.assetElement = document.getElementById(this.assetId) as HTMLAudioElement;
+    this.assetElement.addEventListener(
       'loadedmetadata',
       async () => {
         this.isLoading = false;
@@ -50,43 +51,43 @@ export class SoundtrackComponent implements OnInit, AfterViewInit {
     }, 60000);
   }
 
-  private isSoundtrackPlaying() {
-    return this.soundtrackAudio && !this.soundtrackAudio.paused;
+  private isAssetPlaying() {
+    return this.assetElement && !this.assetElement.paused;
   }
 
-  playPauseAudio() {
+  playPauseAsset() {
     if (this.hasError) {
       return;
     }
-    if (this.isSoundtrackPlaying()) {
-      this.soundtrackAudio.pause();
+    if (this.isAssetPlaying()) {
+      this.assetElement.pause();
       return;
     }
-    this.soundtrackAudio.play();
+    this.assetElement.play();
   }
 
   onBlurFileName() {
-    this.beforeBlurSoundtrackName = this.soundtrackName;
-    this.soundtrackName = this.beforeRenameSoundtrackName;
+    this.beforeBlurAssetName = this.assetName;
+    this.assetName = this.beforeRenameAssetName;
   }
 
   onSaveRename(event) {
     event.target.blur();
-    this.soundtrackName = this.beforeBlurSoundtrackName;
-    this.saveRenameChange.emit(this.soundtrackName);
+    this.assetName = this.beforeBlurAssetName;
+    this.saveRenameChange.emit(this.assetName);
   }
 
   onRemove(event) {
     event.target.blur();
-    this.removeItemChange.emit(this.soundtrackId);
+    this.removeItemChange.emit(this.assetId);
   }
 
   onCancelRename(event) {
     event.target.blur();
-    this.soundtrackName = this.beforeRenameSoundtrackName;
+    this.assetName = this.beforeRenameAssetName;
   }
 
   onClickInput() {
-    this.beforeRenameSoundtrackName = this.soundtrackName;
+    this.beforeRenameAssetName = this.assetName;
   }
 }

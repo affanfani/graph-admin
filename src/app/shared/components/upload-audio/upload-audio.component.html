@@ -36,7 +36,7 @@
   <div *ngIf="multipleFilesDetails.length" class="uploaded-files">
     <ng-container *ngFor="let pendingSoundtrack of pendingUploadFiles; index as i">
       <app-soundtrack
-        [soundtrackAsset]="pendingSoundtrack"
+        [givenAsset]="pendingSoundtrack"
         (saveRenameChange)="onSaveRename($event, i)"
         (removeItemChange)="onRemove($event, i)"
       ></app-soundtrack>
