@@ -41,7 +41,7 @@ export class UploadAudioComponent implements OnInit {
       });
       this.pendingUploadFiles.push({
         name: this.fileDetails.filename,
-        key: this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(this.fileDetails.file)),
+        key: this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(this.fileDetails.file)).toString(),
       });
     }
     this.emitChanges();

@@ -14,7 +14,7 @@ export enum NotableStatus {
 }
 
 export interface NotableAsset {
-  key: string | ArrayBuffer | SafeResourceUrl;
+  key: string;
   name: string;
 }
 

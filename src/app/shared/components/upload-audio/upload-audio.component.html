@@ -1,4 +1,4 @@
-<section class="upload-audio">
+<section class="upload-asset">
   <div
     appDragDrop
     [appLoading]="isLoading"
@@ -6,8 +6,8 @@
     (fileDropped)="onMultipleFilesSelected($event)"
     [class]="
       multipleFilesDetails.length
-        ? 'placeholder-sound cursor-pointer small-box'
-        : 'placeholder-sound cursor-pointer large-box'
+        ? 'placeholder-asset cursor-pointer small-box'
+        : 'placeholder-asset cursor-pointer large-box'
     "
   >
     <div [class]="multipleFilesDetails.length ? 'upload-text-and-icon resize' : 'upload-text-and-icon'">
