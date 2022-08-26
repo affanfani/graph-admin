@@ -32,7 +32,7 @@ export class UploadAudioComponent implements OnInit {
 
       if (this.multipleFilesDetails.length && this.isFileAlreadyPendingUpload(event.name)) {
         this.toastService.show('Soundtrack is already in the list');
-        return;
+        continue;
       }
 
       this.putAudioEventDetails(event);
