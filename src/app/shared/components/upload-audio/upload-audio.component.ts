@@ -27,7 +27,7 @@ export class UploadAudioComponent implements OnInit {
 
     for (const event of events) {
       if (!FileUtils.isAudio(event.type)) {
-        return;
+        continue;
       }
 
       if (this.multipleFilesDetails.length && this.isFileAlreadyPendingUpload(event.name)) {
