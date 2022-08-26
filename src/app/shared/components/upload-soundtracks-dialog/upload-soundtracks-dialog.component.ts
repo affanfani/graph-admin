@@ -5,7 +5,7 @@ import { UploadScope } from '../../models/upload';
 import { NotableService } from '../../services/notable.service';
 import { ToastService } from '../../services/toast.service';
 import { UploadService } from '../../services/upload.service';
-import { AcceptedMimeTypes, FileDetails } from '../upload/upload.component';
+import { FileDetails } from '../upload/upload.component';
 
 export enum SoundtrackCategories {
   cinematic = 'cinematic',
@@ -29,7 +29,6 @@ export class UploadSoundtracksDialogComponent implements OnInit {
   soundtracks: FileDetails[];
   error: any;
   isEditingCategories = false;
-  acceptedMimeTypes = AcceptedMimeTypes;
   isLoading = false;
 
   constructor(
