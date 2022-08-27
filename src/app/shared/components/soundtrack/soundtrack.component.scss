@@ -56,10 +56,27 @@
     grid-auto-flow: column;
     align-items: center;
 
+    .progress {
+      position: relative;
+      top: 14px;
+      bottom: 0;
+      left: -14px;
+      right: 0;
+      margin: auto;
+      overflow: visible;
+    }
+
+    .progress-circle {
+      stroke-dasharray: 189;
+      stroke-dashoffset: 189;
+    }
+
     button {
       display: grid;
+      grid-auto-flow: column;
       align-items: center;
       padding: 0px 12px 0px 0px;
+      margin-right: -28px; // circle width
       background-color: transparent;
       border: none;
     }
