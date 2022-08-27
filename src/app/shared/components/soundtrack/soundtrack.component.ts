@@ -14,6 +14,7 @@ export class SoundtrackComponent implements OnInit, AfterViewInit {
   @Output() removeItemChange: EventEmitter<string> = new EventEmitter();
 
   @ViewChild('audioElement') assetElement: ElementRef<HTMLAudioElement>;
+  @ViewChild('progressCircle') progressCircle: ElementRef<SVGCircleElement>;
 
   isLoading = true;
   assetId: string;
@@ -52,6 +53,24 @@ export class SoundtrackComponent implements OnInit, AfterViewInit {
         this.isLoading = false;
       }
     }, 60000);
+
+    this.drawDurationCircle();
+  }
+
+  private drawDurationCircle() {
+    const fakeUploadPercentage = [...Array(17).keys()];
+    const circumference = this.progressCircle.nativeElement.getTotalLength();
+    let i = 0;
+    const interval = setInterval(() => {
+      this.progressCircle.nativeElement.style.strokeDashoffset = (
+        circumference -
+        (fakeUploadPercentage[i] / 100) * circumference
+      ).toString();
+      i++;
+      if (i === fakeUploadPercentage.length) {
+        clearInterval(interval);
+      }
+    }, 1000);
   }
 
   private isAssetPlaying() {
