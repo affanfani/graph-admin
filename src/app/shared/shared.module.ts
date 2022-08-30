@@ -58,7 +58,6 @@ import { MoreActionsComponent } from './components/more-actions/more-actions.com
 import { ViewAsBannerComponent } from './components/view-as-banner/view-as-banner.component';
 import { TrackRecordComponent } from './components/track-record/track-record.component';
 import { AddAdminDialogComponent } from './components/add-admin-dialog/add-admin-dialog.component';
-import { VideoComponent } from './components/video/video.component';
 import { NumbersOnlyDirective } from './directives/numbers-only.directive';
 import { ValidPhoneNumberDirective } from './directives/valid-phone-number.directive';
 import { GreaterThanZeroDirective } from './directives/greater-than-zero-directive';
@@ -142,7 +141,6 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     ViewAsBannerComponent,
     TrackRecordComponent,
     AddAdminDialogComponent,
-    VideoComponent,
     NumbersOnlyDirective,
     ValidPhoneNumberDirective,
     GreaterThanZeroDirective,
@@ -192,7 +190,6 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     ViewAsBannerComponent,
     TrackRecordComponent,
     AddAdminDialogComponent,
-    VideoComponent,
     NumbersOnlyDirective,
     ValidPhoneNumberDirective,
     GreaterThanZeroDirective,
