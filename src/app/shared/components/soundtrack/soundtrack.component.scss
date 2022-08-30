@@ -33,6 +33,7 @@
       font-size: 14px;
       line-height: 20px;
       color: #373737;
+      margin-left: -12px;
 
       &:focus-within {
         border: 1px solid #636363;
@@ -58,17 +59,21 @@
 
     .progress {
       position: relative;
-      top: 14px;
+      top: -14px;
       bottom: 0;
-      left: -14px;
+      left: -26px;
       right: 0;
       margin: auto;
       overflow: visible;
+      width: 28px;
+      height: 28px;
+      transform: rotate(-90deg);
     }
 
     .progress-circle {
-      stroke-dasharray: 189;
-      stroke-dashoffset: 189;
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      stroke-linecap: round;
     }
 
     button {
@@ -76,9 +81,9 @@
       grid-auto-flow: column;
       align-items: center;
       padding: 0px 12px 0px 0px;
-      margin-right: -28px; // circle width
       background-color: transparent;
       border: none;
+      z-index: 100;
     }
 
     .item {

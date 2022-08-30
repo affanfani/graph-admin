@@ -15,19 +15,19 @@
         (click)="playPauseAsset()"
         [class]="hasError ? 'cursor-not-allowed' : 'cursor-pointer'"
       />
-      <svg class="progress" width="28" height="28">
-        <circle
-          class="progress-circle"
-          #progressCircle
-          cx="0"
-          cy="0"
-          stroke="#BD884B"
-          r="12"
-          fill="transparent"
-          stroke-width="2"
-        />
-      </svg>
     </button>
+    <svg class="progress">
+      <circle
+        class="progress-circle"
+        #progressCircle
+        cx="0"
+        cy="0"
+        stroke="#BD884B"
+        r="13"
+        fill="transparent"
+        stroke-width="2"
+      />
+    </svg>
     <div class="item">
       <input
         [(ngModel)]="assetName"

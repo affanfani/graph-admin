@@ -18,6 +18,10 @@ export class SoundtrackComponent implements OnInit, AfterViewInit {
 
   isLoading = true;
   assetId: string;
+  assetDuration: number; // in seconds
+  percentages: number[];
+  percentageIndex = 0;
+  progressInterval: any;
   assetName: string;
   beforeRenameAssetName: string;
   beforeBlurAssetName: string;
@@ -38,6 +42,8 @@ export class SoundtrackComponent implements OnInit, AfterViewInit {
     this.assetElement.nativeElement.addEventListener(
       'loadedmetadata',
       async () => {
+        this.assetDuration = Math.round(this.assetElement.nativeElement.duration);
+        this.percentages = [...Array(this.assetDuration + 1).keys()];
         this.isLoading = false;
       },
       {
@@ -53,24 +59,6 @@ export class SoundtrackComponent implements OnInit, AfterViewInit {
         this.isLoading = false;
       }
     }, 60000);
-
-    this.drawDurationCircle();
-  }
-
-  private drawDurationCircle() {
-    const fakeUploadPercentage = [...Array(17).keys()];
-    const circumference = this.progressCircle.nativeElement.getTotalLength();
-    let i = 0;
-    const interval = setInterval(() => {
-      this.progressCircle.nativeElement.style.strokeDashoffset = (
-        circumference -
-        (fakeUploadPercentage[i] / 100) * circumference
-      ).toString();
-      i++;
-      if (i === fakeUploadPercentage.length) {
-        clearInterval(interval);
-      }
-    }, 1000);
   }
 
   private isAssetPlaying() {
@@ -81,11 +69,28 @@ export class SoundtrackComponent implements OnInit, AfterViewInit {
     if (this.hasError) {
       return;
     }
+
     if (this.isAssetPlaying()) {
       this.assetElement.nativeElement.pause();
+      clearInterval(this.progressInterval);
       return;
     }
+
     this.assetElement.nativeElement.play();
+    this.progressInterval = setInterval(() => {
+      this.progressCircle.nativeElement.style.strokeDashoffset = (
+        100 -
+        (this.percentages[this.percentageIndex] / this.percentages.length) * 100
+      ).toString();
+      this.percentageIndex++;
+
+      if (this.percentageIndex === this.percentages.length - 1) {
+        clearInterval(this.progressInterval);
+        this.assetElement.nativeElement.pause();
+        this.percentageIndex = 0;
+        this.progressCircle.nativeElement.style.strokeDashoffset = '100';
+      }
+    }, 1000);
   }
 
   onBlurFileName() {
