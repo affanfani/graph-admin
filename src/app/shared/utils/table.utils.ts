@@ -51,7 +51,7 @@ export class TableUtils {
 
   static convertCentsToDollars(value: number) {
     if (!value) return 0;
-    return value / 100;
+    return Math.round(value / 100);
   }
 
   static convertDollarsToCents(value: number) {
