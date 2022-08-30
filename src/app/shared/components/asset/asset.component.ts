@@ -75,11 +75,17 @@ export class SoundtrackComponent implements OnInit, AfterViewInit {
 
     if (this.isAssetPlaying()) {
       this.assetElement.nativeElement.pause();
-      clearInterval(this.progressInterval);
+      if (this.uploadAssetType === UploadAssetType.audio) {
+        clearInterval(this.progressInterval);
+      }
       return;
     }
 
     this.assetElement.nativeElement.play();
+    if (this.uploadAssetType !== UploadAssetType.audio) {
+      return;
+    }
+
     this.progressInterval = setInterval(() => {
       this.progressCircle.nativeElement.style.strokeDashoffset = (
         100 -

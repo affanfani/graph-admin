@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import {
   UploadAssetsDialogComponent,
@@ -13,7 +13,7 @@ import { NotableService } from 'src/app/shared/services/notable.service';
   templateUrl: './notable-assets.component.html',
   styleUrls: ['./notable-assets.component.scss'],
 })
-export class NotableAssetsComponent implements OnInit {
+export class NotableAssetsComponent implements OnInit, OnChanges {
   @Input() user: Notable;
   @Input() uploadAssetType: UploadAssetType;
 
@@ -35,6 +35,20 @@ export class NotableAssetsComponent implements OnInit {
         this.headerText = 'Background videos';
         this.emptyAssetsText = 'There are no background videos';
         this.assetsToDisplay = this.user?.backgroundVideos;
+        break;
+
+      default:
+        break;
+    }
+  }
+
+  ngOnChanges(changes: SimpleChanges) {
+    switch (this.uploadAssetType) {
+      case UploadAssetType.audio:
+        this.assetsToDisplay = changes.user.currentValue?.soundtracks;
+        break;
+      case UploadAssetType.video:
+        this.assetsToDisplay = changes.user.currentValue?.backgroundVideos;
         break;
 
       default:

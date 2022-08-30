@@ -1,20 +1,23 @@
 <div [appLoading]="isLoading" class="asset-wrapper">
   <div class="asset-wrapper-icon-text">
-    <audio
-      [id]="assetId"
-      #element
-      [class]="uploadAssetType !== allUploadAssetTypes.audio ? 'hide-element-display' : ''"
-    >
-      <source [src]="givenAsset.key" />
-    </audio>
-    <video
-      [id]="assetId"
-      #element
-      [class]="uploadAssetType !== allUploadAssetTypes.video ? 'hide-element-display' : ''"
-    >
-      <source [src]="givenAsset.key" />
-    </video>
-
+    <section [class]="uploadAssetType !== allUploadAssetTypes.video ? 'hide-element-display' : 'video-wrapper-small'">
+      <div class="video-details">
+        <video [id]="assetId" #element>
+          <source [src]="givenAsset.key" type="video/mp4" />
+          Cannot play video file
+        </video>
+        <img
+          [src]="
+            !isLoading && !element.paused
+              ? '/assets/images/icons/round-pause.svg'
+              : '/assets/images/icons/round-play.svg'
+          "
+          [matTooltip]="!isLoading && !element.paused ? 'Pause video' : 'Play video'"
+          (click)="playPauseAsset()"
+          [class]="hasError ? 'cursor-not-allowed' : 'cursor-pointer control-icon'"
+        />
+      </div>
+    </section>
     <div class="asset-name-wrapper">
       <button *ngIf="uploadAssetType === allUploadAssetTypes.audio">
         <img

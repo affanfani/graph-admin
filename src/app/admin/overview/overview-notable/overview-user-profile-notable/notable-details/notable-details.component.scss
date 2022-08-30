@@ -1,3 +1,11 @@
+::ng-deep {
+  .user-image-arrows {
+    img {
+      object-fit: cover !important;
+    }
+  }
+}
+
 .user-image {
   width: 380px;
   height: 480px;

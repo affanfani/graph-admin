@@ -55,6 +55,42 @@
       }
     }
 
+    section {
+      &.video-wrapper-small {
+        display: grid;
+        grid-auto-flow: column;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+
+        .video-details {
+          position: relative;
+          display: grid;
+          grid-auto-flow: column;
+          align-items: center;
+          gap: 16px;
+
+          .control-icon {
+            position: absolute;
+            top: 18px;
+            left: 42px;
+            width: 40px;
+            height: 40px;
+          }
+        }
+      }
+
+      &.video-wrapper-large {
+        height: 320px;
+        border-radius: 0px;
+
+        .control-icon {
+          top: 40%;
+          left: 46%;
+        }
+      }
+    }
+
     .asset-name-wrapper {
       display: grid;
       grid-auto-flow: column;
@@ -102,10 +138,6 @@
         }
       }
 
-      & ~ img {
-        visibility: hidden;
-      }
-
       .rename-buttons {
         display: grid;
         grid-auto-flow: column;
@@ -139,6 +171,10 @@
           }
         }
       }
+    }
+
+    & ~ img {
+      visibility: hidden;
     }
   }
 
