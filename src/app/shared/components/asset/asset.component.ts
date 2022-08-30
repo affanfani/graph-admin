@@ -15,7 +15,7 @@ export class SoundtrackComponent implements OnInit, AfterViewInit {
   @Output() saveRenameChange: EventEmitter<string> = new EventEmitter();
   @Output() removeItemChange: EventEmitter<string> = new EventEmitter();
 
-  @ViewChild('element', { static: true }) assetElement: ElementRef<HTMLAudioElement | HTMLVideoElement>;
+  @ViewChild('element') assetElement: ElementRef<HTMLAudioElement | HTMLVideoElement>;
   @ViewChild('progressCircle') progressCircle: ElementRef<SVGCircleElement>;
 
   isLoading = true;

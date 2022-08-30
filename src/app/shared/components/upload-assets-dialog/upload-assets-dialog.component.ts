@@ -86,24 +86,11 @@ export class UploadAssetsDialogComponent implements OnInit {
               duration: item.duration,
             },
           });
-          assetsKeys.push({ key: upload.key, name: upload.upload.metadata.filename });
+          assetsKeys.push({ key: upload.key, name: upload.upload.metadata.filename, type: this.data.uploadAssetType });
         })
       );
 
-      const userUpdates: Partial<Notable> = {};
-      switch (this.data.uploadAssetType) {
-        case UploadAssetType.audio:
-          userUpdates.soundtracksKeys = assetsKeys;
-          break;
-        case UploadAssetType.video:
-          userUpdates.backgroundVideosKeys = assetsKeys;
-          break;
-
-        default:
-          break;
-      }
-
-      await this.notableService.updateOne(this.data.user._id, { ...userUpdates });
+      await this.notableService.updateOne(this.data.user._id, { assetsKeys });
       this.dialogRef.close();
       this.toastService.showSuccess('Profile updated');
     } catch (error) {

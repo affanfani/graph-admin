@@ -63,10 +63,9 @@ export class NotableAssetsComponent implements OnInit {
           : this.user.backgroundVideosKeys[index].key,
       name: newName,
       action: 'update',
+      type: this.uploadAssetType,
     };
-    const keyToUpdate =
-      this.uploadAssetType === UploadAssetType.audio ? { soundtrack: updatedAsset } : { backgroundVideo: updatedAsset };
-    await this.notableService.updateOne(this.user._id, keyToUpdate);
+    await this.notableService.updateOne(this.user._id, { asset: updatedAsset });
   }
 
   async removeItem(assetKey: string, index: number) {
@@ -80,9 +79,8 @@ export class NotableAssetsComponent implements OnInit {
           ? this.user.soundtracksKeys[index].name
           : this.user.backgroundVideosKeys[index].name,
       action: 'delete',
+      type: this.uploadAssetType,
     };
-    const keyToUpdate =
-      this.uploadAssetType === UploadAssetType.audio ? { soundtrack: updatedAsset } : { backgroundVideo: updatedAsset };
-    await this.notableService.updateOne(this.user._id, keyToUpdate);
+    await this.notableService.updateOne(this.user._id, { asset: updatedAsset });
   }
 }

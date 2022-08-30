@@ -1,51 +1,63 @@
 <div [appLoading]="isLoading" class="asset-wrapper">
-  <audio [id]="assetId" #element [class]="uploadAssetType !== allUploadAssetTypes.audio ? 'hide-element-display' : ''">
-    <source [src]="givenAsset.key" />
-  </audio>
-  <video [id]="assetId" #element [class]="uploadAssetType !== allUploadAssetTypes.video ? 'hide-element-display' : ''">
-    <source [src]="givenAsset.key" />
-  </video>
+  <div class="asset-wrapper-icon-text">
+    <audio
+      [id]="assetId"
+      #element
+      [class]="uploadAssetType !== allUploadAssetTypes.audio ? 'hide-element-display' : ''"
+    >
+      <source [src]="givenAsset.key" />
+    </audio>
+    <video
+      [id]="assetId"
+      #element
+      [class]="uploadAssetType !== allUploadAssetTypes.video ? 'hide-element-display' : ''"
+    >
+      <source [src]="givenAsset.key" />
+    </video>
 
-  <div class="asset-name-wrapper">
-    <button *ngIf="uploadAssetType === allUploadAssetTypes.audio">
-      <img
-        [src]="
-          !isLoading && !element.paused ? '/assets/images/icons/round-pause.svg' : '/assets/images/icons/round-play.svg'
-        "
-        [matTooltip]="!isLoading && !element.paused ? 'Pause audio' : 'Play audio'"
-        (click)="playPauseAsset()"
-        [class]="hasError ? 'cursor-not-allowed' : 'cursor-pointer'"
-      />
-    </button>
-    <svg class="progress">
-      <circle
-        class="progress-circle"
-        #progressCircle
-        cx="0"
-        cy="0"
-        stroke="#BD884B"
-        r="13"
-        fill="transparent"
-        stroke-width="2"
-      />
-    </svg>
-    <div class="item">
-      <input
-        [(ngModel)]="assetName"
-        [id]="assetId"
-        [name]="assetId"
-        (keydown.enter)="onSaveRename($event)"
-        (click)="onClickInput()"
-        (blur)="onBlurFileName()"
-        [disabled]="hasError"
-        type="text"
-        placeholder="Enter file name"
-        maxlength="80"
-        required
-      />
-      <div class="rename-buttons">
-        <button (click)="onSaveRename($event)" [disabled]="!assetName">Save</button>
-        <button (click)="onCancelRename($event)">Cancel</button>
+    <div class="asset-name-wrapper">
+      <button *ngIf="uploadAssetType === allUploadAssetTypes.audio">
+        <img
+          [src]="
+            !isLoading && !element.paused
+              ? '/assets/images/icons/round-pause.svg'
+              : '/assets/images/icons/round-play.svg'
+          "
+          [matTooltip]="!isLoading && !element.paused ? 'Pause audio' : 'Play audio'"
+          (click)="playPauseAsset()"
+          [class]="hasError ? 'cursor-not-allowed' : 'cursor-pointer'"
+        />
+      </button>
+      <svg *ngIf="uploadAssetType === allUploadAssetTypes.audio" class="progress">
+        <circle
+          class="progress-circle"
+          #progressCircle
+          cx="0"
+          cy="0"
+          stroke="#BD884B"
+          r="13"
+          fill="transparent"
+          stroke-width="2"
+        />
+      </svg>
+      <div [class]="uploadAssetType === allUploadAssetTypes.audio ? 'item audio-input' : 'item'">
+        <input
+          [(ngModel)]="assetName"
+          [id]="assetId"
+          [name]="assetId"
+          (keydown.enter)="onSaveRename($event)"
+          (click)="onClickInput()"
+          (blur)="onBlurFileName()"
+          [disabled]="hasError"
+          type="text"
+          placeholder="Enter file name"
+          maxlength="80"
+          required
+        />
+        <div class="rename-buttons">
+          <button (click)="onSaveRename($event)" [disabled]="!assetName">Save</button>
+          <button (click)="onCancelRename($event)">Cancel</button>
+        </div>
       </div>
     </div>
   </div>
