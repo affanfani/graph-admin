@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, Inject, Input, OnInit } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Notable, NotableAsset } from '../../models/notable';
 import { UploadScope } from '../../models/upload';
@@ -17,22 +17,29 @@ export enum SoundtrackCategories {
 
 export interface UploadSoundtracksDialog {
   user: Notable;
+  uploadAssetType: UploadAssetType;
+}
+
+export enum UploadAssetType {
+  audio = 'audio',
+  video = 'video',
+  brush = 'brush',
 }
 
 @Component({
-  selector: 'app-upload-soundtracks-dialog',
-  templateUrl: './upload-soundtracks-dialog.component.html',
-  styleUrls: ['./upload-soundtracks-dialog.component.scss'],
+  selector: 'app-upload-assets-dialog',
+  templateUrl: './upload-assets-dialog.component.html',
+  styleUrls: ['./upload-assets-dialog.component.scss'],
 })
-export class UploadSoundtracksDialogComponent implements OnInit {
+export class UploadAssetsDialogComponent implements OnInit {
   soundtrackCategories = Object.values(SoundtrackCategories);
-  soundtracks: FileDetails[];
+  assets: FileDetails[];
   error: any;
   isEditingCategories = false;
   isLoading = false;
 
   constructor(
-    public dialogRef: MatDialogRef<UploadSoundtracksDialogComponent>,
+    public dialogRef: MatDialogRef<UploadAssetsDialogComponent>,
     private uploadService: UploadService,
     private notableService: NotableService,
     private toastService: ToastService,
@@ -42,16 +49,16 @@ export class UploadSoundtracksDialogComponent implements OnInit {
   ngOnInit() {}
 
   cancel() {
-    this.soundtracks = [];
+    this.assets = [];
     this.dialogRef.close();
   }
 
   async upload() {
     this.isLoading = true;
     try {
-      const soundtracksKeys: NotableAsset[] = [];
+      const assetsKeys: NotableAsset[] = [];
       await Promise.all(
-        this.soundtracks.map(async (item) => {
+        this.assets.map(async (item) => {
           const upload = await this.uploadService.uploadFile({
             name: item.filename,
             scope: UploadScope.notableCustomSoundtrack,
@@ -62,11 +69,21 @@ export class UploadSoundtracksDialogComponent implements OnInit {
               duration: item.duration,
             },
           });
-          soundtracksKeys.push({ key: upload.key, name: upload.upload.metadata.filename });
+          assetsKeys.push({ key: upload.key, name: upload.upload.metadata.filename });
         })
       );
 
-      await this.notableService.updateOne(this.data.user._id, { soundtracksKeys });
+      const userUpdates: Partial<Notable> = {};
+      switch (this.data.uploadAssetType) {
+        case UploadAssetType.audio:
+          userUpdates.soundtracksKeys = assetsKeys;
+          break;
+
+        default:
+          break;
+      }
+
+      await this.notableService.updateOne(this.data.user._id, { ...userUpdates });
       this.dialogRef.close();
       this.toastService.showSuccess('Profile updated');
     } catch (error) {

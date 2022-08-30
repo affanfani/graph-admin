@@ -8,11 +8,11 @@
     </div>
 
     <div [appLoading]="isLoading">
-      <app-upload-audio (changeFiles)="soundtracks = $event"> </app-upload-audio>
+      <app-upload-audio (changeFiles)="assets = $event"> </app-upload-audio>
     </div>
     <app-error [error]="error"></app-error>
   </div>
-  <div *ngIf="soundtracks?.length" class="actions">
+  <div *ngIf="assets?.length" class="actions">
     <button (click)="upload()" [appLoading]="isLoading">
       <span>Upload</span>
     </button>
