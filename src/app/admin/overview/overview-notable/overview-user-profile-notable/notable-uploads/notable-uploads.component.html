@@ -1,9 +1,9 @@
 <div class="grid-column-wrapper w100 uploads-wrapper">
   <div class="item">
-    <app-notable-background-video [user]="user"></app-notable-background-video>
+    <app-notable-assets [user]="user" [uploadAssetType]="allUploadAssetType.video"></app-notable-assets>
   </div>
   <div class="item">
-    <app-notable-soundtracks [user]="user"></app-notable-soundtracks>
+    <app-notable-assets [user]="user" [uploadAssetType]="allUploadAssetType.audio"></app-notable-assets>
     <app-notable-latest-graph></app-notable-latest-graph>
   </div>
 </div>

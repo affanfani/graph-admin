@@ -14,6 +14,11 @@
   padding: 14px 0;
   border-bottom: 1px solid #e6e6e6;
 
+  video {
+    width: 120px;
+    height: 72px;
+  }
+
   &:last-child {
     border-bottom: none;
   }

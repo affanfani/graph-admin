@@ -16,8 +16,7 @@ import { OverviewUserProfileNotableComponent } from './overview-notable/overview
 import { OverviewCustomersComponent } from './overview-customers/overview-customers.component';
 import { NotableDetailsComponent } from './overview-notable/overview-user-profile-notable/notable-details/notable-details.component';
 import { NotableStatsComponent } from './overview-notable/overview-user-profile-notable/notable-stats/notable-stats.component';
-import { NotableSoundtracksComponent } from './overview-notable/overview-user-profile-notable/notable-uploads/notable-soundtracks/notable-soundtracks.component';
-import { NotableBackgroundVideoComponent } from './overview-notable/overview-user-profile-notable/notable-uploads/notable-background-video/notable-background-video.component';
+import { NotableAssetsComponent } from './overview-notable/overview-user-profile-notable/notable-uploads/notable-assets/notable-assets.component';
 import { NotableUploadsComponent } from './overview-notable/overview-user-profile-notable/notable-uploads/notable-uploads.component';
 import { NotableLatestGraphComponent } from './overview-notable/overview-user-profile-notable/notable-uploads/notable-latest-graph/notable-latest-graph.component';
 @NgModule({
@@ -36,8 +35,7 @@ import { NotableLatestGraphComponent } from './overview-notable/overview-user-pr
     NotableDetailsComponent,
     NotableStatsComponent,
     NotableLatestGraphComponent,
-    NotableSoundtracksComponent,
-    NotableBackgroundVideoComponent,
+    NotableAssetsComponent,
     NotableUploadsComponent,
   ],
   imports: [CommonModule, OverviewRoutingModule, SharedModule],

@@ -36,6 +36,8 @@ export interface Notable extends BaseUser {
   soundtracksKeys?: NotableAsset[]; // only for adding
   soundtracks?: NotableAsset[];
   soundtrack?: NotableAsset; // only for update
+  backgroundVideosKeys?: NotableAsset[]; // only for adding
+  backgroundVideos?: NotableAsset[];
 }
 
 export enum NotableProfession {

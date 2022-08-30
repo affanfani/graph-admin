@@ -12,9 +12,9 @@
   >
     <div [class]="multipleFilesDetails.length ? 'upload-text-and-icon resize' : 'upload-text-and-icon'">
       <div class="center">
-        <img src="/assets/images/icons/music.svg" />
+        <img src="/assets/images/icons/{{ iconDisplay }}.svg" />
       </div>
-      <p class="message">Drag and drop soundtracks or</p>
+      <p class="message">Drag and drop {{ fileCategoryMessage }} here or</p>
       <div class="browse-files-text">
         <div class="text-wrapper">
           <p>Browse files</p>
@@ -27,19 +27,20 @@
       #multipleAudioFilesInput
       multiple
       style="display: none"
-      [accept]="audioAccepted"
+      [accept]="acceptedFiles"
       (change)="onMultipleFilesSelected($event.target.files)"
       (click)="$event.target.value = null"
     />
   </div>
 
   <div *ngIf="multipleFilesDetails.length" class="uploaded-files">
-    <ng-container *ngFor="let pendingSoundtrack of pendingUploadFiles; index as i">
-      <app-soundtrack
-        [givenAsset]="pendingSoundtrack"
+    <ng-container *ngFor="let pendingFile of pendingUploadFiles; index as i">
+      <app-asset
+        [givenAsset]="pendingFile"
+        [uploadAssetType]="uploadAssetType"
         (saveRenameChange)="onSaveRename($event, i)"
         (removeItemChange)="onRemove($event, i)"
-      ></app-soundtrack>
+      ></app-asset>
     </ng-container>
   </div>
 </section>

@@ -37,6 +37,7 @@ export class UploadAssetsDialogComponent implements OnInit {
   error: any;
   isEditingCategories = false;
   isLoading = false;
+  uploadTitle: string;
 
   constructor(
     public dialogRef: MatDialogRef<UploadAssetsDialogComponent>,
@@ -46,7 +47,19 @@ export class UploadAssetsDialogComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: UploadSoundtracksDialog
   ) {}
 
-  ngOnInit() {}
+  ngOnInit() {
+    switch (this.data.uploadAssetType) {
+      case UploadAssetType.audio:
+        this.uploadTitle = 'Upload custom soundtrack';
+        break;
+      case UploadAssetType.video:
+        this.uploadTitle = 'Upload background video';
+        break;
+
+      default:
+        break;
+    }
+  }
 
   cancel() {
     this.assets = [];
@@ -57,11 +70,15 @@ export class UploadAssetsDialogComponent implements OnInit {
     this.isLoading = true;
     try {
       const assetsKeys: NotableAsset[] = [];
+      const scope =
+        this.data.uploadAssetType === UploadAssetType.audio
+          ? UploadScope.notableCustomSoundtrack
+          : UploadScope.notableBackgroundVideo;
       await Promise.all(
         this.assets.map(async (item) => {
           const upload = await this.uploadService.uploadFile({
             name: item.filename,
-            scope: UploadScope.notableCustomSoundtrack,
+            scope,
             file: item.file,
             metadata: {
               filename: item.filename,
@@ -77,6 +94,9 @@ export class UploadAssetsDialogComponent implements OnInit {
       switch (this.data.uploadAssetType) {
         case UploadAssetType.audio:
           userUpdates.soundtracksKeys = assetsKeys;
+          break;
+        case UploadAssetType.video:
+          userUpdates.backgroundVideosKeys = assetsKeys;
           break;
 
         default:
