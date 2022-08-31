@@ -13,10 +13,7 @@ import { Constants } from 'src/app/shared/utils/constants';
   styleUrls: ['./assets.component.scss'],
 })
 export class AssetsComponent implements OnInit {
-  displayedColumns = ['email', 'type', 'status', 'joinDate', 'actions'];
   tabs = [Constants.assetsTabs.backgrounds, Constants.assetsTabs.soundtracks, Constants.assetsTabs.brushes];
-  tabsConcierge = [Constants.overviewTabs.notables, Constants.overviewTabs.brokers];
-
   user: Admin;
   adminType = AdminType;
 

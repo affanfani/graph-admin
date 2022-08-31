@@ -1,6 +1,6 @@
 import { Component, Inject, Input, OnInit } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { Notable, NotableAsset } from '../../models/notable';
+import { AssetStatus, Notable, NotableAsset } from '../../models/notable';
 import { UploadScope } from '../../models/upload';
 import { NotableService } from '../../services/notable.service';
 import { ToastService } from '../../services/toast.service';
@@ -86,7 +86,13 @@ export class UploadAssetsDialogComponent implements OnInit {
               duration: item.duration,
             },
           });
-          assetsKeys.push({ key: upload.key, name: upload.upload.metadata.filename, type: this.data.uploadAssetType });
+          assetsKeys.push({
+            key: upload.key,
+            name: upload.upload.metadata.filename,
+            type: this.data.uploadAssetType,
+            status: AssetStatus.SHOWING,
+            createdAt: new Date(),
+          });
         })
       );
 

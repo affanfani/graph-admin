@@ -14,10 +14,17 @@ export enum NotableStatus {
   reported = 'reported',
 }
 
+export enum AssetStatus {
+  SHOWING = 'showing',
+  DISABLED = 'disabled',
+}
+
 export interface NotableAsset {
   key: string | ArrayBuffer | SafeResourceUrl;
   name: string;
   type: UploadAssetType;
+  status: AssetStatus;
+  createdAt?: Date;
 }
 
 export interface NotableAssetForUpdate extends NotableAsset {

@@ -5,7 +5,7 @@ import {
   UploadAssetType,
   UploadSoundtracksDialog,
 } from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
-import { Notable, NotableAsset, NotableAssetForUpdate } from 'src/app/shared/models/notable';
+import { AssetStatus, Notable, NotableAsset, NotableAssetForUpdate } from 'src/app/shared/models/notable';
 import { NotableService } from 'src/app/shared/services/notable.service';
 
 @Component({
@@ -78,6 +78,7 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
       name: newName,
       action: 'update',
       type: this.uploadAssetType,
+      status: AssetStatus.SHOWING,
     };
     await this.notableService.updateOne(this.user._id, { asset: updatedAsset });
   }
@@ -94,6 +95,7 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
           : this.user.backgroundVideosKeys[index].name,
       action: 'delete',
       type: this.uploadAssetType,
+      status: AssetStatus.SHOWING,
     };
     await this.notableService.updateOne(this.user._id, { asset: updatedAsset });
   }

@@ -3,7 +3,7 @@ import { ToastService } from '../../services/toast.service';
 import { FileUtils } from '../../utils/file.utils';
 import { AcceptedMimeTypes, FileDetails } from '../upload/upload.component';
 import { DomSanitizer } from '@angular/platform-browser';
-import { NotableAsset } from '../../models/notable';
+import { AssetStatus, NotableAsset } from '../../models/notable';
 import { UploadAssetType } from '../upload-assets-dialog/upload-assets-dialog.component';
 @Component({
   selector: 'app-upload-asset',
@@ -74,6 +74,7 @@ export class UploadAssetComponent implements OnInit {
         name: this.fileDetails.filename,
         key: this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(this.fileDetails.file)),
         type: this.uploadAssetType,
+        status: AssetStatus.SHOWING,
       });
     }
 

@@ -1,11 +1,11 @@
-export enum BackgroundVideoStatus {
+export enum AssetStatus {
   SHOWING = 'showing',
 }
 
-export interface BackgroundVideo {
+export interface Asset {
   name: string;
   previewUrl: string;
-  status: BackgroundVideoStatus;
+  status: AssetStatus;
   notableId: string;
   createdAt: Date;
 }

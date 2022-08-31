@@ -1,13 +1,13 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { CrudService } from './crud.service';
-import { BackgroundVideo } from '../models/background-videos';
+import { Asset } from '../models/asset';
 
 @Injectable({
   providedIn: 'root',
 })
-export class BackgroundVideoService extends CrudService<BackgroundVideo> {
+export class AssetsService extends CrudService<Asset> {
   constructor(http: HttpClient) {
-    super(http, 'background-videos');
+    super(http, 'assets');
   }
 }
