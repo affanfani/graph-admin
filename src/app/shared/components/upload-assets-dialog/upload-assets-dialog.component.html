@@ -1,14 +1,14 @@
 <form #soundtrackForm="ngForm" class="upload-assets-dialog" *ngIf="!isEditingCategories">
   <div>
     <div class="header-row">
-      <p>Upload custom soundtrack</p>
+      <p>{{ uploadTitle }}</p>
       <button>
         <img src="/assets/images/icons/close.svg" matTooltip="Cancel" (click)="cancel()" class="'cursor-pointer'" />
       </button>
     </div>
 
     <div [appLoading]="isLoading">
-      <app-upload-audio (changeFiles)="assets = $event"> </app-upload-audio>
+      <app-upload-asset (changeFiles)="assets = $event" [uploadAssetType]="data.uploadAssetType"> </app-upload-asset>
     </div>
     <app-error [error]="error"></app-error>
   </div>

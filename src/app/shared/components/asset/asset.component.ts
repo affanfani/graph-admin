@@ -2,18 +2,20 @@ import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Outp
 import { MatDialog } from '@angular/material/dialog';
 import { NotableAsset } from '../../models/notable';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
+import { UploadAssetType } from '../upload-assets-dialog/upload-assets-dialog.component';
 
 @Component({
-  selector: 'app-soundtrack',
-  templateUrl: './soundtrack.component.html',
-  styleUrls: ['./soundtrack.component.scss'],
+  selector: 'app-asset',
+  templateUrl: './asset.component.html',
+  styleUrls: ['./asset.component.scss'],
 })
-export class SoundtrackComponent implements OnInit, AfterViewInit {
+export class AssetComponent implements OnInit, AfterViewInit {
   @Input() givenAsset: NotableAsset;
+  @Input() uploadAssetType: UploadAssetType;
   @Output() saveRenameChange: EventEmitter<string> = new EventEmitter();
   @Output() removeItemChange: EventEmitter<string> = new EventEmitter();
 
-  @ViewChild('audioElement') assetElement: ElementRef<HTMLAudioElement>;
+  @ViewChild('element') assetElement: ElementRef<HTMLAudioElement | HTMLVideoElement>;
   @ViewChild('progressCircle') progressCircle: ElementRef<SVGCircleElement>;
 
   isLoading = true;
@@ -28,6 +30,7 @@ export class SoundtrackComponent implements OnInit, AfterViewInit {
   hasError = false;
   // https://dom.spec.whatwg.org/#interface-abortcontroller
   abortController = new AbortController();
+  allUploadAssetTypes = UploadAssetType;
 
   constructor(public dialogConfirmation: MatDialog) {}
 
@@ -72,11 +75,17 @@ export class SoundtrackComponent implements OnInit, AfterViewInit {
 
     if (this.isAssetPlaying()) {
       this.assetElement.nativeElement.pause();
-      clearInterval(this.progressInterval);
+      if (this.uploadAssetType === UploadAssetType.audio) {
+        clearInterval(this.progressInterval);
+      }
       return;
     }
 
     this.assetElement.nativeElement.play();
+    if (this.uploadAssetType !== UploadAssetType.audio) {
+      return;
+    }
+
     this.progressInterval = setInterval(() => {
       this.progressCircle.nativeElement.style.strokeDashoffset = (
         100 -
@@ -106,9 +115,11 @@ export class SoundtrackComponent implements OnInit, AfterViewInit {
 
   onRemove(event) {
     event.target.blur();
-    const title = `Remove ${this.assetName} from soundtracks?`;
+    const title = `Remove ${this.assetName} from ${
+      this.uploadAssetType === UploadAssetType.audio ? 'soundtracks' : 'video files'
+    }?`;
     const message = 'This action cannot be undone.';
-    const actionMessage = 'Delete soundtrack';
+    const actionMessage = `Delete ${this.uploadAssetType === UploadAssetType.audio ? 'soundtrack' : 'video'}`;
     this.openConfirmationDialog(title, message, actionMessage, 'warn');
   }
 

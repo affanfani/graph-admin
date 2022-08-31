@@ -1,4 +1,4 @@
-.custom-soundtracks-wrapper {
+.custom-assets-wrapper {
   display: grid;
   background-color: #fff;
   align-content: flex-start;
@@ -6,12 +6,12 @@
   padding: 16px;
   gap: 24px;
 
-  .soundtracks-wrapper {
+  .assets-wrapper {
     display: grid;
     grid-auto-flow: row;
   }
 
-  .no-videos {
+  .no-assets {
     font-weight: 400;
     font-size: 12px;
     line-height: 16px;

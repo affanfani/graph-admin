@@ -58,7 +58,6 @@ import { MoreActionsComponent } from './components/more-actions/more-actions.com
 import { ViewAsBannerComponent } from './components/view-as-banner/view-as-banner.component';
 import { TrackRecordComponent } from './components/track-record/track-record.component';
 import { AddAdminDialogComponent } from './components/add-admin-dialog/add-admin-dialog.component';
-import { VideoComponent } from './components/video/video.component';
 import { NumbersOnlyDirective } from './directives/numbers-only.directive';
 import { ValidPhoneNumberDirective } from './directives/valid-phone-number.directive';
 import { GreaterThanZeroDirective } from './directives/greater-than-zero-directive';
@@ -66,8 +65,8 @@ import { EditAdminDialogComponent } from './components/edit-admin-dialog/edit-ad
 import { TimeDisplayPipe } from './pipes/time-display.pipe';
 import { PasswordConstraintsComponent } from './components/password-constraints/password-constraints.component';
 import { UploadAssetsDialogComponent } from './components/upload-assets-dialog/upload-assets-dialog.component';
-import { UploadAudioComponent } from './components/upload-audio/upload-audio.component';
-import { SoundtrackComponent } from './components/soundtrack/soundtrack.component';
+import { UploadAssetComponent } from './components/upload-asset/upload-asset.component';
+import { AssetComponent } from './components/asset/asset.component';
 registerLocaleData(localeEnGb);
 
 export const DATE_FORMATS: MatDateFormats = {
@@ -142,7 +141,6 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     ViewAsBannerComponent,
     TrackRecordComponent,
     AddAdminDialogComponent,
-    VideoComponent,
     NumbersOnlyDirective,
     ValidPhoneNumberDirective,
     GreaterThanZeroDirective,
@@ -150,8 +148,8 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     TimeDisplayPipe,
     PasswordConstraintsComponent,
     UploadAssetsDialogComponent,
-    UploadAudioComponent,
-    SoundtrackComponent,
+    UploadAssetComponent,
+    AssetComponent,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -192,7 +190,6 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     ViewAsBannerComponent,
     TrackRecordComponent,
     AddAdminDialogComponent,
-    VideoComponent,
     NumbersOnlyDirective,
     ValidPhoneNumberDirective,
     GreaterThanZeroDirective,
@@ -200,8 +197,8 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     TimeDisplayPipe,
     PasswordConstraintsComponent,
     UploadAssetsDialogComponent,
-    UploadAudioComponent,
-    SoundtrackComponent,
+    UploadAssetComponent,
+    AssetComponent,
   ],
   providers: [
     {

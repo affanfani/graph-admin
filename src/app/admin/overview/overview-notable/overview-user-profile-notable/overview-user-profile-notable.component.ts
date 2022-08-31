@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { AdminStatus } from 'src/app/shared/models/admin';
-import { Notable } from 'src/app/shared/models/notable';
+import { Notable, NotableAsset } from 'src/app/shared/models/notable';
 import { UserType, UserTypeAll } from 'src/app/shared/models/user';
 import { NotableService } from 'src/app/shared/services/notable.service';
 
