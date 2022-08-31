@@ -49,6 +49,16 @@ export class TableUtils {
     return formatter.format(value ?? 0); /* 2500 -> $2,500.00 */
   }
 
+  static convertCentsToDollars(value: number) {
+    if (!value) return 0;
+    return Math.round(value / 100);
+  }
+
+  static convertDollarsToCents(value: number) {
+    if (!value) return 0;
+    return value * 100;
+  }
+
   static arraySum(value: number[]) {
     return value.reduce((x, y) => x + y, 0);
   }
