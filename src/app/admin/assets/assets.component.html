@@ -1,0 +1,23 @@
+<div class="tab-wrapper">
+  <ng-container>
+    <nav mat-tab-nav-bar [tabPanel]="tabPanel">
+      <a
+        mat-tab-link
+        *ngFor="let tab of tabs"
+        href="admin/assets#{{ tab }}"
+        (click)="tabService.userEntity = tab"
+        [active]="tabService.userEntity + 's' === tab"
+      >
+        {{ tab === 'customers' ? 'Reported' : (tab | textHumanize) }}
+      </a>
+    </nav>
+  </ng-container>
+
+  <div class="inside-tab-wrapper">
+    <app-assets-backgrounds *ngIf="tabService.userEntity + 's' === tabs[0]"></app-assets-backgrounds>
+    <app-assets-soundtracks *ngIf="tabService.userEntity + 's' === tabs[1]"></app-assets-soundtracks>
+    <app-assets-brushes *ngIf="tabService.userEntity + 's' === tabs[2]"></app-assets-brushes>
+  </div>
+
+  <mat-tab-nav-panel #tabPanel></mat-tab-nav-panel>
+</div>

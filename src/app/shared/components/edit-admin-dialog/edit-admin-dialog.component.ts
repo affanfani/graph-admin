@@ -4,7 +4,7 @@ import { AdminTypeAll, AdminType, Concierge, AdminStatus } from '../../models/ad
 import { UploadScope } from '../../models/upload';
 import { AdminUserService } from '../../services/admin-user.service';
 import { AuthService } from '../../services/auth.service';
-import { OverviewService } from '../../services/overview.service';
+import { TabService } from '../../services/tab.service';
 import { ToastService } from '../../services/toast.service';
 import { UploadService } from '../../services/upload.service';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
@@ -38,7 +38,7 @@ export class EditAdminDialogComponent {
     private authService: AuthService,
     private adminUserService: AdminUserService,
     private uploadService: UploadService,
-    public overviewService: OverviewService,
+    public tabService: TabService,
     @Inject(MAT_DIALOG_DATA) public data: EditConciergeDialogData,
     public dialogConfirmation: MatDialog
   ) {}

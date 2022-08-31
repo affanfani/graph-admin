@@ -35,15 +35,22 @@ const allMenuItems: MenuItem[] = [
   {
     title: 'Dashboard',
     link: '/admin/dashboard',
-    icon: 'trending_up',
+    icon: 'trending-up',
     roles: [AdminType.SUPERADMIN, AdminType.CONCIERGE, AdminType.BROKER],
   },
   {
     title: 'Overview',
     link: '/admin/overview',
     roles: [AdminType.SUPERADMIN, AdminType.CONCIERGE, AdminType.BROKER],
-    icon: 'people_outline',
+    icon: 'users',
   },
+  {
+    title: 'Assets',
+    link: '/admin/assets',
+    roles: [AdminType.SUPERADMIN],
+    icon: 'assets',
+  },
+
   // {
   //   title: 'Users',
   //   link: '/admin/users',

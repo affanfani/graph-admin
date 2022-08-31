@@ -3,7 +3,7 @@ import { FormControl } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
-import { OverviewService } from '../../services/overview.service';
+import { TabService } from '../../services/tab.service';
 import { StringUtils } from '../../utils/string.utils';
 
 @UntilDestroy()
@@ -21,7 +21,7 @@ export class SearchBarComponent implements OnInit {
     return this.search.value;
   }
 
-  constructor(private route: ActivatedRoute, private router: Router, public overviewService: OverviewService) {}
+  constructor(private route: ActivatedRoute, private router: Router, public tabService: TabService) {}
 
   ngOnInit() {
     this.search.valueChanges
@@ -53,7 +53,7 @@ export class SearchBarComponent implements OnInit {
       },
       queryParamsHandling: 'merge',
       replaceUrl: true,
-      fragment: this.overviewService.userEntity,
+      fragment: this.tabService.userEntity,
     });
   }
 }

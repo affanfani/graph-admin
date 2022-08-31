@@ -1,12 +1,12 @@
-<div class="overview-wrapper">
+<div class="tab-wrapper">
   <ng-container *ngIf="user.type === adminType.SUPERADMIN">
     <nav mat-tab-nav-bar [tabPanel]="tabPanel">
       <a
         mat-tab-link
         *ngFor="let tab of tabs"
         href="admin/overview#{{ tab }}"
-        (click)="overviewService.userEntity = tab"
-        [active]="overviewService.userEntity + 's' === tab"
+        (click)="tabService.userEntity = tab"
+        [active]="tabService.userEntity + 's' === tab"
       >
         {{ tab === 'customers' ? 'Reported' : (tab | textHumanize) }}
       </a>
@@ -19,26 +19,26 @@
         mat-tab-link
         *ngFor="let tab of tabsConcierge"
         href="admin/overview#{{ tab }}"
-        (click)="overviewService.userEntity = tab"
-        [active]="overviewService.userEntity + 's' === tab"
+        (click)="tabService.userEntity = tab"
+        [active]="tabService.userEntity + 's' === tab"
       >
         {{ tab | textHumanize }}
       </a>
     </nav>
   </ng-container>
 
-  <div class="inside-overview-wrapper">
+  <div class="inside-tab-wrapper">
     <app-overview-concierge
-      *ngIf="overviewService.userEntity + 's' === tabs[0] && user.type === adminType.SUPERADMIN"
+      *ngIf="tabService.userEntity + 's' === tabs[0] && user.type === adminType.SUPERADMIN"
     ></app-overview-concierge>
     <app-overview-broker
-      *ngIf="overviewService.userEntity + 's' === tabs[1] && user.type !== adminType.BROKER"
+      *ngIf="tabService.userEntity + 's' === tabs[1] && user.type !== adminType.BROKER"
     ></app-overview-broker>
     <app-overview-notable
-      *ngIf="overviewService.userEntity + 's' === tabs[2] || user.type === adminType.BROKER"
+      *ngIf="tabService.userEntity + 's' === tabs[2] || user.type === adminType.BROKER"
     ></app-overview-notable>
     <app-overview-customers
-      *ngIf="overviewService.userEntity + 's' === tabs[3] && user.type === adminType.SUPERADMIN"
+      *ngIf="tabService.userEntity + 's' === tabs[3] && user.type === adminType.SUPERADMIN"
     ></app-overview-customers>
   </div>
 

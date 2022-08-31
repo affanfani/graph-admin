@@ -10,7 +10,7 @@ import { ViewAsService } from './view-as.service';
 @Injectable({
   providedIn: 'root',
 })
-export class OverviewService {
+export class TabService {
   userEntity: string;
   user: Admin;
 
@@ -43,10 +43,14 @@ export class OverviewService {
   private refreshActiveUserEntity() {
     if (!this.user) {
       this.userEntity = '';
-    } else if (this.router.url.includes('profile')) {
+    } else if (this.router.url.includes(Constants.profilePage)) {
       this.userEntity = Constants.overviewTabs.notables;
     } else if (this.user.type === AdminType.SUPERADMIN) {
-      this.userEntity = RouterUtils.getUrlHash(this.router) || Constants.overviewTabs.concierges;
+      if (this.router.url.includes(Constants.overviewPage)) {
+        this.userEntity = RouterUtils.getUrlHash(this.router) || Constants.overviewTabs.concierges;
+      } else {
+        this.userEntity = RouterUtils.getUrlHash(this.router) || Constants.assetsTabs.backgrounds;
+      }
     } else {
       this.userEntity = RouterUtils.getUrlHash(this.router) || Constants.overviewTabs.notables;
     }
