@@ -65,6 +65,9 @@ import { GreaterThanZeroDirective } from './directives/greater-than-zero-directi
 import { EditAdminDialogComponent } from './components/edit-admin-dialog/edit-admin-dialog.component';
 import { TimeDisplayPipe } from './pipes/time-display.pipe';
 import { PasswordConstraintsComponent } from './components/password-constraints/password-constraints.component';
+import { UploadAssetsDialogComponent } from './components/upload-assets-dialog/upload-assets-dialog.component';
+import { UploadAudioComponent } from './components/upload-audio/upload-audio.component';
+import { SoundtrackComponent } from './components/soundtrack/soundtrack.component';
 registerLocaleData(localeEnGb);
 
 export const DATE_FORMATS: MatDateFormats = {
@@ -146,6 +149,9 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     EditAdminDialogComponent,
     TimeDisplayPipe,
     PasswordConstraintsComponent,
+    UploadAssetsDialogComponent,
+    UploadAudioComponent,
+    SoundtrackComponent,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -193,6 +199,9 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     EditAdminDialogComponent,
     TimeDisplayPipe,
     PasswordConstraintsComponent,
+    UploadAssetsDialogComponent,
+    UploadAudioComponent,
+    SoundtrackComponent,
   ],
   providers: [
     {

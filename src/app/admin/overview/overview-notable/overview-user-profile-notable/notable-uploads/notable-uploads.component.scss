@@ -2,10 +2,10 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
-}
 
-.background-video-and-latest-graph-wrapper {
-  display: grid;
-  grid-auto-flow: row;
-  gap: 20px;
+  .item {
+    display: grid;
+    grid-auto-flow: row;
+    gap: 20px;
+  }
 }

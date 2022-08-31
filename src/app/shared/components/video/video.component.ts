@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, Input } from '@angular/core';
-import { GraphVideo } from '../../models/notable';
+import { NotableAsset } from '../../models/notable';
 
 @Component({
   selector: 'app-video',
@@ -9,12 +9,12 @@ import { GraphVideo } from '../../models/notable';
 export class VideoComponent implements AfterViewInit {
   @Input() showDelete = true;
   @Input() videoSize: 'small' | 'large' = 'small';
-  @Input() video: GraphVideo;
+  @Input() video: NotableAsset;
   videoDurationTime: string;
   videoElement: HTMLVideoElement;
 
   ngAfterViewInit() {
-    this.videoElement = document.getElementById('video ' + this.video?.url) as HTMLVideoElement;
+    this.videoElement = document.getElementById('video ' + this.video?.key) as HTMLVideoElement;
   }
 
   isVideoPlaying() {

@@ -269,6 +269,10 @@
   cursor: pointer;
 }
 
+.cursor-not-allowed {
+  cursor: not-allowed;
+}
+
 .flex-row-wrapper {
   display: flex;
   flex-direction: row;
@@ -526,4 +530,8 @@ img {
     color: #373737;
     cursor: pointer;
   }
+}
+
+.text-capitalize {
+  text-transform: capitalize;
 }

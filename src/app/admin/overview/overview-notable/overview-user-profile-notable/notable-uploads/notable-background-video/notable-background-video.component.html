@@ -1,7 +1,9 @@
 <div class="flex-column-wrapper w100 assets-wrapper">
   <div class="flex-row-wrapper w100 section-wrapper-text">
     <p>Background videos</p>
-    <p>Upload</p>
+    <button>
+      <span>Upload</span>
+    </button>
   </div>
   <div class="flex-row-wrapper w100 assets-videos" *ngIf="user?.graphVideos">
     <ng-container *ngFor="let video of user.graphVideos">
