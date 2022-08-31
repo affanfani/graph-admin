@@ -59,8 +59,15 @@ export class CustomValidators {
   }
 
   static isEmailValid(email: string) {
-    // W3 Resource: https://www.w3resource.com/javascript/form/email-validation.php
-    const regex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
+    /*
+      SO answer: https://stackoverflow.com/a/9204568/11322237 
+      Validates emails in form of anyString@anyString.anyString
+
+      We keep a simple email validation just for the structure because
+        - The only way to reliably verify that a supplied email is a working valid email is to send a mail with a verification link
+      Source: https://stackoverflow.com/questions/46155/how-can-i-validate-an-email-address-in-javascript#comment119081127_46155
+    */
+    const regex = /\S+@\S+\.\S+/;
     if (!regex.test(email)) {
       return false;
     }
