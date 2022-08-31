@@ -6,6 +6,6 @@ import { TableUtils } from '../utils/table.utils';
 })
 export class MoneyTransformPipe implements PipeTransform {
   transform(value: number, ...args: any[]): any {
-    return TableUtils.moneyFormatter(value);
+    return TableUtils.moneyFormatter(TableUtils.convertCentsToDollars(value));
   }
 }

@@ -9,7 +9,7 @@ import { UploadAssetType } from '../upload-assets-dialog/upload-assets-dialog.co
   templateUrl: './asset.component.html',
   styleUrls: ['./asset.component.scss'],
 })
-export class SoundtrackComponent implements OnInit, AfterViewInit {
+export class AssetComponent implements OnInit, AfterViewInit {
   @Input() givenAsset: NotableAsset;
   @Input() uploadAssetType: UploadAssetType;
   @Output() saveRenameChange: EventEmitter<string> = new EventEmitter();
