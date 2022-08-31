@@ -4,8 +4,6 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { AddAdminDialogComponent } from 'src/app/shared/components/add-admin-dialog/add-admin-dialog.component';
 import { DataTableComponent } from 'src/app/shared/components/data-table.component';
 import { BackgroundVideo, BackgroundVideoStatus } from 'src/app/shared/models/background-videos';
-import { PagedResponse } from 'src/app/shared/models/paged-response';
-import { TableQueryParams } from 'src/app/shared/models/table-query-params';
 import { BackgroundVideoService } from 'src/app/shared/services/background-video.service';
 import { TabService } from 'src/app/shared/services/tab.service';
 import { Constants } from 'src/app/shared/utils/constants';
@@ -38,13 +36,6 @@ export class AssetsBackgroundsComponent extends DataTableComponent<BackgroundVid
       .subscribe(() => {
         this.reloadData();
       });
-  }
-
-  async fetchData(params: TableQueryParams): Promise<PagedResponse<BackgroundVideo>> {
-    const data = await this.backgroundVideoService.getAll({
-      ...params,
-    });
-    return data;
   }
 
   openAddAdminDialog() {
