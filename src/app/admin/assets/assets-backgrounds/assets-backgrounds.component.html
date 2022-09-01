@@ -51,43 +51,53 @@
       <ng-container matColumnDef="preview">
         <th mat-header-cell *matHeaderCellDef mat-sort-header>Preview</th>
         <td mat-cell *matCellDef="let row; let i = index">
-          {{ row.previewUrl }}
+          <ng-container
+            *ngIf="{
+              key: row.url,
+              type: assetType.video,
+              name: row.name,
+              status: row.status
+            } as variableAsset"
+          >
+            <app-asset [uploadAssetType]="assetType.video" [givenAsset]="variableAsset" [isDisplayedOnTable]="true">
+            </app-asset>
+          </ng-container>
         </td>
       </ng-container>
 
       <ng-container matColumnDef="status">
         <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
         <td mat-cell *matCellDef="let row; let i = index">
-          <app-badge [color]="row.status">{{ row.status | textHumanize }}</app-badge>
+          <app-badge [color]="row.status">{{ (row.status | textHumanize) || 'Unknown' }}</app-badge>
         </td>
       </ng-container>
 
-      <ng-container matColumnDef="notableId">
+      <ng-container matColumnDef="notableInfo">
         <th mat-header-cell *matHeaderCellDef mat-sort-header>Assigned to</th>
 
         <td
           mat-cell
           *matCellDef="let row; let i = index"
-          [routerLink]="['/admin/overview', tabService.userEntity, row._id, 'profile']"
+          [routerLink]="['/admin/overview/notable', row.notableId, 'profile']"
           class="cursor-pointer"
         >
           <div class="user-image">
-            <!-- <app-avatar
+            <app-avatar
               width="32"
               height="32"
               [type]="'circle'"
               [initialsFontSize]="'16px'"
               [src]="row.profilePictureUrl"
-              [userFullName]="row.fullName || row.firstName.concat(' ').concat(row.lastName)"
-            ></app-avatar> -->
-            <!-- <p class="name-display">{{ row.firstName }} {{ row.lastName }}</p> -->
+              [userFullName]="row.notableFullName || ''"
+            ></app-avatar>
+            <p class="name-display">{{ row.notableFullName }}</p>
           </div>
         </td>
       </ng-container>
 
       <ng-container matColumnDef="createdAt">
         <th mat-header-cell *matHeaderCellDef mat-sort-header>Date added</th>
-        <td mat-cell *matCellDef="let row">{{ row.createdAt | timeDisplay }}</td>
+        <td mat-cell *matCellDef="let row">{{ (row.createdAt | timeDisplay) || 'Unknown' }}</td>
       </ng-container>
 
       <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>

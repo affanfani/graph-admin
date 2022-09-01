@@ -1,5 +1,5 @@
 import { SafeResourceUrl } from '@angular/platform-browser';
-import { UploadAssetType } from '../components/upload-assets-dialog/upload-assets-dialog.component';
+import { AssetType } from '../components/upload-assets-dialog/upload-assets-dialog.component';
 import { BaseUser } from './user';
 
 export enum NotableStatus {
@@ -22,14 +22,14 @@ export enum AssetStatus {
 export interface NotableAsset {
   key: string | ArrayBuffer | SafeResourceUrl;
   name: string;
-  type: UploadAssetType;
+  type: AssetType;
   status: AssetStatus;
   createdAt?: Date;
 }
 
 export interface NotableAssetForUpdate extends NotableAsset {
   action: 'update' | 'delete';
-  type: UploadAssetType;
+  type: AssetType;
 }
 
 export interface Notable extends BaseUser {

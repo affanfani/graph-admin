@@ -17,10 +17,10 @@ export enum SoundtrackCategories {
 
 export interface UploadSoundtracksDialog {
   user: Notable;
-  uploadAssetType: UploadAssetType;
+  uploadAssetType: AssetType;
 }
 
-export enum UploadAssetType {
+export enum AssetType {
   audio = 'audio',
   video = 'video',
   brush = 'brush',
@@ -49,10 +49,10 @@ export class UploadAssetsDialogComponent implements OnInit {
 
   ngOnInit() {
     switch (this.data.uploadAssetType) {
-      case UploadAssetType.audio:
+      case AssetType.audio:
         this.uploadTitle = 'Upload custom soundtrack';
         break;
-      case UploadAssetType.video:
+      case AssetType.video:
         this.uploadTitle = 'Upload background video';
         break;
 
@@ -71,7 +71,7 @@ export class UploadAssetsDialogComponent implements OnInit {
     try {
       const assetsKeys: NotableAsset[] = [];
       const scope =
-        this.data.uploadAssetType === UploadAssetType.audio
+        this.data.uploadAssetType === AssetType.audio
           ? UploadScope.notableCustomSoundtrack
           : UploadScope.notableBackgroundVideo;
       await Promise.all(

@@ -70,6 +70,11 @@
           align-items: center;
           gap: 16px;
 
+          video {
+            width: 120px;
+            height: 72px;
+          }
+
           .control-icon {
             position: absolute;
             top: 18px;
@@ -178,11 +183,6 @@
     }
   }
 
-  video {
-    width: 120px;
-    height: 72px;
-  }
-
   &:last-child {
     border-bottom: none;
   }
@@ -190,6 +190,16 @@
   &:hover {
     img {
       visibility: visible !important;
+    }
+  }
+
+  &.table-display {
+    padding: 0px;
+    width: 100px;
+
+    video {
+      width: 100px;
+      height: 56px;
     }
   }
 }
