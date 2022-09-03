@@ -10,5 +10,5 @@ import { Notable } from 'src/app/shared/models/notable';
 export class NotableUploadsComponent {
   @Input() user: Notable;
 
-  allUploadAssetType = AssetType;
+  assetType = AssetType;
 }

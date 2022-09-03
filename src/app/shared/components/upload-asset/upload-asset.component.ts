@@ -21,7 +21,6 @@ export class UploadAssetComponent implements OnInit {
   pendingUploadFiles: NotableAsset[] = [];
   acceptedFiles: AcceptedMimeTypes;
   fileCategoryMessage: string;
-  allUploadAssetTypes = AssetType;
   iconDisplay: string;
 
   constructor(private toastService: ToastService, private sanitizer: DomSanitizer) {}

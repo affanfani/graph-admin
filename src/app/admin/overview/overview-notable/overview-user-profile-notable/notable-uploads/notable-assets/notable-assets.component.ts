@@ -18,7 +18,6 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
   @Input() user: Notable;
   @Input() assetType: AssetType;
 
-  allUploadAssetType = AssetType;
   headerText: string;
   emptyAssetsText: string;
   assetsToDisplay: NotableAssetDisplayed[];

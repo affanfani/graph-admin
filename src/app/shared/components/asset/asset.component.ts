@@ -30,7 +30,7 @@ export class AssetComponent implements OnInit, AfterViewInit {
   hasError = false;
   // https://dom.spec.whatwg.org/#interface-abortcontroller
   abortController = new AbortController();
-  allUploadAssetTypes = AssetType;
+  allAssetTypes = AssetType;
 
   constructor(public dialogConfirmation: MatDialog) {}
 

@@ -1,6 +1,6 @@
 <div [appLoading]="isLoading" class="asset-wrapper">
   <div class="asset-wrapper-icon-text">
-    <section [class]="assetType !== allUploadAssetTypes.video ? 'hide-element-display' : 'video-wrapper-small'">
+    <section [class]="assetType !== allAssetTypes.video ? 'hide-element-display' : 'video-wrapper-small'">
       <div class="video-details">
         <video [id]="assetId" #element>
           <source [src]="givenAsset.key" type="video/mp4" />
@@ -19,7 +19,7 @@
       </div>
     </section>
     <div class="asset-name-wrapper">
-      <button *ngIf="assetType === allUploadAssetTypes.audio">
+      <button *ngIf="assetType === allAssetTypes.audio">
         <img
           [src]="
             !isLoading && !element.paused
@@ -31,7 +31,7 @@
           [class]="hasError ? 'cursor-not-allowed' : 'cursor-pointer'"
         />
       </button>
-      <svg *ngIf="assetType === allUploadAssetTypes.audio" class="progress">
+      <svg *ngIf="assetType === allAssetTypes.audio" class="progress">
         <circle
           class="progress-circle"
           #progressCircle
@@ -43,7 +43,7 @@
           stroke-width="2"
         />
       </svg>
-      <div [class]="assetType === allUploadAssetTypes.audio ? 'item audio-input' : 'item'">
+      <div [class]="assetType === allAssetTypes.audio ? 'item audio-input' : 'item'">
         <input
           [(ngModel)]="assetName"
           [id]="assetId"
