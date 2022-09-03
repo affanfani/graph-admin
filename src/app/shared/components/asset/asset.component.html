@@ -1,5 +1,5 @@
 <div [appLoading]="isLoading" [class]="isDisplayedOnTable ? 'asset-wrapper table-display' : 'asset-wrapper'">
-  <div class="asset-wrapper-icon-text">
+  <div [class]="isDisplayedOnTable ? 'asset-wrapper-icon-text table-display' : 'asset-wrapper-icon-text'">
     <section [class]="uploadAssetType !== allUploadAssetTypes.video ? 'hide-element-display' : 'video-wrapper-small'">
       <div [class]="isDisplayedOnTable ? 'video-details table-display' : 'video-details'">
         <video [id]="assetId" #element>
@@ -7,7 +7,6 @@
           Cannot play video file
         </video>
         <img
-          *ngIf="!isDisplayedOnTable"
           [src]="
             !isLoading && !element.paused
               ? '/assets/images/icons/round-pause.svg'

@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { AddAdminDialogComponent } from 'src/app/shared/components/add-admin-dialog/add-admin-dialog.component';
 import { DataTableComponent } from 'src/app/shared/components/data-table.component';
 import { AssetType } from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
 import { Asset, AssetStatus } from 'src/app/shared/models/asset';
@@ -47,14 +46,14 @@ export class AssetsBackgroundsComponent extends DataTableComponent<Asset> implem
   }
 
   openAddAdminDialog() {
-    this.dialog.open(AddAdminDialogComponent, {
-      width: '560px',
-      data: {
-        profilePictureUrl: '',
-        firstName: '',
-        lastName: '',
-        email: '',
-      },
-    });
+    // this.dialog.open(AddAdminDialogComponent, {
+    //   width: '560px',
+    //   data: {
+    //     profilePictureUrl: '',
+    //     firstName: '',
+    //     lastName: '',
+    //     email: '',
+    //   },
+    // });
   }
 }

@@ -1,6 +1,7 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { NotableAsset } from '../../models/notable';
+import { StringUtils } from '../../utils/string.utils';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
 import { AssetType } from '../upload-assets-dialog/upload-assets-dialog.component';
 
@@ -38,7 +39,7 @@ export class AssetComponent implements OnInit, AfterViewInit {
   ngOnInit(): void {
     this.assetId = this.givenAsset.key.toString();
     // Trim file extension
-    this.assetName = this.givenAsset?.name?.split('.').slice(0, -1).join('.') || this.givenAsset?.name;
+    this.assetName = StringUtils.trimFileNameExtension(this.givenAsset?.name);
     this.beforeBlurAssetName = this.beforeRenameAssetName = this.assetName;
   }
 
@@ -62,7 +63,7 @@ export class AssetComponent implements OnInit, AfterViewInit {
         this.hasError = true;
         this.isLoading = false;
       }
-    }, 600);
+    }, 2000);
   }
 
   private isAssetPlaying() {

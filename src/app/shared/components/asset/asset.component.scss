@@ -21,6 +21,10 @@
     align-items: center;
     gap: 20px;
 
+    &.table-display {
+      gap: 0px;
+    }
+
     .item {
       display: grid;
       grid-auto-flow: column;
@@ -69,6 +73,10 @@
           grid-auto-flow: column;
           align-items: center;
           gap: 16px;
+
+          &.table-display {
+            gap: 0px;
+          }
 
           video {
             width: 120px;
@@ -195,11 +203,16 @@
 
   &.table-display {
     padding: 0px;
-    width: 100px;
 
     video {
-      width: 100px;
-      height: 56px;
+      width: 100px !important;
+      height: 56px !important;
+    }
+
+    img {
+      &.cursor-not-allowed {
+        margin-left: -64px;
+      }
     }
   }
 }

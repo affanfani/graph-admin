@@ -14,6 +14,7 @@ import { StringUtils } from '../../utils/string.utils';
 })
 export class SearchBarComponent implements OnInit {
   @Input() showClear = true;
+  @Input() searchPlaceholder: string;
 
   search = new FormControl('');
 
