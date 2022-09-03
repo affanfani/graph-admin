@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { UploadAssetType } from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
+import { AssetType } from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
 import { Notable } from 'src/app/shared/models/notable';
 
 @Component({
@@ -10,5 +10,5 @@ import { Notable } from 'src/app/shared/models/notable';
 export class NotableUploadsComponent {
   @Input() user: Notable;
 
-  allUploadAssetType = UploadAssetType;
+  assetType = AssetType;
 }
