@@ -4,6 +4,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { AdminStatus } from 'src/app/shared/models/admin';
 import { Notable, NotableAsset } from 'src/app/shared/models/notable';
 import { UserType, UserTypeAll } from 'src/app/shared/models/user';
+import { AssetService } from 'src/app/shared/services/asset.service';
 import { NotableService } from 'src/app/shared/services/notable.service';
 
 @UntilDestroy()
@@ -19,7 +20,12 @@ export class OverviewUserProfileNotableComponent implements OnInit {
   user: Notable;
   userType = UserType;
 
-  constructor(public route: ActivatedRoute, public router: Router, private notableService: NotableService) {}
+  constructor(
+    public route: ActivatedRoute,
+    public router: Router,
+    private notableService: NotableService,
+    private assetService: AssetService
+  ) {}
 
   ngOnInit() {
     this.route.params.pipe(untilDestroyed(this)).subscribe(async (params) => {
@@ -27,6 +33,13 @@ export class OverviewUserProfileNotableComponent implements OnInit {
     });
 
     this.notableService
+      .dataChanged$()
+      .pipe(untilDestroyed(this))
+      .subscribe(async () => {
+        await this.refreshUser();
+      });
+
+    this.assetService
       .dataChanged$()
       .pipe(untilDestroyed(this))
       .subscribe(async () => {

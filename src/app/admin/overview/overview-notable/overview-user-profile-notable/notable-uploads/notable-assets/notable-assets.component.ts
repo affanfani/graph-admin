@@ -5,7 +5,8 @@ import {
   AssetType,
   UploadSoundtracksDialog,
 } from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
-import { AssetStatus, Notable, NotableAsset, NotableAssetForUpdate } from 'src/app/shared/models/notable';
+import { Notable, NotableAssetDisplayed, NotableAssetForUpdate } from 'src/app/shared/models/notable';
+import { AssetService } from 'src/app/shared/services/asset.service';
 import { NotableService } from 'src/app/shared/services/notable.service';
 
 @Component({
@@ -15,17 +16,16 @@ import { NotableService } from 'src/app/shared/services/notable.service';
 })
 export class NotableAssetsComponent implements OnInit, OnChanges {
   @Input() user: Notable;
-  @Input() uploadAssetType: AssetType;
+  @Input() assetType: AssetType;
 
-  allUploadAssetType = AssetType;
   headerText: string;
   emptyAssetsText: string;
-  assetsToDisplay: NotableAsset[];
+  assetsToDisplay: NotableAssetDisplayed[];
 
-  constructor(public dialog: MatDialog, private notableService: NotableService) {}
+  constructor(public dialog: MatDialog, private notableService: NotableService, private assetService: AssetService) {}
 
   ngOnInit() {
-    switch (this.uploadAssetType) {
+    switch (this.assetType) {
       case AssetType.audio:
         this.headerText = 'Custom Soundtracks';
         this.emptyAssetsText = 'There are no custom soundtracks.';
@@ -43,7 +43,7 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges) {
-    switch (this.uploadAssetType) {
+    switch (this.assetType) {
       case AssetType.audio:
         this.assetsToDisplay = changes.user.currentValue?.soundtracks;
         break;
@@ -59,7 +59,7 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
   openUploadDialog() {
     const data: UploadSoundtracksDialog = {
       user: this.user,
-      uploadAssetType: this.uploadAssetType,
+      assetType: this.assetType,
     };
 
     this.dialog.open(UploadAssetsDialogComponent, {
@@ -71,32 +71,12 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
 
   async saveRenameChangeAsset(newName: string, index: number) {
     const updatedAsset: NotableAssetForUpdate = {
-      key:
-        this.uploadAssetType === AssetType.audio
-          ? this.user.soundtracksKeys[index].key
-          : this.user.backgroundVideosKeys[index].key,
       name: newName,
-      action: 'update',
-      type: this.uploadAssetType,
-      status: AssetStatus.SHOWING,
     };
-    await this.notableService.updateOne(this.user._id, { asset: updatedAsset });
+    await this.assetService.updateOne(this.assetsToDisplay[index]._id, updatedAsset);
   }
 
   async removeItem(assetKey: string, index: number) {
-    const updatedAsset: NotableAssetForUpdate = {
-      key:
-        this.uploadAssetType === AssetType.audio
-          ? this.user.soundtracksKeys[index].key
-          : this.user.backgroundVideosKeys[index].key,
-      name:
-        this.uploadAssetType === AssetType.audio
-          ? this.user.soundtracksKeys[index].name
-          : this.user.backgroundVideosKeys[index].name,
-      action: 'delete',
-      type: this.uploadAssetType,
-      status: AssetStatus.SHOWING,
-    };
-    await this.notableService.updateOne(this.user._id, { asset: updatedAsset });
+    await this.assetService.deleteOne(this.assetsToDisplay[index]._id);
   }
 }

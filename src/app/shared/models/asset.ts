@@ -1,18 +1,28 @@
+import { NotableAsset } from './notable';
+
 export enum AssetStatus {
   SHOWING = 'showing',
+  DISABLED = 'disabled',
 }
 
 export enum SoundtrackCategory {
   ENERGETIC = 'energetic',
 }
 
+export class CreateAsset {
+  assetsKeys: NotableAsset[];
+  notableId: string;
+  soundtrackCategory?: SoundtrackCategory;
+}
+
 export interface Asset {
-  createdAt: Date;
+  _id?: string;
+  updatedAt?: Date;
+  createdAt?: Date;
   name: string;
-  url: string;
+  key?: string;
+  url?: string;
   status: AssetStatus;
   soundtrackCategory?: SoundtrackCategory;
   notableId: string;
-  notableFullName: string;
-  notableProfilePictureUrl: string;
 }

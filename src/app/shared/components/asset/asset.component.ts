@@ -12,8 +12,8 @@ import { AssetType } from '../upload-assets-dialog/upload-assets-dialog.componen
 })
 export class AssetComponent implements OnInit, AfterViewInit {
   @Input() givenAsset: NotableAsset;
-  @Input() uploadAssetType: AssetType;
   @Input() isDisplayedOnTable = false;
+  @Input() assetType: AssetType;
   @Output() saveRenameChange: EventEmitter<string> = new EventEmitter();
   @Output() removeItemChange: EventEmitter<string> = new EventEmitter();
 
@@ -32,7 +32,7 @@ export class AssetComponent implements OnInit, AfterViewInit {
   hasError = false;
   // https://dom.spec.whatwg.org/#interface-abortcontroller
   abortController = new AbortController();
-  allUploadAssetTypes = AssetType;
+  allAssetTypes = AssetType;
 
   constructor(public dialogConfirmation: MatDialog) {}
 
@@ -77,14 +77,14 @@ export class AssetComponent implements OnInit, AfterViewInit {
 
     if (this.isAssetPlaying()) {
       this.assetElement.nativeElement.pause();
-      if (this.uploadAssetType === AssetType.audio) {
+      if (this.assetType === AssetType.audio) {
         clearInterval(this.progressInterval);
       }
       return;
     }
 
     this.assetElement.nativeElement.play();
-    if (this.uploadAssetType !== AssetType.audio) {
+    if (this.assetType !== AssetType.audio) {
       return;
     }
 
@@ -118,10 +118,10 @@ export class AssetComponent implements OnInit, AfterViewInit {
   onRemove(event) {
     event.target.blur();
     const title = `Remove ${this.assetName} from ${
-      this.uploadAssetType === AssetType.audio ? 'soundtracks' : 'video files'
+      this.assetType === AssetType.audio ? 'soundtracks' : 'video files'
     }?`;
     const message = 'This action cannot be undone.';
-    const actionMessage = `Delete ${this.uploadAssetType === AssetType.audio ? 'soundtrack' : 'video'}`;
+    const actionMessage = `Delete ${this.assetType === AssetType.audio ? 'soundtrack' : 'video'}`;
     this.openConfirmationDialog(title, message, actionMessage, 'warn');
   }
 

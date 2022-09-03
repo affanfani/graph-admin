@@ -1,8 +1,9 @@
 import { Component, Inject, Input, OnInit } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { AssetStatus, Notable, NotableAsset } from '../../models/notable';
+import { Notable, NotableAsset } from '../../models/notable';
+import { CreateAsset, SoundtrackCategory } from '../../models/asset';
 import { UploadScope } from '../../models/upload';
-import { NotableService } from '../../services/notable.service';
+import { AssetService } from '../../services/asset.service';
 import { ToastService } from '../../services/toast.service';
 import { UploadService } from '../../services/upload.service';
 import { FileDetails } from '../upload/upload.component';
@@ -17,7 +18,7 @@ export enum SoundtrackCategories {
 
 export interface UploadSoundtracksDialog {
   user: Notable;
-  uploadAssetType: AssetType;
+  assetType: AssetType;
 }
 
 export enum AssetType {
@@ -42,13 +43,13 @@ export class UploadAssetsDialogComponent implements OnInit {
   constructor(
     public dialogRef: MatDialogRef<UploadAssetsDialogComponent>,
     private uploadService: UploadService,
-    private notableService: NotableService,
+    private assetService: AssetService,
     private toastService: ToastService,
     @Inject(MAT_DIALOG_DATA) public data: UploadSoundtracksDialog
   ) {}
 
   ngOnInit() {
-    switch (this.data.uploadAssetType) {
+    switch (this.data.assetType) {
       case AssetType.audio:
         this.uploadTitle = 'Upload custom soundtrack';
         break;
@@ -71,7 +72,7 @@ export class UploadAssetsDialogComponent implements OnInit {
     try {
       const assetsKeys: NotableAsset[] = [];
       const scope =
-        this.data.uploadAssetType === AssetType.audio
+        this.data.assetType === AssetType.audio
           ? UploadScope.notableCustomSoundtrack
           : UploadScope.notableBackgroundVideo;
       await Promise.all(
@@ -89,14 +90,18 @@ export class UploadAssetsDialogComponent implements OnInit {
           assetsKeys.push({
             key: upload.key,
             name: upload.upload.metadata.filename,
-            type: this.data.uploadAssetType,
-            status: AssetStatus.SHOWING,
-            createdAt: new Date(),
+            type: this.data.assetType,
           });
+          assetsKeys.push({ key: upload.key, name: upload.upload.metadata.filename, type: this.data.assetType });
         })
       );
 
-      await this.notableService.updateOne(this.data.user._id, { assetsKeys });
+      const createAsset: CreateAsset = {
+        assetsKeys,
+        notableId: this.data.user._id,
+        ...(this.data.assetType === AssetType.audio && { soundtrackCategory: SoundtrackCategory.ENERGETIC }),
+      };
+      await this.assetService.addOne(createAsset);
       this.dialogRef.close();
       this.toastService.showSuccess('Profile updated');
     } catch (error) {
