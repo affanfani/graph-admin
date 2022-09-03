@@ -37,7 +37,7 @@
     <ng-container *ngFor="let pendingAsset of pendingUploadFiles; index as i">
       <app-asset
         [givenAsset]="pendingAsset"
-        [uploadAssetType]="uploadAssetType"
+        [assetType]="assetType"
         (saveRenameChange)="onSaveRename($event, i)"
         (removeItemChange)="onRemove($event, i)"
       ></app-asset>

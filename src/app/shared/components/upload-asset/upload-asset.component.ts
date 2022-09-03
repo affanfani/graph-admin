@@ -4,14 +4,14 @@ import { FileUtils } from '../../utils/file.utils';
 import { AcceptedMimeTypes, FileDetails } from '../upload/upload.component';
 import { DomSanitizer } from '@angular/platform-browser';
 import { NotableAsset } from '../../models/notable';
-import { UploadAssetType } from '../upload-assets-dialog/upload-assets-dialog.component';
+import { AssetType } from '../upload-assets-dialog/upload-assets-dialog.component';
 @Component({
   selector: 'app-upload-asset',
   templateUrl: './upload-asset.component.html',
   styleUrls: ['./upload-asset.component.scss'],
 })
 export class UploadAssetComponent implements OnInit {
-  @Input() uploadAssetType: UploadAssetType = UploadAssetType.audio;
+  @Input() assetType: AssetType = AssetType.audio;
   @Output() changeFiles: EventEmitter<FileDetails[]> = new EventEmitter();
 
   isLoading = false;
@@ -21,19 +21,19 @@ export class UploadAssetComponent implements OnInit {
   pendingUploadFiles: NotableAsset[] = [];
   acceptedFiles: AcceptedMimeTypes;
   fileCategoryMessage: string;
-  allUploadAssetTypes = UploadAssetType;
+  allUploadAssetTypes = AssetType;
   iconDisplay: string;
 
   constructor(private toastService: ToastService, private sanitizer: DomSanitizer) {}
 
   ngOnInit(): void {
-    switch (this.uploadAssetType) {
-      case UploadAssetType.audio:
+    switch (this.assetType) {
+      case AssetType.audio:
         this.fileCategoryMessage = 'soundtracks';
         this.iconDisplay = 'music';
         this.acceptedFiles = AcceptedMimeTypes.audioAccepted;
         break;
-      case UploadAssetType.video:
+      case AssetType.video:
         this.fileCategoryMessage = 'video files';
         this.iconDisplay = 'video';
         this.acceptedFiles = AcceptedMimeTypes.videoAll;
@@ -48,19 +48,19 @@ export class UploadAssetComponent implements OnInit {
     if (!events) return;
 
     for (const event of events) {
-      if (this.uploadAssetType === UploadAssetType.audio && !FileUtils.isAudio(event.type)) {
+      if (this.assetType === AssetType.audio && !FileUtils.isAudio(event.type)) {
         continue;
       }
-      if (this.uploadAssetType === UploadAssetType.video && !FileUtils.isVideo(event.type)) {
+      if (this.assetType === AssetType.video && !FileUtils.isVideo(event.type)) {
         continue;
       }
 
       if (this.multipleFilesDetails.length && this.isFileAlreadyPendingUpload(event.name)) {
-        if (this.uploadAssetType === UploadAssetType.audio) {
+        if (this.assetType === AssetType.audio) {
           this.toastService.show(`Soundtrack ${event.name} is already in the list`);
           continue;
         }
-        if (this.uploadAssetType === UploadAssetType.video) {
+        if (this.assetType === AssetType.video) {
           this.toastService.show(`Video ${event.name} is already in the list`);
           continue;
         }
@@ -73,7 +73,7 @@ export class UploadAssetComponent implements OnInit {
       this.pendingUploadFiles.push({
         name: this.fileDetails.filename,
         key: this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(this.fileDetails.file)),
-        type: this.uploadAssetType,
+        type: this.assetType,
       });
     }
 

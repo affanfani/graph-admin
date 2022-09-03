@@ -1,8 +1,9 @@
 import { Component, Inject, Input, OnInit } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { CreateAsset, SoundtrackCategory } from '../../models/asset';
 import { Notable, NotableAsset } from '../../models/notable';
 import { UploadScope } from '../../models/upload';
-import { NotableService } from '../../services/notable.service';
+import { AssetService } from '../../services/asset.service';
 import { ToastService } from '../../services/toast.service';
 import { UploadService } from '../../services/upload.service';
 import { FileDetails } from '../upload/upload.component';
@@ -17,10 +18,10 @@ export enum SoundtrackCategories {
 
 export interface UploadSoundtracksDialog {
   user: Notable;
-  uploadAssetType: UploadAssetType;
+  assetType: AssetType;
 }
 
-export enum UploadAssetType {
+export enum AssetType {
   audio = 'audio',
   video = 'video',
   brush = 'brush',
@@ -42,17 +43,17 @@ export class UploadAssetsDialogComponent implements OnInit {
   constructor(
     public dialogRef: MatDialogRef<UploadAssetsDialogComponent>,
     private uploadService: UploadService,
-    private notableService: NotableService,
+    private assetService: AssetService,
     private toastService: ToastService,
     @Inject(MAT_DIALOG_DATA) public data: UploadSoundtracksDialog
   ) {}
 
   ngOnInit() {
-    switch (this.data.uploadAssetType) {
-      case UploadAssetType.audio:
+    switch (this.data.assetType) {
+      case AssetType.audio:
         this.uploadTitle = 'Upload custom soundtrack';
         break;
-      case UploadAssetType.video:
+      case AssetType.video:
         this.uploadTitle = 'Upload background video';
         break;
 
@@ -71,7 +72,7 @@ export class UploadAssetsDialogComponent implements OnInit {
     try {
       const assetsKeys: NotableAsset[] = [];
       const scope =
-        this.data.uploadAssetType === UploadAssetType.audio
+        this.data.assetType === AssetType.audio
           ? UploadScope.notableCustomSoundtrack
           : UploadScope.notableBackgroundVideo;
       await Promise.all(
@@ -86,11 +87,16 @@ export class UploadAssetsDialogComponent implements OnInit {
               duration: item.duration,
             },
           });
-          assetsKeys.push({ key: upload.key, name: upload.upload.metadata.filename, type: this.data.uploadAssetType });
+          assetsKeys.push({ key: upload.key, name: upload.upload.metadata.filename, type: this.data.assetType });
         })
       );
 
-      await this.notableService.updateOne(this.data.user._id, { assetsKeys });
+      const createAsset: CreateAsset = {
+        assetsKeys,
+        notableId: this.data.user._id,
+        ...(this.data.assetType === AssetType.audio && { soundtrackCategory: SoundtrackCategory.ENERGETIC }),
+      };
+      await this.assetService.addOne(createAsset);
       this.dialogRef.close();
       this.toastService.showSuccess('Profile updated');
     } catch (error) {

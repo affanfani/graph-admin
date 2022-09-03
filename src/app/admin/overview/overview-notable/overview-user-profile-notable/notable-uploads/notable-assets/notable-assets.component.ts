@@ -2,10 +2,11 @@ import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/cor
 import { MatDialog } from '@angular/material/dialog';
 import {
   UploadAssetsDialogComponent,
-  UploadAssetType,
+  AssetType,
   UploadSoundtracksDialog,
 } from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
-import { Notable, NotableAsset, NotableAssetForUpdate } from 'src/app/shared/models/notable';
+import { Notable, NotableAssetDisplayed, NotableAssetForUpdate } from 'src/app/shared/models/notable';
+import { AssetService } from 'src/app/shared/services/asset.service';
 import { NotableService } from 'src/app/shared/services/notable.service';
 
 @Component({
@@ -15,23 +16,23 @@ import { NotableService } from 'src/app/shared/services/notable.service';
 })
 export class NotableAssetsComponent implements OnInit, OnChanges {
   @Input() user: Notable;
-  @Input() uploadAssetType: UploadAssetType;
+  @Input() assetType: AssetType;
 
-  allUploadAssetType = UploadAssetType;
+  allUploadAssetType = AssetType;
   headerText: string;
   emptyAssetsText: string;
-  assetsToDisplay: NotableAsset[];
+  assetsToDisplay: NotableAssetDisplayed[];
 
-  constructor(public dialog: MatDialog, private notableService: NotableService) {}
+  constructor(public dialog: MatDialog, private notableService: NotableService, private assetService: AssetService) {}
 
   ngOnInit() {
-    switch (this.uploadAssetType) {
-      case UploadAssetType.audio:
+    switch (this.assetType) {
+      case AssetType.audio:
         this.headerText = 'Custom Soundtracks';
         this.emptyAssetsText = 'There are no custom soundtracks.';
         this.assetsToDisplay = this.user?.soundtracks;
         break;
-      case UploadAssetType.video:
+      case AssetType.video:
         this.headerText = 'Background videos';
         this.emptyAssetsText = 'There are no background videos';
         this.assetsToDisplay = this.user?.backgroundVideos;
@@ -43,11 +44,11 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges) {
-    switch (this.uploadAssetType) {
-      case UploadAssetType.audio:
+    switch (this.assetType) {
+      case AssetType.audio:
         this.assetsToDisplay = changes.user.currentValue?.soundtracks;
         break;
-      case UploadAssetType.video:
+      case AssetType.video:
         this.assetsToDisplay = changes.user.currentValue?.backgroundVideos;
         break;
 
@@ -59,7 +60,7 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
   openUploadDialog() {
     const data: UploadSoundtracksDialog = {
       user: this.user,
-      uploadAssetType: this.uploadAssetType,
+      assetType: this.assetType,
     };
 
     this.dialog.open(UploadAssetsDialogComponent, {
@@ -71,30 +72,12 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
 
   async saveRenameChangeAsset(newName: string, index: number) {
     const updatedAsset: NotableAssetForUpdate = {
-      key:
-        this.uploadAssetType === UploadAssetType.audio
-          ? this.user.soundtracksKeys[index].key
-          : this.user.backgroundVideosKeys[index].key,
       name: newName,
-      action: 'update',
-      type: this.uploadAssetType,
     };
-    await this.notableService.updateOne(this.user._id, { asset: updatedAsset });
+    await this.assetService.updateOne(this.assetsToDisplay[index]._id, updatedAsset);
   }
 
   async removeItem(assetKey: string, index: number) {
-    const updatedAsset: NotableAssetForUpdate = {
-      key:
-        this.uploadAssetType === UploadAssetType.audio
-          ? this.user.soundtracksKeys[index].key
-          : this.user.backgroundVideosKeys[index].key,
-      name:
-        this.uploadAssetType === UploadAssetType.audio
-          ? this.user.soundtracksKeys[index].name
-          : this.user.backgroundVideosKeys[index].name,
-      action: 'delete',
-      type: this.uploadAssetType,
-    };
-    await this.notableService.updateOne(this.user._id, { asset: updatedAsset });
+    await this.assetService.deleteOne(this.assetsToDisplay[index]._id);
   }
 }
