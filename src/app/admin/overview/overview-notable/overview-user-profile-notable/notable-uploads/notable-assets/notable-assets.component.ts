@@ -6,7 +6,7 @@ import {
   UploadSoundtracksDialog,
 } from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
 import { Notable, NotableAssetDisplayed, NotableAssetForUpdate } from 'src/app/shared/models/notable';
-import { AssetService } from 'src/app/shared/services/asset.service';
+import { AssetsService } from 'src/app/shared/services/asset.service';
 import { NotableService } from 'src/app/shared/services/notable.service';
 
 @Component({
@@ -22,7 +22,7 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
   emptyAssetsText: string;
   assetsToDisplay: NotableAssetDisplayed[];
 
-  constructor(public dialog: MatDialog, private notableService: NotableService, private assetService: AssetService) {}
+  constructor(public dialog: MatDialog, private notableService: NotableService, private assetService: AssetsService) {}
 
   ngOnInit() {
     switch (this.assetType) {

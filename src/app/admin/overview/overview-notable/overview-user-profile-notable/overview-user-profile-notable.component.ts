@@ -4,7 +4,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { AdminStatus } from 'src/app/shared/models/admin';
 import { Notable, NotableAsset } from 'src/app/shared/models/notable';
 import { UserType, UserTypeAll } from 'src/app/shared/models/user';
-import { AssetService } from 'src/app/shared/services/asset.service';
+import { AssetsService } from 'src/app/shared/services/asset.service';
 import { NotableService } from 'src/app/shared/services/notable.service';
 
 @UntilDestroy()
@@ -24,7 +24,7 @@ export class OverviewUserProfileNotableComponent implements OnInit {
     public route: ActivatedRoute,
     public router: Router,
     private notableService: NotableService,
-    private assetService: AssetService
+    private assetService: AssetsService
   ) {}
 
   ngOnInit() {

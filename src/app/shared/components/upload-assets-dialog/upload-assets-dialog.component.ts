@@ -3,7 +3,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Notable, NotableAsset } from '../../models/notable';
 import { CreateAsset, SoundtrackCategory } from '../../models/asset';
 import { UploadScope } from '../../models/upload';
-import { AssetService } from '../../services/asset.service';
+import { AssetsService } from '../../services/asset.service';
 import { ToastService } from '../../services/toast.service';
 import { UploadService } from '../../services/upload.service';
 import { FileDetails } from '../upload/upload.component';
@@ -43,7 +43,7 @@ export class UploadAssetsDialogComponent implements OnInit {
   constructor(
     public dialogRef: MatDialogRef<UploadAssetsDialogComponent>,
     private uploadService: UploadService,
-    private assetService: AssetService,
+    private assetService: AssetsService,
     private toastService: ToastService,
     @Inject(MAT_DIALOG_DATA) public data: UploadSoundtracksDialog
   ) {}
@@ -92,7 +92,6 @@ export class UploadAssetsDialogComponent implements OnInit {
             name: upload.upload.metadata.filename,
             type: this.data.assetType,
           });
-          assetsKeys.push({ key: upload.key, name: upload.upload.metadata.filename, type: this.data.assetType });
         })
       );
 
