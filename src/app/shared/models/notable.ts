@@ -46,6 +46,7 @@ export interface Notable extends BaseUser {
   soundtracks?: NotableAssetDisplayed[];
   backgroundVideosKeys?: NotableAsset[]; // only for adding
   backgroundVideos?: NotableAssetDisplayed[];
+  brushes?: NotableAssetDisplayed[];
   asset?: NotableAsset; // only for adding and update
   assetsKeys?: NotableAsset[]; // only for adding
 }

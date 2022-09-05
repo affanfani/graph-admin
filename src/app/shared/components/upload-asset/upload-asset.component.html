@@ -5,12 +5,12 @@
     (click)="multipleAudioFilesInput.click()"
     (fileDropped)="onMultipleFilesSelected($event)"
     [class]="
-      multipleFilesDetails.length
+      pendingUploadFiles.length
         ? 'placeholder-asset cursor-pointer small-box'
         : 'placeholder-asset cursor-pointer large-box'
     "
   >
-    <div [class]="multipleFilesDetails.length ? 'upload-text-and-icon resize' : 'upload-text-and-icon'">
+    <div [class]="pendingUploadFiles.length ? 'upload-text-and-icon resize' : 'upload-text-and-icon'">
       <div class="center">
         <img src="/assets/images/icons/{{ iconDisplay }}.svg" />
       </div>
@@ -33,9 +33,10 @@
     />
   </div>
 
-  <div *ngIf="multipleFilesDetails.length" class="uploaded-files">
+  <div *ngIf="pendingUploadFiles.length" class="uploaded-files">
     <ng-container *ngFor="let pendingAsset of pendingUploadFiles; index as i">
       <app-asset
+        [isOnModal]="true"
         [givenAsset]="pendingAsset"
         [assetType]="assetType"
         (saveRenameChange)="onSaveRename($event, i)"
