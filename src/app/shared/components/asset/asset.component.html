@@ -1,4 +1,13 @@
-<div [appLoading]="isLoading" [class]="isDisplayedOnTable ? 'asset-wrapper table-display' : 'asset-wrapper'">
+<div
+  [appLoading]="isLoading"
+  [class]="
+    isDisplayedOnTable
+      ? assetType === allAssetTypes.audio
+        ? 'asset-wrapper table-display is-audio'
+        : 'asset-wrapper table-display'
+      : 'asset-wrapper'
+  "
+>
   <div [class]="isDisplayedOnTable ? 'asset-wrapper-icon-text table-display' : 'asset-wrapper-icon-text'">
     <section [class]="assetType !== allAssetTypes.video ? 'hide-element-display' : 'video-wrapper-small'">
       <div [class]="isDisplayedOnTable ? 'video-details table-display' : 'video-details'">

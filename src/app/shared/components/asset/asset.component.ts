@@ -63,7 +63,7 @@ export class AssetComponent implements OnInit, AfterViewInit {
         this.hasError = true;
         this.isLoading = false;
       }
-    }, 2000);
+    }, 60000);
   }
 
   private isAssetPlaying() {
