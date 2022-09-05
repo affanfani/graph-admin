@@ -56,6 +56,9 @@ export class UploadAssetsDialogComponent implements OnInit {
       case AssetType.video:
         this.uploadTitle = 'Upload background video';
         break;
+      case AssetType.brush:
+        this.uploadTitle = 'Upload brush assets';
+        break;
 
       default:
         break;
@@ -71,10 +74,21 @@ export class UploadAssetsDialogComponent implements OnInit {
     this.isLoading = true;
     try {
       const assetsKeys: NotableAsset[] = [];
-      const scope =
-        this.data.assetType === AssetType.audio
-          ? UploadScope.notableCustomSoundtrack
-          : UploadScope.notableBackgroundVideo;
+      let scope: UploadScope;
+      switch (this.data.assetType) {
+        case AssetType.audio:
+          scope = UploadScope.notableCustomSoundtrack;
+          break;
+        case AssetType.video:
+          scope = UploadScope.notableBackgroundVideo;
+          break;
+        case AssetType.brush:
+          scope = UploadScope.notableCustomBrush;
+          break;
+
+        default:
+          break;
+      }
       await Promise.all(
         this.assets.map(async (item) => {
           const upload = await this.uploadService.uploadFile({

@@ -52,4 +52,5 @@ export enum UploadScope {
   notableProfilePicture = 'notableProfilePicture',
   notableCustomSoundtrack = 'notableCustomSoundtrack',
   notableBackgroundVideo = 'notableBackgroundVideo',
+  notableCustomBrush = 'notableCustomBrush',
 }
