@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, Inject, Input, OnInit } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { CreateAsset, SoundtrackCategory } from '../../models/asset';
@@ -114,6 +115,15 @@ export class UploadAssetsDialogComponent implements OnInit {
       this.dialogRef.close();
       this.toastService.showSuccess('Profile updated');
     } catch (error) {
+      const customError = error as HttpErrorResponse;
+      if (
+        customError?.error &&
+        typeof customError.error === 'string' &&
+        customError.error?.includes('EntityTooLarge')
+      ) {
+        this.toastService.showError('Your upload exceeds the maximum allowed size of 300 MB');
+        return;
+      }
       this.toastService.showError(error);
     } finally {
       this.isLoading = false;
