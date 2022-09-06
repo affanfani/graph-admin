@@ -15,11 +15,11 @@
         <img
           [src]="
             !isLoading && !element.paused
-              ? '/assets/images/icons/round-pause.svg'
-              : '/assets/images/icons/round-play.svg'
+              ? '/assets/images/icons/pause-video.svg'
+              : '/assets/images/icons/play-video.svg'
           "
           [matTooltip]="!isLoading && !element.paused ? 'Pause video' : 'Play video'"
-          (click)="playPauseAsset()"
+          (click)="openVideoOverlay()"
           [class]="hasError ? 'cursor-not-allowed' : 'cursor-pointer control-icon'"
         />
       </div>

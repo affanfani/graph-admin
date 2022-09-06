@@ -1,9 +1,11 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { Overlay, OverlayRef } from '@angular/cdk/overlay';
+import { ComponentPortal } from '@angular/cdk/portal';
 import { NotableAsset } from '../../models/notable';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
 import { AssetType } from '../upload-assets-dialog/upload-assets-dialog.component';
-
+import { VideoOverlayComponent } from '../video-overlay/video-overlay.component';
 @Component({
   selector: 'app-asset',
   templateUrl: './asset.component.html',
@@ -32,8 +34,9 @@ export class AssetComponent implements OnInit, AfterViewInit {
   // https://dom.spec.whatwg.org/#interface-abortcontroller
   abortController = new AbortController();
   allAssetTypes = AssetType;
+  overlayRef: OverlayRef;
 
-  constructor(public dialogConfirmation: MatDialog) {}
+  constructor(public dialogConfirmation: MatDialog, private overlay: Overlay) {}
 
   ngOnInit(): void {
     this.assetId = this.givenAsset.key.toString();
@@ -67,6 +70,15 @@ export class AssetComponent implements OnInit, AfterViewInit {
 
   private isAssetPlaying() {
     return this.assetElement && !this.assetElement.nativeElement.paused;
+  }
+
+  openVideoOverlay() {
+    this.overlayRef = this.overlay.create({
+      scrollStrategy: this.overlay.scrollStrategies.block(),
+      backdropClass: 'backdropBackground',
+    });
+    const componentPortal = new ComponentPortal(VideoOverlayComponent);
+    this.overlayRef.attach(componentPortal);
   }
 
   playPauseAsset() {
