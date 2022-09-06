@@ -1,6 +1,18 @@
 <div class="video-overlay-wrapper">
-  <video></video>
+  <video [id]="videoAsset.key" #videoElement>
+    <source [src]="videoAsset.key" type="video/mp4" />
+    Cannot play video file
+  </video>
   <div class="slider-wrapper">
     <input type="range" min="0" max="100" value="0" (change)="onChangeSlider($event)" />
+  </div>
+  <button class="close-video-overlay">
+    <img src="/assets/images/icons/close-video-overlay.svg" (click)="closeOverlay($event)" />
+  </button>
+  <button class="pause-video-overlay">
+    <img src="/assets/images/icons/pause-video-overlay.svg" />
+  </button>
+  <div class="time-display">
+    <p>0:21 {{ message }}</p>
   </div>
 </div>

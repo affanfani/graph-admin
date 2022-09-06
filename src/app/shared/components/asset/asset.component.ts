@@ -6,6 +6,7 @@ import { NotableAsset } from '../../models/notable';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
 import { AssetType } from '../upload-assets-dialog/upload-assets-dialog.component';
 import { VideoOverlayComponent } from '../video-overlay/video-overlay.component';
+import { OverlayVideoService } from '../../services/overlay-video.service';
 @Component({
   selector: 'app-asset',
   templateUrl: './asset.component.html',
@@ -36,13 +37,18 @@ export class AssetComponent implements OnInit, AfterViewInit {
   allAssetTypes = AssetType;
   overlayRef: OverlayRef;
 
-  constructor(public dialogConfirmation: MatDialog, private overlay: Overlay) {}
+  constructor(
+    public dialogConfirmation: MatDialog,
+    private overlay: Overlay,
+    private overlayVideoService: OverlayVideoService
+  ) {}
 
   ngOnInit(): void {
     this.assetId = this.givenAsset.key.toString();
     // Trim file extension
     this.assetName = this.givenAsset?.name?.split('.').slice(0, -1).join('.') || this.givenAsset?.name;
     this.beforeBlurAssetName = this.beforeRenameAssetName = this.assetName;
+    this.overlayVideoService.video = this.givenAsset;
   }
 
   ngAfterViewInit() {
@@ -78,7 +84,8 @@ export class AssetComponent implements OnInit, AfterViewInit {
       backdropClass: 'backdropBackground',
     });
     const componentPortal = new ComponentPortal(VideoOverlayComponent);
-    this.overlayRef.attach(componentPortal);
+    const openedRef = this.overlayRef.attach(componentPortal);
+    openedRef.instance.closePanel.subscribe(() => this.overlayRef.detach());
   }
 
   playPauseAsset() {
