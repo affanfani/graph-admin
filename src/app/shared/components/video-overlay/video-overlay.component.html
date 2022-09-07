@@ -29,7 +29,7 @@
         [src]="
           !isLoading && !assetElement.paused
             ? '/assets/images/icons/pause-video-overlay.svg'
-            : '/assets/images/icons/play-video-overlay-2.svg'
+            : '/assets/images/icons/play-video-overlay.svg'
         "
         [matTooltip]="!isLoading && !assetElement.paused ? 'Pause video' : 'Play video'"
         (click)="playPauseVideoAsset($event)"
