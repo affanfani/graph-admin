@@ -9,7 +9,13 @@
   "
 >
   <div [class]="isDisplayedOnTable ? 'asset-wrapper-icon-text table-display' : 'asset-wrapper-icon-text'">
-    <section [class]="assetType !== allAssetTypes.video ? 'hide-element-display' : 'video-wrapper-small'">
+    <section
+      [class]="
+        assetType !== allAssetTypes.video && assetType !== allAssetTypes.brush
+          ? 'hide-element-display'
+          : 'video-wrapper-small'
+      "
+    >
       <div [class]="isDisplayedOnTable ? 'video-details table-display' : 'video-details'">
         <video [id]="assetId" #element>
           <source [src]="givenAsset.key" type="video/mp4" />

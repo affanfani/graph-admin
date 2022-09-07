@@ -37,6 +37,11 @@ export class UploadAssetComponent implements OnInit {
         this.iconDisplay = 'video';
         this.acceptedFiles = AcceptedMimeTypes.videoAll;
         break;
+      case AssetType.brush:
+        this.fileCategoryMessage = 'brushes';
+        this.iconDisplay = 'pen';
+        this.acceptedFiles = AcceptedMimeTypes.videoAll;
+        break;
 
       default:
         break;
@@ -50,7 +55,10 @@ export class UploadAssetComponent implements OnInit {
       if (this.assetType === AssetType.audio && !FileUtils.isAudio(event.type)) {
         continue;
       }
-      if (this.assetType === AssetType.video && !FileUtils.isVideo(event.type)) {
+      if (
+        (this.assetType === AssetType.video || this.assetType === AssetType.brush) &&
+        !FileUtils.isVideo(event.type)
+      ) {
         continue;
       }
 
@@ -61,6 +69,10 @@ export class UploadAssetComponent implements OnInit {
         }
         if (this.assetType === AssetType.video) {
           this.toastService.show(`Video ${event.name} is already in the list`);
+          continue;
+        }
+        if (this.assetType === AssetType.brush) {
+          this.toastService.show(`Brush ${event.name} is already in the list`);
           continue;
         }
       }

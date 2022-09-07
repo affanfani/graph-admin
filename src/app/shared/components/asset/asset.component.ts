@@ -14,6 +14,7 @@ export class AssetComponent implements OnInit, AfterViewInit {
   @Input() givenAsset: NotableAsset;
   @Input() isDisplayedOnTable = false;
   @Input() assetType: AssetType;
+  @Input() isOnModal = false;
   @Output() saveRenameChange: EventEmitter<string> = new EventEmitter();
   @Output() removeItemChange: EventEmitter<string> = new EventEmitter();
 
@@ -38,7 +39,6 @@ export class AssetComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     this.assetId = this.givenAsset.key.toString();
-    // Trim file extension
     this.assetName = StringUtils.trimFileNameExtension(this.givenAsset?.name);
     this.beforeBlurAssetName = this.beforeRenameAssetName = this.assetName;
   }
@@ -56,7 +56,7 @@ export class AssetComponent implements OnInit, AfterViewInit {
       }
     );
 
-    // After 60 seconds, if audio didn't load, remove listener and raise error
+    // After 60 seconds, if asset didn't load, remove listener and raise error
     setTimeout(() => {
       if (this.isLoading) {
         this.abortController.abort();
@@ -117,11 +117,34 @@ export class AssetComponent implements OnInit, AfterViewInit {
 
   onRemove(event) {
     event.target.blur();
-    const title = `Remove ${this.assetName} from ${
-      this.assetType === AssetType.audio ? 'soundtracks' : 'video files'
-    }?`;
+
+    // on modal dialog, do not show remove confirmation action
+    if (this.isOnModal) {
+      this.removeItemChange.emit(this.assetId);
+      return;
+    }
+
+    let title = `Remove ${this.assetName} from `;
     const message = 'This action cannot be undone.';
-    const actionMessage = `Delete ${this.assetType === AssetType.audio ? 'soundtrack' : 'video'}`;
+    let actionMessage = 'Delete ';
+    switch (this.assetType) {
+      case AssetType.audio:
+        title += 'soundtracks';
+        actionMessage += 'soundtrack';
+        break;
+      case AssetType.video:
+        title += 'video files';
+        actionMessage += 'video';
+        break;
+      case AssetType.brush:
+        title += 'brush files';
+        actionMessage += 'brush';
+        break;
+
+      default:
+        break;
+    }
+    title += '?';
     this.openConfirmationDialog(title, message, actionMessage, 'warn');
   }
 

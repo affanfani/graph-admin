@@ -6,8 +6,7 @@ import {
   UploadSoundtracksDialog,
 } from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
 import { Notable, NotableAssetDisplayed, NotableAssetForUpdate } from 'src/app/shared/models/notable';
-import { AssetsService } from 'src/app/shared/services/asset.service';
-import { NotableService } from 'src/app/shared/services/notable.service';
+import { AssetsService } from 'src/app/shared/services/assets.service';
 
 @Component({
   selector: 'app-notable-assets',
@@ -22,7 +21,7 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
   emptyAssetsText: string;
   assetsToDisplay: NotableAssetDisplayed[];
 
-  constructor(public dialog: MatDialog, private notableService: NotableService, private assetService: AssetsService) {}
+  constructor(public dialog: MatDialog, private assetsService: AssetsService) {}
 
   ngOnInit() {
     switch (this.assetType) {
@@ -35,6 +34,11 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
         this.headerText = 'Background videos';
         this.emptyAssetsText = 'There are no background videos';
         this.assetsToDisplay = this.user?.backgroundVideos;
+        break;
+      case AssetType.brush:
+        this.headerText = 'Custom brushes';
+        this.emptyAssetsText = 'There are no custom brushes ';
+        this.assetsToDisplay = this.user?.brushes;
         break;
 
       default:
@@ -49,6 +53,9 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
         break;
       case AssetType.video:
         this.assetsToDisplay = changes.user.currentValue?.backgroundVideos;
+        break;
+      case AssetType.brush:
+        this.assetsToDisplay = changes.user.currentValue?.brushes;
         break;
 
       default:
@@ -73,10 +80,10 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
     const updatedAsset: NotableAssetForUpdate = {
       name: newName,
     };
-    await this.assetService.updateOne(this.assetsToDisplay[index]._id, updatedAsset);
+    await this.assetsService.updateOne(this.assetsToDisplay[index]._id, updatedAsset);
   }
 
   async removeItem(assetKey: string, index: number) {
-    await this.assetService.deleteOne(this.assetsToDisplay[index]._id);
+    await this.assetsService.deleteOne(this.assetsToDisplay[index]._id);
   }
 }

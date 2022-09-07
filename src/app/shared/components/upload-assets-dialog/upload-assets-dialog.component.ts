@@ -1,9 +1,9 @@
-import { Component, Inject, Input, OnInit } from '@angular/core';
+import { Component, Inject, OnInit } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Notable, NotableAsset } from '../../models/notable';
 import { CreateAsset, SoundtrackCategory } from '../../models/asset';
 import { UploadScope } from '../../models/upload';
-import { AssetsService } from '../../services/asset.service';
+import { AssetsService } from '../../services/assets.service';
 import { ToastService } from '../../services/toast.service';
 import { UploadService } from '../../services/upload.service';
 import { FileDetails } from '../upload/upload.component';
@@ -56,6 +56,9 @@ export class UploadAssetsDialogComponent implements OnInit {
       case AssetType.video:
         this.uploadTitle = 'Upload background video';
         break;
+      case AssetType.brush:
+        this.uploadTitle = 'Upload brush assets';
+        break;
 
       default:
         break;
@@ -71,10 +74,21 @@ export class UploadAssetsDialogComponent implements OnInit {
     this.isLoading = true;
     try {
       const assetsKeys: NotableAsset[] = [];
-      const scope =
-        this.data.assetType === AssetType.audio
-          ? UploadScope.notableCustomSoundtrack
-          : UploadScope.notableBackgroundVideo;
+      let scope: UploadScope;
+      switch (this.data.assetType) {
+        case AssetType.audio:
+          scope = UploadScope.notableCustomSoundtrack;
+          break;
+        case AssetType.video:
+          scope = UploadScope.notableBackgroundVideo;
+          break;
+        case AssetType.brush:
+          scope = UploadScope.notableCustomBrush;
+          break;
+
+        default:
+          break;
+      }
       await Promise.all(
         this.assets.map(async (item) => {
           const upload = await this.uploadService.uploadFile({
