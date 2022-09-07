@@ -1,144 +1,148 @@
-:host {
+.outer-video {
   padding: 108px 76px;
   height: 100vh;
   width: 100vw;
   background-color: rgba(0, 0, 0, 0.75);
-}
 
-.video-overlay-wrapper {
-  display: grid;
-  grid-auto-flow: row;
-  align-items: flex-end;
-  width: 100%;
-  height: 100%;
-  border-radius: 8px;
-  background-color: rgb(0, 0, 0);
-  position: relative;
-
-  video {
-    position: absolute;
-    top: 0px;
-    right: 0px;
+  .video-overlay-wrapper {
+    display: grid;
+    grid-auto-flow: row;
+    align-items: flex-end;
     width: 100%;
     height: 100%;
-  }
+    border-radius: 8px;
+    background-color: rgb(0, 0, 0);
+    position: relative;
 
-  button {
-    padding: 0px;
-    margin: 0px;
-    background-color: transparent;
-    border: none;
-    cursor: pointer;
-    opacity: 0;
-    transition: opacity 0.3s linear;
-
-    &.close-video-overlay {
+    video {
       position: absolute;
-      top: 8px;
-      right: 8px;
+      top: 0px;
+      right: 0px;
+      width: 100%;
+      height: 100%;
     }
 
-    &.pause-video-overlay {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-
-      transform: translate(-50%, -50%);
-    }
-  }
-
-  .time-display {
-    position: absolute;
-    height: 28px;
-    bottom: 22px;
-    right: 8px;
-    padding: 4px 8px;
-    background: rgba(3, 2, 16, 0.3);
-    background-blend-mode: soft-light;
-    /* Note: backdrop-filter has minimal browser support */
-    backdrop-filter: blur(40px);
-    border-radius: 4px;
-    opacity: 0;
-    transition: opacity 0.3s linear;
-
-    p {
+    button {
       padding: 0px;
-      font-weight: 600;
-      font-size: 14px;
-      line-height: 20px;
-      color: #ffffff;
-    }
-  }
-
-  .slider-wrapper {
-    display: flex;
-    justify-content: center;
-    height: 6px;
-    opacity: 0;
-    transition: opacity 0.3s linear;
-    z-index: 1000;
-
-    input[type='range'] {
-      height: 4px;
-      padding: 2px 0;
-      border-bottom-left-radius: 16px;
-      border-bottom-right-radius: 16px;
-      background-color: rgba(255, 255, 255, 0.3);
+      margin: 0px;
+      background-color: transparent;
       border: none;
-      -webkit-appearance: none;
       cursor: pointer;
+      z-index: 100;
 
-      --range: calc(var(--max) - var(--min));
-      --ratio: calc((var(--value) - var(--min)) / var(--range));
-      --sx: calc(0.5 * 10px + var(--ratio) * (100% - 10px));
-
-      &:focus {
-        outline: none;
+      &.close-video-overlay {
+        position: absolute;
+        top: 8px;
+        right: 8px;
       }
 
-      &::-webkit-slider-thumb {
-        width: 12px;
-        height: 12px;
-        border-radius: 16px;
-        background: rgb(255, 255, 255);
-        border: none;
-        margin-top: calc(3px * 0.5 - 10px * 0.5);
-        -webkit-appearance: none;
+      &.play-pause-video-overlay {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
 
-        &:hover {
-          background: #ffffff;
-        }
-
-        &:active {
-          background: #ffffff;
+        img {
+          width: 100px;
+          height: 100px;
         }
       }
+    }
 
-      // completed bar
-      &::-webkit-slider-runnable-track {
-        height: 6px;
+    .time-display {
+      position: absolute;
+      height: 28px;
+      bottom: 22px;
+      right: 8px;
+      padding: 4px 8px;
+      background: rgba(3, 2, 16, 0.3);
+      background-blend-mode: soft-light;
+      /* Note: backdrop-filter has minimal browser support */
+      backdrop-filter: blur(40px);
+      border-radius: 4px;
+
+      p {
+        padding: 0px;
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 20px;
+        color: #ffffff;
+      }
+    }
+
+    .slider-wrapper {
+      display: flex;
+      justify-content: center;
+      height: 6px;
+      z-index: 100;
+
+      input[type='range'] {
+        height: 4px;
+        padding: 2px 0;
         border-bottom-left-radius: 16px;
         border-bottom-right-radius: 16px;
-        background-color: rgba(101, 207, 66, 0.3);
+        background-color: rgba(255, 255, 255, 0.3);
         border: none;
-        box-shadow: none;
-        background: linear-gradient(#ffffff, #ffffff) 0 / var(--sx) 100% no-repeat, rgba(255, 255, 255, 0.3);
+        -webkit-appearance: none;
+        cursor: pointer;
 
-        &:hover,
-        &:active {
-          &::-webkit-slider-runnable-track {
-            background: linear-gradient(#ffffff, #ffffff) 0 / var(--sx) 100% no-repeat, rgba(255, 255, 255, 0.3);
+        --range: calc(var(--max) - var(--min));
+        --ratio: calc((var(--value) - var(--min)) / var(--range));
+        --sx: calc(0.5 * 10px + var(--ratio) * (100% - 10px));
+
+        &:focus {
+          outline: none;
+        }
+
+        &::-webkit-slider-thumb {
+          width: 12px;
+          height: 12px;
+          border-radius: 16px;
+          background: rgb(255, 255, 255);
+          border: none;
+          margin-top: calc(3px * 0.5 - 10px * 0.5);
+          -webkit-appearance: none;
+
+          &:hover {
+            background: #ffffff;
+          }
+
+          &:active {
+            background: #ffffff;
+          }
+        }
+
+        // completed bar
+        &::-webkit-slider-runnable-track {
+          height: 6px;
+          border-bottom-left-radius: 16px;
+          border-bottom-right-radius: 16px;
+          background-color: rgba(101, 207, 66, 0.3);
+          border: none;
+          box-shadow: none;
+          background: linear-gradient(#ffffff, #ffffff) 0 / var(--sx) 100% no-repeat, rgba(255, 255, 255, 0.3);
+
+          &:hover,
+          &:active {
+            &::-webkit-slider-runnable-track {
+              background: linear-gradient(#ffffff, #ffffff) 0 / var(--sx) 100% no-repeat, rgba(255, 255, 255, 0.3);
+            }
           }
         }
       }
     }
-  }
 
-  &:hover {
-    button,
-    .slider-wrapper,
-    .time-display {
-      opacity: 1;
+    .opacity-zero-with-transition {
+      opacity: 0;
+      transition: opacity 0.3s linear;
+    }
+
+    &:hover {
+      button,
+      .slider-wrapper,
+      .time-display {
+        opacity: 1;
+      }
     }
   }
 }

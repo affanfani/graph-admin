@@ -48,7 +48,6 @@ export class AssetComponent implements OnInit, AfterViewInit {
     // Trim file extension
     this.assetName = this.givenAsset?.name?.split('.').slice(0, -1).join('.') || this.givenAsset?.name;
     this.beforeBlurAssetName = this.beforeRenameAssetName = this.assetName;
-    this.overlayVideoService.video = this.givenAsset;
   }
 
   ngAfterViewInit() {
@@ -79,6 +78,7 @@ export class AssetComponent implements OnInit, AfterViewInit {
   }
 
   openVideoOverlay() {
+    this.overlayVideoService.video = this.givenAsset;
     this.overlayRef = this.overlay.create({
       scrollStrategy: this.overlay.scrollStrategies.block(),
       backdropClass: 'backdropBackground',
@@ -166,7 +166,7 @@ export class AssetComponent implements OnInit, AfterViewInit {
   }
 
   openConfirmationDialog(title: string, message: string, actionMessage: string, color: 'warn' | 'info') {
-    let dialogConfirmationRef = this.dialogConfirmation.open(ConfirmationDialogComponent, {
+    const dialogConfirmationRef = this.dialogConfirmation.open(ConfirmationDialogComponent, {
       data: {
         title,
         message,

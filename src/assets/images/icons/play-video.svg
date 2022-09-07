@@ -1,16 +1,16 @@
 <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g filter="url(#filter0_b_6832_4847)">
+<g filter="url(#filter0_b_6889_11529)">
 <rect width="28.0005" height="28.0005" rx="14.0002" fill="black" fill-opacity="0.2"/>
 <g opacity="0.8">
 <path d="M19.5132 14.0004L10.063 19.513V8.48779L19.5132 14.0004Z" fill="white"/>
 </g>
 </g>
 <defs>
-<filter id="filter0_b_6832_4847" x="-4" y="-4" width="36.0005" height="36.0005" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="filter0_b_6889_11529" x="-4" y="-4" width="36.0005" height="36.0005" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feGaussianBlur in="BackgroundImage" stdDeviation="2"/>
-<feComposite in2="SourceAlpha" operator="in" result="effect1_backgroundBlur_6832_4847"/>
-<feBlend mode="normal" in="SourceGraphic" in2="effect1_backgroundBlur_6832_4847" result="shape"/>
+<feComposite in2="SourceAlpha" operator="in" result="effect1_backgroundBlur_6889_11529"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_backgroundBlur_6889_11529" result="shape"/>
 </filter>
 </defs>
 </svg>
