@@ -1,9 +1,23 @@
+::ng-deep {
+  .ng-dropdown-panel-items.scroll-host {
+    display: block !important;
+  }
+}
+
 .upload-assets-dialog {
   padding: 20px 24px 24px 24px;
   width: 560px;
   min-height: 504px;
   display: grid;
   align-content: space-between;
+
+  .assign-wrapper {
+    margin-bottom: 24px;
+
+    &.adjust-spacing {
+      margin-bottom: 16px;
+    }
+  }
 
   .header-row {
     display: grid;
@@ -23,6 +37,7 @@
         font-size: 20px;
         line-height: 28px;
         color: #373737;
+        margin: 0px;
       }
     }
   }

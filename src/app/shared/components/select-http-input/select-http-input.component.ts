@@ -1,4 +1,4 @@
-import { Component, forwardRef, Input, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, EventEmitter, forwardRef, Input, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { FormControl, NG_VALUE_ACCESSOR, Validators } from '@angular/forms';
 import { NgSelectComponent } from '@ng-select/ng-select';
 import { Subject, Observable, concat, of, combineLatest, merge } from 'rxjs';
@@ -31,6 +31,7 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
   @Input() queryParams: { [key: string]: string } = {};
   @Input() maxSuggestions: number;
   @Input() labelFieldFunction: (item: any) => string;
+  @Output() searchResultsEmit: EventEmitter<any[]> = new EventEmitter();
 
   isLoading = false;
   items$: Observable<any>;
@@ -41,6 +42,10 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
   }
 
   ngOnInit() {}
+
+  private emitChanges(results: any[]) {
+    this.searchResultsEmit.emit(results);
+  }
 
   async valueChanged() {
     if (!this.componentInit) return;
@@ -105,13 +110,14 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
         additionalFields: this.additionalFields,
       })
       .pipe(
-        map((val) =>
-          val.map((item) => ({
+        map((val) => {
+          this.emitChanges(val);
+          return val.map((item) => ({
             label: item[this.labelField] || this.labelFieldFunction(item),
             value: item[this.valueField],
             ...(this.imageField && { image: item[this.imageField] }),
-          }))
-        ),
+          }));
+        }),
         catchError(() => of([])),
         tap(() => (this.isLoading = false))
       );

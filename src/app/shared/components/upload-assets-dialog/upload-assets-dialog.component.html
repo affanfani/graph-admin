@@ -7,6 +7,45 @@
       </button>
     </div>
 
+    <div [class]="assets?.length ? 'form-group assign-wrapper adjust-spacing' : 'form-group assign-wrapper'">
+      <label>Assign to</label>
+      <div class="form-group">
+        <form>
+          <ng-select
+            #selectAssigned
+            placeholder="Select a notable"
+            [items]="notables"
+            (focus)="focusFirstSelect()"
+            [searchable]="false"
+            required
+          >
+            <ng-template ng-header-tmp>
+              <app-select-http-input
+                url="notables"
+                placeholder="Search"
+                labelField="fullName"
+                valueField="_id"
+                imageField="profilePictureUrl"
+                additionalFields="profilePicture"
+                (searchResultsEmit)="notables = $event"
+                [(ngModel)]="selectedNotableId"
+                name="selectedNotable"
+                required
+              >
+              </app-select-http-input>
+            </ng-template>
+
+            <ng-template ng-label-tmp ng-option-tmp let-item="item">
+              <div class="image-option" (click)="selectNotableToAssign(item._id)">
+                <app-avatar [src]="item.profilePictureUrl" type="circle"></app-avatar>
+                <p>{{ item.fullName }}</p>
+              </div>
+            </ng-template>
+          </ng-select>
+        </form>
+      </div>
+    </div>
+
     <div [appLoading]="isLoading">
       <app-upload-asset (changeFiles)="assets = $event" [assetType]="data.assetType"> </app-upload-asset>
     </div>

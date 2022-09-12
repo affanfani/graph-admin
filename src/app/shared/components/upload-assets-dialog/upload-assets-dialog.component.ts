@@ -39,6 +39,10 @@ export class UploadAssetsDialogComponent implements OnInit {
   isEditingCategories = false;
   isLoading = false;
   uploadTitle: string;
+  selectedUserId: string;
+  selectedNotableId: string;
+  selectedAssignedId: string;
+  notables: Notable[] = [];
 
   constructor(
     public dialogRef: MatDialogRef<UploadAssetsDialogComponent>,
@@ -48,13 +52,22 @@ export class UploadAssetsDialogComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: UploadSoundtracksDialog
   ) {}
 
+  printChangeSelect() {
+    console.log('on change selectedAssigned :>> ', this.selectedAssignedId);
+  }
+
+  selectNotableToAssign(notableId: string) {
+    console.log('notableId :>> ', notableId);
+    this.selectedAssignedId = notableId;
+  }
+
   ngOnInit() {
     switch (this.data.assetType) {
       case AssetType.audio:
-        this.uploadTitle = 'Upload custom soundtrack';
+        this.uploadTitle = 'Upload custom soundtracks';
         break;
       case AssetType.video:
-        this.uploadTitle = 'Upload background video';
+        this.uploadTitle = 'Upload background videos';
         break;
       case AssetType.brush:
         this.uploadTitle = 'Upload brush assets';
@@ -69,6 +82,8 @@ export class UploadAssetsDialogComponent implements OnInit {
     this.assets = [];
     this.dialogRef.close();
   }
+
+  focusFirstSelect() {}
 
   async upload() {
     this.isLoading = true;
