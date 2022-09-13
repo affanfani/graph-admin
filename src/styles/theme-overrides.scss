@@ -263,12 +263,19 @@ mat-expansion-panel {
     color: var(--color-text);
     border-radius: var(--border-radius) !important;
     cursor: text;
+    gap: 18px;
 
     // border: 1px solid transparent;
     border: 1px solid hsla(0, 0%, 69%, 1);
     // border-top-color: transparent;
     // border-left-color: transparent;
     // border-right-color: transparent;
+
+    .ng-value-container {
+      .ng-value {
+        width: 100%;
+      }
+    }
 
     .ng-arrow-wrapper .ng-arrow {
       border-color: none !important;
@@ -299,6 +306,12 @@ mat-expansion-panel {
           height: 28px;
         }
       }
+    }
+  }
+
+  &.ng-untouched {
+    .ng-select-container {
+      border-color: hsla(0, 0%, 86%, 1);
     }
   }
 
@@ -341,14 +354,23 @@ mat-expansion-panel {
     border-color: var(--color-icon-input) transparent transparent !important;
   }
 
-  .ng-clear-wrapper {
-    display: none !important;
+  &.custom {
+    .ng-clear-wrapper {
+      display: inline-flex;
 
-    color: var(--color-icon-input);
+      .ng-clear {
+        /* Hide default cross */
+        font-size: 0;
+      }
 
-    &:hover .ng-clear {
-      color: var(--color-warn);
-      transition: var(--transition);
+      .ng-clear::before {
+        /* Display our image */
+        content: '';
+        width: 20px;
+        height: 20px;
+        display: inline-block;
+        background-image: url('/assets/images/icons/close-round-background.svg');
+      }
     }
   }
 
@@ -405,6 +427,12 @@ mat-expansion-panel {
   padding: 14px 16px;
   border: 1px solid #afafaf !important;
   box-shadow: 0px -2px 20px rgba(0, 0, 0, 0.06) !important;
+
+  .ng-dropdown-panel-items {
+    .ng-option {
+      justify-content: space-between;
+    }
+  }
 
   .ng-dropdown-header {
     padding: 0px;
@@ -465,8 +493,15 @@ mat-expansion-panel {
     }
 
     &.ng-option-selected {
-      background-color: var(--color-primary) !important;
-      color: var(--color-primary-text) !important;
+      // background-color: var(--color-primary) !important;
+      // color: var(--color-primary-text) !important;
+      &::after {
+        content: '';
+        width: 20px;
+        height: 20px;
+        display: inline-block;
+        background-image: url('/assets/images/icons/check-thin.svg');
+      }
     }
 
     .image-option {

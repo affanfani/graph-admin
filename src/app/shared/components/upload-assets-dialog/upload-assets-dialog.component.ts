@@ -49,7 +49,9 @@ export class UploadAssetsDialogComponent implements OnInit {
     private toastService: ToastService,
     @Inject(MAT_DIALOG_DATA) public data: UploadSoundtracksDialog | UploadBackgroundVideosFromManagerDialog
   ) {
-    this.selectedNotableId = this.data?.user?._id || '';
+    if (this.data?.user?._id) {
+      this.selectedNotableId = this.data.user._id;
+    }
   }
 
   ngOnInit() {

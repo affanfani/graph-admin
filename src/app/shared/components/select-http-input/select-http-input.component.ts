@@ -1,7 +1,7 @@
-import { Component, EventEmitter, forwardRef, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, forwardRef, Input, OnInit, ViewChild } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { NgSelectComponent } from '@ng-select/ng-select';
-import { Subject, Observable, concat, of, combineLatest, merge } from 'rxjs';
+import { Subject, Observable, concat, of, merge } from 'rxjs';
 import { map, distinctUntilChanged, startWith, debounceTime, tap, switchMap, catchError } from 'rxjs/operators';
 import { AutocompleteService } from '../../services/autocomplete.service';
 import { AbstractInputComponent } from '../abstract-input.component';
@@ -32,7 +32,6 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
   @Input() queryParams: { [key: string]: string } = {};
   @Input() maxSuggestions: number;
   @Input() labelFieldFunction: (item: any) => string;
-  @Output() searchResultsEmit: EventEmitter<any[]> = new EventEmitter();
 
   isLoading = false;
   items$: Observable<any>;

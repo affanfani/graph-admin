@@ -9,11 +9,13 @@
   [required]="inputRequired"
   [readonly]="inputReadonly"
   [disabled]="inputDisabled"
+  (blur)="onBlur.next()"
   (focus)="onFocus.next()"
   (open)="onTouched()"
   (change)="onTouched()"
   (clear)="onTouched()"
   [searchable]="false"
+  class="custom"
 >
   <ng-template ng-header-tmp>
     <app-search-bar

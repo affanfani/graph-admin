@@ -1,11 +1,5 @@
-::ng-deep {
-  .ng-dropdown-panel-items.scroll-host {
-    display: block !important;
-  }
-}
-
 .upload-assets-dialog {
-  padding: 20px 24px 24px 24px;
+  padding: 20px 24px 32px 24px;
   width: 560px;
   min-height: 504px;
   display: grid;
@@ -51,7 +45,6 @@
       font-size: 16px;
       line-height: 24px;
       background: transparent;
-      height: 40px;
       width: 100%;
 
       &:nth-child(1) {

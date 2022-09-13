@@ -9,7 +9,7 @@
     display: grid;
     align-content: flex-start;
     overflow: auto;
-    height: 240px;
+    height: 338px;
     scrollbar-width: thin;
 
     &::-webkit-scrollbar {
@@ -37,7 +37,7 @@
     border-radius: 8px;
 
     &.large-box {
-      height: 396px;
+      height: 400px;
       grid-auto-flow: row;
     }
 
