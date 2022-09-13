@@ -11,8 +11,8 @@
       *ngIf="!this.data.isGeneral"
       [class]="assets?.length ? 'form-group assign-wrapper adjust-spacing' : 'form-group assign-wrapper'"
     >
-      <label>Assign to</label>
       <div class="form-group">
+        <label for="selectedNotable">Assign to</label>
         <app-select-http-input
           url="notables"
           placeholder="Select a notable"
@@ -21,11 +21,12 @@
           imageField="profilePictureUrl"
           additionalFields="profilePicture"
           [(ngModel)]="selectedNotableId"
+          (onBlur)="blurSelect()"
           name="selectedNotable"
           required
         >
         </app-select-http-input>
-        <app-input-error>This field is required</app-input-error>
+        <app-input-error *ngIf="isAfterFocusSelect">This field is required</app-input-error>
       </div>
     </div>
 

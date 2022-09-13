@@ -41,6 +41,7 @@ export class UploadAssetsDialogComponent implements OnInit {
   isLoading = false;
   uploadTitle: string;
   selectedNotableId: string;
+  isAfterFocusSelect = false;
 
   constructor(
     public dialogRef: MatDialogRef<UploadAssetsDialogComponent>,
@@ -74,6 +75,10 @@ export class UploadAssetsDialogComponent implements OnInit {
   cancel() {
     this.assets = [];
     this.dialogRef.close();
+  }
+
+  blurSelect() {
+    this.isAfterFocusSelect = true;
   }
 
   async upload() {
