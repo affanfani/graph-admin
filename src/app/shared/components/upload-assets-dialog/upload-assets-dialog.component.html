@@ -1,4 +1,4 @@
-<form #soundtrackForm="ngForm" class="upload-assets-dialog" *ngIf="!isEditingCategories">
+<form #assetForm="ngForm" class="upload-assets-dialog" *ngIf="!isEditingCategories">
   <div>
     <div class="header-row">
       <p>{{ uploadTitle }}</p>
@@ -13,20 +13,19 @@
     >
       <label>Assign to</label>
       <div class="form-group">
-        <form>
-          <app-select-http-input
-            url="notables"
-            placeholder="Select a notable"
-            labelField="fullName"
-            valueField="_id"
-            imageField="profilePictureUrl"
-            additionalFields="profilePicture"
-            [(ngModel)]="selectedNotableId"
-            name="selectedNotable"
-            required
-          >
-          </app-select-http-input>
-        </form>
+        <app-select-http-input
+          url="notables"
+          placeholder="Select a notable"
+          labelField="fullName"
+          valueField="_id"
+          imageField="profilePictureUrl"
+          additionalFields="profilePicture"
+          [(ngModel)]="selectedNotableId"
+          name="selectedNotable"
+          required
+        >
+        </app-select-http-input>
+        <app-input-error>This field is required</app-input-error>
       </div>
     </div>
 
@@ -40,7 +39,7 @@
     </div>
     <app-error [error]="error"></app-error>
   </div>
-  <div *ngIf="assets?.length && selectedNotableId" class="actions">
+  <div *ngIf="assets?.length && !assetForm.invalid" class="actions">
     <button (click)="upload()" [appLoading]="isLoading">
       <span>Upload</span>
     </button>
