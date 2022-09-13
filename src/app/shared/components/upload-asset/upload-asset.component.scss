@@ -12,6 +12,10 @@
     height: 338px;
     scrollbar-width: thin;
 
+    &.notable-selected {
+      height: 256px;
+    }
+
     &::-webkit-scrollbar {
       height: 2px; /* height of horizontal scrollbar */
       width: 2px; /* width of vertical scrollbar */

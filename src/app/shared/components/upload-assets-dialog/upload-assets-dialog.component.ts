@@ -7,7 +7,6 @@ import { AssetsService } from '../../services/assets.service';
 import { ToastService } from '../../services/toast.service';
 import { UploadService } from '../../services/upload.service';
 import { FileDetails } from '../upload/upload.component';
-import { UploadBackgroundVideosFromManagerDialog } from 'src/app/admin/assets/assets-backgrounds/assets-backgrounds.component';
 
 export enum SoundtrackCategories {
   cinematic = 'cinematic',
@@ -17,15 +16,16 @@ export enum SoundtrackCategories {
   inspiring = 'inspiring',
 }
 
-export interface UploadSoundtracksDialog {
-  user: Notable;
-  assetType: AssetType;
-}
-
 export enum AssetType {
   audio = 'audio',
   video = 'video',
   brush = 'brush',
+}
+
+export interface UploadAssetDialogData {
+  assetType: AssetType;
+  user?: Notable;
+  isGeneral: boolean;
 }
 
 @Component({
@@ -47,7 +47,7 @@ export class UploadAssetsDialogComponent implements OnInit {
     private uploadService: UploadService,
     private assetService: AssetsService,
     private toastService: ToastService,
-    @Inject(MAT_DIALOG_DATA) public data: UploadSoundtracksDialog | UploadBackgroundVideosFromManagerDialog
+    @Inject(MAT_DIALOG_DATA) public data: UploadAssetDialogData
   ) {
     if (this.data?.user?._id) {
       this.selectedNotableId = this.data.user._id;

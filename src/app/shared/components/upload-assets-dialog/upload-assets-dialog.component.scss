@@ -1,7 +1,7 @@
 .upload-assets-dialog {
   padding: 20px 24px 32px 24px;
   width: 560px;
-  min-height: 504px;
+  min-height: 520px;
   display: grid;
   align-content: space-between;
 
@@ -37,12 +37,13 @@
   }
 
   .actions {
-    padding-top: 36px;
+    padding-top: 42px;
 
     button {
       padding: 0px 16px;
       font-weight: 600;
       font-size: 16px;
+      height: 40px;
       line-height: 24px;
       background: transparent;
       width: 100%;

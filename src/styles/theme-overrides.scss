@@ -292,10 +292,10 @@ mat-expansion-panel {
       padding-left: 16px;
 
       .ng-placeholder {
-        font-weight: 600;
+        font-weight: 400;
         font-size: 14px;
         line-height: 20px;
-        color: #515151;
+        color: #afafaf;
       }
 
       .ng-input {
@@ -357,6 +357,7 @@ mat-expansion-panel {
   &.custom {
     .ng-clear-wrapper {
       display: inline-flex;
+      margin-top: 3.5px;
 
       .ng-clear {
         /* Hide default cross */
@@ -489,12 +490,16 @@ mat-expansion-panel {
     }
 
     &.ng-option-marked {
-      background-color: var(--color-background-2) !important;
+      background-color: transparent !important;
+
+      &:hover {
+        background-color: rgba(0, 0, 0, 0.04) !important;
+      }
     }
 
     &.ng-option-selected {
-      // background-color: var(--color-primary) !important;
-      // color: var(--color-primary-text) !important;
+      background-color: transparent !important;
+
       &::after {
         content: '';
         width: 20px;

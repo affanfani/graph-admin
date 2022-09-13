@@ -4,20 +4,15 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DataTableComponent } from 'src/app/shared/components/data-table.component';
 import {
   AssetType,
+  UploadAssetDialogData,
   UploadAssetsDialogComponent,
 } from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
 import { Asset, AssetStatus } from 'src/app/shared/models/asset';
-import { Notable } from 'src/app/shared/models/notable';
 import { PagedResponse } from 'src/app/shared/models/paged-response';
 import { TableQueryParams } from 'src/app/shared/models/table-query-params';
 import { AssetsService } from 'src/app/shared/services/assets.service';
 import { TabService } from 'src/app/shared/services/tab.service';
 import { Constants } from 'src/app/shared/utils/constants';
-
-export interface UploadBackgroundVideosFromManagerDialog {
-  assetType: AssetType;
-  user?: Notable;
-}
 
 @UntilDestroy()
 @Component({
@@ -55,8 +50,9 @@ export class AssetsBackgroundsComponent extends DataTableComponent<Asset> implem
   }
 
   openUploadDialog() {
-    const data: UploadBackgroundVideosFromManagerDialog = {
+    const data: UploadAssetDialogData = {
       assetType: AssetType.video,
+      isGeneral: false,
     };
 
     this.dialog.open(UploadAssetsDialogComponent, {
