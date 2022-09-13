@@ -7,6 +7,7 @@ import {
   UploadAssetsDialogComponent,
 } from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
 import { Asset, AssetStatus } from 'src/app/shared/models/asset';
+import { Notable } from 'src/app/shared/models/notable';
 import { PagedResponse } from 'src/app/shared/models/paged-response';
 import { TableQueryParams } from 'src/app/shared/models/table-query-params';
 import { AssetsService } from 'src/app/shared/services/assets.service';
@@ -15,6 +16,7 @@ import { Constants } from 'src/app/shared/utils/constants';
 
 export interface UploadBackgroundVideosFromManagerDialog {
   assetType: AssetType;
+  user?: Notable;
 }
 
 @UntilDestroy()

@@ -7,6 +7,7 @@ import { AssetsService } from '../../services/assets.service';
 import { ToastService } from '../../services/toast.service';
 import { UploadService } from '../../services/upload.service';
 import { FileDetails } from '../upload/upload.component';
+import { UploadBackgroundVideosFromManagerDialog } from 'src/app/admin/assets/assets-backgrounds/assets-backgrounds.component';
 
 export enum SoundtrackCategories {
   cinematic = 'cinematic',
@@ -39,26 +40,16 @@ export class UploadAssetsDialogComponent implements OnInit {
   isEditingCategories = false;
   isLoading = false;
   uploadTitle: string;
-  selectedUserId: string;
   selectedNotableId: string;
-  selectedAssignedId: string;
-  notables: Notable[] = [];
 
   constructor(
     public dialogRef: MatDialogRef<UploadAssetsDialogComponent>,
     private uploadService: UploadService,
     private assetService: AssetsService,
     private toastService: ToastService,
-    @Inject(MAT_DIALOG_DATA) public data: UploadSoundtracksDialog
-  ) {}
-
-  printChangeSelect() {
-    console.log('on change selectedAssigned :>> ', this.selectedAssignedId);
-  }
-
-  selectNotableToAssign(notableId: string) {
-    console.log('notableId :>> ', notableId);
-    this.selectedAssignedId = notableId;
+    @Inject(MAT_DIALOG_DATA) public data: UploadSoundtracksDialog | UploadBackgroundVideosFromManagerDialog
+  ) {
+    this.selectedNotableId = this.data?.user?._id || '';
   }
 
   ngOnInit() {
@@ -82,8 +73,6 @@ export class UploadAssetsDialogComponent implements OnInit {
     this.assets = [];
     this.dialogRef.close();
   }
-
-  focusFirstSelect() {}
 
   async upload() {
     this.isLoading = true;
@@ -126,7 +115,7 @@ export class UploadAssetsDialogComponent implements OnInit {
 
       const createAsset: CreateAsset = {
         assetsKeys,
-        notableId: this.data.user._id,
+        notableId: this.selectedNotableId,
         ...(this.data.assetType === AssetType.audio && { soundtrackCategory: SoundtrackCategory.ENERGETIC }),
       };
       await this.assetService.addOne(createAsset);

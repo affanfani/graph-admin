@@ -1,5 +1,5 @@
-import { Component, EventEmitter, forwardRef, Input, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
-import { FormControl, NG_VALUE_ACCESSOR, Validators } from '@angular/forms';
+import { Component, EventEmitter, forwardRef, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { NgSelectComponent } from '@ng-select/ng-select';
 import { Subject, Observable, concat, of, combineLatest, merge } from 'rxjs';
 import { map, distinctUntilChanged, startWith, debounceTime, tap, switchMap, catchError } from 'rxjs/operators';
@@ -22,6 +22,7 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
   @ViewChild(NgSelectComponent, { static: false }) select: NgSelectComponent;
 
   input$ = new Subject<string>();
+  searchValueFromInput: string;
 
   @Input() url: string;
   @Input() labelField: string;
@@ -43,14 +44,18 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
 
   ngOnInit() {}
 
-  private emitChanges(results: any[]) {
-    this.searchResultsEmit.emit(results);
+  async onSearchValueInputChange(searchValueInput: string) {
+    this.searchValueFromInput = searchValueInput;
+    await this.valueChanged();
+  }
+
+  async programaticallyValueChanged() {
+    if (!this.componentInit) return;
   }
 
   async valueChanged() {
     if (!this.componentInit) return;
 
-    let initialObject;
     if (this.value) {
       this.items$ = concat(
         of([]),
@@ -65,22 +70,21 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
           )
         )
       );
-      await this.getValueById();
-    } else {
-      this.items$ = concat(
-        of([]),
-        merge(
-          this.itemsSubject.asObservable(),
-          this.input$.pipe(
-            startWith(''),
-            distinctUntilChanged(),
-            debounceTime(400),
-            tap(() => (this.isLoading = true)),
-            switchMap((value) => this._filter(value))
-          )
-        )
-      );
+      // return this.getValueById();
     }
+    this.items$ = concat(
+      of([]),
+      merge(
+        this.itemsSubject.asObservable(),
+        this.input$.pipe(
+          startWith(''),
+          distinctUntilChanged(),
+          debounceTime(400),
+          tap(() => (this.isLoading = true)),
+          switchMap((value) => this._filter(value))
+        )
+      )
+    );
   }
 
   async getValueById() {
@@ -97,7 +101,7 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
   }
 
   private _filter(value: string) {
-    const filterValue = (value || '').toLowerCase();
+    const filterValue = (this.searchValueFromInput || '').toLowerCase();
     return this.autocompleteService
       .search({
         url: this.url,
@@ -110,14 +114,13 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
         additionalFields: this.additionalFields,
       })
       .pipe(
-        map((val) => {
-          this.emitChanges(val);
-          return val.map((item) => ({
+        map((val) =>
+          val.map((item) => ({
             label: item[this.labelField] || this.labelFieldFunction(item),
             value: item[this.valueField],
             ...(this.imageField && { image: item[this.imageField] }),
-          }));
-        }),
+          }))
+        ),
         catchError(() => of([])),
         tap(() => (this.isLoading = false))
       );

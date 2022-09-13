@@ -11,37 +11,18 @@
       <label>Assign to</label>
       <div class="form-group">
         <form>
-          <ng-select
-            #selectAssigned
+          <app-select-http-input
+            url="notables"
             placeholder="Select a notable"
-            [items]="notables"
-            (focus)="focusFirstSelect()"
-            [searchable]="false"
+            labelField="fullName"
+            valueField="_id"
+            imageField="profilePictureUrl"
+            additionalFields="profilePicture"
+            [(ngModel)]="selectedNotableId"
+            name="selectedNotable"
             required
           >
-            <ng-template ng-header-tmp>
-              <app-select-http-input
-                url="notables"
-                placeholder="Search"
-                labelField="fullName"
-                valueField="_id"
-                imageField="profilePictureUrl"
-                additionalFields="profilePicture"
-                (searchResultsEmit)="notables = $event"
-                [(ngModel)]="selectedNotableId"
-                name="selectedNotable"
-                required
-              >
-              </app-select-http-input>
-            </ng-template>
-
-            <ng-template ng-label-tmp ng-option-tmp let-item="item">
-              <div class="image-option" (click)="selectNotableToAssign(item._id)">
-                <app-avatar [src]="item.profilePictureUrl" type="circle"></app-avatar>
-                <p>{{ item.fullName }}</p>
-              </div>
-            </ng-template>
-          </ng-select>
+          </app-select-http-input>
         </form>
       </div>
     </div>
@@ -51,7 +32,7 @@
     </div>
     <app-error [error]="error"></app-error>
   </div>
-  <div *ngIf="assets?.length" class="actions">
+  <div *ngIf="assets?.length && selectedNotableId" class="actions">
     <button (click)="upload()" [appLoading]="isLoading">
       <span>Upload</span>
     </button>
