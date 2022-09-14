@@ -14,6 +14,8 @@
   (open)="onTouched()"
   (change)="onTouched()"
   (clear)="onTouched()"
+  [virtualScroll]="true"
+  (scrollToEnd)="onScrollToEnd()"
 >
   <ng-template *ngIf="imageField" ng-label-tmp let-item="item">
     <div class="image-option">
