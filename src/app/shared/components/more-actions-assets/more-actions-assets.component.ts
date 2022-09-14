@@ -125,6 +125,7 @@ export class MoreActionsAssetsComponent implements OnInit {
     dialogConfirmationRef.afterClosed().subscribe(async (result: boolean) => {
       if (!result) return;
       await this.assetsService.deleteOne(this.selectedId);
+      this.afterAssetDelete();
       this.toast.show('Asset deleted');
     });
   }
@@ -173,8 +174,12 @@ export class MoreActionsAssetsComponent implements OnInit {
     dialogConfirmationRef.afterClosed().subscribe(async (result: boolean) => {
       if (!result) return;
       await this.assetsService.deleteMany(this.selection.selected);
-      this.clearSelection();
+      this.afterAssetDelete();
       this.toast.show('Assets deleted');
     });
+  }
+
+  private afterAssetDelete() {
+    this.clearSelection();
   }
 }
