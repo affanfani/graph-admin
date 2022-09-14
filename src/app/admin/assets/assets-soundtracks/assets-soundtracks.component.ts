@@ -3,7 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DataTableComponent } from 'src/app/shared/components/data-table.component';
 import { AssetType } from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
-import { Asset, AssetStatus } from 'src/app/shared/models/asset';
+import { Asset, AssetStatus, AssetTabs } from 'src/app/shared/models/asset';
 import { PagedResponse } from 'src/app/shared/models/paged-response';
 import { TableQueryParams } from 'src/app/shared/models/table-query-params';
 import { AssetsService } from 'src/app/shared/services/assets.service';
@@ -19,11 +19,14 @@ import { Constants } from 'src/app/shared/utils/constants';
 export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implements OnInit {
   assetStatus = AssetStatus;
   error: any;
-  displayedColumns = ['select', 'name', 'status', 'notableInfo', 'createdAt'];
+  displayedColumns = ['select', 'name', 'category', 'notableInfo', 'status', 'createdAt'];
   assetType = AssetType;
+  assetTabs = AssetTabs;
+  currentTab: AssetTabs;
 
   constructor(private assetsService: AssetsService, public tabService: TabService, public dialog: MatDialog) {
     super(assetsService, Constants.assetsTabs.soundtracks);
+    this.currentTab = AssetTabs.GENERAL;
   }
 
   async ngOnInit() {
@@ -45,15 +48,7 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
     return data;
   }
 
-  openAddAdminDialog() {
-    // this.dialog.open(AddAdminDialogComponent, {
-    //   width: '560px',
-    //   data: {
-    //     profilePictureUrl: '',
-    //     firstName: '',
-    //     lastName: '',
-    //     email: '',
-    //   },
-    // });
+  changeTab(tab: AssetTabs) {
+    this.currentTab = tab;
   }
 }

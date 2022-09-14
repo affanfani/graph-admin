@@ -9,6 +9,11 @@ export enum SoundtrackCategory {
   ENERGETIC = 'energetic',
 }
 
+export enum AssetTabs {
+  GENERAL = 'General',
+  NOTABLES = 'Notables',
+}
+
 export class CreateAsset {
   assetsKeys: NotableAsset[];
   notableId: string;
