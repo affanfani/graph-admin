@@ -16,15 +16,16 @@ export enum SoundtrackCategories {
   inspiring = 'inspiring',
 }
 
-export interface UploadSoundtracksDialog {
-  user: Notable;
-  assetType: AssetType;
-}
-
 export enum AssetType {
   audio = 'audio',
   video = 'video',
   brush = 'brush',
+}
+
+export interface UploadAssetDialogData {
+  assetType: AssetType;
+  user?: Notable;
+  isGeneral: boolean;
 }
 
 @Component({
@@ -39,22 +40,28 @@ export class UploadAssetsDialogComponent implements OnInit {
   isEditingCategories = false;
   isLoading = false;
   uploadTitle: string;
+  selectedNotableId: string;
+  isAfterFocusSelect = false;
 
   constructor(
     public dialogRef: MatDialogRef<UploadAssetsDialogComponent>,
     private uploadService: UploadService,
     private assetService: AssetsService,
     private toastService: ToastService,
-    @Inject(MAT_DIALOG_DATA) public data: UploadSoundtracksDialog
-  ) {}
+    @Inject(MAT_DIALOG_DATA) public data: UploadAssetDialogData
+  ) {
+    if (this.data?.user?._id) {
+      this.selectedNotableId = this.data.user._id;
+    }
+  }
 
   ngOnInit() {
     switch (this.data.assetType) {
       case AssetType.audio:
-        this.uploadTitle = 'Upload custom soundtrack';
+        this.uploadTitle = 'Upload custom soundtracks';
         break;
       case AssetType.video:
-        this.uploadTitle = 'Upload background video';
+        this.uploadTitle = 'Upload background videos';
         break;
       case AssetType.brush:
         this.uploadTitle = 'Upload brush assets';
@@ -68,6 +75,10 @@ export class UploadAssetsDialogComponent implements OnInit {
   cancel() {
     this.assets = [];
     this.dialogRef.close();
+  }
+
+  blurSelect() {
+    this.isAfterFocusSelect = true;
   }
 
   async upload() {
@@ -111,7 +122,7 @@ export class UploadAssetsDialogComponent implements OnInit {
 
       const createAsset: CreateAsset = {
         assetsKeys,
-        notableId: this.data.user._id,
+        notableId: this.selectedNotableId,
         ...(this.data.assetType === AssetType.audio && { soundtrackCategory: SoundtrackCategory.ENERGETIC }),
       };
       await this.assetService.addOne(createAsset);

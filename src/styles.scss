@@ -41,7 +41,7 @@
   --transition: all 150ms ease;
   --transition-slow: all 300ms ease;
 
-  --height-input: 42px;
+  --height-input: 48px;
   --height-toolbar: 56px;
 
   --border-login-form: 2px;
@@ -78,7 +78,7 @@
     margin: 0;
 
     & ~ input {
-      padding-left: 48px;
+      padding-left: 42px;
     }
   }
 
@@ -116,7 +116,7 @@
   }
 
   label {
-    margin-bottom: 0.3rem;
+    margin-bottom: 4px;
     font-weight: 500;
     font-size: 12px;
     line-height: 12px;
@@ -159,6 +159,12 @@
     > *:not(:last-child) {
       margin-right: 0.5rem;
     }
+  }
+}
+
+.header-tools {
+  button {
+    height: 40px;
   }
 }
 
@@ -543,5 +549,29 @@ img {
     span {
       font-weight: 600;
     }
+  }
+}
+
+.image-option {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+
+  app-avatar {
+    margin-right: 8px;
+  }
+
+  p {
+    margin: 0;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    color: #373737;
+  }
+
+  img,
+  i {
+    width: 24px !important;
+    height: 24px !important;
   }
 }

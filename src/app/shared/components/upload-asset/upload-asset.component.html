@@ -33,7 +33,10 @@
     />
   </div>
 
-  <div *ngIf="pendingUploadFiles.length" class="uploaded-files">
+  <div
+    *ngIf="pendingUploadFiles.length"
+    [class]="isNotableSelected ? 'uploaded-files notable-selected' : 'uploaded-files'"
+  >
     <ng-container *ngFor="let pendingAsset of pendingUploadFiles; index as i">
       <app-asset
         [isOnModal]="true"

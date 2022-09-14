@@ -3,7 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import {
   UploadAssetsDialogComponent,
   AssetType,
-  UploadSoundtracksDialog,
+  UploadAssetDialogData,
 } from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
 import { Notable, NotableAssetDisplayed, NotableAssetForUpdate } from 'src/app/shared/models/notable';
 import { AssetsService } from 'src/app/shared/services/assets.service';
@@ -64,9 +64,10 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
   }
 
   openUploadDialog() {
-    const data: UploadSoundtracksDialog = {
+    const data: UploadAssetDialogData = {
       user: this.user,
       assetType: this.assetType,
+      isGeneral: true,
     };
 
     this.dialog.open(UploadAssetsDialogComponent, {
