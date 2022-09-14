@@ -54,4 +54,16 @@ export abstract class CrudService<T> {
     this.dataChangedSubject.next(true);
     return result;
   }
+
+  async deleteMany(ids: string[]) {
+    const result = await this.http
+      .delete<T>(`${this.endpoint}`, {
+        body: {
+          ids,
+        },
+      })
+      .toPromise();
+    this.dataChangedSubject.next(true);
+    return result;
+  }
 }

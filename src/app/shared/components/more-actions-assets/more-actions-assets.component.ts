@@ -64,9 +64,7 @@ export class MoreActionsAssetsComponent implements OnInit {
     try {
       this.error = null;
       this.isLoading = true;
-
       // await this.assetsService.updateOne(this.selectedId, { name });
-
       // this.toast.show('Asset updated');
     } catch (error) {
       this.error = error;
@@ -79,8 +77,7 @@ export class MoreActionsAssetsComponent implements OnInit {
     try {
       this.error = null;
       this.isLoading = true;
-
-      this.toast.show('Asset deleted');
+      this.prepareDeletion();
     } catch (error) {
       this.error = error;
     } finally {
@@ -88,32 +85,32 @@ export class MoreActionsAssetsComponent implements OnInit {
     }
   }
 
-  prepareMessage() {
+  private prepareDeletion() {
     let title = `Remove ${this.selectedItem.name} from `;
     const message = 'This action cannot be undone.';
     let actionMessage = 'Delete ';
-    // switch (this.assetType) {
-    //   case AssetType.audio:
-    //     title += 'soundtracks';
-    //     actionMessage += 'soundtrack';
-    //     break;
-    //   case AssetType.video:
-    //     title += 'video files';
-    //     actionMessage += 'video';
-    //     break;
-    //   case AssetType.brush:
-    //     title += 'brush files';
-    //     actionMessage += 'brush';
-    //     break;
+    switch (this.selectedItem.type) {
+      case AssetType.audio:
+        title += 'soundtracks';
+        actionMessage += 'soundtrack';
+        break;
+      case AssetType.video:
+        title += 'video files';
+        actionMessage += 'video';
+        break;
+      case AssetType.brush:
+        title += 'brush files';
+        actionMessage += 'brush';
+        break;
 
-    //   default:
-    //     break;
-    // }
+      default:
+        break;
+    }
     title += '?';
-    this.openConfirmationDialog(title, message, actionMessage, 'warn');
+    this.openConfirmationDialogSingleDelete(title, message, actionMessage, 'warn');
   }
 
-  openConfirmationDialog(title: string, message: string, actionMessage: string, color: 'warn' | 'info') {
+  openConfirmationDialogSingleDelete(title: string, message: string, actionMessage: string, color: 'warn' | 'info') {
     let dialogConfirmationRef = this.dialogConfirmation.open(ConfirmationDialogComponent, {
       data: {
         title,
@@ -128,6 +125,7 @@ export class MoreActionsAssetsComponent implements OnInit {
     dialogConfirmationRef.afterClosed().subscribe(async (result: boolean) => {
       if (!result) return;
       await this.assetsService.deleteOne(this.selectedId);
+      this.toast.show('Asset deleted');
     });
   }
 
@@ -143,5 +141,40 @@ export class MoreActionsAssetsComponent implements OnInit {
     } finally {
       this.isLoading = false;
     }
+  }
+
+  async bulkDeleteAsset() {
+    try {
+      this.error = null;
+      this.isLoading = true;
+      const title = 'Remove all selected assets?';
+      const message = 'This action cannot be undone.';
+      const actionMessage = 'Delete all';
+      this.openConfirmationDialogBulkDelete(title, message, actionMessage, 'warn');
+    } catch (error) {
+      this.error = error;
+    } finally {
+      this.isLoading = false;
+    }
+  }
+
+  openConfirmationDialogBulkDelete(title: string, message: string, actionMessage: string, color: 'warn' | 'info') {
+    let dialogConfirmationRef = this.dialogConfirmation.open(ConfirmationDialogComponent, {
+      data: {
+        title,
+        message,
+        actionMessage,
+        color,
+      },
+      autoFocus: false,
+      restoreFocus: false,
+    });
+
+    dialogConfirmationRef.afterClosed().subscribe(async (result: boolean) => {
+      if (!result) return;
+      await this.assetsService.deleteMany(this.selection.selected);
+      this.clearSelection();
+      this.toast.show('Assets deleted');
+    });
   }
 }

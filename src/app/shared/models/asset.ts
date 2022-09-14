@@ -1,3 +1,4 @@
+import { AssetType } from '../components/upload-assets-dialog/upload-assets-dialog.component';
 import { NotableAsset } from './notable';
 
 export enum AssetStatus {
@@ -25,4 +26,5 @@ export interface Asset {
   status: AssetStatus;
   soundtrackCategory?: SoundtrackCategory;
   notableId: string;
+  type: AssetType;
 }
