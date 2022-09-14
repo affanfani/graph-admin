@@ -6,6 +6,7 @@ import { TableUtils } from '../utils/table.utils';
 import { UserStatus } from '../models/user';
 import { AdminStatus } from '../models/admin';
 import { NotableStatus } from '../models/notable';
+import { AssetStatus } from '../models/asset';
 
 export abstract class CrudService<T> {
   private dataChangedSubject: Subject<boolean> = new Subject<boolean>();
@@ -43,7 +44,7 @@ export abstract class CrudService<T> {
     return result;
   }
 
-  async updateManyStatus(ids: string[], status: UserStatus | AdminStatus | NotableStatus) {
+  async updateManyStatus(ids: string[], status: UserStatus | AdminStatus | NotableStatus | AssetStatus) {
     const result = await this.http
       .put<T>(`${this.endpoint}`, {
         ids,

@@ -1,0 +1,24 @@
+<ng-container *ngIf="selection && isOnTableView">
+  <section class="selection-wrapper" *ngIf="selection?.selected?.length === 1 && selectedId && selectedItem">
+    <button (click)="changeAssetName()">
+      <span>Rename</span>
+    </button>
+    <button *ngIf="selectedItem.status !== assetStatus.DISABLED" (click)="changeAssetStatus(assetStatus.DISABLED)">
+      <span>Disable</span>
+    </button>
+    <button *ngIf="selectedItem.status !== assetStatus.SHOWING" (click)="changeAssetStatus(assetStatus.SHOWING)">
+      <span>Activate</span>
+    </button>
+    <button (click)="deleteAsset()">
+      <span>Delete</span>
+    </button>
+  </section>
+  <section class="selection-wrapper" *ngIf="selection?.selected?.length > 1">
+    <button (click)="bulkChangeAssetStatus(assetStatus.DISABLED)">
+      <span>Disable</span>
+    </button>
+    <button (click)="bulkChangeAssetStatus(assetStatus.SHOWING)">
+      <span>Activate</span>
+    </button>
+  </section>
+</ng-container>

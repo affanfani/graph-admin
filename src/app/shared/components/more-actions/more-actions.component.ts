@@ -30,7 +30,7 @@ export class MoreActionsComponent implements OnInit {
   @Input() isLoading = false;
   @Input() selection: SelectionModel<string>;
   @Input() selectedId: string;
-  @Input() selectedUser: User | Admin;
+  @Input() selectedItem: User | Admin;
   @Input() isOnTableView = false;
   @Input('clearSelection') clearSelection: () => void;
 
@@ -127,7 +127,7 @@ export class MoreActionsComponent implements OnInit {
     // get return route
     const returnUrl = this.router.routerState.snapshot.url;
 
-    this.viewAsUser = this.selectedUser as Admin;
+    this.viewAsUser = this.selectedItem as Admin;
     this.buildUserFullName();
 
     // log in as view user
@@ -148,14 +148,14 @@ export class MoreActionsComponent implements OnInit {
       .open(EditAdminDialogComponent, {
         width: '560px',
         data: {
-          _id: this.selectedUser._id,
-          profilePictureUrl: this.selectedUser.profilePictureUrl,
-          firstName: this.selectedUser.firstName,
-          lastName: this.selectedUser.lastName,
-          status: this.selectedUser.status,
-          type: this.selectedUser.type,
-          initialType: this.selectedUser.type,
-          fullName: this.selectedUser.fullName || this.selectedUser.firstName + ' ' + this.selectedUser.lastName,
+          _id: this.selectedItem._id,
+          profilePictureUrl: this.selectedItem.profilePictureUrl,
+          firstName: this.selectedItem.firstName,
+          lastName: this.selectedItem.lastName,
+          status: this.selectedItem.status,
+          type: this.selectedItem.type,
+          initialType: this.selectedItem.type,
+          fullName: this.selectedItem.fullName || this.selectedItem.firstName + ' ' + this.selectedItem.lastName,
         },
       })
       .afterClosed()

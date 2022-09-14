@@ -68,6 +68,7 @@ import { UploadAssetsDialogComponent } from './components/upload-assets-dialog/u
 import { UploadAssetComponent } from './components/upload-asset/upload-asset.component';
 import { AssetComponent } from './components/asset/asset.component';
 import { TrimFileExtensionPipe } from './pipes/trim-file-extension.pipe';
+import { MoreActionsAssetsComponent } from './components/more-actions-assets/more-actions-assets.component';
 registerLocaleData(localeEnGb);
 
 export const DATE_FORMATS: MatDateFormats = {
@@ -152,6 +153,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     UploadAssetsDialogComponent,
     UploadAssetComponent,
     AssetComponent,
+    MoreActionsAssetsComponent,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -202,6 +204,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     UploadAssetsDialogComponent,
     UploadAssetComponent,
     AssetComponent,
+    MoreActionsAssetsComponent,
   ],
   providers: [
     {

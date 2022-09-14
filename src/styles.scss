@@ -537,3 +537,11 @@ img {
 .text-capitalize {
   text-transform: capitalize;
 }
+
+.selection-wrapper {
+  button {
+    span {
+      font-weight: 600;
+    }
+  }
+}

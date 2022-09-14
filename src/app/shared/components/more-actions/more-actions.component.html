@@ -24,7 +24,7 @@
   </mat-menu>
 </ng-container>
 <ng-container *ngIf="selection && isOnTableView">
-  <section class="selection-wrapper" *ngIf="selection?.selected?.length === 1 && selectedId && selectedUser">
+  <section class="selection-wrapper" *ngIf="selection?.selected?.length === 1 && selectedId && selectedItem">
     <button class="edit-button" (click)="openEditAdminDialog()">
       <span>Edit</span>
     </button>
@@ -33,19 +33,19 @@
       <span>View as...</span>
     </button>
     <button
-      *ngIf="selectedUser.status !== adminStatuses.DISABLED"
+      *ngIf="selectedItem.status !== adminStatuses.DISABLED"
       (click)="changeAdminStatus(selectedId, adminStatuses.DISABLED)"
     >
       <span>Disable</span>
     </button>
     <button
-      *ngIf="selectedUser.status !== adminStatuses.ACTIVE"
+      *ngIf="selectedItem.status !== adminStatuses.ACTIVE"
       (click)="changeAdminStatus(selectedId, adminStatuses.ACTIVE)"
     >
       <span>Activate</span>
     </button>
     <button
-      *ngIf="selectedUser.status === adminStatuses.INVITED"
+      *ngIf="selectedItem.status === adminStatuses.INVITED"
       (click)="resendInvite(this.selectedId)"
       [appLoading]="isSendingInvite"
       class="resend-invite"

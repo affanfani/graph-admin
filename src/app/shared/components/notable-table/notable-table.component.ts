@@ -105,7 +105,7 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
       this.isLoading = true;
 
       await this.notableService.updateOne(id, { status });
-      await this.reloadSelectedUser();
+      await this.reloadSelectedItem();
       this.toast.show('User updated');
     } catch (error) {
       this.error = error;

@@ -5,18 +5,18 @@
       [class]="selection?.selected?.length ? 'table-selection' : 'table-selection hide-element-display'"
     >
       <span>{{ selection?.selected?.length }} Item selected</span>
-      <!-- <app-more-actions
+      <app-more-actions-assets
         [selection]="selection"
         [selectedId]="selectedId"
         [isOnTableView]="true"
-        [selectedUser]="selectedUser"
+        [selectedItem]="selectedItem"
         [clearSelection]="clearSelection"
-      ></app-more-actions> -->
+      ></app-more-actions-assets>
       <!-- <div class="actions">
-          <button mat-icon-button matTooltip="Clear selection" (click)="clearSelection()">
-            <i class="icon">close</i>
-          </button>
-        </div> -->
+        <button mat-icon-button matTooltip="Clear selection" (click)="clearSelection()">
+          <i class="icon">close</i>
+        </button>
+      </div> -->
     </div>
     <div class="flex-row-wrapper w100 search-bar-add-user-wrapper">
       <app-filters
