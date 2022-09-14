@@ -44,16 +44,4 @@ export class AssetsBackgroundsComponent extends DataTableComponent<Asset> implem
     });
     return data;
   }
-
-  openAddAdminDialog() {
-    // this.dialog.open(AddAdminDialogComponent, {
-    //   width: '560px',
-    //   data: {
-    //     profilePictureUrl: '',
-    //     firstName: '',
-    //     lastName: '',
-    //     email: '',
-    //   },
-    // });
-  }
 }
