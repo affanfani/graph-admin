@@ -68,6 +68,7 @@ import { UploadAssetsDialogComponent } from './components/upload-assets-dialog/u
 import { UploadAssetComponent } from './components/upload-asset/upload-asset.component';
 import { AssetComponent } from './components/asset/asset.component';
 import { TrimFileExtensionPipe } from './pipes/trim-file-extension.pipe';
+import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 registerLocaleData(localeEnGb);
 
 export const DATE_FORMATS: MatDateFormats = {
@@ -101,7 +102,15 @@ const materialModules = [
   MatTabsModule,
 ];
 
-const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientModule, NgSelectModule, PickerModule];
+const usedModules = [
+  FormsModule,
+  ReactiveFormsModule,
+  RouterModule,
+  HttpClientModule,
+  NgSelectModule,
+  PickerModule,
+  InfiniteScrollModule,
+];
 
 @NgModule({
   declarations: [
