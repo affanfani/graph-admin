@@ -60,7 +60,7 @@
         <div class="flex-row-wrapper w100">
           <div class="flex-column-wrapper item item-variant-1">
             <p>Graph price</p>
-            <p>$ {{ user.graphPrice }}</p>
+            <p>{{ user.graphPrice | moneyTransform }}</p>
           </div>
           <div class="flex-column-wrapper item item-variant-1">
             <p>Our Take</p>

@@ -1,7 +1,6 @@
 <ng-select
   [items]="items$ | async"
   [placeholder]="placeholder"
-  [virtualScroll]="true"
   [typeahead]="input$"
   [loading]="isLoading"
   [(ngModel)]="value"
@@ -16,7 +15,8 @@
   (change)="onTouched()"
   (clear)="onTouched()"
   [searchable]="false"
-  (scrollToEnd)="onScrollDown()"
+  [virtualScroll]="true"
+  (scrollToEnd)="onScrollToEnd()"
 >
   <ng-template ng-header-tmp>
     <app-search-bar
