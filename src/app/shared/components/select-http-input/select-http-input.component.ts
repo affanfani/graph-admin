@@ -57,10 +57,6 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
     await this.valueChanged();
   }
 
-  async programaticallyValueChanged() {
-    if (!this.componentInit) return;
-  }
-
   async valueChanged() {
     if (!this.componentInit) return;
 
@@ -78,7 +74,7 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
           )
         )
       ).pipe(tap((items: any) => (this.items = items)));
-      return this.getValueById();
+      // return this.getValueById();
     }
     this.items$ = concat(
       of([]),
@@ -97,7 +93,7 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
 
   onInput(input: string) {
     this.isLoading = true;
-    this.input = input;
+    this.input = input || this.searchValueFromInput;
     this.page = 0;
     this.lastPage = false;
   }
@@ -116,7 +112,7 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
   }
 
   private search() {
-    const filterValue = (this.input || this.searchValueFromInput || '').toLowerCase();
+    const filterValue = (this.input || '').toLowerCase();
     return this.autocompleteService
       .search({
         url: this.url,
