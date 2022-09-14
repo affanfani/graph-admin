@@ -19,7 +19,7 @@ import { Constants } from 'src/app/shared/utils/constants';
 export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implements OnInit {
   assetStatus = AssetStatus;
   error: any;
-  displayedColumns = ['select', 'name', 'status', 'category', 'notableInfo', 'createdAt'];
+  displayedColumns = ['select', 'name', 'category', 'notableInfo', 'status', 'createdAt'];
   assetType = AssetType;
   assetTabs = AssetTabs;
   currentTab: AssetTabs;

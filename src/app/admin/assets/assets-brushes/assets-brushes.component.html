@@ -1,9 +1,17 @@
-<button (click)="changeTab(assetTabs.GENERAL)" class="tab-button">
-  <span>General</span>
-</button>
-<button (click)="changeTab(assetTabs.NOTABLES)" class="tab-button">
-  <span>Notables</span>
-</button>
+<div class="assets-assign-tabs">
+  <button
+    (click)="changeTab(assetTabs.GENERAL)"
+    [class]="this.currentTab === assetTabs.GENERAL ? 'tab-button active' : 'tab-button'"
+  >
+    <span>General</span>
+  </button>
+  <button
+    (click)="changeTab(assetTabs.NOTABLES)"
+    [class]="this.currentTab === assetTabs.NOTABLES ? 'tab-button active' : 'tab-button'"
+  >
+    <span>Notables</span>
+  </button>
+</div>
 <section class="table-wrapper" [appLoading]="isLoading">
   <div [class]="selection?.selected?.length ? 'search-and-table-selection' : 'search-and-table-selection'">
     <div
@@ -69,17 +77,20 @@
         </td>
       </ng-container>
 
-      <ng-container
-        matColumnDef="notableInfo"
-        [class]="this.currentTab !== assetTabs.GENERAL ? 'hide-element-display' : ''"
-      >
-        <th mat-header-cell *matHeaderCellDef mat-sort-header>Assigned to</th>
-
+      <ng-container matColumnDef="notableInfo">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          mat-sort-header
+          [class]="this.currentTab === assetTabs.GENERAL ? 'hide-element-display' : ''"
+        >
+          Assigned to
+        </th>
         <td
           mat-cell
           *matCellDef="let row; let i = index"
           [routerLink]="['/admin/overview/notable', row.notableId, 'profile']"
-          class="cursor-pointer"
+          [class]="this.currentTab === assetTabs.GENERAL ? 'hide-element-display' : 'cursor-pointer'"
         >
           <div class="user-image">
             <app-avatar
