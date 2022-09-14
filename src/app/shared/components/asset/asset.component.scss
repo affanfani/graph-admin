@@ -14,10 +14,13 @@
   justify-content: space-between;
   padding: 14px 0;
   border-bottom: 1px solid #e6e6e6;
+  grid-template-columns: 1fr min-content;
+  gap: 32px;
 
   .asset-wrapper-icon-text {
     display: grid;
     grid-auto-flow: column;
+    grid-template-columns: min-content 1fr;
     align-items: center;
     gap: 20px;
 
@@ -30,12 +33,13 @@
       grid-auto-flow: column;
       align-items: center;
       justify-content: flex-start;
-      gap: 12px;
+      gap: 32px;
+      grid-template-columns: 1fr min-content;
 
       input {
         border: none;
         padding: 8px 4px;
-        border: 1px solid #fbfbfb;
+        border: 1px solid #ffffff;
         font-weight: 600;
         font-size: 14px;
         line-height: 20px;
@@ -160,7 +164,6 @@
         display: grid;
         grid-auto-flow: column;
         align-items: center;
-        padding-left: 16px;
         gap: 16px;
         visibility: hidden;
 
