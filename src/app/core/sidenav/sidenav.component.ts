@@ -47,7 +47,7 @@ const allMenuItems: MenuItem[] = [
   {
     title: 'Assets',
     link: '/admin/assets',
-    roles: [AdminType.SUPERADMIN],
+    roles: [AdminType.SUPERADMIN, AdminType.CONCIERGE, AdminType.BROKER],
     icon: 'assets',
   },
 
@@ -74,7 +74,7 @@ export class SidenavComponent implements OnInit {
   @Output() menuToggle: EventEmitter<void> = new EventEmitter<void>();
   @Output() logout: EventEmitter<void> = new EventEmitter<void>();
 
-  userEntity: string;
+  tabEntity: string;
   isLoggingOut = false;
   user: Admin;
 
@@ -123,7 +123,7 @@ export class SidenavComponent implements OnInit {
   }
 
   urlChanged(url) {
-    this.userEntity = url.split('?')[0];
+    this.tabEntity = url.split('?')[0];
     this.setExpanded();
     this.cdr.detectChanges();
   }
@@ -132,7 +132,7 @@ export class SidenavComponent implements OnInit {
     this.menuItems
       .filter((item) => item.submenu != null)
       .forEach((item) => {
-        item.expanded = item.submenu.map((i) => i.link).includes(this.userEntity);
+        item.expanded = item.submenu.map((i) => i.link).includes(this.tabEntity);
       });
   }
 
