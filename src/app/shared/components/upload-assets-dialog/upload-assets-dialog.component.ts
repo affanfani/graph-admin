@@ -128,7 +128,7 @@ export class UploadAssetsDialogComponent implements OnInit {
       };
       await this.assetService.addOne(createAsset);
       this.dialogRef.close();
-      this.toastService.showSuccess('Profile updated');
+      this.toastService.showSuccess('Asset uploaded');
     } catch (error) {
       const customError = error as HttpErrorResponse;
       if (
@@ -136,7 +136,20 @@ export class UploadAssetsDialogComponent implements OnInit {
         typeof customError.error === 'string' &&
         customError.error?.includes('EntityTooLarge')
       ) {
-        this.toastService.showError('Your upload exceeds the maximum allowed size of 300 MB');
+        switch (this.data.assetType) {
+          case AssetType.video:
+            this.toastService.showError('Your upload exceeds the maximum allowed size of 300 MB');
+            break;
+          case AssetType.audio:
+            this.toastService.showError('Your upload exceeds the maximum allowed size of 80 MB');
+            break;
+          case AssetType.brush:
+            this.toastService.showError('Your upload exceeds the maximum allowed size of 300 MB');
+            break;
+          default:
+            this.toastService.showError('Your upload exceeds the maximum allowed size');
+            break;
+        }
         return;
       }
       this.toastService.showError(error);

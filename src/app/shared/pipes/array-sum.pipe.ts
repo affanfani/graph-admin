@@ -9,12 +9,16 @@ export class ArraySumPipe implements PipeTransform {
     if (!value) return null;
 
     let totalSum = 0;
-    if (value[0].constructor === Array) {
+    if (value[0]?.constructor === Array) {
       value.map((item) => {
         totalSum += TableUtils.arraySum(item);
       });
     } else {
-      totalSum += TableUtils.arraySum(value as number[]);
+      if (Array.isArray(value)) {
+        totalSum += TableUtils.arraySum(value as number[]);
+      } else {
+        totalSum += value;
+      }
     }
     return totalSum;
   }
