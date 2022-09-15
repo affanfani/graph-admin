@@ -60,7 +60,7 @@ import { TrackRecordComponent } from './components/track-record/track-record.com
 import { AddAdminDialogComponent } from './components/add-admin-dialog/add-admin-dialog.component';
 import { NumbersOnlyDirective } from './directives/numbers-only.directive';
 import { ValidPhoneNumberDirective } from './directives/valid-phone-number.directive';
-import { GreaterThanZeroDirective } from './directives/greater-than-zero-directive';
+import { GreaterThanZeroDirective } from './directives/greater-than-zero.directive';
 import { EditAdminDialogComponent } from './components/edit-admin-dialog/edit-admin-dialog.component';
 import { TimeDisplayPipe } from './pipes/time-display.pipe';
 import { PasswordConstraintsComponent } from './components/password-constraints/password-constraints.component';

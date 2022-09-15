@@ -2,7 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DataTableComponent } from 'src/app/shared/components/data-table.component';
-import { AssetType } from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
+import {
+  AssetType,
+  UploadAssetDialogData,
+  UploadAssetsDialogComponent,
+} from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
 import { Asset, AssetStatus } from 'src/app/shared/models/asset';
 import { PagedResponse } from 'src/app/shared/models/paged-response';
 import { TableQueryParams } from 'src/app/shared/models/table-query-params';
@@ -43,5 +47,18 @@ export class AssetsBackgroundsComponent extends DataTableComponent<Asset> implem
       assetType: AssetType.video,
     });
     return data;
+  }
+
+  openUploadDialog() {
+    const data: UploadAssetDialogData = {
+      assetType: AssetType.video,
+      isGeneral: false,
+    };
+
+    this.dialog.open(UploadAssetsDialogComponent, {
+      width: '560px',
+      data,
+      autoFocus: false,
+    });
   }
 }

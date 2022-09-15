@@ -1,9 +1,17 @@
 .upload-assets-dialog {
-  padding: 20px 24px 24px 24px;
+  padding: 20px 24px 32px 24px;
   width: 560px;
-  min-height: 504px;
+  min-height: 520px;
   display: grid;
   align-content: space-between;
+
+  .assign-wrapper {
+    margin-bottom: 24px;
+
+    &.adjust-spacing {
+      margin-bottom: 16px;
+    }
+  }
 
   .header-row {
     display: grid;
@@ -23,20 +31,21 @@
         font-size: 20px;
         line-height: 28px;
         color: #373737;
+        margin: 0px;
       }
     }
   }
 
   .actions {
-    padding-top: 36px;
+    padding-top: 42px;
 
     button {
       padding: 0px 16px;
       font-weight: 600;
       font-size: 16px;
+      height: 40px;
       line-height: 24px;
       background: transparent;
-      height: 40px;
       width: 100%;
 
       &:nth-child(1) {

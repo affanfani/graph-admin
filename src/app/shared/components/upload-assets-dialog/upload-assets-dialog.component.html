@@ -1,4 +1,4 @@
-<form #soundtrackForm="ngForm" class="upload-assets-dialog" *ngIf="!isEditingCategories">
+<form #assetForm="ngForm" class="upload-assets-dialog" *ngIf="!isEditingCategories">
   <div>
     <div class="header-row">
       <p>{{ uploadTitle }}</p>
@@ -7,12 +7,40 @@
       </button>
     </div>
 
+    <div
+      *ngIf="!this.data.isGeneral"
+      [class]="assets?.length ? 'form-group assign-wrapper adjust-spacing' : 'form-group assign-wrapper'"
+    >
+      <div class="form-group">
+        <label for="selectedNotable">Assign to</label>
+        <app-select-http-input
+          url="notables"
+          placeholder="Select a notable"
+          labelField="fullName"
+          valueField="_id"
+          imageField="profilePictureUrl"
+          additionalFields="profilePicture"
+          [(ngModel)]="selectedNotableId"
+          (onBlur)="blurSelect()"
+          name="selectedNotable"
+          required
+        >
+        </app-select-http-input>
+        <app-input-error *ngIf="isAfterFocusSelect">This field is required</app-input-error>
+      </div>
+    </div>
+
     <div [appLoading]="isLoading">
-      <app-upload-asset (changeFiles)="assets = $event" [assetType]="data.assetType"> </app-upload-asset>
+      <app-upload-asset
+        (changeFiles)="assets = $event"
+        [assetType]="data.assetType"
+        [isNotableSelected]="!!selectedNotableId"
+      >
+      </app-upload-asset>
     </div>
     <app-error [error]="error"></app-error>
   </div>
-  <div *ngIf="assets?.length" class="actions">
+  <div *ngIf="assets?.length && !assetForm.invalid" class="actions">
     <button (click)="upload()" [appLoading]="isLoading">
       <span>Upload</span>
     </button>
