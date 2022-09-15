@@ -1,11 +1,13 @@
 import { Component, forwardRef, Input, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { FormControl, NG_VALUE_ACCESSOR, Validators } from '@angular/forms';
 import { NgSelectComponent } from '@ng-select/ng-select';
-import { Subject, Observable, concat, of, combineLatest, merge } from 'rxjs';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Subject, Observable, concat, of, combineLatest, merge, firstValueFrom } from 'rxjs';
 import { map, distinctUntilChanged, startWith, debounceTime, tap, switchMap, catchError } from 'rxjs/operators';
 import { AutocompleteService } from '../../services/autocomplete.service';
 import { AbstractInputComponent } from '../abstract-input.component';
 
+@UntilDestroy()
 @Component({
   selector: 'app-select-http-input',
   templateUrl: './select-http-input.component.html',
@@ -21,8 +23,6 @@ import { AbstractInputComponent } from '../abstract-input.component';
 export class SelectHttpInputComponent extends AbstractInputComponent implements OnInit {
   @ViewChild(NgSelectComponent, { static: false }) select: NgSelectComponent;
 
-  input$ = new Subject<string>();
-
   @Input() url: string;
   @Input() labelField: string;
   @Input() valueField: string;
@@ -33,7 +33,16 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
   @Input() labelFieldFunction: (item: any) => string;
 
   isLoading = false;
+
+  page = 0;
+  lastPage = false;
+
+  input: string;
+  input$ = new Subject<string>();
+
+  items: any[] = [];
   items$: Observable<any>;
+
   itemsSubject = new Subject();
 
   constructor(private autocompleteService: AutocompleteService) {
@@ -45,7 +54,6 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
   async valueChanged() {
     if (!this.componentInit) return;
 
-    let initialObject;
     if (this.value) {
       this.items$ = concat(
         of([]),
@@ -55,11 +63,11 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
             // startWith(''),
             distinctUntilChanged(),
             debounceTime(400),
-            tap(() => (this.isLoading = true)),
-            switchMap((value) => this._filter(value))
+            tap((input: string) => this.onInput(input)),
+            switchMap(() => this.search())
           )
         )
-      );
+      ).pipe(tap((items: any) => (this.items = items)));
       await this.getValueById();
     } else {
       this.items$ = concat(
@@ -70,12 +78,19 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
             startWith(''),
             distinctUntilChanged(),
             debounceTime(400),
-            tap(() => (this.isLoading = true)),
-            switchMap((value) => this._filter(value))
+            tap((input: string) => this.onInput(input)),
+            switchMap(() => this.search())
           )
         )
-      );
+      ).pipe(tap((items: any) => (this.items = items)));
     }
+  }
+
+  onInput(input: string) {
+    this.isLoading = true;
+    this.input = input;
+    this.page = 0;
+    this.lastPage = false;
   }
 
   async getValueById() {
@@ -91,15 +106,15 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
     return value;
   }
 
-  private _filter(value: string) {
-    const filterValue = (value || '').toLowerCase();
+  private search() {
+    const filterValue = (this.input || '').toLowerCase();
     return this.autocompleteService
       .search({
         url: this.url,
         search: filterValue,
         valueField: this.valueField,
         labelField: this.labelField,
-        queryParams: this.queryParams,
+        queryParams: { ...this.queryParams, start: this.page.toString() },
         maxSuggestions: this.maxSuggestions,
         imageField: this.imageField,
         additionalFields: this.additionalFields,
@@ -115,5 +130,21 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
         catchError(() => of([])),
         tap(() => (this.isLoading = false))
       );
+  }
+
+  async onScrollToEnd() {
+    if (this.lastPage) return;
+    this.page++;
+    try {
+      this.isLoading = true;
+      const newPage = await firstValueFrom(this.search());
+      if (newPage.length > 0) {
+        this.itemsSubject.next([...this.items, ...newPage]);
+      } else {
+        this.lastPage = true;
+      }
+    } finally {
+      this.isLoading = false;
+    }
   }
 }
