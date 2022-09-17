@@ -1,0 +1,40 @@
+<form #editSoundtracksCategoriesForm="ngForm" class="edit-soundtracks-categories-dialog">
+  <div>
+    <div class="header-row">
+      <div class="grid-center-column-items justify-start front">
+        <button *ngIf="!data.showCloseIcon" class="cursor-pointer">
+          <img src="/assets/images/icons/arrow-back.svg" matTooltip="Back" (click)="closeDialog()" />
+        </button>
+        <p>Edit categories</p>
+      </div>
+      <button *ngIf="data.showCloseIcon" class="cursor-pointer">
+        <img src="/assets/images/icons/close.svg" matTooltip="Close" (click)="closeDialog()" />
+      </button>
+    </div>
+
+    <div class="dropdown-selection-wrapper">
+      <div class="dropdown-selection">
+        <button class="grid-center-column-items justify-start frame cursor-pointer">
+          <img src="/assets/images/icons/add.svg" matTooltip="Cancel" />
+          <span>Add category</span>
+        </button>
+      </div>
+      <ng-container *ngFor="let item of data.soundtrackCategories">
+        <div class="dropdown-selection">
+          <div class="grid-center-column-items justify-start frame">
+            <button class="cursor-pointer">
+              <img src="/assets/images/icons/order.svg" matTooltip="Order" />
+            </button>
+            <p>{{ item.categoryName }}</p>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+
+  <div *ngIf="!editSoundtracksCategoriesForm.invalid" class="actions">
+    <button (click)="saveChanges()" [appLoading]="isLoading">
+      <span>Save changes</span>
+    </button>
+  </div>
+</form>

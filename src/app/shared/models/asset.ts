@@ -5,10 +5,6 @@ export enum AssetStatus {
   DISABLED = 'disabled',
 }
 
-export enum SoundtrackCategory {
-  ENERGETIC = 'energetic',
-}
-
 export enum AssetTabs {
   GENERAL = 'General',
   NOTABLES = 'Notables',
@@ -17,7 +13,7 @@ export enum AssetTabs {
 export class CreateAsset {
   assetsKeys: NotableAsset[];
   notableId: string;
-  soundtrackCategory?: SoundtrackCategory;
+  soundtrackCategory?: string;
 }
 
 export interface Asset {
@@ -28,6 +24,6 @@ export interface Asset {
   key?: string;
   url?: string;
   status: AssetStatus;
-  soundtrackCategory?: SoundtrackCategory;
+  soundtrackCategory?: string;
   notableId: string;
 }

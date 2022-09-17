@@ -17,6 +17,10 @@
   grid-template-columns: 1fr min-content;
   gap: 32px;
 
+  &.table-display {
+    gap: 0px;
+  }
+
   .asset-wrapper-icon-text {
     display: grid;
     grid-auto-flow: column;

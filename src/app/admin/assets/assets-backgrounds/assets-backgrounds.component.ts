@@ -49,10 +49,11 @@ export class AssetsBackgroundsComponent extends DataTableComponent<Asset> implem
     return data;
   }
 
-  openUploadDialog() {
+  openUploadDialog(showCloseIcon: boolean) {
     const data: UploadAssetDialogData = {
       assetType: AssetType.video,
       isGeneral: false,
+      showCloseIcon,
     };
 
     this.dialog.open(UploadAssetsDialogComponent, {

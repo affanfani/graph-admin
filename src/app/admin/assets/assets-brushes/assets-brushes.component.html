@@ -18,13 +18,13 @@
       [class.visible]="selection?.selected?.length"
       [class]="selection?.selected?.length ? 'table-selection' : 'table-selection hide-element-display'"
     >
-      <span>{{ selection?.selected?.length }} Item selected</span>
+      <app-item-selection-text [count]="selection?.selected?.length"></app-item-selection-text>
     </div>
     <div class="flex-row-wrapper w100 search-bar-add-user-wrapper">
       <app-filters
         queryParams="status"
         [(displayedColumns)]="displayedColumns"
-        [searchPlaceholder]="'Search notable or background name'"
+        [searchPlaceholder]="'Search notable or brush'"
       >
       </app-filters>
       <div class="header-tools">

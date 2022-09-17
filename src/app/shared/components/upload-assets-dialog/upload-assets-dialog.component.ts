@@ -2,12 +2,14 @@ import { Component, Inject, OnInit } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Notable, NotableAsset } from '../../models/notable';
-import { CreateAsset, SoundtrackCategory } from '../../models/asset';
+import { CreateAsset } from '../../models/asset';
 import { UploadScope } from '../../models/upload';
 import { AssetsService } from '../../services/assets.service';
 import { ToastService } from '../../services/toast.service';
 import { UploadService } from '../../services/upload.service';
 import { FileDetails } from '../upload/upload.component';
+import { HttpResultsScope } from '../select-http-input/select-http-input.component';
+import { EditSoundtracksCategoriesDialogData } from '../select-soundtrack-category-header/select-soundtrack-category-header.component';
 
 export enum SoundtrackCategories {
   cinematic = 'cinematic',
@@ -23,7 +25,7 @@ export enum AssetType {
   brush = 'brush',
 }
 
-export interface UploadAssetDialogData {
+export interface UploadAssetDialogData extends EditSoundtracksCategoriesDialogData {
   assetType: AssetType;
   user?: Notable;
   isGeneral: boolean;
@@ -42,7 +44,12 @@ export class UploadAssetsDialogComponent implements OnInit {
   isLoading = false;
   uploadTitle: string;
   selectedNotableId: string;
-  isAfterFocusSelect = false;
+  assetType = AssetType;
+  selectedCategoryId: string;
+  httpResultsScope = HttpResultsScope;
+  queryParamsUploadSoundtracks = {
+    assetType: AssetType.audio,
+  };
 
   constructor(
     public dialogRef: MatDialogRef<UploadAssetsDialogComponent>,
@@ -76,10 +83,6 @@ export class UploadAssetsDialogComponent implements OnInit {
   cancel() {
     this.assets = [];
     this.dialogRef.close();
-  }
-
-  blurSelect() {
-    this.isAfterFocusSelect = true;
   }
 
   async upload() {
@@ -123,8 +126,8 @@ export class UploadAssetsDialogComponent implements OnInit {
 
       const createAsset: CreateAsset = {
         assetsKeys,
-        notableId: this.selectedNotableId,
-        ...(this.data.assetType === AssetType.audio && { soundtrackCategory: SoundtrackCategory.ENERGETIC }),
+        ...(this.selectedNotableId && { notableId: this.selectedNotableId }),
+        ...(this.data.assetType === AssetType.audio && { soundtrackCategory: 'ENERGETIC' }),
       };
       await this.assetService.addOne(createAsset);
       this.dialogRef.close();

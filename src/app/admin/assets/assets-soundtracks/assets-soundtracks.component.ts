@@ -2,11 +2,15 @@ import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DataTableComponent } from 'src/app/shared/components/data-table.component';
-import { AssetType } from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
+import {
+  AssetType,
+  UploadAssetDialogData,
+  UploadAssetsDialogComponent,
+} from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
 import { Asset, AssetStatus, AssetTabs } from 'src/app/shared/models/asset';
 import { PagedResponse } from 'src/app/shared/models/paged-response';
 import { TableQueryParams } from 'src/app/shared/models/table-query-params';
-import { AssetsService } from 'src/app/shared/services/assets.service';
+import { AssetsService, SoundtracksCategoriesResponse } from 'src/app/shared/services/assets.service';
 import { TabService } from 'src/app/shared/services/tab.service';
 import { Constants } from 'src/app/shared/utils/constants';
 
@@ -23,6 +27,7 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
   assetType = AssetType;
   assetTabs = AssetTabs;
   currentTab: AssetTabs;
+  soundtrackCategories: SoundtracksCategoriesResponse[] = [];
 
   constructor(private assetsService: AssetsService, public tabService: TabService, public dialog: MatDialog) {
     super(assetsService, Constants.assetsTabs.soundtracks);
@@ -41,6 +46,7 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
   }
 
   async fetchData(params: TableQueryParams): Promise<PagedResponse<Asset>> {
+    this.soundtrackCategories = await this.assetsService.getSoundtracksCategories();
     const data = await this.assetsService.getAll({
       ...params,
       assetType: AssetType.audio,
@@ -50,5 +56,20 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
 
   changeTab(tab: AssetTabs) {
     this.currentTab = tab;
+  }
+
+  openUploadDialog(showCloseIcon: boolean) {
+    const data: UploadAssetDialogData = {
+      assetType: AssetType.audio,
+      isGeneral: this.currentTab === AssetTabs.GENERAL ? true : false,
+      showCloseIcon,
+      soundtrackCategories: this.soundtrackCategories,
+    };
+
+    this.dialog.open(UploadAssetsDialogComponent, {
+      width: '560px',
+      data,
+      autoFocus: false,
+    });
   }
 }

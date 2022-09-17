@@ -3,7 +3,7 @@
     <div class="header-row">
       <p>{{ uploadTitle }}</p>
       <button>
-        <img src="/assets/images/icons/close.svg" matTooltip="Cancel" (click)="cancel()" class="'cursor-pointer'" />
+        <img src="/assets/images/icons/close.svg" matTooltip="Cancel" (click)="cancel()" class="cursor-pointer" />
       </button>
     </div>
 
@@ -21,12 +21,32 @@
           imageField="profilePictureUrl"
           additionalFields="profilePicture"
           [(ngModel)]="selectedNotableId"
-          (onBlur)="blurSelect()"
+          [httpResultsScopeInput]="httpResultsScope.NOTABLES"
+          [showCloseIconInput]="data.showCloseIcon"
           name="selectedNotable"
-          required
         >
         </app-select-http-input>
-        <app-input-error *ngIf="isAfterFocusSelect">This field is required</app-input-error>
+      </div>
+    </div>
+    <div
+      *ngIf="this.data.assetType === assetType.audio && this.data.isGeneral"
+      [class]="assets?.length ? 'form-group assign-wrapper adjust-spacing' : 'form-group assign-wrapper'"
+    >
+      <div class="form-group">
+        <label for="selectedCategory">Category</label>
+        <app-select-http-input
+          url="assets/soundtracks/group"
+          placeholder="Select a category"
+          labelField="count"
+          valueField="categoryName"
+          [queryParams]="queryParamsUploadSoundtracks"
+          [(ngModel)]="selectedCategoryId"
+          [httpResultsScopeInput]="httpResultsScope.SOUNDTRACKS"
+          [showCloseIconInput]="data.showCloseIcon"
+          [soundtrackCategoriesInput]="data?.soundtrackCategories"
+          name="selectedCategory"
+        >
+        </app-select-http-input>
       </div>
     </div>
 
@@ -40,7 +60,7 @@
     </div>
     <app-error [error]="error"></app-error>
   </div>
-  <div *ngIf="assets?.length && !assetForm.invalid" class="actions">
+  <div *ngIf="assets?.length && (selectedCategoryId || selectedNotableId)" class="actions">
     <button (click)="upload()" [appLoading]="isLoading">
       <span>Upload</span>
     </button>

@@ -6,6 +6,12 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { map, distinctUntilChanged, startWith, debounceTime, tap, switchMap, catchError } from 'rxjs/operators';
 import { AutocompleteService } from '../../services/autocomplete.service';
 import { AbstractInputComponent } from '../abstract-input.component';
+import { SoundtracksCategoriesResponse } from '../../services/assets.service';
+
+export enum HttpResultsScope {
+  NOTABLES = 'notables',
+  SOUNDTRACKS = 'soundtracks',
+}
 
 @UntilDestroy()
 @Component({
@@ -31,7 +37,13 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
   @Input() queryParams: { [key: string]: string } = {};
   @Input() maxSuggestions: number;
   @Input() labelFieldFunction: (item: any) => string;
+  @Input() httpResultsScopeInput: HttpResultsScope;
+  @Input() showCloseIconInput = true;
+  @Input() soundtrackCategoriesInput: SoundtracksCategoriesResponse[] = [];
 
+  isAfterFirstOpen = false;
+  isOpenedSelect = false;
+  httpResultsScope = HttpResultsScope;
   isLoading = false;
 
   page = 0;
@@ -151,5 +163,35 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
     } finally {
       this.isLoading = false;
     }
+  }
+
+  onClickSelect() {
+    if (this.isAfterFirstOpen) {
+      this.isOpenedSelect = !this.isOpenedSelect;
+      return;
+    }
+    this.isOpenedSelect = true;
+    this.isAfterFirstOpen = true;
+  }
+
+  onFocusSelect() {
+    this.isOpenedSelect = true;
+  }
+
+  onBlurSelect() {
+    this.isOpenedSelect = false;
+    this.isAfterFirstOpen = false;
+  }
+
+  onChangeSelect() {
+    this.isOpenedSelect = false;
+  }
+
+  onClearSelect() {
+    this.isOpenedSelect = true;
+  }
+
+  handleEditCategoriesDialogOpenAndClose(value: boolean) {
+    this.isOpenedSelect = value;
   }
 }
