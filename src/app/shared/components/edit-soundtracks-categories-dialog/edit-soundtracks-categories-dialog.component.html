@@ -14,18 +14,46 @@
 
     <div class="dropdown-selection-wrapper">
       <div class="dropdown-selection">
-        <button class="grid-center-column-items justify-start frame cursor-pointer">
-          <img src="/assets/images/icons/add.svg" matTooltip="Cancel" />
-          <span>Add category</span>
+        <button (click)="prepareAddCategory()">
+          <div class="grid-center-column-items justify-start frame">
+            <img src="/assets/images/icons/add.svg" matTooltip="Cancel" />
+            <span class="text-add">Add category</span>
+          </div>
         </button>
       </div>
-      <ng-container *ngFor="let item of data.soundtrackCategories">
+      <div *ngIf="isAddingCategory" class="grid-center-column-items justify-start dropdown-selection add-category">
+        <input
+          placeholder="Name..."
+          #categoryInput
+          [size]="categoryInput?.value?.length || 1"
+          (keyup.enter)="savePrepareAddCategory()"
+          class="rename-category"
+        />
+        <div *ngIf="shouldDisplayActions" class="grid-center-column-items justify-start actions-add">
+          <button (click)="savePrepareAddCategory()" [disabled]="!categoryInput?.value?.length">
+            <span>Save</span>
+          </button>
+          <button (click)="cancelPrepareAddCategory()"><span>Cancel</span></button>
+        </div>
+      </div>
+      <ng-container *ngFor="let item of data.soundtrackCategories; index as i">
         <div class="dropdown-selection">
           <div class="grid-center-column-items justify-start frame">
-            <button class="cursor-pointer">
+            <button *ngIf="!isRenamingCategory">
               <img src="/assets/images/icons/order.svg" matTooltip="Order" />
             </button>
-            <p>{{ item.categoryName }}</p>
+            <input
+              placeholder="Name..."
+              #categoryDisplay
+              [size]="categoryDisplayInputSize"
+              [value]="item.name"
+              (click)="renameCategory()"
+              [class]="isRenamingCategory ? 'rename-category' : ''"
+            />
+            <div *ngIf="isRenamingCategory" class="grid-center-column-items justify-start actions-add">
+              <button (click)="saveRenameCategory(i)"><span>Save</span></button>
+              <button (click)="cancelRenameCategory()"><span>Cancel</span></button>
+            </div>
           </div>
         </div>
       </ng-container>

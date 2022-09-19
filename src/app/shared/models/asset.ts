@@ -13,7 +13,7 @@ export enum AssetTabs {
 export class CreateAsset {
   assetsKeys: NotableAsset[];
   notableId: string;
-  soundtrackCategory?: string;
+  soundtrackCategoryId?: string;
 }
 
 export interface Asset {
@@ -24,6 +24,6 @@ export interface Asset {
   key?: string;
   url?: string;
   status: AssetStatus;
-  soundtrackCategory?: string;
+  soundtrackCategoryId?: string;
   notableId: string;
 }

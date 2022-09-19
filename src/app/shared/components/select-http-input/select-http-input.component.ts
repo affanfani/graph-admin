@@ -1,12 +1,12 @@
-import { Component, forwardRef, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, EventEmitter, forwardRef, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { NgSelectComponent } from '@ng-select/ng-select';
-import { Subject, Observable, concat, of, merge, combineLatest, firstValueFrom } from 'rxjs';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Subject, Observable, concat, of, merge, firstValueFrom } from 'rxjs';
+import { UntilDestroy } from '@ngneat/until-destroy';
 import { map, distinctUntilChanged, startWith, debounceTime, tap, switchMap, catchError } from 'rxjs/operators';
 import { AutocompleteService } from '../../services/autocomplete.service';
 import { AbstractInputComponent } from '../abstract-input.component';
-import { SoundtracksCategoriesResponse } from '../../services/assets.service';
+import { SoundtrackAssetsCategory } from '../../services/soundtrack-category.service';
 
 export enum HttpResultsScope {
   NOTABLES = 'notables',
@@ -39,7 +39,8 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
   @Input() labelFieldFunction: (item: any) => string;
   @Input() httpResultsScopeInput: HttpResultsScope;
   @Input() showCloseIconInput = true;
-  @Input() soundtrackCategoriesInput: SoundtracksCategoriesResponse[] = [];
+  @Input() soundtrackCategoriesInput: SoundtrackAssetsCategory[] = [];
+  @Output() emitSelectedIndex: EventEmitter<string> = new EventEmitter();
 
   isAfterFirstOpen = false;
   isOpenedSelect = false;
@@ -193,5 +194,9 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
 
   handleEditCategoriesDialogOpenAndClose(value: boolean) {
     this.isOpenedSelect = value;
+  }
+
+  clickOption(selectedIndex: string) {
+    this.emitSelectedIndex.emit(selectedIndex);
   }
 }

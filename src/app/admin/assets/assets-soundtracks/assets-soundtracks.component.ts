@@ -10,7 +10,11 @@ import {
 import { Asset, AssetStatus, AssetTabs } from 'src/app/shared/models/asset';
 import { PagedResponse } from 'src/app/shared/models/paged-response';
 import { TableQueryParams } from 'src/app/shared/models/table-query-params';
-import { AssetsService, SoundtracksCategoriesResponse } from 'src/app/shared/services/assets.service';
+import { AssetsService } from 'src/app/shared/services/assets.service';
+import {
+  SoundtrackAssetsCategory,
+  SoundtrackCategoryService,
+} from 'src/app/shared/services/soundtrack-category.service';
 import { TabService } from 'src/app/shared/services/tab.service';
 import { Constants } from 'src/app/shared/utils/constants';
 
@@ -27,9 +31,14 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
   assetType = AssetType;
   assetTabs = AssetTabs;
   currentTab: AssetTabs;
-  soundtrackCategories: SoundtracksCategoriesResponse[] = [];
+  soundtrackCategories: SoundtrackAssetsCategory[] = [];
 
-  constructor(private assetsService: AssetsService, public tabService: TabService, public dialog: MatDialog) {
+  constructor(
+    private assetsService: AssetsService,
+    private soundtrackCategoryService: SoundtrackCategoryService,
+    public tabService: TabService,
+    public dialog: MatDialog
+  ) {
     super(assetsService, Constants.assetsTabs.soundtracks);
     this.currentTab = AssetTabs.GENERAL;
   }
@@ -46,7 +55,7 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
   }
 
   async fetchData(params: TableQueryParams): Promise<PagedResponse<Asset>> {
-    this.soundtrackCategories = await this.assetsService.getSoundtracksCategories();
+    this.soundtrackCategories = await this.soundtrackCategoryService.getSoundtracksCategories();
     const data = await this.assetsService.getAll({
       ...params,
       assetType: AssetType.audio,

@@ -11,14 +11,6 @@ import { FileDetails } from '../upload/upload.component';
 import { HttpResultsScope } from '../select-http-input/select-http-input.component';
 import { EditSoundtracksCategoriesDialogData } from '../select-soundtrack-category-header/select-soundtrack-category-header.component';
 
-export enum SoundtrackCategories {
-  cinematic = 'cinematic',
-  dramatic = 'dramatic',
-  energetic = 'energetic',
-  acoustic = 'acoustic',
-  inspiring = 'inspiring',
-}
-
 export enum AssetType {
   audio = 'audio',
   video = 'video',
@@ -37,7 +29,6 @@ export interface UploadAssetDialogData extends EditSoundtracksCategoriesDialogDa
   styleUrls: ['./upload-assets-dialog.component.scss'],
 })
 export class UploadAssetsDialogComponent implements OnInit {
-  soundtrackCategories = Object.values(SoundtrackCategories);
   assets: FileDetails[];
   error: any;
   isEditingCategories = false;
@@ -45,11 +36,12 @@ export class UploadAssetsDialogComponent implements OnInit {
   uploadTitle: string;
   selectedNotableId: string;
   assetType = AssetType;
-  selectedCategoryId: string;
+  selectedSoundtrackCategoryName: string;
   httpResultsScope = HttpResultsScope;
   queryParamsUploadSoundtracks = {
     assetType: AssetType.audio,
   };
+  selectedSoundtrackCategoryIndex: string;
 
   constructor(
     public dialogRef: MatDialogRef<UploadAssetsDialogComponent>,
@@ -127,7 +119,9 @@ export class UploadAssetsDialogComponent implements OnInit {
       const createAsset: CreateAsset = {
         assetsKeys,
         ...(this.selectedNotableId && { notableId: this.selectedNotableId }),
-        ...(this.data.assetType === AssetType.audio && { soundtrackCategory: 'ENERGETIC' }),
+        ...(this.data.assetType === AssetType.audio && {
+          soundtrackCategoryId: this.data.soundtrackCategories[this.selectedSoundtrackCategoryIndex]._id,
+        }),
       };
       await this.assetService.addOne(createAsset);
       this.dialogRef.close();

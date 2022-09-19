@@ -35,15 +35,16 @@
       <div class="form-group">
         <label for="selectedCategory">Category</label>
         <app-select-http-input
-          url="assets/soundtracks/group"
+          url="soundtracks-categories/group"
           placeholder="Select a category"
-          labelField="count"
-          valueField="categoryName"
+          labelField="name"
+          valueField="count"
           [queryParams]="queryParamsUploadSoundtracks"
-          [(ngModel)]="selectedCategoryId"
+          [(ngModel)]="selectedSoundtrackCategoryName"
           [httpResultsScopeInput]="httpResultsScope.SOUNDTRACKS"
           [showCloseIconInput]="data.showCloseIcon"
           [soundtrackCategoriesInput]="data?.soundtrackCategories"
+          (emitSelectedIndex)="selectedSoundtrackCategoryIndex = $event"
           name="selectedCategory"
         >
         </app-select-http-input>
@@ -60,7 +61,7 @@
     </div>
     <app-error [error]="error"></app-error>
   </div>
-  <div *ngIf="assets?.length && (selectedCategoryId || selectedNotableId)" class="actions">
+  <div *ngIf="assets?.length && (selectedSoundtrackCategoryName || selectedNotableId)" class="actions">
     <button (click)="upload()" [appLoading]="isLoading">
       <span>Upload</span>
     </button>

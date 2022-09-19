@@ -1,12 +1,11 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { NgSelectComponent } from '@ng-select/ng-select';
-import { SoundtracksCategoriesResponse } from '../../services/assets.service';
+import { SoundtrackAssetsCategory } from '../../services/soundtrack-category.service';
 import { EditSoundtracksCategoriesDialogComponent } from '../edit-soundtracks-categories-dialog/edit-soundtracks-categories-dialog.component';
 
 export interface EditSoundtracksCategoriesDialogData {
   showCloseIcon?: boolean;
-  soundtrackCategories?: SoundtracksCategoriesResponse[];
+  soundtrackCategories?: SoundtrackAssetsCategory[];
 }
 
 @Component({
@@ -16,7 +15,7 @@ export interface EditSoundtracksCategoriesDialogData {
 })
 export class SelectSoundtrackCategoryHeaderComponent implements OnInit {
   @Input() showCloseIconInput = true;
-  @Input() soundtrackCategoriesInput: SoundtracksCategoriesResponse[] = [];
+  @Input() soundtrackCategoriesInput: SoundtrackAssetsCategory[] = [];
   @Output() isDialogOpened: EventEmitter<boolean> = new EventEmitter();
 
   constructor(public dialog: MatDialog) {}
