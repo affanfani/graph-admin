@@ -1,38 +1,42 @@
-import { CdkDragDrop } from '@angular/cdk/drag-drop';
-import { AfterContentInit, AfterViewInit, Component, ElementRef, Inject, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, Inject, OnInit, ViewChild } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { SoundtrackCategoryService } from '../../services/soundtrack-category.service';
+import {
+  SoundtrackAssetsCategory,
+  SoundtrackAssetsCategoryUpdate,
+  SoundtrackCategoryService,
+} from '../../services/soundtrack-category.service';
+import { ToastService } from '../../services/toast.service';
 import { EditSoundtracksCategoriesDialogData } from '../select-soundtrack-category-header/select-soundtrack-category-header.component';
+import { AssetType } from '../upload-assets-dialog/upload-assets-dialog.component';
 
 @Component({
   selector: 'app-edit-soundtracks-categories-dialog',
   templateUrl: './edit-soundtracks-categories-dialog.component.html',
   styleUrls: ['./edit-soundtracks-categories-dialog.component.scss'],
 })
-export class EditSoundtracksCategoriesDialogComponent implements OnInit, AfterViewInit, AfterContentInit {
+export class EditSoundtracksCategoriesDialogComponent implements OnInit {
   @ViewChild('categoryInput') categoryInput: ElementRef<HTMLInputElement>;
   @ViewChild('categoryDisplay') categoryDisplay: ElementRef<HTMLInputElement>;
 
   isLoading = false;
   isAddingCategory = false;
   shouldDisplayActions = false;
-  isRenamingCategory = false;
+  assetType = AssetType;
+  displayedCategories: SoundtrackAssetsCategory[] = [];
   pendingSaveCategories: string[] = [];
-  categoryDisplayInputSize: number = 1;
+  pendingUpdateCategories: SoundtrackAssetsCategoryUpdate[] = [];
+  deletedCategoriesIds: string[] = [];
 
   constructor(
     public soundtrackCategoryService: SoundtrackCategoryService,
     public dialogRef: MatDialogRef<EditSoundtracksCategoriesDialogComponent>,
+    private toastService: ToastService,
     @Inject(MAT_DIALOG_DATA) public data: EditSoundtracksCategoriesDialogData
-  ) {}
-
-  ngOnInit(): void {}
-
-  ngAfterViewInit() {
-    this.categoryDisplayInputSize = this.categoryDisplay.nativeElement.value?.length || 1;
+  ) {
+    this.displayedCategories = [...data.soundtrackCategories];
   }
 
-  ngAfterContentInit(): void {}
+  ngOnInit(): void {}
 
   closeDialog() {
     this.dialogRef.close();
@@ -53,25 +57,49 @@ export class EditSoundtracksCategoriesDialogComponent implements OnInit, AfterVi
     this.isAddingCategory = false;
   }
 
-  saveRenameCategory(index: number) {
-    // this.mergedCategories[index].name = this.categoryDisplay.nativeElement.value;
-    this.isRenamingCategory = false;
+  saveRenameCategory(newName: string, index: number, isFromPending: boolean) {
+    if (isFromPending) {
+      this.pendingSaveCategories[index] = newName;
+      return;
+    }
+    this.pendingUpdateCategories.push({
+      id: this.displayedCategories[index]._id,
+      name: newName,
+    });
+    this.displayedCategories[index].name = newName;
   }
 
-  cancelRenameCategory() {
-    this.isRenamingCategory = false;
-  }
-
-  renameCategory() {
-    this.isRenamingCategory = true;
+  removeCategory(event, index: number, isFromPending: boolean) {
+    if (isFromPending) {
+      this.pendingSaveCategories.splice(index, 1);
+      return;
+    }
+    this.deletedCategoriesIds.push(this.displayedCategories[index]._id);
+    this.displayedCategories.splice(index, 1);
   }
 
   async saveChanges() {
-    await this.soundtrackCategoryService.addOne({ categories: this.pendingSaveCategories });
-    this.dialogRef.close();
-  }
-
-  drop(event: CdkDragDrop<string[]>) {
-    // moveItemInArray(this.data, event.previousIndex, event.currentIndex);
+    try {
+      this.isLoading = true;
+      if (this.pendingSaveCategories.length) {
+        await this.soundtrackCategoryService.addOne({ categories: this.pendingSaveCategories });
+      }
+      if (this.deletedCategoriesIds.length) {
+        await this.soundtrackCategoryService.deleteMany(this.deletedCategoriesIds);
+      }
+      if (this.pendingUpdateCategories.length) {
+        await Promise.all(
+          this.pendingUpdateCategories.map(async (item) => {
+            await this.soundtrackCategoryService.updateOne(item.id, { name: item.name });
+          })
+        );
+      }
+      this.toastService.showSuccess('Soundtracks categories updated');
+    } catch (error) {
+      this.toastService.showError(error);
+    } finally {
+      this.isLoading = false;
+      this.dialogRef.close();
+    }
   }
 }

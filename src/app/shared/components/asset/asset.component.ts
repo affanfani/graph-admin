@@ -13,7 +13,6 @@ import { AssetType } from '../upload-assets-dialog/upload-assets-dialog.componen
 export class AssetComponent implements OnInit, AfterViewInit {
   @Input() givenAsset: NotableAsset;
   @Input() isDisplayedOnTable = false;
-  @Input() assetType: AssetType;
   @Input() isOnModal = false;
   @Output() saveRenameChange: EventEmitter<string> = new EventEmitter();
   @Output() removeItemChange: EventEmitter<string> = new EventEmitter();
@@ -21,7 +20,7 @@ export class AssetComponent implements OnInit, AfterViewInit {
   @ViewChild('element') assetElement: ElementRef<HTMLAudioElement | HTMLVideoElement>;
   @ViewChild('progressCircle') progressCircle: ElementRef<SVGCircleElement>;
 
-  isLoading = true;
+  isLoading: boolean;
   assetId: string;
   assetDuration: number; // in seconds
   percentages: number[];
@@ -34,16 +33,24 @@ export class AssetComponent implements OnInit, AfterViewInit {
   // https://dom.spec.whatwg.org/#interface-abortcontroller
   abortController = new AbortController();
   allAssetTypes = AssetType;
+  isInputFocused = false;
 
   constructor(public dialogConfirmation: MatDialog) {}
 
   ngOnInit(): void {
-    this.assetId = this.givenAsset.key.toString();
+    if (this.givenAsset.key) {
+      this.assetId = this.givenAsset.key.toString();
+    }
     this.assetName = StringUtils.trimFileNameExtension(this.givenAsset?.name);
     this.beforeBlurAssetName = this.beforeRenameAssetName = this.assetName;
+    this.isLoading = this.givenAsset.type === this.allAssetTypes.soundtrackCategory ? false : true;
   }
 
   ngAfterViewInit() {
+    if (this.givenAsset.type === this.allAssetTypes.soundtrackCategory) {
+      return;
+    }
+
     this.assetElement.nativeElement.addEventListener(
       'loadedmetadata',
       async () => {
@@ -77,14 +84,14 @@ export class AssetComponent implements OnInit, AfterViewInit {
 
     if (this.isAssetPlaying()) {
       this.assetElement.nativeElement.pause();
-      if (this.assetType === AssetType.audio) {
+      if (this.givenAsset.type === AssetType.audio) {
         clearInterval(this.progressInterval);
       }
       return;
     }
 
     this.assetElement.nativeElement.play();
-    if (this.assetType !== AssetType.audio) {
+    if (this.givenAsset.type !== AssetType.audio) {
       return;
     }
 
@@ -104,9 +111,10 @@ export class AssetComponent implements OnInit, AfterViewInit {
     }, 1000);
   }
 
-  onBlurFileName() {
+  onBlurInput() {
     this.beforeBlurAssetName = this.assetName;
     this.assetName = this.beforeRenameAssetName;
+    this.isInputFocused = false;
   }
 
   onSaveRename(event) {
@@ -127,7 +135,7 @@ export class AssetComponent implements OnInit, AfterViewInit {
     let title = `Remove ${this.assetName} from `;
     const message = 'This action cannot be undone.';
     let actionMessage = 'Delete ';
-    switch (this.assetType) {
+    switch (this.givenAsset.type) {
       case AssetType.audio:
         title += 'soundtracks';
         actionMessage += 'soundtrack';
@@ -139,6 +147,10 @@ export class AssetComponent implements OnInit, AfterViewInit {
       case AssetType.brush:
         title += 'brush files';
         actionMessage += 'brush';
+        break;
+      case AssetType.soundtrackCategory:
+        title += 'soundtracks categories';
+        actionMessage += 'soundtrack category';
         break;
 
       default:
@@ -173,5 +185,6 @@ export class AssetComponent implements OnInit, AfterViewInit {
 
   onClickInput() {
     this.beforeRenameAssetName = this.assetName;
+    this.isInputFocused = true;
   }
 }

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DataTableComponent } from 'src/app/shared/components/data-table.component';
 import {
@@ -32,6 +32,7 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
   assetTabs = AssetTabs;
   currentTab: AssetTabs;
   soundtrackCategories: SoundtrackAssetsCategory[] = [];
+  dialogRef: MatDialogRef<UploadAssetsDialogComponent, UploadAssetsDialogComponent>;
 
   constructor(
     private assetsService: AssetsService,
@@ -52,9 +53,19 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
       .subscribe(() => {
         this.reloadData();
       });
+
+    this.soundtrackCategoryService
+      .dataChanged$()
+      .pipe(untilDestroyed(this))
+      .subscribe(() => {
+        this.reloadData();
+      });
   }
 
   async fetchData(params: TableQueryParams): Promise<PagedResponse<Asset>> {
+    if (this.dialogRef) {
+      this.dialogRef.close();
+    }
     this.soundtrackCategories = await this.soundtrackCategoryService.getSoundtracksCategories();
     const data = await this.assetsService.getAll({
       ...params,
@@ -75,7 +86,7 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
       soundtrackCategories: this.soundtrackCategories,
     };
 
-    this.dialog.open(UploadAssetsDialogComponent, {
+    this.dialogRef = this.dialog.open(UploadAssetsDialogComponent, {
       width: '560px',
       data,
       autoFocus: false,

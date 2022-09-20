@@ -15,6 +15,7 @@ export enum AssetType {
   audio = 'audio',
   video = 'video',
   brush = 'brush',
+  soundtrackCategory = 'soundtrackCategory', // enforced
 }
 
 export interface UploadAssetDialogData extends EditSoundtracksCategoriesDialogData {
@@ -125,7 +126,7 @@ export class UploadAssetsDialogComponent implements OnInit {
       };
       await this.assetService.addOne(createAsset);
       this.dialogRef.close();
-      this.toastService.showSuccess('Profile updated');
+      this.toastService.showSuccess('Assets updated');
     } catch (error) {
       const customError = error as HttpErrorResponse;
       if (

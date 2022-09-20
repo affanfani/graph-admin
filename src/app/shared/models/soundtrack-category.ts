@@ -3,5 +3,6 @@ export interface SoundtrackCategory {
   updatedAt?: Date;
   createdAt?: Date;
   name: string;
+  order: number;
   categories?: string[]; // only for upload
 }

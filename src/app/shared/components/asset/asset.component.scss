@@ -17,6 +17,10 @@
   grid-template-columns: 1fr min-content;
   gap: 32px;
 
+  &.is-soundtrack-category {
+    padding: 0px;
+  }
+
   &.table-display {
     gap: 0px;
   }
@@ -50,10 +54,18 @@
         color: #373737;
         width: auto;
 
+        &.is-soundtrack-category {
+          margin-left: -24px;
+        }
+
         &:focus-within {
           border: 1px solid #636363;
           box-shadow: inset 0px 2px 1px rgba(0, 0, 0, 0.12);
           border-radius: 4px;
+
+          &.is-soundtrack-category {
+            margin-left: 20px;
+          }
         }
       }
 
@@ -63,6 +75,11 @@
 
         &:hover {
           border-color: rgba(0, 0, 0, 0.1);
+        }
+
+        &.is-soundtrack-category {
+          border: none;
+          border-radius: 0px;
         }
       }
     }

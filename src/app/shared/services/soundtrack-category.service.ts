@@ -8,7 +8,13 @@ import { PagedResponse } from '../models/paged-response';
 export interface SoundtrackAssetsCategory {
   _id: string;
   name: string;
+  order: number;
   count: string;
+}
+
+export interface SoundtrackAssetsCategoryUpdate {
+  id: string;
+  name: string;
 }
 
 @Injectable({
@@ -17,10 +23,6 @@ export interface SoundtrackAssetsCategory {
 export class SoundtrackCategoryService extends CrudService<SoundtrackCategory> {
   constructor(http: HttpClient) {
     super(http, 'soundtracks-categories');
-  }
-
-  public async addCategories(categories: string[]) {
-    return firstValueFrom(this.http.post<any>('soundtracks-categories', { categories }));
   }
 
   async getSoundtracksCategories() {

@@ -6,7 +6,9 @@
   align-content: space-between;
 
   button {
-    line-height: 0;
+    img {
+      line-height: 0;
+    }
   }
 
   .header-row {
@@ -63,6 +65,7 @@
           border-radius: 4px;
           margin-left: 24px;
           width: fit-content !important;
+          text-transform: none;
         }
       }
 
