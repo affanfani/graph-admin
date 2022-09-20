@@ -39,6 +39,7 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
   @Input() labelFieldFunction: (item: any) => string;
   @Input() httpResultsScopeInput: HttpResultsScope;
   @Input() showCloseIconInput = true;
+  @Input() typeToSearchTextInput = 'Type to search';
   @Input() soundtrackCategoriesInput: SoundtrackAssetsCategory[] = [];
   @Output() emitSelectedIndex: EventEmitter<string> = new EventEmitter();
 

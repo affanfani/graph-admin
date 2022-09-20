@@ -1,7 +1,9 @@
+import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { Component, ElementRef, Inject, OnInit, ViewChild } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import {
   SoundtrackAssetsCategory,
+  SoundtrackAssetsCategoryEdit,
   SoundtrackAssetsCategoryUpdate,
   SoundtrackCategoryService,
 } from '../../services/soundtrack-category.service';
@@ -22,10 +24,12 @@ export class EditSoundtracksCategoriesDialogComponent implements OnInit {
   isAddingCategory = false;
   shouldDisplayActions = false;
   assetType = AssetType;
-  displayedCategories: SoundtrackAssetsCategory[] = [];
+  displayedCategories: SoundtrackAssetsCategoryEdit[] = [];
   pendingSaveCategories: string[] = [];
   pendingUpdateCategories: SoundtrackAssetsCategoryUpdate[] = [];
   deletedCategoriesIds: string[] = [];
+  hasChangedOrder = false;
+  isDisabledDrag = false;
 
   constructor(
     public soundtrackCategoryService: SoundtrackCategoryService,
@@ -53,25 +57,31 @@ export class EditSoundtracksCategoriesDialogComponent implements OnInit {
 
   savePrepareAddCategory() {
     this.pendingSaveCategories = [this.categoryInput.nativeElement.value, ...this.pendingSaveCategories];
+    const newCategory: SoundtrackAssetsCategoryEdit = {
+      name: this.categoryInput.nativeElement.value,
+      isPendingAdd: true,
+    };
+    this.displayedCategories = [newCategory, ...this.displayedCategories];
     this.shouldDisplayActions = false;
     this.isAddingCategory = false;
   }
 
-  saveRenameCategory(newName: string, index: number, isFromPending: boolean) {
-    if (isFromPending) {
+  saveRenameCategory(newName: string, index: number) {
+    if (this.displayedCategories[index].isPendingAdd) {
       this.pendingSaveCategories[index] = newName;
+      this.displayedCategories[index].name = newName;
       return;
     }
     this.pendingUpdateCategories.push({
       id: this.displayedCategories[index]._id,
       name: newName,
     });
-    this.displayedCategories[index].name = newName;
   }
 
-  removeCategory(event, index: number, isFromPending: boolean) {
-    if (isFromPending) {
+  removeCategory(event, index: number) {
+    if (this.displayedCategories[index].isPendingAdd) {
       this.pendingSaveCategories.splice(index, 1);
+      this.displayedCategories.splice(index, 1);
       return;
     }
     this.deletedCategoriesIds.push(this.displayedCategories[index]._id);
@@ -94,6 +104,14 @@ export class EditSoundtracksCategoriesDialogComponent implements OnInit {
           })
         );
       }
+      if (this.hasChangedOrder) {
+        const newOrder = this.displayedCategories.map((item, idx) => ({ _id: item._id, order: idx }));
+        await Promise.all(
+          newOrder.map(async (item) => {
+            await this.soundtrackCategoryService.updateOne(item._id, { order: item.order });
+          })
+        );
+      }
       this.toastService.showSuccess('Soundtracks categories updated');
     } catch (error) {
       this.toastService.showError(error);
@@ -101,5 +119,10 @@ export class EditSoundtracksCategoriesDialogComponent implements OnInit {
       this.isLoading = false;
       this.dialogRef.close();
     }
+  }
+
+  drop(event: CdkDragDrop<string[]>) {
+    moveItemInArray(this.displayedCategories, event.previousIndex, event.currentIndex);
+    this.hasChangedOrder = true;
   }
 }

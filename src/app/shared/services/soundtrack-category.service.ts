@@ -12,6 +12,10 @@ export interface SoundtrackAssetsCategory {
   count: string;
 }
 
+export interface SoundtrackAssetsCategoryEdit extends Partial<SoundtrackAssetsCategory> {
+  isPendingAdd?: boolean;
+}
+
 export interface SoundtrackAssetsCategoryUpdate {
   id: string;
   name: string;

@@ -54,17 +54,25 @@
         color: #373737;
         width: auto;
 
-        &.is-soundtrack-category {
-          margin-left: -24px;
-        }
-
         &:focus-within {
           border: 1px solid #636363;
           box-shadow: inset 0px 2px 1px rgba(0, 0, 0, 0.12);
           border-radius: 4px;
+        }
+      }
 
-          &.is-soundtrack-category {
-            margin-left: 20px;
+      &.is-soundtrack-category {
+        &.is-disabled-grab {
+          visibility: hidden !important;
+          cursor: not-allowed;
+        }
+
+        input {
+          margin-left: -24px;
+          background-color: transparent;
+
+          &:focus-within {
+            margin-left: -28px;
           }
         }
       }
@@ -230,6 +238,16 @@
     }
   }
 
+  &:focus-within {
+    button {
+      cursor: not-allowed;
+    }
+
+    img {
+      visibility: hidden !important;
+    }
+  }
+
   &.table-display {
     padding: 0px;
 
@@ -246,6 +264,12 @@
       &.cursor-not-allowed {
         margin-left: -64px;
       }
+    }
+  }
+
+  button {
+    &:disabled {
+      cursor: not-allowed;
     }
   }
 }

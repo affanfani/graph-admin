@@ -71,6 +71,7 @@ import { TrimFileExtensionPipe } from './pipes/trim-file-extension.pipe';
 import { SelectSoundtrackCategoryHeaderComponent } from './components/select-soundtrack-category-header/select-soundtrack-category-header.component';
 import { EditSoundtracksCategoriesDialogComponent } from './components/edit-soundtracks-categories-dialog/edit-soundtracks-categories-dialog.component';
 import { ItemSelectionTextComponent } from './components/item-selection-text/item-selection-text.component';
+import { DragDropModule } from '@angular/cdk/drag-drop';
 registerLocaleData(localeEnGb);
 
 export const DATE_FORMATS: MatDateFormats = {
@@ -104,7 +105,15 @@ const materialModules = [
   MatTabsModule,
 ];
 
-const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientModule, NgSelectModule, PickerModule];
+const usedModules = [
+  FormsModule,
+  ReactiveFormsModule,
+  DragDropModule,
+  RouterModule,
+  HttpClientModule,
+  NgSelectModule,
+  PickerModule,
+];
 
 @NgModule({
   declarations: [

@@ -35,42 +35,39 @@
           <button (click)="cancelPrepareAddCategory()"><span>Cancel</span></button>
         </div>
       </div>
-      <ng-container *ngFor="let category of pendingSaveCategories; index as i">
-        <ng-container
-          *ngIf="{
-            type: assetType.soundtrackCategory,
-            name: category
-          } as variableAsset"
-        >
-          <div class="grid-center-column-items justify-start frame">
-            <app-asset
-              [isOnModal]="true"
-              [givenAsset]="variableAsset"
-              [isOnModal]="true"
-              (saveRenameChange)="saveRenameCategory($event, i, true)"
-              (removeItemChange)="removeCategory($event, i, true)"
-            ></app-asset>
-          </div>
+      <section
+        [class]="isDisabledDrag ? 'order-cards is-disabled-grab' : 'order-cards'"
+        [appLoading]="isLoading"
+        cdkDropList
+        (cdkDropListDropped)="drop($event)"
+      >
+        <ng-container *ngFor="let category of displayedCategories; index as i">
+          <ng-container
+            *ngIf="{
+              type: assetType.soundtrackCategory,
+              name: category.name
+            } as variableAsset"
+          >
+            <div
+              class="grid-center-column-items justify-start frame"
+              cdkDrag
+              appDragCursor
+              [cdkDragDisabled]="isDisabledDrag"
+            >
+              <div class="drag-placeholder" *cdkDragPlaceholder></div>
+              <app-asset
+                [isOnModal]="true"
+                [givenAsset]="variableAsset"
+                [isOnModal]="true"
+                [isDisabledDragInput]="isDisabledDrag"
+                (saveRenameChange)="saveRenameCategory($event, i)"
+                (removeItemChange)="removeCategory($event, i)"
+                (isInputFocusedEmit)="isDisabledDrag = $event"
+              ></app-asset>
+            </div>
+          </ng-container>
         </ng-container>
-      </ng-container>
-      <ng-container *ngFor="let category of displayedCategories; index as i">
-        <ng-container
-          *ngIf="{
-            type: assetType.soundtrackCategory,
-            name: category.name
-          } as variableAsset"
-        >
-          <div class="grid-center-column-items justify-start frame">
-            <app-asset
-              [isOnModal]="true"
-              [givenAsset]="variableAsset"
-              [isOnModal]="true"
-              (saveRenameChange)="saveRenameCategory($event, i, false)"
-              (removeItemChange)="removeCategory($event, i, false)"
-            ></app-asset>
-          </div>
-        </ng-container>
-      </ng-container>
+      </section>
     </div>
   </div>
 
@@ -82,7 +79,8 @@
         !editSoundtracksCategoriesForm.invalid &&
         !pendingSaveCategories.length &&
         !deletedCategoriesIds.length &&
-        !pendingUpdateCategories.length
+        !pendingUpdateCategories.length &&
+        !hasChangedOrder
       "
     >
       <span>Save changes</span>

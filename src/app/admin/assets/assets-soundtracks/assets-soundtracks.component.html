@@ -46,7 +46,7 @@
 
         <td mat-cell *matCellDef="let row; let i = index">
           <div class="soundtrack-name-and-preview cursor-pointer">
-            <p class="name-display">{{ row.name }}</p>
+            <p class="name-display">{{ row.name | trimFileExtension }}</p>
             <ng-container
               *ngIf="{
                 key: row.url,

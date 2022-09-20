@@ -14,8 +14,10 @@ export class AssetComponent implements OnInit, AfterViewInit {
   @Input() givenAsset: NotableAsset;
   @Input() isDisplayedOnTable = false;
   @Input() isOnModal = false;
+  @Input() isDisabledDragInput = false;
   @Output() saveRenameChange: EventEmitter<string> = new EventEmitter();
   @Output() removeItemChange: EventEmitter<string> = new EventEmitter();
+  @Output() isInputFocusedEmit: EventEmitter<boolean> = new EventEmitter();
 
   @ViewChild('element') assetElement: ElementRef<HTMLAudioElement | HTMLVideoElement>;
   @ViewChild('progressCircle') progressCircle: ElementRef<SVGCircleElement>;
@@ -33,7 +35,6 @@ export class AssetComponent implements OnInit, AfterViewInit {
   // https://dom.spec.whatwg.org/#interface-abortcontroller
   abortController = new AbortController();
   allAssetTypes = AssetType;
-  isInputFocused = false;
 
   constructor(public dialogConfirmation: MatDialog) {}
 
@@ -114,7 +115,7 @@ export class AssetComponent implements OnInit, AfterViewInit {
   onBlurInput() {
     this.beforeBlurAssetName = this.assetName;
     this.assetName = this.beforeRenameAssetName;
-    this.isInputFocused = false;
+    this.isInputFocusedEmit.emit(false);
   }
 
   onSaveRename(event) {
@@ -185,6 +186,6 @@ export class AssetComponent implements OnInit, AfterViewInit {
 
   onClickInput() {
     this.beforeRenameAssetName = this.assetName;
-    this.isInputFocused = true;
+    this.isInputFocusedEmit.emit(true);
   }
 }
