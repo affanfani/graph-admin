@@ -39,6 +39,7 @@
           placeholder="Select a category"
           labelField="name"
           valueField="count"
+          additionalFields="order"
           [queryParams]="queryParamsUploadSoundtracks"
           [(ngModel)]="selectedSoundtrackCategoryName"
           [httpResultsScopeInput]="httpResultsScope.SOUNDTRACKS"

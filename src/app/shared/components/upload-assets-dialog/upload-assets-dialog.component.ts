@@ -52,7 +52,7 @@ export class UploadAssetsDialogComponent implements OnInit {
   ngOnInit() {
     switch (this.data.assetType) {
       case AssetType.audio:
-        this.uploadTitle = 'Upload custom soundtracks';
+        this.uploadTitle = this.data.isGeneral ? 'Upload general soundtracks' : 'Upload custom soundtracks';
         break;
       case AssetType.video:
         this.uploadTitle = 'Upload background videos';
@@ -78,7 +78,7 @@ export class UploadAssetsDialogComponent implements OnInit {
       let scope: UploadScope;
       switch (this.data.assetType) {
         case AssetType.audio:
-          scope = UploadScope.notableCustomSoundtrack;
+          scope = this.data.isGeneral ? UploadScope.generalSoundtrack : UploadScope.notableCustomSoundtrack;
           break;
         case AssetType.video:
           scope = UploadScope.notableBackgroundVideo;
@@ -113,7 +113,7 @@ export class UploadAssetsDialogComponent implements OnInit {
       const createAsset: CreateAsset = {
         assetsKeys,
         ...(this.selectedNotableId && { notableId: this.selectedNotableId }),
-        ...(this.data.assetType === AssetType.soundtrackCategory && {
+        ...(this.data.isGeneral && {
           soundtrackCategoryId: this.data.soundtrackCategories[this.selectedSoundtrackCategoryIndex]._id,
         }),
       };

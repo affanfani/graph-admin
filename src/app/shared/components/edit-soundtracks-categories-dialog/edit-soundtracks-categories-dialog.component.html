@@ -14,30 +14,31 @@
 
     <div class="dropdown-selection-wrapper" [appLoading]="isLoading">
       <div class="dropdown-selection">
-        <button (click)="prepareAddCategory()">
-          <div class="grid-center-column-items justify-start frame">
-            <img src="/assets/images/icons/add.svg" matTooltip="Cancel" />
-            <span class="text-add">Add category</span>
-          </div>
-        </button>
-      </div>
-      <div *ngIf="isAddingCategory" class="grid-center-column-items justify-start dropdown-selection add-category">
-        <input
-          placeholder="Enter category name..."
-          #categoryInput
-          (keyup.enter)="savePrepareAddCategory()"
-          class="rename-category"
-        />
-        <div *ngIf="shouldDisplayActions" class="grid-center-column-items justify-start actions-add">
-          <button (click)="savePrepareAddCategory()" [disabled]="!categoryInput?.value?.length">
-            <span>Save</span>
+        <div class="grid-center-column-items justify-start">
+          <button (click)="prepareAddCategory()">
+            <div class="grid-center-column-items justify-start frame">
+              <img src="/assets/images/icons/add.svg" matTooltip="Add category" />
+              <span class="text-add">Add category</span>
+            </div>
           </button>
-          <button (click)="cancelPrepareAddCategory()"><span>Cancel</span></button>
+        </div>
+        <div *ngIf="isAddingCategory" class="grid-center-column-items justify-start dropdown-selection add-category">
+          <input
+            placeholder="Enter category name..."
+            #categoryInput
+            (keyup.enter)="savePrepareAddCategory()"
+            class="rename-category"
+          />
+          <div *ngIf="shouldDisplayActions" class="grid-center-column-items justify-start actions-add">
+            <button (click)="savePrepareAddCategory()" [disabled]="!categoryInput?.value?.length">
+              <span>Save</span>
+            </button>
+            <button (click)="cancelPrepareAddCategory()"><span>Cancel</span></button>
+          </div>
         </div>
       </div>
       <section
         [class]="isDisabledDrag ? 'order-cards is-disabled-grab' : 'order-cards'"
-        [appLoading]="isLoading"
         cdkDropList
         (cdkDropListDropped)="drop($event)"
         (drag)="showDisabledDragMessageOnPendingSave($event)"

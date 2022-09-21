@@ -1,13 +1,16 @@
 .edit-soundtracks-categories-dialog {
   padding: 20px 24px 32px 24px;
   width: 480px;
-  min-height: 600px;
   display: grid;
   align-content: space-between;
 
   button {
     img {
       line-height: 0;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
     }
   }
 
@@ -39,10 +42,30 @@
   .dropdown-selection-wrapper {
     display: grid;
     grid-auto-flow: row;
-    gap: 4px;
+    overflow-y: auto;
+    height: 405px;
+
+    &::-webkit-scrollbar {
+      width: 2px;
+    }
+
+    &::-webkit-scrollbar-button {
+      background-color: transparent;
+    }
+
+    &::-webkit-scrollbar-track-piece {
+      background-color: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #dbdbdbee;
+    }
 
     .order-cards {
+      display: grid;
+      grid-auto-flow: row;
       cursor: grab;
+      gap: 8px;
 
       &.is-disabled-grab {
         cursor: not-allowed;
@@ -73,7 +96,7 @@
     }
 
     .dropdown-selection {
-      padding: 4px 24px 4px 0px;
+      padding: 12px 24px 12px 0px;
 
       button {
         background-color: transparent;
