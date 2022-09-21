@@ -1,6 +1,5 @@
 import { SafeResourceUrl } from '@angular/platform-browser';
-import { AssetType } from '../components/upload-assets-dialog/upload-assets-dialog.component';
-import { AssetStatus } from './asset';
+import { AssetStatus, AssetType } from './asset';
 import { BaseUser } from './user';
 
 export enum NotableStatus {

@@ -75,9 +75,7 @@
           *matCellDef="let row; let i = index"
           [class]="this.currentTab !== assetTabs.GENERAL ? 'hide-element-display' : ''"
         >
-          <app-badge [color]="row.soundtrackCategory">{{
-            (row.soundtrackCategory | textHumanize) || 'Unknown'
-          }}</app-badge>
+          <app-badge [color]="row.categoryName">{{ (row.categoryName | textHumanize) || 'Unknown' }}</app-badge>
         </td>
       </ng-container>
 

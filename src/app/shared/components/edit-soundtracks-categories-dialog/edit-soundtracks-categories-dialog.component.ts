@@ -1,6 +1,7 @@
 import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { Component, ElementRef, Inject, OnInit, ViewChild } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { AssetType } from '../../models/asset';
 import {
   SoundtrackAssetsCategory,
   SoundtrackAssetsCategoryEdit,
@@ -9,7 +10,6 @@ import {
 } from '../../services/soundtrack-category.service';
 import { ToastService } from '../../services/toast.service';
 import { EditSoundtracksCategoriesDialogData } from '../select-soundtrack-category-header/select-soundtrack-category-header.component';
-import { AssetType } from '../upload-assets-dialog/upload-assets-dialog.component';
 
 @Component({
   selector: 'app-edit-soundtracks-categories-dialog',
@@ -86,6 +86,11 @@ export class EditSoundtracksCategoriesDialogComponent implements OnInit {
     }
     this.deletedCategoriesIds.push(this.displayedCategories[index]._id);
     this.displayedCategories.splice(index, 1);
+  }
+
+  showDisabledDragMessageOnPendingSave(event) {
+    if (!this.pendingSaveCategories.length) return;
+    this.toastService.show('Please save your changes before ordering categories!');
   }
 
   async saveChanges() {

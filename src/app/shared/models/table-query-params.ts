@@ -1,5 +1,5 @@
-import { AssetType } from '../components/upload-assets-dialog/upload-assets-dialog.component';
 import { AdminType } from './admin';
+import { AssetTab, AssetType } from './asset';
 
 export interface TableQueryParams {
   start?: number;
@@ -9,5 +9,6 @@ export interface TableQueryParams {
   search?: string;
   adminType?: AdminType;
   assetType?: AssetType;
+  assetTab?: AssetTab;
   [key: string]: any;
 }

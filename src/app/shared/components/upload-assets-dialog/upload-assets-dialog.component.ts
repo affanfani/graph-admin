@@ -2,7 +2,7 @@ import { Component, Inject, OnInit } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Notable, NotableAsset } from '../../models/notable';
-import { CreateAsset } from '../../models/asset';
+import { AssetType, CreateAsset } from '../../models/asset';
 import { UploadScope } from '../../models/upload';
 import { AssetsService } from '../../services/assets.service';
 import { ToastService } from '../../services/toast.service';
@@ -10,13 +10,6 @@ import { UploadService } from '../../services/upload.service';
 import { FileDetails } from '../upload/upload.component';
 import { HttpResultsScope } from '../select-http-input/select-http-input.component';
 import { EditSoundtracksCategoriesDialogData } from '../select-soundtrack-category-header/select-soundtrack-category-header.component';
-
-export enum AssetType {
-  audio = 'audio',
-  video = 'video',
-  brush = 'brush',
-  soundtrackCategory = 'soundtrackCategory', // enforced
-}
 
 export interface UploadAssetDialogData extends EditSoundtracksCategoriesDialogData {
   assetType: AssetType;
@@ -120,7 +113,7 @@ export class UploadAssetsDialogComponent implements OnInit {
       const createAsset: CreateAsset = {
         assetsKeys,
         ...(this.selectedNotableId && { notableId: this.selectedNotableId }),
-        ...(this.data.assetType === AssetType.audio && {
+        ...(this.data.assetType === AssetType.soundtrackCategory && {
           soundtrackCategoryId: this.data.soundtrackCategories[this.selectedSoundtrackCategoryIndex]._id,
         }),
       };

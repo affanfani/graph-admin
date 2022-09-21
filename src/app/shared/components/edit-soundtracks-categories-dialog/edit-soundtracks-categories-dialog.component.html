@@ -40,6 +40,8 @@
         [appLoading]="isLoading"
         cdkDropList
         (cdkDropListDropped)="drop($event)"
+        (drag)="showDisabledDragMessageOnPendingSave($event)"
+        (click)="showDisabledDragMessageOnPendingSave($event)"
       >
         <ng-container *ngFor="let category of displayedCategories; index as i">
           <ng-container
@@ -52,7 +54,7 @@
               class="grid-center-column-items justify-start frame"
               cdkDrag
               appDragCursor
-              [cdkDragDisabled]="isDisabledDrag"
+              [cdkDragDisabled]="isDisabledDrag || !!pendingSaveCategories.length"
             >
               <div class="drag-placeholder" *cdkDragPlaceholder></div>
               <app-asset

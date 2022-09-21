@@ -1,9 +1,9 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { AssetType } from '../../models/asset';
 import { NotableAsset } from '../../models/notable';
 import { StringUtils } from '../../utils/string.utils';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
-import { AssetType } from '../upload-assets-dialog/upload-assets-dialog.component';
 
 @Component({
   selector: 'app-asset',
@@ -118,12 +118,6 @@ export class AssetComponent implements OnInit, AfterViewInit {
     this.isInputFocusedEmit.emit(false);
   }
 
-  onSaveRename(event) {
-    event.target.blur();
-    this.assetName = this.beforeBlurAssetName;
-    this.saveRenameChange.emit(this.assetName);
-  }
-
   onRemove(event) {
     event.target.blur();
 
@@ -179,12 +173,25 @@ export class AssetComponent implements OnInit, AfterViewInit {
     });
   }
 
+  onSaveRename(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    event.target.blur();
+    this.assetName = this.beforeBlurAssetName;
+    this.saveRenameChange.emit(this.assetName);
+  }
+
   onCancelRename(event) {
+    event.preventDefault();
+    event.stopPropagation();
     event.target.blur();
     this.assetName = this.beforeRenameAssetName;
   }
 
-  onClickInput() {
+  onClickInput(event) {
+    event.preventDefault();
+    event.stopPropagation();
+
     this.beforeRenameAssetName = this.assetName;
     this.isInputFocusedEmit.emit(true);
   }

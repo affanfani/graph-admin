@@ -181,7 +181,9 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
   }
 
   onBlurSelect() {
-    this.isOpenedSelect = false;
+    if (this.httpResultsScopeInput !== this.httpResultsScope.NOTABLES) {
+      this.isOpenedSelect = false;
+    }
     this.isAfterFirstOpen = false;
   }
 

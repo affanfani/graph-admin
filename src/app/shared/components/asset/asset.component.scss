@@ -239,11 +239,12 @@
   }
 
   &:focus-within {
-    button {
+    button.is-soundtrack-category {
       cursor: not-allowed;
     }
 
-    img {
+    img.is-soundtrack-category,
+    img.remove-icon {
       visibility: hidden !important;
     }
   }

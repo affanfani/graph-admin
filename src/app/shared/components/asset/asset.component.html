@@ -74,7 +74,11 @@
             : 'item'
         "
       >
-        <button *ngIf="givenAsset.type === allAssetTypes.soundtrackCategory" [disabled]="isDisabledDragInput">
+        <button
+          *ngIf="givenAsset.type === allAssetTypes.soundtrackCategory"
+          [disabled]="isDisabledDragInput"
+          [class]="givenAsset.type === allAssetTypes.soundtrackCategory ? 'is-soundtrack-category' : ''"
+        >
           <img
             src="/assets/images/icons/order.svg"
             [matTooltip]="isDisabledDragInput ? '' : 'Order'"
@@ -91,7 +95,7 @@
           [(ngModel)]="assetName"
           [name]="assetName"
           (keydown.enter)="onSaveRename($event)"
-          (click)="onClickInput()"
+          (click)="onClickInput($event)"
           (blur)="onBlurInput()"
           [disabled]="hasError"
           [class]="givenAsset.type === allAssetTypes.soundtrackCategory ? 'is-soundtrack-category' : ''"
@@ -111,7 +115,7 @@
   <img
     *ngIf="!isDisplayedOnTable"
     src="/assets/images/icons/trash.svg"
-    class="cursor-pointer"
+    class="cursor-pointer remove-icon"
     (click)="onRemove($event)"
   />
 </div>

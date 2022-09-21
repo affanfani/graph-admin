@@ -3,11 +3,10 @@ import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DataTableComponent } from 'src/app/shared/components/data-table.component';
 import {
-  AssetType,
   UploadAssetDialogData,
   UploadAssetsDialogComponent,
 } from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
-import { Asset, AssetStatus, AssetTabs } from 'src/app/shared/models/asset';
+import { Asset, AssetStatus, AssetTab, AssetType } from 'src/app/shared/models/asset';
 import { PagedResponse } from 'src/app/shared/models/paged-response';
 import { TableQueryParams } from 'src/app/shared/models/table-query-params';
 import { AssetsService } from 'src/app/shared/services/assets.service';
@@ -29,8 +28,8 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
   error: any;
   displayedColumns = ['select', 'name', 'category', 'notableInfo', 'status', 'createdAt'];
   assetType = AssetType;
-  assetTabs = AssetTabs;
-  currentTab: AssetTabs;
+  assetTabs = AssetTab;
+  currentTab: AssetTab;
   soundtrackCategories: SoundtrackAssetsCategory[] = [];
   dialogRef: MatDialogRef<UploadAssetsDialogComponent, UploadAssetsDialogComponent>;
 
@@ -41,7 +40,7 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
     public dialog: MatDialog
   ) {
     super(assetsService, Constants.assetsTabs.soundtracks);
-    this.currentTab = AssetTabs.GENERAL;
+    this.currentTab = AssetTab.GENERAL;
   }
 
   async ngOnInit() {
@@ -70,18 +69,20 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
     const data = await this.assetsService.getAll({
       ...params,
       assetType: AssetType.audio,
+      assetTab: this.currentTab,
     });
     return data;
   }
 
-  changeTab(tab: AssetTabs) {
+  async changeTab(tab: AssetTab) {
     this.currentTab = tab;
+    await this.reloadData();
   }
 
   openUploadDialog(showCloseIcon: boolean) {
     const data: UploadAssetDialogData = {
       assetType: AssetType.audio,
-      isGeneral: this.currentTab === AssetTabs.GENERAL ? true : false,
+      isGeneral: this.currentTab === AssetTab.GENERAL ? true : false,
       showCloseIcon,
       soundtrackCategories: this.soundtrackCategories,
     };

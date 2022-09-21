@@ -5,9 +5,16 @@ export enum AssetStatus {
   DISABLED = 'disabled',
 }
 
-export enum AssetTabs {
-  GENERAL = 'General',
-  NOTABLES = 'Notables',
+export enum AssetType {
+  audio = 'audio',
+  video = 'video',
+  brush = 'brush',
+  soundtrackCategory = 'soundtrackCategory', // enforced
+}
+
+export enum AssetTab {
+  GENERAL = 'general',
+  NOTABLES = 'notables',
 }
 
 export class CreateAsset {
