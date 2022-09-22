@@ -63,7 +63,10 @@
     </div>
     <app-error [error]="error"></app-error>
   </div>
-  <div *ngIf="assets?.length && (selectedSoundtrackCategoryName || selectedNotableId)" class="actions">
+  <div
+    *ngIf="assets?.length && (this.data.isGeneral || selectedSoundtrackCategoryName || selectedNotableId)"
+    class="actions"
+  >
     <button (click)="upload()" [appLoading]="isLoading">
       <span>Upload</span>
     </button>

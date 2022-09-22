@@ -47,18 +47,20 @@ export class AssetsBrushesComponent extends DataTableComponent<Asset> implements
     const data = await this.assetsService.getAll({
       ...params,
       assetType: AssetType.brush,
+      assetTab: this.currentTab,
     });
     return data;
   }
 
-  changeTab(tab: AssetTab) {
+  async changeTab(tab: AssetTab) {
     this.currentTab = tab;
+    await this.reloadData();
   }
 
   openUploadDialog() {
     const data: UploadAssetDialogData = {
       assetType: AssetType.brush,
-      isGeneral: false,
+      isGeneral: this.currentTab === AssetTab.GENERAL ? true : false,
     };
 
     this.dialog.open(UploadAssetsDialogComponent, {

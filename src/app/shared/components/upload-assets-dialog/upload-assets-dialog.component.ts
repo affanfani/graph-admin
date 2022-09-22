@@ -84,7 +84,7 @@ export class UploadAssetsDialogComponent implements OnInit {
           scope = UploadScope.notableBackgroundVideo;
           break;
         case AssetType.brush:
-          scope = UploadScope.notableCustomBrush;
+          scope = this.data.isGeneral ? UploadScope.generalBrush : UploadScope.notableCustomBrush;
           break;
 
         default:
@@ -109,13 +109,13 @@ export class UploadAssetsDialogComponent implements OnInit {
           });
         })
       );
-
       const createAsset: CreateAsset = {
         assetsKeys,
         ...(this.selectedNotableId && { notableId: this.selectedNotableId }),
-        ...(this.data.isGeneral && {
-          soundtrackCategoryId: this.data.soundtrackCategories[this.selectedSoundtrackCategoryIndex]._id,
-        }),
+        ...(this.data.isGeneral &&
+          this.selectedSoundtrackCategoryIndex && {
+            soundtrackCategoryId: this.data.soundtrackCategories[this.selectedSoundtrackCategoryIndex]._id,
+          }),
       };
       await this.assetService.addOne(createAsset);
       this.dialogRef.close();
