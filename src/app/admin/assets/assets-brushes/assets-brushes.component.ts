@@ -3,11 +3,10 @@ import { MatDialog } from '@angular/material/dialog';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DataTableComponent } from 'src/app/shared/components/data-table.component';
 import {
-  AssetType,
   UploadAssetDialogData,
   UploadAssetsDialogComponent,
 } from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
-import { Asset, AssetStatus, AssetTabs } from 'src/app/shared/models/asset';
+import { Asset, AssetStatus, AssetTab, AssetType } from 'src/app/shared/models/asset';
 import { PagedResponse } from 'src/app/shared/models/paged-response';
 import { TableQueryParams } from 'src/app/shared/models/table-query-params';
 import { AssetsService } from 'src/app/shared/services/assets.service';
@@ -25,12 +24,12 @@ export class AssetsBrushesComponent extends DataTableComponent<Asset> implements
   error: any;
   displayedColumns = ['select', 'name', 'preview', 'status', 'notableInfo', 'createdAt'];
   assetType = AssetType;
-  assetTabs = AssetTabs;
-  currentTab: AssetTabs;
+  assetTabs = AssetTab;
+  currentTab: AssetTab;
 
   constructor(private assetsService: AssetsService, public tabService: TabService, public dialog: MatDialog) {
     super(assetsService, Constants.assetsTabs.brushes);
-    this.currentTab = AssetTabs.GENERAL;
+    this.currentTab = AssetTab.GENERAL;
   }
 
   async ngOnInit() {
@@ -52,7 +51,7 @@ export class AssetsBrushesComponent extends DataTableComponent<Asset> implements
     return data;
   }
 
-  changeTab(tab: AssetTabs) {
+  changeTab(tab: AssetTab) {
     this.currentTab = tab;
   }
 

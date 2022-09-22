@@ -9,7 +9,7 @@ import { UserStatus } from '../../models/user';
   styleUrls: ['./badge.component.scss'],
 })
 export class BadgeComponent implements OnInit {
-  @Input() color: AdminStatus | UserStatus | NotableStatus;
+  @Input() color: AdminStatus | UserStatus | NotableStatus | string;
 
   constructor() {}
 

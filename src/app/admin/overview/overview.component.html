@@ -5,8 +5,8 @@
         mat-tab-link
         *ngFor="let tab of tabs"
         href="admin/overview#{{ tab }}"
-        (click)="tabService.userEntity = tab"
-        [active]="tabService.userEntity + 's' === tab"
+        (click)="tabService.tabEntity = tab"
+        [active]="tabService.tabEntity + 's' === tab"
       >
         {{ tab === 'customers' ? 'Reported' : (tab | textHumanize) }}
       </a>
@@ -19,8 +19,8 @@
         mat-tab-link
         *ngFor="let tab of tabsConcierge"
         href="admin/overview#{{ tab }}"
-        (click)="tabService.userEntity = tab"
-        [active]="tabService.userEntity + 's' === tab"
+        (click)="tabService.tabEntity = tab"
+        [active]="tabService.tabEntity + 's' === tab"
       >
         {{ tab | textHumanize }}
       </a>
@@ -29,16 +29,16 @@
 
   <div class="inside-tab-wrapper">
     <app-overview-concierge
-      *ngIf="tabService.userEntity + 's' === tabs[0] && user.type === adminType.SUPERADMIN"
+      *ngIf="tabService.tabEntity + 's' === tabs[0] && user.type === adminType.SUPERADMIN"
     ></app-overview-concierge>
     <app-overview-broker
-      *ngIf="tabService.userEntity + 's' === tabs[1] && user.type !== adminType.BROKER"
+      *ngIf="tabService.tabEntity + 's' === tabs[1] && user.type !== adminType.BROKER"
     ></app-overview-broker>
     <app-overview-notable
-      *ngIf="tabService.userEntity + 's' === tabs[2] || user.type === adminType.BROKER"
+      *ngIf="tabService.tabEntity + 's' === tabs[2] || user.type === adminType.BROKER"
     ></app-overview-notable>
     <app-overview-customers
-      *ngIf="tabService.userEntity + 's' === tabs[3] && user.type === adminType.SUPERADMIN"
+      *ngIf="tabService.tabEntity + 's' === tabs[3] && user.type === adminType.SUPERADMIN"
     ></app-overview-customers>
   </div>
 

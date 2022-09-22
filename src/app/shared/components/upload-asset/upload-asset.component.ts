@@ -4,7 +4,7 @@ import { FileUtils } from '../../utils/file.utils';
 import { AcceptedMimeTypes, FileDetails } from '../upload/upload.component';
 import { DomSanitizer } from '@angular/platform-browser';
 import { NotableAsset } from '../../models/notable';
-import { AssetType } from '../upload-assets-dialog/upload-assets-dialog.component';
+import { AssetType } from '../../models/asset';
 @Component({
   selector: 'app-upload-asset',
   templateUrl: './upload-asset.component.html',
