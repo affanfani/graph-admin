@@ -2,7 +2,7 @@ import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatDialog } from '@angular/material/dialog';
 
-import { OverviewService } from '../../../shared/services/overview.service';
+import { TabService } from '../../../shared/services/tab.service';
 import { DataTableComponent } from '../../../shared/components/data-table.component';
 import { PagedResponse } from '../../../shared/models/paged-response';
 import { TableQueryParams } from '../../../shared/models/table-query-params';
@@ -25,7 +25,7 @@ export class OverviewBrokerComponent extends DataTableComponent<Broker> implemen
 
   constructor(
     private adminUserService: AdminUserService,
-    public overviewService: OverviewService,
+    public tabService: TabService,
     public dialog: MatDialog,
     private viewAsService: ViewAsService
   ) {

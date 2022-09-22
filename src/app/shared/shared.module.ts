@@ -60,7 +60,7 @@ import { TrackRecordComponent } from './components/track-record/track-record.com
 import { AddAdminDialogComponent } from './components/add-admin-dialog/add-admin-dialog.component';
 import { NumbersOnlyDirective } from './directives/numbers-only.directive';
 import { ValidPhoneNumberDirective } from './directives/valid-phone-number.directive';
-import { GreaterThanZeroDirective } from './directives/greater-than-zero-directive';
+import { GreaterThanZeroDirective } from './directives/greater-than-zero.directive';
 import { EditAdminDialogComponent } from './components/edit-admin-dialog/edit-admin-dialog.component';
 import { TimeDisplayPipe } from './pipes/time-display.pipe';
 import { PasswordConstraintsComponent } from './components/password-constraints/password-constraints.component';
@@ -68,6 +68,7 @@ import { UploadAssetsDialogComponent } from './components/upload-assets-dialog/u
 import { UploadAssetComponent } from './components/upload-asset/upload-asset.component';
 import { AssetComponent } from './components/asset/asset.component';
 import { VideoOverlayComponent } from './components/video-overlay/video-overlay.component';
+import { TrimFileExtensionPipe } from './pipes/trim-file-extension.pipe';
 registerLocaleData(localeEnGb);
 
 export const DATE_FORMATS: MatDateFormats = {
@@ -128,6 +129,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     IsVideoPipe,
     MoneyTransformPipe,
     ArraySumPipe,
+    TrimFileExtensionPipe,
     SelectFilterComponent,
     SelectHttpFilterComponent,
     SelectHttpInputComponent,
@@ -161,6 +163,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     AvatarComponent,
     ImagePreloaderDirective,
     TextHumanizePipe,
+    TrimFileExtensionPipe,
     BadgeComponent,
     TooltipRendererDirective,
     LoadingDirective,

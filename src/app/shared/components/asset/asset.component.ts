@@ -3,6 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { Overlay, OverlayRef } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
 import { NotableAsset } from '../../models/notable';
+import { StringUtils } from '../../utils/string.utils';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
 import { AssetType } from '../upload-assets-dialog/upload-assets-dialog.component';
 import { VideoOverlayComponent } from '../video-overlay/video-overlay.component';
@@ -14,6 +15,7 @@ import { OverlayVideoService } from '../../services/overlay-video.service';
 })
 export class AssetComponent implements OnInit, AfterViewInit {
   @Input() givenAsset: NotableAsset;
+  @Input() isDisplayedOnTable = false;
   @Input() assetType: AssetType;
   @Input() isOnModal = false;
   @Output() saveRenameChange: EventEmitter<string> = new EventEmitter();
@@ -45,8 +47,7 @@ export class AssetComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     this.assetId = this.givenAsset.key.toString();
-    // Trim file extension
-    this.assetName = this.givenAsset?.name?.split('.').slice(0, -1).join('.') || this.givenAsset?.name;
+    this.assetName = StringUtils.trimFileNameExtension(this.givenAsset?.name);
     this.beforeBlurAssetName = this.beforeRenameAssetName = this.assetName;
   }
 
@@ -162,6 +163,7 @@ export class AssetComponent implements OnInit, AfterViewInit {
       default:
         break;
     }
+    title += '?';
     this.openConfirmationDialog(title, message, actionMessage, 'warn');
   }
 

@@ -14,29 +14,37 @@
   justify-content: space-between;
   padding: 14px 0;
   border-bottom: 1px solid #e6e6e6;
+  grid-template-columns: 1fr min-content;
+  gap: 32px;
 
   .asset-wrapper-icon-text {
     display: grid;
     grid-auto-flow: column;
+    grid-template-columns: min-content 1fr;
     align-items: center;
     gap: 20px;
+
+    &.table-display {
+      gap: 0px;
+    }
 
     .item {
       display: grid;
       grid-auto-flow: column;
       align-items: center;
       justify-content: flex-start;
-      gap: 12px;
+      gap: 32px;
+      grid-template-columns: 1fr min-content;
 
       input {
         border: none;
         padding: 8px 4px;
-        border: 1px solid #fbfbfb;
+        border: 1px solid #ffffff;
         font-weight: 600;
         font-size: 14px;
         line-height: 20px;
         color: #373737;
-        // margin-left: -12px;
+        width: auto;
 
         &:focus-within {
           border: 1px solid #636363;
@@ -70,6 +78,16 @@
           align-items: center;
           gap: 16px;
 
+          video {
+            width: 120px;
+            height: 72px;
+          }
+
+          img {
+            width: 28px;
+            height: 28px;
+          }
+
           .control-icon {
             position: absolute;
             top: 18px;
@@ -78,9 +96,13 @@
             height: 40px;
           }
 
-          img {
-            width: 28px;
-            height: 28px;
+          &.table-display {
+            gap: 0px;
+
+            .control-icon {
+              top: 8px;
+              left: 30px;
+            }
           }
         }
       }
@@ -147,7 +169,6 @@
         display: grid;
         grid-auto-flow: column;
         align-items: center;
-        padding-left: 16px;
         gap: 16px;
         visibility: hidden;
 
@@ -183,11 +204,6 @@
     }
   }
 
-  video {
-    width: 120px;
-    height: 72px;
-  }
-
   &:last-child {
     border-bottom: none;
   }
@@ -195,6 +211,25 @@
   &:hover {
     img {
       visibility: visible !important;
+    }
+  }
+
+  &.table-display {
+    padding: 0px;
+
+    &.is-audio {
+      width: 28px;
+    }
+
+    video {
+      width: 100px !important;
+      height: 56px !important;
+    }
+
+    img {
+      &.cursor-not-allowed {
+        margin-left: -64px;
+      }
     }
   }
 }

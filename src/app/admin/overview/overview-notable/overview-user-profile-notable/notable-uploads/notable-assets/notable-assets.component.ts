@@ -3,10 +3,10 @@ import { MatDialog } from '@angular/material/dialog';
 import {
   UploadAssetsDialogComponent,
   AssetType,
-  UploadSoundtracksDialog,
+  UploadAssetDialogData,
 } from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
 import { Notable, NotableAssetDisplayed, NotableAssetForUpdate } from 'src/app/shared/models/notable';
-import { AssetService } from 'src/app/shared/services/asset.service';
+import { AssetsService } from 'src/app/shared/services/assets.service';
 
 @Component({
   selector: 'app-notable-assets',
@@ -21,7 +21,7 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
   emptyAssetsText: string;
   assetsToDisplay: NotableAssetDisplayed[];
 
-  constructor(public dialog: MatDialog, private assetService: AssetService) {}
+  constructor(public dialog: MatDialog, private assetsService: AssetsService) {}
 
   ngOnInit() {
     switch (this.assetType) {
@@ -64,9 +64,10 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
   }
 
   openUploadDialog() {
-    const data: UploadSoundtracksDialog = {
+    const data: UploadAssetDialogData = {
       user: this.user,
       assetType: this.assetType,
+      isGeneral: true,
     };
 
     this.dialog.open(UploadAssetsDialogComponent, {
@@ -80,10 +81,10 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
     const updatedAsset: NotableAssetForUpdate = {
       name: newName,
     };
-    await this.assetService.updateOne(this.assetsToDisplay[index]._id, updatedAsset);
+    await this.assetsService.updateOne(this.assetsToDisplay[index]._id, updatedAsset);
   }
 
   async removeItem(assetKey: string, index: number) {
-    await this.assetService.deleteOne(this.assetsToDisplay[index]._id);
+    await this.assetsService.deleteOne(this.assetsToDisplay[index]._id);
   }
 }

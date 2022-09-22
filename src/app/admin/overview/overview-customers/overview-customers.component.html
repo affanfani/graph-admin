@@ -68,10 +68,10 @@
         <td mat-cell *matCellDef="let row; let i = index">
           <div class="user-image">
             <app-avatar
-              width="32"
-              height="32"
+              width="24"
+              height="24"
               [type]="'circle'"
-              [initialsFontSize]="'16px'"
+              [initialsFontSize]="'12px'"
               [src]="row.profilePictureUrl"
               [userFullName]="row.user.fullName || row.user.firstName.concat(' ').concat(row.user.lastName)"
             ></app-avatar>

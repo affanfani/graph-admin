@@ -28,15 +28,16 @@ export class AutocompleteService {
       labelField,
       imageField,
       additionalFields,
-      queryParams = {},
       maxSuggestions = MAX_SUGGESTIONS,
     } = options;
+
+    const queryParams = { ...options.queryParams };
+    if (!queryParams.start) queryParams.start = '0';
+    if (!queryParams.length) queryParams.length = maxSuggestions.toString();
 
     const params = {
       ...(search && { search }),
       ...queryParams,
-      start: '0',
-      length: `${maxSuggestions}`,
       ...(labelField && {
         summary: [
           valueField,
