@@ -1,3 +1,4 @@
+import { AssetType } from '../components/upload-assets-dialog/upload-assets-dialog.component';
 import { AdminType } from './admin';
 
 export interface TableQueryParams {
@@ -7,5 +8,6 @@ export interface TableQueryParams {
   sortOrder?: '' | 'asc' | 'desc';
   search?: string;
   adminType?: AdminType;
+  assetType?: AssetType;
   [key: string]: any;
 }

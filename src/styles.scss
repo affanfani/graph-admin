@@ -3,6 +3,8 @@
 @import './styles/helpers';
 @import './styles/components/profile-view';
 @import './styles/components/dialog';
+@import './styles/components/tab-navigation';
+@import './styles/components/table';
 @import 'include-media';
 
 // Global variables
@@ -162,6 +164,9 @@
 
 .table-wrapper {
   width: 100%;
+  background: #ffffff;
+  border: 1px solid #dbdbdb;
+  box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.16);
 
   .table-selection {
     width: fit-content;

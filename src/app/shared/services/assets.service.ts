@@ -6,7 +6,7 @@ import { Asset } from '../models/asset';
 @Injectable({
   providedIn: 'root',
 })
-export class AssetService extends CrudService<Asset> {
+export class AssetsService extends CrudService<Asset> {
   constructor(http: HttpClient) {
     super(http, 'assets');
   }

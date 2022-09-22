@@ -1,0 +1,15 @@
+.mat-column-status {
+  span {
+    font-weight: 400 !important;
+    font-size: 12px !important;
+    line-height: 16px !important;
+  }
+}
+
+.mat-column-lastActivity,
+.mat-column-createdAt {
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  color: #636363;
+}

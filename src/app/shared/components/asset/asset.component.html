@@ -1,5 +1,14 @@
-<div [appLoading]="isLoading" class="asset-wrapper">
-  <div class="asset-wrapper-icon-text">
+<div
+  [appLoading]="isLoading"
+  [class]="
+    isDisplayedOnTable
+      ? assetType === allAssetTypes.audio
+        ? 'asset-wrapper table-display is-audio'
+        : 'asset-wrapper table-display'
+      : 'asset-wrapper'
+  "
+>
+  <div [class]="isDisplayedOnTable ? 'asset-wrapper-icon-text table-display' : 'asset-wrapper-icon-text'">
     <section
       [class]="
         assetType !== allAssetTypes.video && assetType !== allAssetTypes.brush
@@ -7,7 +16,7 @@
           : 'video-wrapper-small'
       "
     >
-      <div class="video-details">
+      <div [class]="isDisplayedOnTable ? 'video-details table-display' : 'video-details'">
         <video [id]="assetId" #element>
           <source [src]="givenAsset.key" type="video/mp4" />
           Cannot play video file
@@ -49,7 +58,7 @@
           stroke-width="2"
         />
       </svg>
-      <div [class]="assetType === allAssetTypes.audio ? 'item audio-input' : 'item'">
+      <div *ngIf="!isDisplayedOnTable" [class]="assetType === allAssetTypes.audio ? 'item audio-input' : 'item'">
         <input
           [(ngModel)]="assetName"
           [id]="assetId"
@@ -70,5 +79,11 @@
       </div>
     </div>
   </div>
-  <img src="/assets/images/icons/trash.svg" class="cursor-pointer" (click)="onRemove($event)" />
+
+  <img
+    *ngIf="!isDisplayedOnTable"
+    src="/assets/images/icons/trash.svg"
+    class="cursor-pointer"
+    (click)="onRemove($event)"
+  />
 </div>

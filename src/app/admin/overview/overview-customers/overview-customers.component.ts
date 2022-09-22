@@ -5,7 +5,7 @@ import { AdminType } from 'src/app/shared/models/admin';
 import { PagedResponse } from 'src/app/shared/models/paged-response';
 import { TableQueryParams } from 'src/app/shared/models/table-query-params';
 import { Report } from 'src/app/shared/models/report';
-import { OverviewService } from 'src/app/shared/services/overview.service';
+import { TabService } from 'src/app/shared/services/tab.service';
 import { ReportService } from 'src/app/shared/services/report.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { UserStatus } from 'src/app/shared/models/user';
@@ -22,11 +22,7 @@ export class OverviewCustomersComponent extends DataTableComponent<Report> imple
   error: any;
   displayedColumns = ['select', 'firstName', 'email', 'status', 'comingFrom', 'reason', 'comment'];
 
-  constructor(
-    public overviewService: OverviewService,
-    private toast: ToastService,
-    private reportService: ReportService
-  ) {
+  constructor(public tabService: TabService, private toast: ToastService, private reportService: ReportService) {
     super(reportService, Constants.overviewTabs.customers);
   }
 

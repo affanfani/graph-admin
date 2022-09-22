@@ -1,6 +1,7 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { NotableAsset } from '../../models/notable';
+import { StringUtils } from '../../utils/string.utils';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
 import { AssetType } from '../upload-assets-dialog/upload-assets-dialog.component';
 
@@ -11,6 +12,7 @@ import { AssetType } from '../upload-assets-dialog/upload-assets-dialog.componen
 })
 export class AssetComponent implements OnInit, AfterViewInit {
   @Input() givenAsset: NotableAsset;
+  @Input() isDisplayedOnTable = false;
   @Input() assetType: AssetType;
   @Input() isOnModal = false;
   @Output() saveRenameChange: EventEmitter<string> = new EventEmitter();
@@ -37,8 +39,7 @@ export class AssetComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     this.assetId = this.givenAsset.key.toString();
-    // Trim file extension
-    this.assetName = this.givenAsset?.name?.split('.').slice(0, -1).join('.') || this.givenAsset?.name;
+    this.assetName = StringUtils.trimFileNameExtension(this.givenAsset?.name);
     this.beforeBlurAssetName = this.beforeRenameAssetName = this.assetName;
   }
 
@@ -143,6 +144,7 @@ export class AssetComponent implements OnInit, AfterViewInit {
       default:
         break;
     }
+    title += '?';
     this.openConfirmationDialog(title, message, actionMessage, 'warn');
   }
 

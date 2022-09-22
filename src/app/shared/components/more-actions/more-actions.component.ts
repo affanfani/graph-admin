@@ -6,7 +6,7 @@ import { AdminUserService } from '../../services/admin-user.service';
 import { AuthService } from '../../services/auth.service';
 import { ToastService } from '../../services/toast.service';
 import { ViewAsService } from '../../services/view-as.service';
-import { OverviewService } from '../../services/overview.service';
+import { TabService } from '../../services/tab.service';
 import { AdminStatus, AdminType, AdminTypeAll, Admin } from '../../models/admin';
 import { User } from '../../models/user';
 import { MatDialog } from '@angular/material/dialog';
@@ -47,7 +47,7 @@ export class MoreActionsComponent implements OnInit {
     private toast: ToastService,
     private authService: AuthService,
     private viewAsService: ViewAsService,
-    public overviewService: OverviewService,
+    public tabService: TabService,
     public dialog: MatDialog
   ) {}
 

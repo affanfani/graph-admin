@@ -1,0 +1,109 @@
+<section class="table-wrapper" [appLoading]="isLoading">
+  <div [class]="selection?.selected?.length ? 'search-and-table-selection' : 'search-and-table-selection'">
+    <div
+      [class.visible]="selection?.selected?.length"
+      [class]="selection?.selected?.length ? 'table-selection' : 'table-selection hide-element-display'"
+    >
+      <span>{{ selection?.selected?.length }} Item selected</span>
+    </div>
+    <div class="flex-row-wrapper w100 search-bar-add-user-wrapper">
+      <app-filters
+        queryParams="status"
+        [(displayedColumns)]="displayedColumns"
+        [searchPlaceholder]="'Search notable or brush '"
+      >
+      </app-filters>
+      <div class="header-tools">
+        <button mat-flat-button class="add-button" color="primary">Upload</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-container">
+    <table mat-table matSort [dataSource]="data" [matSortActive]="activeSort" [matSortDirection]="activeSortDirection">
+      <ng-container matColumnDef="select">
+        <th mat-header-cell *matHeaderCellDef>
+          <mat-checkbox (change)="$event ? masterToggle($event) : null" #masterToggleCheckbox></mat-checkbox>
+        </th>
+        <td mat-cell *matCellDef="let row" (click)="handleClickSelect($event, row._id)">
+          <mat-checkbox (change)="$event ? toggleCheckbox(row._id) : null" [checked]="selection.isSelected(row._id)">
+          </mat-checkbox>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
+
+        <td mat-cell *matCellDef="let row; let i = index" class="cursor-pointer">
+          <p class="name-display">{{ row.name | trimFileExtension }}</p>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="preview">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Preview</th>
+        <td mat-cell *matCellDef="let row; let i = index">
+          <ng-container
+            *ngIf="{
+              key: row.url,
+              type: assetType.video,
+              name: row.name,
+              status: row.status
+            } as variableAsset"
+          >
+            <app-asset [assetType]="assetType.video" [givenAsset]="variableAsset" [isDisplayedOnTable]="true">
+            </app-asset>
+          </ng-container>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
+        <td mat-cell *matCellDef="let row; let i = index">
+          <app-badge [color]="row.status || 'unknown'">{{ (row.status | textHumanize) || 'Unknown' }}</app-badge>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="notableInfo">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Assigned to</th>
+
+        <td
+          mat-cell
+          *matCellDef="let row; let i = index"
+          [routerLink]="['/admin/overview/notable', row.notableId, 'profile']"
+          class="cursor-pointer"
+        >
+          <div class="user-image">
+            <app-avatar
+              width="24"
+              height="24"
+              [type]="'circle'"
+              [initialsFontSize]="'12px'"
+              [src]="row.notableProfilePictureUrl"
+              [userFullName]="row.notableFullName || ''"
+            ></app-avatar>
+            <p class="name-display">{{ row.notableFullName }}</p>
+          </div>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="createdAt">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Date added</th>
+        <td mat-cell *matCellDef="let row">{{ (row.createdAt | timeDisplay) || 'Unknown' }}</td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns; let i = index"></tr>
+      <tr class="mat-row empty-table-row" *matNoDataRow>
+        <td class="mat-cell" [attr.colspan]="displayedColumns.length">No data available in table</td>
+      </tr>
+    </table>
+  </div>
+
+  <mat-paginator
+    [pageSizeOptions]="pageSizeOptions"
+    [pageSize]="activeLength"
+    [pageIndex]="activePage"
+    [length]="dataLength"
+  >
+  </mat-paginator>
+</section>

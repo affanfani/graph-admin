@@ -8,7 +8,7 @@ import { DataTableComponent } from '../../../shared/components/data-table.compon
 import { PagedResponse } from '../../../shared/models/paged-response';
 import { TableQueryParams } from '../../../shared/models/table-query-params';
 import { AdminUserService } from '../../../shared/services/admin-user.service';
-import { OverviewService } from '../../../shared/services/overview.service';
+import { TabService } from '../../../shared/services/tab.service';
 
 @UntilDestroy()
 @Component({
@@ -21,11 +21,7 @@ export class OverviewConciergeComponent extends DataTableComponent<Admin> implem
   error: any;
   displayedColumns = ['select', 'firstName', 'status', 'lastActivity', 'clients', 'averageTake', 'brokers', 'earnings'];
 
-  constructor(
-    private adminUserService: AdminUserService,
-    public overviewService: OverviewService,
-    public dialog: MatDialog
-  ) {
+  constructor(private adminUserService: AdminUserService, public tabService: TabService, public dialog: MatDialog) {
     super(adminUserService, Constants.overviewTabs.concierges);
   }
 

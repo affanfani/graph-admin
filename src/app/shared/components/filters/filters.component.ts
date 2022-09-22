@@ -10,6 +10,7 @@ export class FiltersComponent implements OnInit, OnChanges {
   @Input() includeSearch = true; // Optional - include search bar or not
   @Input() displayedColumns: string[]; // Optional - filter table columns
   @Input() filtersExpanded = false; // Optional - expand filters on initial page load
+  @Input() searchPlaceholder: string;
 
   @Output() displayedColumnsChange = new EventEmitter<string[]>();
 

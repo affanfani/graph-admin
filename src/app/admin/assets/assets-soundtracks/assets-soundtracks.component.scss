@@ -1,0 +1,11 @@
+.soundtrack-name-and-preview {
+  display: grid;
+  grid-auto-flow: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mat-column-notableInfo,
+.mat-column-category {
+  width: 240px;
+}

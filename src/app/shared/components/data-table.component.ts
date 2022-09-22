@@ -11,7 +11,7 @@ import { AppInjector } from 'src/app/app.module';
 import { PagedResponse } from '../models/paged-response';
 import { TableQueryParams } from '../models/table-query-params';
 import { CrudService } from '../services/crud.service';
-import { OverviewService } from '../services/overview.service';
+import { TabService } from '../services/tab.service';
 
 import { TableUtils } from '../utils/table.utils';
 

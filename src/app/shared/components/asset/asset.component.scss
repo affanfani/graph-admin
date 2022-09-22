@@ -24,6 +24,10 @@
     align-items: center;
     gap: 20px;
 
+    &.table-display {
+      gap: 0px;
+    }
+
     .item {
       display: grid;
       grid-auto-flow: column;
@@ -40,7 +44,7 @@
         font-size: 14px;
         line-height: 20px;
         color: #373737;
-        // margin-left: -12px;
+        width: auto;
 
         &:focus-within {
           border: 1px solid #636363;
@@ -74,12 +78,26 @@
           align-items: center;
           gap: 16px;
 
+          video {
+            width: 120px;
+            height: 72px;
+          }
+
           .control-icon {
             position: absolute;
             top: 18px;
             left: 42px;
             width: 40px;
             height: 40px;
+          }
+
+          &.table-display {
+            gap: 0px;
+
+            .control-icon {
+              top: 8px;
+              left: 30px;
+            }
           }
         }
       }
@@ -181,11 +199,6 @@
     }
   }
 
-  video {
-    width: 120px;
-    height: 72px;
-  }
-
   &:last-child {
     border-bottom: none;
   }
@@ -193,6 +206,25 @@
   &:hover {
     img {
       visibility: visible !important;
+    }
+  }
+
+  &.table-display {
+    padding: 0px;
+
+    &.is-audio {
+      width: 28px;
+    }
+
+    video {
+      width: 100px !important;
+      height: 56px !important;
+    }
+
+    img {
+      &.cursor-not-allowed {
+        margin-left: -64px;
+      }
     }
   }
 }
