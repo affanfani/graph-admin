@@ -38,7 +38,8 @@
         </div>
       </div>
       <section
-        [class]="isDisabledDrag ? 'order-cards is-disabled-grab' : 'order-cards'"
+        class="order-cards"
+        [class.is-disabled-grab]="isDisabledDrag"
         cdkDropList
         (cdkDropListDropped)="drop($event)"
         (drag)="showDisabledDragMessageOnPendingSave($event)"

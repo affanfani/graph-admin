@@ -30,7 +30,8 @@
     </div>
     <div
       *ngIf="this.data.assetType === assetType.audio && this.data.isGeneral"
-      [class]="assets?.length ? 'form-group assign-wrapper adjust-spacing' : 'form-group assign-wrapper'"
+      class="form-group assign-wrapper"
+      [class.adjust-spacing]="assets?.length"
     >
       <div class="form-group">
         <label for="selectedCategory">Category</label>

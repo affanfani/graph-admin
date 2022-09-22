@@ -66,13 +66,9 @@
       </svg>
       <div
         *ngIf="!isDisplayedOnTable"
-        [class]="
-          givenAsset.type === allAssetTypes.audio
-            ? 'item audio-input'
-            : givenAsset.type === allAssetTypes.soundtrackCategory
-            ? 'item is-soundtrack-category'
-            : 'item'
-        "
+        class="item"
+        [class.audio-input]="givenAsset.type === allAssetTypes.audio"
+        [class.is-soundtrack-category]="givenAsset.type === allAssetTypes.soundtrackCategory"
       >
         <button
           *ngIf="givenAsset.type === allAssetTypes.soundtrackCategory"
@@ -82,13 +78,8 @@
           <img
             src="/assets/images/icons/order.svg"
             [matTooltip]="isDisabledDragInput ? '' : 'Order'"
-            [class]="
-              givenAsset.type === allAssetTypes.soundtrackCategory
-                ? isDisabledDragInput
-                  ? 'is-soundtrack-category is-disabled-grab'
-                  : 'is-soundtrack-category'
-                : ''
-            "
+            [class.is-disabled-grab]="isDisabledDragInput"
+            [class.is-soundtrack-category]="givenAsset.type === allAssetTypes.soundtrackCategory"
           />
         </button>
         <input
@@ -98,7 +89,7 @@
           (click)="onClickInput($event)"
           (blur)="onBlurInput()"
           [disabled]="hasError"
-          [class]="givenAsset.type === allAssetTypes.soundtrackCategory ? 'is-soundtrack-category' : ''"
+          [class.is-soundtrack-category]="givenAsset.type === allAssetTypes.soundtrackCategory"
           type="text"
           placeholder="Enter file name"
           maxlength="80"
