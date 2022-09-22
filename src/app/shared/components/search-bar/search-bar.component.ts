@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -15,6 +15,8 @@ import { StringUtils } from '../../utils/string.utils';
 export class SearchBarComponent implements OnInit {
   @Input() showClear = true;
   @Input() searchPlaceholder: string;
+  @Input() isForTableSearch = true;
+  @Output() searchValue: EventEmitter<string> = new EventEmitter();
 
   search = new FormControl('');
 
@@ -44,6 +46,11 @@ export class SearchBarComponent implements OnInit {
   searchChanged(value: string) {
     if (value === '') {
       value = null;
+    }
+
+    if (!this.isForTableSearch) {
+      this.searchValue.emit(value);
+      return;
     }
 
     this.router.navigate([], {

@@ -11,6 +11,7 @@ import { AssetType } from '../upload-assets-dialog/upload-assets-dialog.componen
   styleUrls: ['./upload-asset.component.scss'],
 })
 export class UploadAssetComponent implements OnInit {
+  @Input() isNotableSelected = true;
   @Input() assetType: AssetType = AssetType.audio;
   @Output() changeFiles: EventEmitter<FileDetails[]> = new EventEmitter();
 

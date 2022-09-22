@@ -263,21 +263,39 @@ mat-expansion-panel {
     color: var(--color-text);
     border-radius: var(--border-radius) !important;
     cursor: text;
+    gap: 18px;
 
     // border: 1px solid transparent;
-    border: 1px solid hsla(0, 0%, 0%, 0.1);
+    border: 1px solid hsla(0, 0%, 69%, 1);
     // border-top-color: transparent;
     // border-left-color: transparent;
     // border-right-color: transparent;
 
     .ng-value-container {
-      padding-left: 1rem;
+      .ng-value {
+        width: 100%;
+      }
+    }
+
+    .ng-arrow-wrapper .ng-arrow {
+      border-color: none !important;
+      border-style: none !important;
+      border-width: 0 !important;
+    }
+
+    .ng-arrow-wrapper {
+      background-image: url('/assets/images/icons/arrow-head-down.svg');
+      background-repeat: no-repeat;
+    }
+
+    .ng-value-container {
+      padding-left: 16px;
 
       .ng-placeholder {
-        font-weight: 600;
+        font-weight: 400;
         font-size: 14px;
         line-height: 20px;
-        color: #515151;
+        color: #afafaf;
       }
 
       .ng-input {
@@ -288,6 +306,19 @@ mat-expansion-panel {
           height: 28px;
         }
       }
+    }
+  }
+
+  &.ng-untouched {
+    .ng-select-container {
+      border-color: hsla(0, 0%, 86%, 1);
+    }
+  }
+
+  &.ng-select-opened {
+    .ng-arrow-wrapper {
+      background-image: url('/assets/images/icons/arrow-head-up.svg');
+      background-repeat: no-repeat;
     }
   }
 
@@ -323,14 +354,24 @@ mat-expansion-panel {
     border-color: var(--color-icon-input) transparent transparent !important;
   }
 
-  .ng-clear-wrapper {
-    display: none !important;
+  &.custom {
+    .ng-clear-wrapper {
+      display: inline-flex;
+      margin-top: 3.5px;
 
-    color: var(--color-icon-input);
+      .ng-clear {
+        /* Hide default cross */
+        font-size: 0;
+      }
 
-    &:hover .ng-clear {
-      color: var(--color-warn);
-      transition: var(--transition);
+      .ng-clear::before {
+        /* Display close icon */
+        content: '';
+        width: 20px;
+        height: 20px;
+        display: inline-block;
+        background-image: url('/assets/images/icons/close-round-background.svg');
+      }
     }
   }
 
@@ -371,16 +412,6 @@ mat-expansion-panel {
       }
     }
   }
-
-  .image-option {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-
-    app-avatar {
-      margin-right: 0.5rem;
-    }
-  }
 }
 
 .ng-select-disabled > .ng-select-container {
@@ -394,6 +425,43 @@ mat-expansion-panel {
   border-radius: var(--border-radius) !important;
   border: none !important;
   margin-top: 4px !important;
+  padding: 14px 16px;
+  border: 1px solid #afafaf !important;
+  box-shadow: 0px -2px 20px rgba(0, 0, 0, 0.06) !important;
+
+  .ng-dropdown-panel-items {
+    .ng-option {
+      justify-content: space-between;
+    }
+  }
+
+  .ng-dropdown-header {
+    padding: 0px;
+    margin-bottom: 11px;
+    border-bottom: 0px;
+  }
+
+  .scroll-host {
+    &::-webkit-scrollbar {
+      width: 2px;
+    }
+
+    &::-webkit-scrollbar-button {
+      background-color: transparent;
+    }
+
+    &::-webkit-scrollbar-track-piece {
+      background-color: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #dbdbdbee;
+    }
+  }
+
+  .ng-dropdown-panel-items {
+    padding-right: 12px;
+  }
 
   .ng-option {
     font-size: 14px;
@@ -403,13 +471,14 @@ mat-expansion-panel {
     display: flex !important;
     align-items: center;
     min-height: var(--height-input);
-    padding: 0 16px;
+    padding: 12px 0px !important;
     text-align: left;
     text-decoration: none;
     cursor: pointer;
     outline: 0;
     -webkit-tap-highlight-color: transparent;
     transition: var(--transition);
+    border-bottom: 1px solid #e6e6e6;
 
     &:first-child {
       border-radius: var(--border-radius) var(--border-radius) 0 0;
@@ -417,26 +486,31 @@ mat-expansion-panel {
 
     &:last-child {
       border-radius: 0 0 var(--border-radius) var(--border-radius);
+      border-bottom: none;
     }
 
     &.ng-option-marked {
-      background-color: var(--color-background-2) !important;
+      background-color: transparent !important;
+
+      &:hover {
+        background-color: rgba(0, 0, 0, 0.04) !important;
+      }
     }
 
     &.ng-option-selected {
-      background-color: var(--color-primary) !important;
-      color: var(--color-primary-text) !important;
+      background-color: transparent !important;
+
+      &::after {
+        content: '';
+        width: 20px;
+        height: 20px;
+        display: inline-block;
+        background-image: url('/assets/images/icons/check-thin.svg');
+      }
     }
 
     .image-option {
-      display: flex;
-      flex-direction: row;
-      align-items: center;
       margin: -4px 0;
-
-      app-avatar {
-        margin-right: 0.5rem;
-      }
     }
   }
 }
