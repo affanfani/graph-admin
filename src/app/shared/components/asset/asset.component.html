@@ -98,7 +98,13 @@
           (click)="onClickInput($event)"
           (blur)="onBlurInput()"
           [disabled]="hasError"
-          [class]="givenAsset.type === allAssetTypes.soundtrackCategory ? 'is-soundtrack-category' : ''"
+          [class]="
+            isOnModal
+              ? givenAsset.type === allAssetTypes.soundtrackCategory
+                ? 'is-on-modal is-soundtrack-category'
+                : 'is-on-modal'
+              : ''
+          "
           type="text"
           placeholder="Enter file name"
           maxlength="80"
