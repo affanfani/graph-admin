@@ -67,6 +67,7 @@ import { PasswordConstraintsComponent } from './components/password-constraints/
 import { UploadAssetsDialogComponent } from './components/upload-assets-dialog/upload-assets-dialog.component';
 import { UploadAssetComponent } from './components/upload-asset/upload-asset.component';
 import { AssetComponent } from './components/asset/asset.component';
+import { VideoOverlayComponent } from './components/video-overlay/video-overlay.component';
 import { TrimFileExtensionPipe } from './pipes/trim-file-extension.pipe';
 registerLocaleData(localeEnGb);
 
@@ -152,6 +153,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     UploadAssetsDialogComponent,
     UploadAssetComponent,
     AssetComponent,
+    VideoOverlayComponent,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -202,6 +204,7 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     UploadAssetsDialogComponent,
     UploadAssetComponent,
     AssetComponent,
+    VideoOverlayComponent,
   ],
   providers: [
     {
