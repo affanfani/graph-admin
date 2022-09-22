@@ -28,7 +28,7 @@
               : '/assets/images/icons/play-video.svg'
           "
           [matTooltip]="!isLoading && !element.paused ? 'Pause video' : 'Play video'"
-          (click)="openVideoOverlay()"
+          (click)="overlayVideoService.openVideoOverlay(givenAsset)"
           [class]="hasError ? 'cursor-not-allowed' : 'cursor-pointer control-icon'"
         />
       </div>

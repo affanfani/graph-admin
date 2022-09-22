@@ -1,12 +1,9 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { Overlay, OverlayRef } from '@angular/cdk/overlay';
-import { ComponentPortal } from '@angular/cdk/portal';
 import { NotableAsset } from '../../models/notable';
 import { StringUtils } from '../../utils/string.utils';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
 import { AssetType } from '../upload-assets-dialog/upload-assets-dialog.component';
-import { VideoOverlayComponent } from '../video-overlay/video-overlay.component';
 import { OverlayVideoService } from '../../services/overlay-video.service';
 @Component({
   selector: 'app-asset',
@@ -37,13 +34,8 @@ export class AssetComponent implements OnInit, AfterViewInit {
   // https://dom.spec.whatwg.org/#interface-abortcontroller
   abortController = new AbortController();
   allAssetTypes = AssetType;
-  overlayRef: OverlayRef;
 
-  constructor(
-    public dialogConfirmation: MatDialog,
-    private overlay: Overlay,
-    private overlayVideoService: OverlayVideoService
-  ) {}
+  constructor(public dialogConfirmation: MatDialog, public overlayVideoService: OverlayVideoService) {}
 
   ngOnInit(): void {
     this.assetId = this.givenAsset.key.toString();
@@ -76,17 +68,6 @@ export class AssetComponent implements OnInit, AfterViewInit {
 
   private isAssetPlaying() {
     return this.assetElement && !this.assetElement.nativeElement.paused;
-  }
-
-  openVideoOverlay() {
-    this.overlayVideoService.video = this.givenAsset;
-    this.overlayRef = this.overlay.create({
-      scrollStrategy: this.overlay.scrollStrategies.block(),
-      backdropClass: 'backdropBackground',
-    });
-    const componentPortal = new ComponentPortal(VideoOverlayComponent);
-    const openedRef = this.overlayRef.attach(componentPortal);
-    openedRef.instance.closePanel.subscribe(() => this.overlayRef.detach());
   }
 
   playPauseAsset() {
