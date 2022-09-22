@@ -67,6 +67,7 @@ import { PasswordConstraintsComponent } from './components/password-constraints/
 import { UploadAssetsDialogComponent } from './components/upload-assets-dialog/upload-assets-dialog.component';
 import { UploadAssetComponent } from './components/upload-asset/upload-asset.component';
 import { AssetComponent } from './components/asset/asset.component';
+import { VideoOverlayComponent } from './components/video-overlay/video-overlay.component';
 import { TrimFileExtensionPipe } from './pipes/trim-file-extension.pipe';
 import { SelectSoundtrackCategoryHeaderComponent } from './components/select-soundtrack-category-header/select-soundtrack-category-header.component';
 import { EditSoundtracksCategoriesDialogComponent } from './components/edit-soundtracks-categories-dialog/edit-soundtracks-categories-dialog.component';
@@ -167,6 +168,7 @@ const usedModules = [
     SelectSoundtrackCategoryHeaderComponent,
     EditSoundtracksCategoriesDialogComponent,
     ItemSelectionTextComponent,
+    VideoOverlayComponent,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -220,6 +222,7 @@ const usedModules = [
     SelectSoundtrackCategoryHeaderComponent,
     EditSoundtracksCategoriesDialogComponent,
     ItemSelectionTextComponent,
+    VideoOverlayComponent,
   ],
   providers: [
     {
