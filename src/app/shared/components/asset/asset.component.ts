@@ -4,7 +4,7 @@ import { AssetType } from '../../models/asset';
 import { NotableAsset } from '../../models/notable';
 import { StringUtils } from '../../utils/string.utils';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
-
+import { OverlayVideoService } from '../../services/overlay-video.service';
 @Component({
   selector: 'app-asset',
   templateUrl: './asset.component.html',
@@ -36,7 +36,7 @@ export class AssetComponent implements OnInit, AfterViewInit {
   abortController = new AbortController();
   allAssetTypes = AssetType;
 
-  constructor(public dialogConfirmation: MatDialog) {}
+  constructor(public dialogConfirmation: MatDialog, public overlayVideoService: OverlayVideoService) {}
 
   ngOnInit(): void {
     if (this.givenAsset.key) {
@@ -156,7 +156,7 @@ export class AssetComponent implements OnInit, AfterViewInit {
   }
 
   openConfirmationDialog(title: string, message: string, actionMessage: string, color: 'warn' | 'info') {
-    let dialogConfirmationRef = this.dialogConfirmation.open(ConfirmationDialogComponent, {
+    const dialogConfirmationRef = this.dialogConfirmation.open(ConfirmationDialogComponent, {
       data: {
         title,
         message,
