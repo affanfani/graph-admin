@@ -58,6 +58,29 @@
   .notable-earnings {
     margin-top: auto;
   }
+
+  .serial-number {
+    align-items: flex-end;
+    margin-top: 24px;
+    gap: 12px;
+
+    input {
+      padding: 4px 8px;
+      height: 28px;
+    }
+
+    button {
+      line-height: 28px;
+      background-color: #f6f6f6;
+      color: #373737;
+      font-weight: 600;
+      font-size: 11px;
+      padding: 0 6px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      min-width: unset;
+    }
+  }
 }
 
 .money-details {
