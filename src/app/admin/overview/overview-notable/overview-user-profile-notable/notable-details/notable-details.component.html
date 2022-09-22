@@ -48,14 +48,15 @@
           </mat-menu>
         </div>
       </div>
-
       <p class="user-name">{{ user?.firstName }} {{ user?.lastName }}</p>
       <p class="user-occupation">{{ user?.profession | textHumanize }}</p>
     </div>
+
     <p class="user-description">
       {{ user.bio ?? 'Bio is missing.'}}
     </p>
-    <div class="flex-row-wrapper">
+
+    <div class="flex-row-wrapper notable-earnings">
       <div class="flex-row-wrapper money-details">
         <div class="flex-row-wrapper w100">
           <div class="flex-column-wrapper item item-variant-1">
