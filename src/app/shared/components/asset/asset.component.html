@@ -1,24 +1,18 @@
 <div
   [appLoading]="isLoading"
-  [class]="
-    isDisplayedOnTable
-      ? givenAsset.type === allAssetTypes.audio
-        ? 'asset-wrapper table-display is-audio'
-        : 'asset-wrapper table-display'
-      : givenAsset.type === allAssetTypes.soundtrackCategory
-      ? 'asset-wrapper is-soundtrack-category'
-      : 'asset-wrapper'
-  "
+  class="asset-wrapper"
+  [class.table-display]="isDisplayedOnTable"
+  [class.is-audio]="allAssetTypes.audio"
+  [class.is-soundtrack-category]="allAssetTypes.soundtrackCategory"
 >
-  <div [class]="isDisplayedOnTable ? 'asset-wrapper-icon-text table-display' : 'asset-wrapper-icon-text'">
+  <div class="asset-wrapper-icon-text" [class.table-display]="isDisplayedOnTable">
     <section
-      [class]="
-        givenAsset.type !== allAssetTypes.video && givenAsset.type !== allAssetTypes.brush
-          ? 'hide-element-display'
-          : 'video-wrapper-small'
+      [class.hide-element-display]="givenAsset.type !== allAssetTypes.video && givenAsset.type !== allAssetTypes.brush"
+      [class.video-wrapper-small]="
+        !(givenAsset.type !== allAssetTypes.video && givenAsset.type !== allAssetTypes.brush)
       "
     >
-      <div [class]="isDisplayedOnTable ? 'video-details table-display' : 'video-details'">
+      <div class="video-details" [class.table-display]="isDisplayedOnTable">
         <video [id]="assetId" #element>
           <source
             *ngIf="givenAsset.type !== allAssetTypes.soundtrackCategory"
@@ -35,7 +29,9 @@
           "
           [matTooltip]="!isLoading && !element.paused ? 'Pause video' : 'Play video'"
           (click)="overlayVideoService.openVideoOverlay(givenAsset)"
-          [class]="hasError ? 'cursor-not-allowed' : 'cursor-pointer control-icon'"
+          [class.cursor-pointer]="!hasError"
+          [class.control-icon]="!hasError"
+          [class.cursor-not-allowed]="hasError"
         />
       </div>
     </section>
@@ -49,7 +45,8 @@
           "
           [matTooltip]="!isLoading && !element.paused ? 'Pause audio' : 'Play audio'"
           (click)="playPauseAsset()"
-          [class]="hasError ? 'cursor-not-allowed' : 'cursor-pointer'"
+          [class.cursor-pointer]="!hasError"
+          [class.cursor-not-allowed]="hasError"
         />
       </button>
       <svg *ngIf="givenAsset.type === allAssetTypes.audio" class="progress">
@@ -66,29 +63,20 @@
       </svg>
       <div
         *ngIf="!isDisplayedOnTable"
-        [class]="
-          givenAsset.type === allAssetTypes.audio
-            ? 'item audio-input'
-            : givenAsset.type === allAssetTypes.soundtrackCategory
-            ? 'item is-soundtrack-category'
-            : 'item'
-        "
+        class="item"
+        [class.audio-input]="givenAsset.type === allAssetTypes.audio"
+        [class.is-soundtrack-category]="givenAsset.type === allAssetTypes.soundtrackCategory"
       >
         <button
           *ngIf="givenAsset.type === allAssetTypes.soundtrackCategory"
           [disabled]="isDisabledDragInput"
-          [class]="givenAsset.type === allAssetTypes.soundtrackCategory ? 'is-soundtrack-category' : ''"
+          [class.is-soundtrack-category]="givenAsset.type === allAssetTypes.soundtrackCategory"
         >
           <img
             src="/assets/images/icons/order.svg"
             [matTooltip]="isDisabledDragInput ? '' : 'Order'"
-            [class]="
-              givenAsset.type === allAssetTypes.soundtrackCategory
-                ? isDisabledDragInput
-                  ? 'is-soundtrack-category is-disabled-grab'
-                  : 'is-soundtrack-category'
-                : ''
-            "
+            [class.is-disabled-grab]="isDisabledDragInput"
+            [class.is-soundtrack-category]="givenAsset.type === allAssetTypes.soundtrackCategory"
           />
         </button>
         <input
@@ -98,13 +86,8 @@
           (click)="onClickInput($event)"
           (blur)="onBlurInput()"
           [disabled]="hasError"
-          [class]="
-            isOnModal
-              ? givenAsset.type === allAssetTypes.soundtrackCategory
-                ? 'is-on-modal is-soundtrack-category'
-                : 'is-on-modal'
-              : ''
-          "
+          [class.is-on-modal]="isOnModal"
+          [class.is-soundtrack-category]="givenAsset.type === allAssetTypes.soundtrackCategory"
           type="text"
           placeholder="Enter file name"
           maxlength="80"

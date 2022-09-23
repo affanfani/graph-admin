@@ -44,7 +44,7 @@ export class AssetComponent implements OnInit, AfterViewInit {
     }
     this.assetName = StringUtils.trimFileNameExtension(this.givenAsset?.name);
     this.beforeBlurAssetName = this.beforeRenameAssetName = this.assetName;
-    this.isLoading = this.givenAsset.type === this.allAssetTypes.soundtrackCategory ? false : true;
+    this.isLoading = this.givenAsset.type !== this.allAssetTypes.soundtrackCategory;
   }
 
   ngAfterViewInit() {

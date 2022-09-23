@@ -18,7 +18,8 @@ export interface SoundtrackAssetsCategoryEdit extends Partial<SoundtrackAssetsCa
 
 export interface SoundtrackAssetsCategoryUpdate {
   id: string;
-  name: string;
+  name?: string;
+  order?: number;
 }
 
 @Injectable({
