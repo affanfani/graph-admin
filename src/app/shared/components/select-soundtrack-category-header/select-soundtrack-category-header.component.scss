@@ -1,0 +1,27 @@
+.header-soundtracks {
+  p {
+    margin: 0px;
+
+    &:nth-child(1) {
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 20px;
+      color: #858585;
+    }
+  }
+
+  button {
+    padding: 0;
+    border: none;
+    background-color: transparent;
+
+    span {
+      font-weight: 600;
+      font-size: 11px;
+      line-height: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #bd884b;
+    }
+  }
+}

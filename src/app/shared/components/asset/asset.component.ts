@@ -1,9 +1,9 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { AssetType } from '../../models/asset';
 import { NotableAsset } from '../../models/notable';
 import { StringUtils } from '../../utils/string.utils';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
-import { AssetType } from '../upload-assets-dialog/upload-assets-dialog.component';
 import { OverlayVideoService } from '../../services/overlay-video.service';
 @Component({
   selector: 'app-asset',
@@ -13,15 +13,16 @@ import { OverlayVideoService } from '../../services/overlay-video.service';
 export class AssetComponent implements OnInit, AfterViewInit {
   @Input() givenAsset: NotableAsset;
   @Input() isDisplayedOnTable = false;
-  @Input() assetType: AssetType;
   @Input() isOnModal = false;
+  @Input() isDisabledDragInput = false;
   @Output() saveRenameChange: EventEmitter<string> = new EventEmitter();
   @Output() removeItemChange: EventEmitter<string> = new EventEmitter();
+  @Output() isInputFocusedEmit: EventEmitter<boolean> = new EventEmitter();
 
   @ViewChild('element') assetElement: ElementRef<HTMLAudioElement | HTMLVideoElement>;
   @ViewChild('progressCircle') progressCircle: ElementRef<SVGCircleElement>;
 
-  isLoading = true;
+  isLoading: boolean;
   assetId: string;
   assetDuration: number; // in seconds
   percentages: number[];
@@ -38,12 +39,19 @@ export class AssetComponent implements OnInit, AfterViewInit {
   constructor(public dialogConfirmation: MatDialog, public overlayVideoService: OverlayVideoService) {}
 
   ngOnInit(): void {
-    this.assetId = this.givenAsset.key.toString();
+    if (this.givenAsset.key) {
+      this.assetId = this.givenAsset.key.toString();
+    }
     this.assetName = StringUtils.trimFileNameExtension(this.givenAsset?.name);
     this.beforeBlurAssetName = this.beforeRenameAssetName = this.assetName;
+    this.isLoading = this.givenAsset.type !== this.allAssetTypes.soundtrackCategory;
   }
 
   ngAfterViewInit() {
+    if (this.givenAsset.type === this.allAssetTypes.soundtrackCategory) {
+      return;
+    }
+
     this.assetElement.nativeElement.addEventListener(
       'loadedmetadata',
       async () => {
@@ -77,14 +85,14 @@ export class AssetComponent implements OnInit, AfterViewInit {
 
     if (this.isAssetPlaying()) {
       this.assetElement.nativeElement.pause();
-      if (this.assetType === AssetType.audio) {
+      if (this.givenAsset.type === AssetType.audio) {
         clearInterval(this.progressInterval);
       }
       return;
     }
 
     this.assetElement.nativeElement.play();
-    if (this.assetType !== AssetType.audio) {
+    if (this.givenAsset.type !== AssetType.audio) {
       return;
     }
 
@@ -104,15 +112,10 @@ export class AssetComponent implements OnInit, AfterViewInit {
     }, 1000);
   }
 
-  onBlurFileName() {
+  onBlurInput() {
     this.beforeBlurAssetName = this.assetName;
     this.assetName = this.beforeRenameAssetName;
-  }
-
-  onSaveRename(event) {
-    event.target.blur();
-    this.assetName = this.beforeBlurAssetName;
-    this.saveRenameChange.emit(this.assetName);
+    this.isInputFocusedEmit.emit(false);
   }
 
   onRemove(event) {
@@ -127,7 +130,7 @@ export class AssetComponent implements OnInit, AfterViewInit {
     let title = `Remove ${this.assetName} from `;
     const message = 'This action cannot be undone.';
     let actionMessage = 'Delete ';
-    switch (this.assetType) {
+    switch (this.givenAsset.type) {
       case AssetType.audio:
         title += 'soundtracks';
         actionMessage += 'soundtrack';
@@ -139,6 +142,10 @@ export class AssetComponent implements OnInit, AfterViewInit {
       case AssetType.brush:
         title += 'brush files';
         actionMessage += 'brush';
+        break;
+      case AssetType.soundtrackCategory:
+        title += 'soundtracks categories';
+        actionMessage += 'soundtrack category';
         break;
 
       default:
@@ -166,12 +173,26 @@ export class AssetComponent implements OnInit, AfterViewInit {
     });
   }
 
+  onSaveRename(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    event.target.blur();
+    this.assetName = this.beforeBlurAssetName;
+    this.saveRenameChange.emit(this.assetName);
+  }
+
   onCancelRename(event) {
+    event.preventDefault();
+    event.stopPropagation();
     event.target.blur();
     this.assetName = this.beforeRenameAssetName;
   }
 
-  onClickInput() {
+  onClickInput(event) {
+    event.preventDefault();
+    event.stopPropagation();
+
     this.beforeRenameAssetName = this.assetName;
+    this.isInputFocusedEmit.emit(true);
   }
 }

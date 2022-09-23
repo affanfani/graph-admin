@@ -557,6 +557,7 @@ img {
   }
 
   p {
+    text-transform: capitalize;
     margin: 0;
     font-weight: 400;
     font-size: 14px;
@@ -569,4 +570,22 @@ img {
     width: 24px !important;
     height: 24px !important;
   }
+}
+
+.remove-border {
+  border: none !important;
+}
+
+.grid-center-column-items {
+  display: grid;
+  align-items: center;
+  grid-auto-flow: column;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.justify-start {
+  justify-content: flex-start;
 }
