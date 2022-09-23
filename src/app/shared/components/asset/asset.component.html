@@ -73,7 +73,7 @@
         <button
           *ngIf="givenAsset.type === allAssetTypes.soundtrackCategory"
           [disabled]="isDisabledDragInput"
-          [class]="givenAsset.type === allAssetTypes.soundtrackCategory ? 'is-soundtrack-category' : ''"
+          [class.is-soundtrack-category]="givenAsset.type === allAssetTypes.soundtrackCategory"
         >
           <img
             src="/assets/images/icons/order.svg"

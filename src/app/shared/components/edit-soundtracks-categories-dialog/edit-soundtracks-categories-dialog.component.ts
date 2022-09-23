@@ -102,19 +102,11 @@ export class EditSoundtracksCategoriesDialogComponent implements OnInit {
         await this.soundtrackCategoryService.deleteMany(this.deletedCategoriesIds);
       }
       if (this.pendingUpdateCategories.length) {
-        await Promise.all(
-          this.pendingUpdateCategories.map(async (item) => {
-            await this.soundtrackCategoryService.updateOne(item.id, { name: item.name });
-          })
-        );
+        await this.soundtrackCategoryService.updateManyData(this.pendingUpdateCategories);
       }
       if (this.hasChangedOrder) {
-        const newOrder = this.displayedCategories.map((item, idx) => ({ _id: item._id, order: idx }));
-        await Promise.all(
-          newOrder.map(async (item) => {
-            await this.soundtrackCategoryService.updateOne(item._id, { order: item.order });
-          })
-        );
+        const newOrder = this.displayedCategories.map((item, index) => ({ id: item._id, order: index }));
+        await this.soundtrackCategoryService.updateManyData(newOrder);
       }
       this.toastService.showSuccess('Soundtracks categories updated');
     } catch (error) {

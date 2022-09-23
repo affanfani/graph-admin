@@ -1,4 +1,4 @@
-import { Observable, Subject } from 'rxjs';
+import { firstValueFrom, Observable, Subject } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { TableQueryParams } from '../models/table-query-params';
 import { PagedResponse } from '../models/paged-response';
@@ -56,6 +56,16 @@ export abstract class CrudService<T> {
         status,
       })
       .toPromise();
+    this.dataChangedSubject.next(true);
+    return result;
+  }
+
+  async updateManyData(data: any) {
+    const result = await firstValueFrom(
+      this.http.put<T>(`${this.endpoint}`, {
+        data,
+      })
+    );
     this.dataChangedSubject.next(true);
     return result;
   }
