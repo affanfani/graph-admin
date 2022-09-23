@@ -16,6 +16,7 @@ export class AssetComponent implements OnInit, AfterViewInit {
   @Input() isOnModal = false;
   @Input() isDisabledDragInput = false;
   @Input() hideAsset = false;
+  @Input() isInputDisabled = false;
   @Output() saveRenameChange: EventEmitter<string> = new EventEmitter();
   @Output() removeItemChange: EventEmitter<string> = new EventEmitter();
   @Output() isInputFocusedEmit: EventEmitter<boolean> = new EventEmitter();

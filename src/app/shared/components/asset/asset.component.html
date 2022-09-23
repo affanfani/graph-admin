@@ -87,7 +87,7 @@
           (keydown.enter)="onSaveRename($event)"
           (click)="onClickInput($event)"
           (blur)="onBlurInput()"
-          [disabled]="hasError"
+          [disabled]="hasError || isInputDisabled"
           [class.table-display]="isDisplayedOnTable"
           [class.is-on-modal]="isOnModal"
           [class.is-soundtrack-category]="givenAsset.type === allAssetTypes.soundtrackCategory"
@@ -105,7 +105,7 @@
   </div>
 
   <img
-    *ngIf="!isDisplayedOnTable"
+    *ngIf="!isDisplayedOnTable && !isInputDisabled"
     src="/assets/images/icons/trash.svg"
     class="cursor-pointer remove-icon"
     (click)="onRemove($event)"

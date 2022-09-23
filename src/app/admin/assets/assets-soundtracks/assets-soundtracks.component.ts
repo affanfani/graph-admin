@@ -76,6 +76,7 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
 
   async changeTab(tab: AssetTab) {
     this.currentTab = tab;
+    this.clearSelection();
     await this.reloadData();
   }
 
@@ -85,6 +86,7 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
       isGeneral: this.currentTab === AssetTab.GENERAL ? true : false,
       showCloseIcon,
       soundtrackCategories: this.soundtrackCategories,
+      isReassign: false,
     };
 
     this.dialogRef = this.dialog.open(UploadAssetsDialogComponent, {

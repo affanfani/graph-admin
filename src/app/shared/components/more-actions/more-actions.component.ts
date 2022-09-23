@@ -14,6 +14,7 @@ import {
   CloseEditAdminDialogComponent,
   EditAdminDialogComponent,
 } from '../edit-admin-dialog/edit-admin-dialog.component';
+import { NotableAsset } from '../../models/notable';
 
 @UntilDestroy()
 @Component({
@@ -32,6 +33,7 @@ export class MoreActionsComponent implements OnInit {
   @Input() selectedId: string;
   @Input() selectedItem: User | Admin;
   @Input() isOnTableView = false;
+  @Input() partialAssets: NotableAsset[] = [];
   @Input('clearSelection') clearSelection: () => void;
 
   showBanner = true;

@@ -1,8 +1,8 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, Inject, Input, OnInit } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Notable, NotableAsset } from '../../models/notable';
-import { AssetType, CreateAsset } from '../../models/asset';
+import { Asset, AssetType, CreateAsset, ReassignAssets } from '../../models/asset';
 import { UploadScope } from '../../models/upload';
 import { AssetsService } from '../../services/assets.service';
 import { ToastService } from '../../services/toast.service';
@@ -15,6 +15,8 @@ export interface UploadAssetDialogData extends EditSoundtracksCategoriesDialogDa
   assetType: AssetType;
   user?: Notable;
   isGeneral: boolean;
+  isReassign: boolean;
+  partialAssets?: NotableAsset[];
 }
 
 @Component({
@@ -50,6 +52,11 @@ export class UploadAssetsDialogComponent implements OnInit {
   }
 
   ngOnInit() {
+    if (this.data.isReassign) {
+      this.uploadTitle = 'Move to...';
+      return;
+    }
+
     switch (this.data.assetType) {
       case AssetType.audio:
         this.uploadTitle = this.data.isGeneral ? 'Upload general soundtracks' : 'Upload custom soundtracks';
@@ -143,6 +150,23 @@ export class UploadAssetsDialogComponent implements OnInit {
         }
         return;
       }
+      this.toastService.showError(error);
+    } finally {
+      this.isLoading = false;
+    }
+  }
+
+  async reassignItems() {
+    try {
+      this.isLoading = true;
+      const reassignAssets: ReassignAssets = {
+        notableId: this.selectedNotableId,
+        assetsKeys: this.data.partialAssets,
+      };
+      await this.assetService.updateManyData(reassignAssets);
+      this.dialogRef.close(true);
+      this.toastService.showSuccess('Assets updated');
+    } catch (error) {
       this.toastService.showError(error);
     } finally {
       this.isLoading = false;
