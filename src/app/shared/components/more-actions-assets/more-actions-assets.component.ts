@@ -57,12 +57,11 @@ export class MoreActionsAssetsComponent implements OnInit {
     }
   }
 
-  async changeAssetName() {
+  async removeAsset() {
     try {
       this.error = null;
       this.isLoading = true;
-      // await this.assetsService.updateOne(this.selectedId, { name });
-      // this.toast.show('Asset updated');
+      this.deleteAsset();
     } catch (error) {
       this.error = error;
     } finally {
@@ -70,19 +69,7 @@ export class MoreActionsAssetsComponent implements OnInit {
     }
   }
 
-  async deleteAsset() {
-    try {
-      this.error = null;
-      this.isLoading = true;
-      this.prepareDeletion();
-    } catch (error) {
-      this.error = error;
-    } finally {
-      this.isLoading = false;
-    }
-  }
-
-  private prepareDeletion() {
+  private deleteAsset() {
     let title = `Remove ${this.selectedItem.name} from `;
     const message = 'This action cannot be undone.';
     let actionMessage = 'Delete ';
