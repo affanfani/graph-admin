@@ -421,9 +421,7 @@ mat-expansion-panel {
 
 .ng-dropdown-panel {
   box-shadow: var(--shadow-menu) !important;
-  // border-radius: 0 0 var(--border-radius) var(--border-radius) !important;
   border-radius: var(--border-radius) !important;
-  border: none !important;
   margin-top: 4px !important;
   padding: 14px 16px;
   border: 1px solid #afafaf !important;
@@ -504,6 +502,7 @@ mat-expansion-panel {
         content: '';
         width: 20px;
         height: 20px;
+        margin-left: 8px;
         display: inline-block;
         background-image: url('/assets/images/icons/check-thin.svg');
       }

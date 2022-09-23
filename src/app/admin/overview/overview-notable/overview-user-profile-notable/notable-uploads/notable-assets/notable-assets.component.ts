@@ -2,9 +2,9 @@ import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/cor
 import { MatDialog } from '@angular/material/dialog';
 import {
   UploadAssetsDialogComponent,
-  AssetType,
   UploadAssetDialogData,
 } from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
+import { AssetType } from 'src/app/shared/models/asset';
 import { Notable, NotableAssetDisplayed, NotableAssetForUpdate } from 'src/app/shared/models/notable';
 import { AssetsService } from 'src/app/shared/services/assets.service';
 

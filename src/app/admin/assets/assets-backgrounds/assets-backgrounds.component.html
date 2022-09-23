@@ -4,17 +4,17 @@
       [class.visible]="selection?.selected?.length"
       [class]="selection?.selected?.length ? 'table-selection' : 'table-selection hide-element-display'"
     >
-      <span>{{ selection?.selected?.length }} Item selected</span>
+      <app-item-selection-text [count]="selection?.selected?.length"></app-item-selection-text>
     </div>
     <div class="flex-row-wrapper w100 search-bar-add-user-wrapper">
       <app-filters
         queryParams="status"
         [(displayedColumns)]="displayedColumns"
-        [searchPlaceholder]="'Search notable or brush '"
+        [searchPlaceholder]="'Search notable or background name'"
       >
       </app-filters>
       <div class="header-tools">
-        <button mat-flat-button class="add-button" color="primary" (click)="openUploadDialog()">Upload</button>
+        <button mat-flat-button class="add-button" color="primary" (click)="openUploadDialog(false)">Upload</button>
       </div>
     </div>
   </div>
@@ -50,8 +50,7 @@
               status: row.status
             } as variableAsset"
           >
-            <app-asset [assetType]="assetType.video" [givenAsset]="variableAsset" [isDisplayedOnTable]="true">
-            </app-asset>
+            <app-asset [givenAsset]="variableAsset" [isDisplayedOnTable]="true"> </app-asset>
           </ng-container>
         </td>
       </ng-container>

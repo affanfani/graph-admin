@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { AssetType } from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
+import { AssetType } from 'src/app/shared/models/asset';
 import { Notable } from 'src/app/shared/models/notable';
 
 @Component({
