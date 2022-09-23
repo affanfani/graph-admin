@@ -93,4 +93,8 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
       autoFocus: false,
     });
   }
+
+  async saveItemRename(newName: string, id: string) {
+    this.assetsService.updateOne(id, { name: newName });
+  }
 }

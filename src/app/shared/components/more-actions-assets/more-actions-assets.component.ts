@@ -1,17 +1,14 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { SelectionModel } from '@angular/cdk/collections';
-import { AdminUserService } from '../../services/admin-user.service';
 import { AuthService } from '../../services/auth.service';
 import { ToastService } from '../../services/toast.service';
-import { ViewAsService } from '../../services/view-as.service';
 import { TabService } from '../../services/tab.service';
-import { AdminStatus, AdminType, AdminTypeAll, Admin } from '../../models/admin';
+import { Admin } from '../../models/admin';
 import { MatDialog } from '@angular/material/dialog';
-import { Asset, AssetStatus } from '../../models/asset';
+import { Asset, AssetStatus, AssetType } from '../../models/asset';
 import { AssetsService } from '../../services/assets.service';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
-import { AssetType } from '../upload-assets-dialog/upload-assets-dialog.component';
 
 @Component({
   selector: 'app-more-actions-assets',

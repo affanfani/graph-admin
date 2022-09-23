@@ -1,4 +1,3 @@
-import { AssetType } from '../components/upload-assets-dialog/upload-assets-dialog.component';
 import { NotableAsset } from './notable';
 
 export enum AssetStatus {

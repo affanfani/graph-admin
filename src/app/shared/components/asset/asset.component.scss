@@ -59,6 +59,15 @@
           max-width: 190px;
         }
 
+        &.table-display {
+          height: 24px;
+          font-weight: 600;
+          font-size: 12px;
+          line-height: 16px;
+          color: #373737;
+          padding: 4px 4px;
+        }
+
         &.is-soundtrack-category {
           font-weight: 400;
         }

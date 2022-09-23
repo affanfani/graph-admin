@@ -7,7 +7,9 @@
 >
   <div class="asset-wrapper-icon-text" [class.table-display]="isDisplayedOnTable">
     <section
-      [class.hide-element-display]="givenAsset.type !== allAssetTypes.video && givenAsset.type !== allAssetTypes.brush"
+      [class.hide-element-display]="
+        hideAsset || (givenAsset.type !== allAssetTypes.video && givenAsset.type !== allAssetTypes.brush)
+      "
       [class.video-wrapper-small]="
         !(givenAsset.type !== allAssetTypes.video && givenAsset.type !== allAssetTypes.brush)
       "
@@ -36,7 +38,7 @@
       </div>
     </section>
     <div class="asset-name-wrapper">
-      <button *ngIf="givenAsset.type === allAssetTypes.audio">
+      <button *ngIf="givenAsset.type === allAssetTypes.audio && !hideAsset">
         <img
           [src]="
             !isLoading && !element.paused
@@ -49,7 +51,7 @@
           [class.cursor-not-allowed]="hasError"
         />
       </button>
-      <svg *ngIf="givenAsset.type === allAssetTypes.audio" class="progress">
+      <svg *ngIf="givenAsset.type === allAssetTypes.audio && !hideAsset" class="progress">
         <circle
           class="progress-circle"
           #progressCircle
@@ -62,9 +64,9 @@
         />
       </svg>
       <div
-        *ngIf="!isDisplayedOnTable"
+        *ngIf="!isDisplayedOnTable || hideAsset"
         class="item"
-        [class.audio-input]="givenAsset.type === allAssetTypes.audio"
+        [class.audio-input]="givenAsset.type === allAssetTypes.audio && !hideAsset"
         [class.is-soundtrack-category]="givenAsset.type === allAssetTypes.soundtrackCategory"
       >
         <button
@@ -86,6 +88,7 @@
           (click)="onClickInput($event)"
           (blur)="onBlurInput()"
           [disabled]="hasError"
+          [class.table-display]="isDisplayedOnTable"
           [class.is-on-modal]="isOnModal"
           [class.is-soundtrack-category]="givenAsset.type === allAssetTypes.soundtrackCategory"
           type="text"
