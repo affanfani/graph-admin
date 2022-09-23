@@ -12,24 +12,24 @@
       "
     >
       <app-item-selection-text [count]="selection?.selected?.length"></app-item-selection-text>
-      <section class="selection-wrapper" *ngIf="selection?.selected?.length === 1 && selectedId && selectedUser">
+      <section class="selection-wrapper" *ngIf="selection?.selected?.length === 1 && selectedId && selectedItem">
         <button [routerLink]="['/admin/overview', 'notable', selectedId]">
           <span>Edit</span>
         </button>
         <button
-          *ngIf="selectedUser.status !== userStatuses.paused"
+          *ngIf="selectedItem.status !== userStatuses.paused"
           (click)="changeNotableStatus(selectedId, userStatuses.paused)"
         >
           <span>Pause</span>
         </button>
         <button
-          *ngIf="selectedUser.status !== userStatuses.disabled"
+          *ngIf="selectedItem.status !== userStatuses.disabled"
           (click)="changeNotableStatus(selectedId, userStatuses.disabled)"
         >
           <span>Disable</span>
         </button>
         <button
-          *ngIf="selectedUser.status !== userStatuses.active"
+          *ngIf="selectedItem.status !== userStatuses.active"
           (click)="changeNotableStatus(selectedId, userStatuses.active)"
         >
           <span>Activate</span>

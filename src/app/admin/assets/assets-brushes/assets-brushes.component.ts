@@ -69,4 +69,8 @@ export class AssetsBrushesComponent extends DataTableComponent<Asset> implements
       autoFocus: false,
     });
   }
+
+  async saveItemRename(newName: string, id: string) {
+    this.assetsService.updateOne(id, { name: newName });
+  }
 }

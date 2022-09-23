@@ -33,4 +33,5 @@ export interface Asset {
   status: AssetStatus;
   soundtrackCategoryId?: string;
   notableId: string;
+  type: AssetType;
 }

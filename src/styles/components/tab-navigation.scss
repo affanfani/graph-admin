@@ -87,6 +87,11 @@
     font-weight: 700;
     font-size: 12px;
     color: #373737;
+    padding: 6px 0px;
+
+    &.is-audio {
+      padding: 0px;
+    }
   }
 
   .mat-column-profilePictureUrl {

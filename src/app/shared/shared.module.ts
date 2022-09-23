@@ -69,6 +69,7 @@ import { UploadAssetComponent } from './components/upload-asset/upload-asset.com
 import { AssetComponent } from './components/asset/asset.component';
 import { VideoOverlayComponent } from './components/video-overlay/video-overlay.component';
 import { TrimFileExtensionPipe } from './pipes/trim-file-extension.pipe';
+import { MoreActionsAssetsComponent } from './components/more-actions-assets/more-actions-assets.component';
 import { SelectSoundtrackCategoryHeaderComponent } from './components/select-soundtrack-category-header/select-soundtrack-category-header.component';
 import { EditSoundtracksCategoriesDialogComponent } from './components/edit-soundtracks-categories-dialog/edit-soundtracks-categories-dialog.component';
 import { ItemSelectionTextComponent } from './components/item-selection-text/item-selection-text.component';
@@ -165,6 +166,7 @@ const usedModules = [
     UploadAssetsDialogComponent,
     UploadAssetComponent,
     AssetComponent,
+    MoreActionsAssetsComponent,
     SelectSoundtrackCategoryHeaderComponent,
     EditSoundtracksCategoriesDialogComponent,
     ItemSelectionTextComponent,
@@ -219,6 +221,7 @@ const usedModules = [
     UploadAssetsDialogComponent,
     UploadAssetComponent,
     AssetComponent,
+    MoreActionsAssetsComponent,
     SelectSoundtrackCategoryHeaderComponent,
     EditSoundtracksCategoriesDialogComponent,
     ItemSelectionTextComponent,

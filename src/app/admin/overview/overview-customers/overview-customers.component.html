@@ -8,21 +8,21 @@
       [class]="selection?.selected?.length ? 'table-selection' : 'table-selection hide-element-display'"
     >
       <app-item-selection-text [count]="selection?.selected?.length"></app-item-selection-text>
-      <section class="selection-wrapper" *ngIf="selection?.selected?.length === 1 && selectedId && selectedUser">
+      <section class="selection-wrapper" *ngIf="selection?.selected?.length === 1 && selectedId && selectedItem">
         <button
-          *ngIf="selection?.selected?.length === 1 && selectedUser.status !== userStatuses.blocked"
+          *ngIf="selection?.selected?.length === 1 && selectedItem.status !== userStatuses.blocked"
           (click)="changeCustomerStatus(selectedId, userStatuses.blocked)"
         >
           <span>Block</span>
         </button>
         <button
-          *ngIf="selection?.selected?.length === 1 && selectedUser.status !== userStatuses.active"
+          *ngIf="selection?.selected?.length === 1 && selectedItem.status !== userStatuses.active"
           (click)="changeCustomerStatus(selectedId, userStatuses.active)"
         >
           <span>Unblock</span>
         </button>
         <button
-          *ngIf="selectedUser.status !== userStatuses.suspended"
+          *ngIf="selectedItem.status !== userStatuses.suspended"
           (click)="changeCustomerStatus(selectedId, userStatuses.suspended)"
         >
           <span>Suspend</span>

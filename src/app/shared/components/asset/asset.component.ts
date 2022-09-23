@@ -15,6 +15,7 @@ export class AssetComponent implements OnInit, AfterViewInit {
   @Input() isDisplayedOnTable = false;
   @Input() isOnModal = false;
   @Input() isDisabledDragInput = false;
+  @Input() hideAsset = false;
   @Output() saveRenameChange: EventEmitter<string> = new EventEmitter();
   @Output() removeItemChange: EventEmitter<string> = new EventEmitter();
   @Output() isInputFocusedEmit: EventEmitter<boolean> = new EventEmitter();
@@ -44,7 +45,7 @@ export class AssetComponent implements OnInit, AfterViewInit {
     }
     this.assetName = StringUtils.trimFileNameExtension(this.givenAsset?.name);
     this.beforeBlurAssetName = this.beforeRenameAssetName = this.assetName;
-    this.isLoading = this.givenAsset.type !== this.allAssetTypes.soundtrackCategory;
+    this.isLoading = this.givenAsset.type !== this.allAssetTypes.soundtrackCategory && !this.hideAsset;
   }
 
   ngAfterViewInit() {

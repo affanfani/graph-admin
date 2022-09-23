@@ -547,6 +547,14 @@ img {
   text-transform: capitalize;
 }
 
+.selection-wrapper {
+  button {
+    span {
+      font-weight: 600;
+    }
+  }
+}
+
 .image-option {
   display: flex;
   flex-direction: row;
