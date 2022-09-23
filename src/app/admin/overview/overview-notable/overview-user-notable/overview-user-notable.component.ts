@@ -69,6 +69,9 @@ export class OverviewUserNotableComponent implements OnInit {
       } else {
         this.mode = 'edit';
         this.user = await this.notableService.getOne(params.id);
+        this.user.graphPrice = parseInt(
+          TableUtils.moneyFormatter(TableUtils.convertCentsToDollars(this.user.graphPrice)).slice(1)
+        );
       }
     });
   }
