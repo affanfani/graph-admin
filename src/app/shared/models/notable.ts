@@ -38,6 +38,7 @@ export interface Notable extends BaseUser {
   graphPrice: number; // in cents
   brokerTake: number; // percentage
   email: string;
+  emails?: string[]; // deprecated - it was in initial implementation
   bio: string;
   graphVideoKey: string;
   graphVideos: NotableAssetDisplayed[];

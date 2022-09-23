@@ -69,6 +69,7 @@ export class OverviewUserNotableComponent implements OnInit {
       } else {
         this.mode = 'edit';
         this.user = await this.notableService.getOne(params.id);
+        this.emails = [this.user?.email || this.user.emails[0]];
       }
     });
   }
