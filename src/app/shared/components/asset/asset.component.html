@@ -1,40 +1,42 @@
 <div
   [appLoading]="isLoading"
-  [class]="
-    isDisplayedOnTable
-      ? assetType === allAssetTypes.audio
-        ? 'asset-wrapper table-display is-audio'
-        : 'asset-wrapper table-display'
-      : 'asset-wrapper'
-  "
+  class="asset-wrapper"
+  [class.table-display]="isDisplayedOnTable"
+  [class.is-audio]="allAssetTypes.audio"
+  [class.is-soundtrack-category]="allAssetTypes.soundtrackCategory"
 >
-  <div [class]="isDisplayedOnTable ? 'asset-wrapper-icon-text table-display' : 'asset-wrapper-icon-text'">
+  <div class="asset-wrapper-icon-text" [class.table-display]="isDisplayedOnTable">
     <section
-      [class]="
-        assetType !== allAssetTypes.video && assetType !== allAssetTypes.brush
-          ? 'hide-element-display'
-          : 'video-wrapper-small'
+      [class.hide-element-display]="givenAsset.type !== allAssetTypes.video && givenAsset.type !== allAssetTypes.brush"
+      [class.video-wrapper-small]="
+        !(givenAsset.type !== allAssetTypes.video && givenAsset.type !== allAssetTypes.brush)
       "
     >
-      <div [class]="isDisplayedOnTable ? 'video-details table-display' : 'video-details'">
+      <div class="video-details" [class.table-display]="isDisplayedOnTable">
         <video [id]="assetId" #element>
-          <source [src]="givenAsset.key" type="video/mp4" />
+          <source
+            *ngIf="givenAsset.type !== allAssetTypes.soundtrackCategory"
+            [src]="givenAsset.key"
+            type="video/mp4"
+          />
           Cannot play video file
         </video>
         <img
           [src]="
             !isLoading && !element.paused
-              ? '/assets/images/icons/round-pause.svg'
-              : '/assets/images/icons/round-play.svg'
+              ? '/assets/images/icons/pause-video-overlay.svg'
+              : '/assets/images/icons/play-video.svg'
           "
           [matTooltip]="!isLoading && !element.paused ? 'Pause video' : 'Play video'"
-          (click)="playPauseAsset()"
-          [class]="hasError ? 'cursor-not-allowed' : 'cursor-pointer control-icon'"
+          (click)="overlayVideoService.openVideoOverlay(givenAsset)"
+          [class.cursor-pointer]="!hasError"
+          [class.control-icon]="!hasError"
+          [class.cursor-not-allowed]="hasError"
         />
       </div>
     </section>
     <div class="asset-name-wrapper">
-      <button *ngIf="assetType === allAssetTypes.audio">
+      <button *ngIf="givenAsset.type === allAssetTypes.audio">
         <img
           [src]="
             !isLoading && !element.paused
@@ -43,10 +45,11 @@
           "
           [matTooltip]="!isLoading && !element.paused ? 'Pause audio' : 'Play audio'"
           (click)="playPauseAsset()"
-          [class]="hasError ? 'cursor-not-allowed' : 'cursor-pointer'"
+          [class.cursor-pointer]="!hasError"
+          [class.cursor-not-allowed]="hasError"
         />
       </button>
-      <svg *ngIf="assetType === allAssetTypes.audio" class="progress">
+      <svg *ngIf="givenAsset.type === allAssetTypes.audio" class="progress">
         <circle
           class="progress-circle"
           #progressCircle
@@ -58,15 +61,33 @@
           stroke-width="2"
         />
       </svg>
-      <div *ngIf="!isDisplayedOnTable" [class]="assetType === allAssetTypes.audio ? 'item audio-input' : 'item'">
+      <div
+        *ngIf="!isDisplayedOnTable"
+        class="item"
+        [class.audio-input]="givenAsset.type === allAssetTypes.audio"
+        [class.is-soundtrack-category]="givenAsset.type === allAssetTypes.soundtrackCategory"
+      >
+        <button
+          *ngIf="givenAsset.type === allAssetTypes.soundtrackCategory"
+          [disabled]="isDisabledDragInput"
+          [class.is-soundtrack-category]="givenAsset.type === allAssetTypes.soundtrackCategory"
+        >
+          <img
+            src="/assets/images/icons/order.svg"
+            [matTooltip]="isDisabledDragInput ? '' : 'Order'"
+            [class.is-disabled-grab]="isDisabledDragInput"
+            [class.is-soundtrack-category]="givenAsset.type === allAssetTypes.soundtrackCategory"
+          />
+        </button>
         <input
           [(ngModel)]="assetName"
-          [id]="assetId"
-          [name]="assetId"
+          [name]="assetName"
           (keydown.enter)="onSaveRename($event)"
-          (click)="onClickInput()"
-          (blur)="onBlurFileName()"
+          (click)="onClickInput($event)"
+          (blur)="onBlurInput()"
           [disabled]="hasError"
+          [class.is-on-modal]="isOnModal"
+          [class.is-soundtrack-category]="givenAsset.type === allAssetTypes.soundtrackCategory"
           type="text"
           placeholder="Enter file name"
           maxlength="80"
@@ -83,7 +104,7 @@
   <img
     *ngIf="!isDisplayedOnTable"
     src="/assets/images/icons/trash.svg"
-    class="cursor-pointer"
+    class="cursor-pointer remove-icon"
     (click)="onRemove($event)"
   />
 </div>

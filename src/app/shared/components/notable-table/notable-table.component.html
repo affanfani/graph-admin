@@ -11,7 +11,7 @@
           : 'table-selection selection-wrapper hide-element-display'
       "
     >
-      <span>{{ selection?.selected?.length }} Item selected</span>
+      <app-item-selection-text [count]="selection?.selected?.length"></app-item-selection-text>
       <section class="selection-wrapper" *ngIf="selection?.selected?.length === 1 && selectedId && selectedItem">
         <button [routerLink]="['/admin/overview', 'notable', selectedId]">
           <span>Edit</span>

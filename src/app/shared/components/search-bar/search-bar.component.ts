@@ -61,7 +61,7 @@ export class SearchBarComponent implements OnInit {
       },
       queryParamsHandling: 'merge',
       replaceUrl: true,
-      fragment: this.tabService.userEntity,
+      fragment: this.tabService.tabEntity,
     });
   }
 }

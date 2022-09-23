@@ -1,4 +1,4 @@
-import { Observable, Subject } from 'rxjs';
+import { firstValueFrom, Observable, Subject } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { TableQueryParams } from '../models/table-query-params';
 import { PagedResponse } from '../models/paged-response';
@@ -32,6 +32,12 @@ export abstract class CrudService<T> {
     return result;
   }
 
+  async deleteMany(ids: string[]) {
+    const result = await this.http.delete(`${this.endpoint}`, { body: { ids } }).toPromise();
+    this.dataChangedSubject.next(true);
+    return result;
+  }
+
   async updateOne(id: string, data: Partial<T>) {
     const result = await this.http.put<T>(`${this.endpoint}/${id}`, data).toPromise();
     this.dataChangedSubject.next(true);
@@ -55,14 +61,12 @@ export abstract class CrudService<T> {
     return result;
   }
 
-  async deleteMany(ids: string[]) {
-    const result = await this.http
-      .delete<T>(`${this.endpoint}`, {
-        body: {
-          ids,
-        },
+  async updateManyData(data: any) {
+    const result = await firstValueFrom(
+      this.http.put<T>(`${this.endpoint}`, {
+        data,
       })
-      .toPromise();
+    );
     this.dataChangedSubject.next(true);
     return result;
   }

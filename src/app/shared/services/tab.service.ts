@@ -11,16 +11,16 @@ import { ViewAsService } from './view-as.service';
   providedIn: 'root',
 })
 export class TabService {
-  userEntity: string;
+  tabEntity: string;
   user: Admin;
 
   constructor(private router: Router, private authService: AuthService, private viewAsService: ViewAsService) {
     this.user = this.authService.user;
-    this.refreshActiveUserEntity();
+    this.updateTabEntity();
 
     router.events.subscribe((s) => {
       this.user = this.authService.user;
-      this.refreshActiveUserEntity();
+      this.updateTabEntity();
 
       // if needed, uncomment to scroll into view of the href # in the page
       // if (s instanceof NavigationEnd) {
@@ -36,24 +36,43 @@ export class TabService {
 
     viewAsService.dataChanged$().subscribe(() => {
       this.user = this.authService.user;
-      this.refreshActiveUserEntity();
+      this.updateTabEntity();
     });
   }
 
-  private refreshActiveUserEntity() {
+  private refreshActiveTabEntity() {
     if (!this.user) {
-      this.userEntity = '';
-    } else if (this.router.url.includes(Constants.profilePage)) {
-      this.userEntity = Constants.overviewTabs.notables;
-    } else if (this.user.type === AdminType.SUPERADMIN) {
-      if (this.router.url.includes(Constants.overviewPage)) {
-        this.userEntity = RouterUtils.getUrlHash(this.router) || Constants.overviewTabs.concierges;
-      } else {
-        this.userEntity = RouterUtils.getUrlHash(this.router) || Constants.assetsTabs.backgrounds;
-      }
-    } else {
-      this.userEntity = RouterUtils.getUrlHash(this.router) || Constants.overviewTabs.notables;
+      this.tabEntity = '';
+      return;
     }
-    this.userEntity = StringUtils.removePlural(this.userEntity);
+
+    if (this.router.url.includes(Constants.profilePage)) {
+      this.tabEntity = Constants.overviewTabs.notables;
+      return;
+    }
+
+    if (this.user.type === AdminType.SUPERADMIN) {
+      if (this.router.url.includes(Constants.overviewPage)) {
+        this.tabEntity = RouterUtils.getUrlHash(this.router) || Constants.overviewTabs.concierges;
+      } else {
+        this.tabEntity = RouterUtils.getUrlHash(this.router) || Constants.assetsTabs.backgrounds;
+      }
+      return;
+    }
+
+    if (this.router.url.includes(Constants.overviewPage)) {
+      this.tabEntity = RouterUtils.getUrlHash(this.router) || Constants.overviewTabs.notables;
+    } else {
+      this.tabEntity = RouterUtils.getUrlHash(this.router) || Constants.assetsTabs.backgrounds;
+    }
+  }
+
+  private removePluralOfTabEntity() {
+    this.tabEntity = StringUtils.removePlural(this.tabEntity);
+  }
+
+  private updateTabEntity() {
+    this.refreshActiveTabEntity();
+    this.removePluralOfTabEntity();
   }
 }

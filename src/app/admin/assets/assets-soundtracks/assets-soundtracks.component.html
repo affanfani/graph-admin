@@ -19,7 +19,7 @@
       [class.visible]="selection?.selected?.length"
       [class]="selection?.selected?.length ? 'table-selection' : 'table-selection hide-element-display'"
     >
-      <span>{{ selection?.selected?.length }} Item selected</span>
+      <app-item-selection-text [count]="selection?.selected?.length"></app-item-selection-text>
       <app-more-actions-assets
         [selection]="selection"
         [selectedId]="selectedId"
@@ -27,16 +27,11 @@
         [selectedItem]="selectedItem"
         [clearSelection]="clearSelection"
       ></app-more-actions-assets>
-      <!-- <div class="actions">
-      <button mat-icon-button matTooltip="Clear selection" (click)="clearSelection()">
-        <i class="icon">close</i>
-      </button>
-    </div> -->
     </div>
     <div class="flex-row-wrapper w100 search-bar-add-user-wrapper">
       <app-filters queryParams="status" [(displayedColumns)]="displayedColumns"> </app-filters>
       <div class="header-tools">
-        <button mat-flat-button class="add-button" color="primary">Upload</button>
+        <button mat-flat-button class="add-button" color="primary" (click)="openUploadDialog(false)">Upload</button>
       </div>
     </div>
   </div>
@@ -56,19 +51,20 @@
       <ng-container matColumnDef="name">
         <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
 
-        <td mat-cell *matCellDef="let row; let i = index" class="soundtrack-name-and-preview cursor-pointer">
-          <p class="name-display">{{ row.name }}</p>
-          <ng-container
-            *ngIf="{
-              key: row.url,
-              type: assetType.audio,
-              name: row.name,
-              status: row.status
-            } as variableAsset"
-          >
-            <app-asset [assetType]="assetType.audio" [givenAsset]="variableAsset" [isDisplayedOnTable]="true">
-            </app-asset>
-          </ng-container>
+        <td mat-cell *matCellDef="let row; let i = index">
+          <div class="soundtrack-name-and-preview cursor-pointer">
+            <p class="name-display">{{ row.name | trimFileExtension }}</p>
+            <ng-container
+              *ngIf="{
+                key: row.url,
+                type: assetType.audio,
+                name: row.name,
+                status: row.status
+              } as variableAsset"
+            >
+              <app-asset [givenAsset]="variableAsset" [isDisplayedOnTable]="true"> </app-asset>
+            </ng-container>
+          </div>
         </td>
       </ng-container>
 
@@ -86,8 +82,8 @@
           *matCellDef="let row; let i = index"
           [class]="this.currentTab !== assetTabs.GENERAL ? 'hide-element-display' : ''"
         >
-          <app-badge [color]="row.soundtrackCategory">{{
-            (row.soundtrackCategory | textHumanize) || 'Unknown'
+          <app-badge color="soundtrack-category">{{
+            (row.soundtrackCategoryName | textHumanize) || 'Unknown'
           }}</app-badge>
         </td>
       </ng-container>
