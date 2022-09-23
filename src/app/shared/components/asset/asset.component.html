@@ -86,6 +86,7 @@
           (click)="onClickInput($event)"
           (blur)="onBlurInput()"
           [disabled]="hasError"
+          [class.is-on-modal]="isOnModal"
           [class.is-soundtrack-category]="givenAsset.type === allAssetTypes.soundtrackCategory"
           type="text"
           placeholder="Enter file name"

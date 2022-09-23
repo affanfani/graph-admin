@@ -2,6 +2,10 @@ import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DataTableComponent } from 'src/app/shared/components/data-table.component';
+import {
+  UploadAssetDialogData,
+  UploadAssetsDialogComponent,
+} from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
 import { Asset, AssetStatus, AssetTab, AssetType } from 'src/app/shared/models/asset';
 import { PagedResponse } from 'src/app/shared/models/paged-response';
 import { TableQueryParams } from 'src/app/shared/models/table-query-params';
@@ -43,11 +47,26 @@ export class AssetsBrushesComponent extends DataTableComponent<Asset> implements
     const data = await this.assetsService.getAll({
       ...params,
       assetType: AssetType.brush,
+      assetTab: this.currentTab,
     });
     return data;
   }
 
-  changeTab(tab: AssetTab) {
+  async changeTab(tab: AssetTab) {
     this.currentTab = tab;
+    await this.reloadData();
+  }
+
+  openUploadDialog() {
+    const data: UploadAssetDialogData = {
+      assetType: AssetType.brush,
+      isGeneral: this.currentTab === AssetTab.GENERAL ? true : false,
+    };
+
+    this.dialog.open(UploadAssetsDialogComponent, {
+      width: '560px',
+      data,
+      autoFocus: false,
+    });
   }
 }

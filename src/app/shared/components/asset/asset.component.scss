@@ -55,6 +55,10 @@
         color: #373737;
         width: auto;
 
+        &.is-on-modal {
+          max-width: 190px;
+        }
+
         &.is-soundtrack-category {
           font-weight: 400;
         }
