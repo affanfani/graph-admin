@@ -67,6 +67,10 @@
     input {
       padding: 4px 8px;
       height: 28px;
+
+      &:disabled {
+        color: #858585;
+      }
     }
 
     button {
@@ -79,6 +83,12 @@
       letter-spacing: 1px;
       text-transform: uppercase;
       min-width: unset;
+      transition: all 150ms ease;
+
+      &:disabled {
+        background-color: #ededed;
+        color: #a6a6a6;
+      }
     }
   }
 }

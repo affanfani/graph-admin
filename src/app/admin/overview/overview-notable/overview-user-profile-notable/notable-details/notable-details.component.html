@@ -82,11 +82,26 @@
     <div class="flex-row-wrapper serial-number">
       <div class="form-group">
         <label for="serialNumber">iPad Serial Number</label>
-        <input type="text" name="serialNumber" id="serialNumber" />
+        <input
+          type="text"
+          name="serialNumber"
+          id="serialNumber"
+          [(ngModel)]="deviceSerialNumber"
+          [disabled]="isGenerateQrReadonly"
+        />
       </div>
-      <button mat-button>Generate QR</button>
-      <button mat-button>View generated QR</button>
-      <button mat-button>Edit</button>
+      <button
+        mat-button
+        class="loading-dark"
+        *ngIf="!user.deviceVerification || isEditingQr"
+        (click)="generateDeviceVerification()"
+        [disabled]="!deviceSerialNumber"
+        [appLoading]="isGenerateQrLoading"
+      >
+        Generate QR
+      </button>
+      <button mat-button *ngIf="user.deviceVerification && !isEditingQr">View generated QR</button>
+      <button mat-button *ngIf="user.deviceVerification && isGenerateQrReadonly" (click)="editQr()">Edit</button>
     </div>
   </div>
 </div>
