@@ -3,7 +3,7 @@
     <div class="header-row">
       <p>{{ uploadTitle }}</p>
       <button>
-        <img src="/assets/images/icons/close.svg" matTooltip="Cancel" (click)="cancel()" class="'cursor-pointer'" />
+        <img src="/assets/images/icons/close.svg" matTooltip="Cancel" (click)="cancel()" class="cursor-pointer" />
       </button>
     </div>
 
@@ -19,14 +19,38 @@
           labelField="fullName"
           valueField="_id"
           imageField="profilePictureUrl"
-          additionalFields="profilePicture"
+          additionalFields="profilePictureKey"
           [(ngModel)]="selectedNotableId"
-          (onBlur)="blurSelect()"
+          [httpResultsScopeInput]="httpResultsScope.NOTABLES"
+          [showCloseIconInput]="data.showCloseIcon"
           name="selectedNotable"
-          required
         >
         </app-select-http-input>
-        <app-input-error *ngIf="isAfterFocusSelect">This field is required</app-input-error>
+      </div>
+    </div>
+    <div
+      *ngIf="this.data.assetType === assetType.audio && this.data.isGeneral"
+      class="form-group assign-wrapper"
+      [class.adjust-spacing]="assets?.length"
+    >
+      <div class="form-group">
+        <label for="selectedCategory">Category</label>
+        <app-select-http-input
+          url="soundtracks-categories/group"
+          placeholder="Select a category"
+          labelField="name"
+          valueField="count"
+          additionalFields="order"
+          [queryParams]="queryParamsUploadSoundtracks"
+          [(ngModel)]="selectedSoundtrackCategoryName"
+          [httpResultsScopeInput]="httpResultsScope.SOUNDTRACKS"
+          [showCloseIconInput]="data.showCloseIcon"
+          [soundtrackCategoriesInput]="data?.soundtrackCategories"
+          [typeToSearchTextInput]="'No category found. Start adding categories.'"
+          (emitSelectedIndex)="selectedSoundtrackCategoryIndex = $event"
+          name="selectedCategory"
+        >
+        </app-select-http-input>
       </div>
     </div>
 
@@ -40,7 +64,10 @@
     </div>
     <app-error [error]="error"></app-error>
   </div>
-  <div *ngIf="assets?.length && !assetForm.invalid" class="actions">
+  <div
+    *ngIf="assets?.length && (this.data.isGeneral || selectedSoundtrackCategoryName || selectedNotableId)"
+    class="actions"
+  >
     <button (click)="upload()" [appLoading]="isLoading">
       <span>Upload</span>
     </button>

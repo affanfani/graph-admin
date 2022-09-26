@@ -9,26 +9,41 @@
   [required]="inputRequired"
   [readonly]="inputReadonly"
   [disabled]="inputDisabled"
-  (blur)="onBlur.next()"
-  (focus)="onFocus.next()"
   (open)="onTouched()"
-  (change)="onTouched()"
-  (clear)="onTouched()"
   [searchable]="false"
   [virtualScroll]="true"
   (scrollToEnd)="onScrollToEnd()"
+  (clear)="onClearSelect()"
+  (click)="onClickSelect()"
+  (focus)="onFocusSelect()"
+  (blur)="onBlurSelect()"
+  (change)="onChangeSelect()"
+  [isOpen]="isOpenedSelect"
+  [typeToSearchText]="typeToSearchTextInput"
   class="custom"
 >
   <ng-template ng-header-tmp>
     <app-search-bar
+      *ngIf="httpResultsScopeInput === httpResultsScope.NOTABLES"
       [searchPlaceholder]="'Search'"
       [isForTableSearch]="false"
       [showClear]="false"
       (searchValue)="onSearchValueInputChange($event)"
     ></app-search-bar>
+    <app-select-soundtrack-category-header
+      *ngIf="httpResultsScopeInput === httpResultsScope.SOUNDTRACKS"
+      [showCloseIconInput]="showCloseIconInput"
+      [soundtrackCategoriesInput]="soundtrackCategoriesInput"
+      (isDialogOpened)="handleEditCategoriesDialogOpenAndClose($event)"
+    >
+    </app-select-soundtrack-category-header>
   </ng-template>
 
-  <ng-template *ngIf="imageField" ng-label-tmp let-item="item">
+  <ng-template
+    *ngIf="imageField && httpResultsScopeInput !== httpResultsScope.SOUNDTRACKS"
+    ng-label-tmp
+    let-item="item"
+  >
     <div class="image-option">
       <app-avatar [src]="item.image" width="24" type="circle"></app-avatar>
       <p>{{ item.label }}</p>
@@ -36,7 +51,7 @@
   </ng-template>
 
   <ng-template
-    *ngIf="imageField"
+    *ngIf="imageField && httpResultsScopeInput !== httpResultsScope.SOUNDTRACKS"
     ng-option-tmp
     let-item="item"
     let-index="index"
@@ -44,8 +59,35 @@
     class="custom"
   >
     <div class="image-option">
-      <app-avatar [src]="item.image" width="24" type="circle"></app-avatar>
+      <app-avatar
+        width="24"
+        height="24"
+        type="circle"
+        [initialsFontSize]="'12px'"
+        [src]="item.image"
+        [userFullName]="item.label || ''"
+      ></app-avatar>
       <p>{{ item.label }}</p>
+    </div>
+  </ng-template>
+
+  <ng-template *ngIf="httpResultsScopeInput === httpResultsScope.SOUNDTRACKS" ng-label-tmp let-item="item">
+    <div class="image-option">
+      <p>{{ item.label }}</p>
+    </div>
+  </ng-template>
+
+  <ng-template
+    *ngIf="httpResultsScopeInput === httpResultsScope.SOUNDTRACKS"
+    ng-option-tmp
+    let-item="item"
+    let-index="index"
+    let-search="searchTerm"
+    class="custom"
+  >
+    <div class="grid-center-column-items justify-between soundtracks-categories w100" (click)="clickOption(index)">
+      <p>{{ item.label }}</p>
+      <p>{{ item.value }}</p>
     </div>
   </ng-template>
 </ng-select>

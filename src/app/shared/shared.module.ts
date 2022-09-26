@@ -67,8 +67,14 @@ import { PasswordConstraintsComponent } from './components/password-constraints/
 import { UploadAssetsDialogComponent } from './components/upload-assets-dialog/upload-assets-dialog.component';
 import { UploadAssetComponent } from './components/upload-asset/upload-asset.component';
 import { AssetComponent } from './components/asset/asset.component';
+import { VideoOverlayComponent } from './components/video-overlay/video-overlay.component';
 import { TrimFileExtensionPipe } from './pipes/trim-file-extension.pipe';
 import { QRCodeModule } from 'angularx-qrcode';
+import { MoreActionsAssetsComponent } from './components/more-actions-assets/more-actions-assets.component';
+import { SelectSoundtrackCategoryHeaderComponent } from './components/select-soundtrack-category-header/select-soundtrack-category-header.component';
+import { EditSoundtracksCategoriesDialogComponent } from './components/edit-soundtracks-categories-dialog/edit-soundtracks-categories-dialog.component';
+import { ItemSelectionTextComponent } from './components/item-selection-text/item-selection-text.component';
+import { DragDropModule } from '@angular/cdk/drag-drop';
 registerLocaleData(localeEnGb);
 
 export const DATE_FORMATS: MatDateFormats = {
@@ -105,6 +111,7 @@ const materialModules = [
 const usedModules = [
   FormsModule,
   ReactiveFormsModule,
+  DragDropModule,
   RouterModule,
   HttpClientModule,
   NgSelectModule,
@@ -161,6 +168,11 @@ const usedModules = [
     UploadAssetsDialogComponent,
     UploadAssetComponent,
     AssetComponent,
+    MoreActionsAssetsComponent,
+    SelectSoundtrackCategoryHeaderComponent,
+    EditSoundtracksCategoriesDialogComponent,
+    ItemSelectionTextComponent,
+    VideoOverlayComponent,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -211,6 +223,11 @@ const usedModules = [
     UploadAssetsDialogComponent,
     UploadAssetComponent,
     AssetComponent,
+    MoreActionsAssetsComponent,
+    SelectSoundtrackCategoryHeaderComponent,
+    EditSoundtracksCategoriesDialogComponent,
+    ItemSelectionTextComponent,
+    VideoOverlayComponent,
   ],
   providers: [
     {

@@ -1,11 +1,17 @@
-import { Component, forwardRef, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, EventEmitter, forwardRef, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { NgSelectComponent } from '@ng-select/ng-select';
-import { Subject, Observable, concat, of, merge, combineLatest, firstValueFrom } from 'rxjs';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Subject, Observable, concat, of, merge, firstValueFrom } from 'rxjs';
+import { UntilDestroy } from '@ngneat/until-destroy';
 import { map, distinctUntilChanged, startWith, debounceTime, tap, switchMap, catchError } from 'rxjs/operators';
 import { AutocompleteService } from '../../services/autocomplete.service';
 import { AbstractInputComponent } from '../abstract-input.component';
+import { SoundtrackAssetsCategory } from '../../services/soundtrack-category.service';
+
+export enum HttpResultsScope {
+  NOTABLES = 'notables',
+  SOUNDTRACKS = 'soundtracks',
+}
 
 @UntilDestroy()
 @Component({
@@ -31,7 +37,15 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
   @Input() queryParams: { [key: string]: string } = {};
   @Input() maxSuggestions: number;
   @Input() labelFieldFunction: (item: any) => string;
+  @Input() httpResultsScopeInput: HttpResultsScope;
+  @Input() showCloseIconInput = true;
+  @Input() typeToSearchTextInput = 'Type to search';
+  @Input() soundtrackCategoriesInput: SoundtrackAssetsCategory[] = [];
+  @Output() emitSelectedIndex: EventEmitter<string> = new EventEmitter();
 
+  isAfterFirstOpen = false;
+  isOpenedSelect = false;
+  httpResultsScope = HttpResultsScope;
   isLoading = false;
 
   page = 0;
@@ -151,5 +165,41 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
     } finally {
       this.isLoading = false;
     }
+  }
+
+  onClickSelect() {
+    if (this.isAfterFirstOpen) {
+      this.isOpenedSelect = !this.isOpenedSelect;
+      return;
+    }
+    this.isOpenedSelect = true;
+    this.isAfterFirstOpen = true;
+  }
+
+  onFocusSelect() {
+    this.isOpenedSelect = true;
+  }
+
+  onBlurSelect() {
+    if (this.httpResultsScopeInput !== this.httpResultsScope.NOTABLES) {
+      this.isOpenedSelect = false;
+    }
+    this.isAfterFirstOpen = false;
+  }
+
+  onChangeSelect() {
+    this.isOpenedSelect = false;
+  }
+
+  onClearSelect() {
+    this.isOpenedSelect = true;
+  }
+
+  handleEditCategoriesDialogOpenAndClose(value: boolean) {
+    this.isOpenedSelect = value;
+  }
+
+  clickOption(selectedIndex: string) {
+    this.emitSelectedIndex.emit(selectedIndex);
   }
 }

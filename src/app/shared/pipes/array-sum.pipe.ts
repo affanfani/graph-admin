@@ -18,7 +18,11 @@ export class ArraySumPipe implements PipeTransform {
         totalSum += TableUtils.arraySum(item);
       });
     } else {
-      totalSum += TableUtils.arraySum(value as number[]);
+      if (Array.isArray(value)) {
+        totalSum += TableUtils.arraySum(value as number[]);
+      } else {
+        totalSum += value;
+      }
     }
     return totalSum;
   }

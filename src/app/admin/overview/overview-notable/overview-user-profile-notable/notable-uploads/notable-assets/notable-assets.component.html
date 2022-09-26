@@ -8,7 +8,6 @@
   <div *ngIf="assetsToDisplay?.length" class="assets-wrapper">
     <ng-container *ngFor="let asset of assetsToDisplay; index as i">
       <app-asset
-        [assetType]="assetType"
         [givenAsset]="asset"
         (saveRenameChange)="saveRenameChangeAsset($event, i)"
         (removeItemChange)="removeItem($event, i)"

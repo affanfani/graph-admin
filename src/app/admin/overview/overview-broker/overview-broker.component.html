@@ -4,12 +4,12 @@
       [class.visible]="selection?.selected?.length"
       [class]="selection?.selected?.length ? 'table-selection' : 'table-selection hide-element-display'"
     >
-      <span>{{ selection?.selected?.length }} Item selected</span>
+      <app-item-selection-text [count]="selection?.selected?.length"></app-item-selection-text>
       <app-more-actions
         [selection]="selection"
         [selectedId]="selectedId"
         [isOnTableView]="true"
-        [selectedUser]="selectedUser"
+        [selectedItem]="selectedItem"
         [clearSelection]="clearSelection"
       ></app-more-actions>
       <!-- <div class="actions">
