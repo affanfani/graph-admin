@@ -1,8 +1,8 @@
-import { Component, Inject, Input, OnInit } from '@angular/core';
+import { Component, Inject, OnInit } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Notable, NotableAsset } from '../../models/notable';
-import { Asset, AssetType, CreateAsset, ReassignAssets } from '../../models/asset';
+import { AssetType, CreateAsset, ReassignAssets } from '../../models/asset';
 import { UploadScope } from '../../models/upload';
 import { AssetsService } from '../../services/assets.service';
 import { ToastService } from '../../services/toast.service';
@@ -42,7 +42,7 @@ export class UploadAssetsDialogComponent implements OnInit {
   constructor(
     public dialogRef: MatDialogRef<UploadAssetsDialogComponent>,
     private uploadService: UploadService,
-    private assetService: AssetsService,
+    private assetsService: AssetsService,
     private toastService: ToastService,
     @Inject(MAT_DIALOG_DATA) public data: UploadAssetDialogData
   ) {
@@ -124,7 +124,7 @@ export class UploadAssetsDialogComponent implements OnInit {
             soundtrackCategoryId: this.data.soundtrackCategories[this.selectedSoundtrackCategoryIndex]._id,
           }),
       };
-      await this.assetService.addOne(createAsset);
+      await this.assetsService.addOne(createAsset);
       this.dialogRef.close();
       this.toastService.showSuccess('Assets updated');
     } catch (error) {
@@ -160,10 +160,13 @@ export class UploadAssetsDialogComponent implements OnInit {
     try {
       this.isLoading = true;
       const reassignAssets: ReassignAssets = {
-        notableId: this.selectedNotableId,
         assetsKeys: this.data.partialAssets,
+        ...(this.selectedNotableId && { notableId: this.selectedNotableId }),
+        ...(this.selectedSoundtrackCategoryIndex && {
+          soundtrackCategoryId: this.data.soundtrackCategories[this.selectedSoundtrackCategoryIndex]._id,
+        }),
       };
-      await this.assetService.updateManyData(reassignAssets);
+      await this.assetsService.updateManyData(reassignAssets);
       this.dialogRef.close(true);
       this.toastService.showSuccess('Assets updated');
     } catch (error) {

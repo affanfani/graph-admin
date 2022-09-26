@@ -1,6 +1,6 @@
 <ng-container *ngIf="selection && isOnTableView">
   <section class="selection-wrapper" *ngIf="selection?.selected?.length === 1 && selectedId && selectedItem">
-    <button (click)="openMoveToDialog()">
+    <button *ngIf="!hideMoveTo" (click)="openMoveToDialog()">
       <span>Move to...</span>
     </button>
     <button *ngIf="selectedItem.status !== assetStatus.DISABLED" (click)="changeAssetStatus(assetStatus.DISABLED)">
@@ -14,7 +14,7 @@
     </button>
   </section>
   <section class="selection-wrapper" *ngIf="selection?.selected?.length > 1">
-    <button (click)="openMoveToDialog()">
+    <button *ngIf="!hideMoveTo" (click)="openMoveToDialog()">
       <span>Move to...</span>
     </button>
     <button (click)="bulkChangeAssetStatus(assetStatus.DISABLED)">

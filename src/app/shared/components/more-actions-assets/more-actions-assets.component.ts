@@ -5,7 +5,7 @@ import { AuthService } from '../../services/auth.service';
 import { ToastService } from '../../services/toast.service';
 import { TabService } from '../../services/tab.service';
 import { Admin } from '../../models/admin';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { Asset, AssetStatus, AssetType, ReassignAssets } from '../../models/asset';
 import { AssetsService } from '../../services/assets.service';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
@@ -14,6 +14,7 @@ import {
   UploadAssetsDialogComponent,
 } from '../upload-assets-dialog/upload-assets-dialog.component';
 import { NotableAsset } from '../../models/notable';
+import { SoundtrackAssetsCategory } from '../../services/soundtrack-category.service';
 
 @Component({
   selector: 'app-more-actions-assets',
@@ -31,6 +32,8 @@ export class MoreActionsAssetsComponent implements OnInit {
   @Input() isOnTableView = false;
   @Input() isGeneralTab = true;
   @Input() partialAssets: NotableAsset[] = [];
+  @Input() hideMoveTo = false;
+  @Input() soundtrackCategories: SoundtrackAssetsCategory[] = [];
   @Input('clearSelection')
   clearSelection: () => void;
 
@@ -39,7 +42,7 @@ export class MoreActionsAssetsComponent implements OnInit {
   constructor(
     public route: ActivatedRoute,
     public router: Router,
-    private toast: ToastService,
+    private toastService: ToastService,
     private authService: AuthService,
     public tabService: TabService,
     private assetsService: AssetsService,
@@ -55,7 +58,7 @@ export class MoreActionsAssetsComponent implements OnInit {
       this.error = null;
       this.isLoading = true;
       await this.assetsService.updateOne(this.selectedId, { status });
-      this.toast.show('Asset updated');
+      this.toastService.show('Asset updated');
     } catch (error) {
       this.error = error;
     } finally {
@@ -116,7 +119,7 @@ export class MoreActionsAssetsComponent implements OnInit {
       if (!result) return;
       await this.assetsService.deleteOne(this.selectedId);
       this.afterAssetModify();
-      this.toast.show('Asset deleted');
+      this.toastService.show('Asset deleted');
     });
   }
 
@@ -126,7 +129,7 @@ export class MoreActionsAssetsComponent implements OnInit {
       this.isLoading = true;
 
       await this.assetsService.updateManyStatus(this.selection.selected, status);
-      this.toast.show('Assets updated');
+      this.toastService.show('Assets updated');
     } catch (error) {
       this.error = error;
     } finally {
@@ -165,7 +168,7 @@ export class MoreActionsAssetsComponent implements OnInit {
       if (!result) return;
       await this.assetsService.deleteMany(this.selection.selected);
       this.afterAssetModify();
-      this.toast.show('Assets deleted');
+      this.toastService.show('Assets deleted');
     });
   }
 
@@ -176,15 +179,51 @@ export class MoreActionsAssetsComponent implements OnInit {
   openMoveToDialog() {
     const selectedAssets = this.partialAssets.filter((item) => this.selection.selected.includes(item._id));
 
+    if (this.selectedItem.type === AssetType.audio) {
+      const afterCloseDialog = () => {
+        dialogConfirmationRef.afterClosed().subscribe(async (result: boolean) => {
+          if (!result) return;
+          this.afterAssetModify();
+        });
+      };
+      const data: UploadAssetDialogData = {
+        assetType: this.selectedItem.type,
+        isGeneral: this.isGeneralTab,
+        isReassign: true,
+        partialAssets: selectedAssets,
+        soundtrackCategories: this.soundtrackCategories,
+      };
+
+      let dialogConfirmationRef: MatDialogRef<UploadAssetsDialogComponent, any>;
+      if (this.isGeneralTab) {
+        dialogConfirmationRef = this.dialogConfirmation.open(UploadAssetsDialogComponent, {
+          data,
+          autoFocus: false,
+          restoreFocus: false,
+        });
+        afterCloseDialog();
+        return;
+      }
+
+      data.isGeneral = false;
+      dialogConfirmationRef = this.dialogConfirmation.open(UploadAssetsDialogComponent, {
+        data,
+        autoFocus: false,
+        restoreFocus: false,
+      });
+      afterCloseDialog();
+      return;
+    }
+
+    // else, AssetType is brush
     if (!this.isGeneralTab) {
       const dialogConfirmationRef = this.dialogConfirmation.open(ConfirmationDialogComponent, {
         data: {
-          title: 'Move assets to General?',
-          message: `This action will affect ${selectedAssets.length} `.concat(
-            selectedAssets.length < 2 ? 'item.' : 'items.'
-          ),
+          title: 'Move ' + (selectedAssets.length < 2 ? 'asset' : 'assets') + ' to General?',
+          message:
+            `This action will affect ${selectedAssets.length} ` + (selectedAssets.length < 2 ? 'item.' : 'items.'),
           actionMessage: 'Yes',
-          color: 'warn',
+          color: 'info',
         },
         autoFocus: false,
         restoreFocus: false,
@@ -192,7 +231,7 @@ export class MoreActionsAssetsComponent implements OnInit {
 
       dialogConfirmationRef.afterClosed().subscribe(async (result: boolean) => {
         if (!result) return;
-        await this.moveAssetsToGeneral();
+        await this.moveAssetsToGeneral(selectedAssets);
         this.afterAssetModify();
       });
       return;
@@ -216,20 +255,18 @@ export class MoreActionsAssetsComponent implements OnInit {
     });
   }
 
-  async moveAssetsToGeneral() {
-    // try {
-    //   this.isLoading = true;
-    //   const reassignAssets: ReassignAssets = {
-    //     notableId: this.selectedNotableId,
-    //     assetsKeys: this.data.partialAssets,
-    //   };
-    //   await this.assetService.updateManyData(reassignAssets);
-    //   this.dialogRef.close(true);
-    //   this.toastService.showSuccess('Assets updated');
-    // } catch (error) {
-    //   this.toastService.showError(error);
-    // } finally {
-    //   this.isLoading = false;
-    // }
+  async moveAssetsToGeneral(selectedAssets: NotableAsset[]) {
+    try {
+      this.isLoading = true;
+      const reassignAssets: ReassignAssets = {
+        assetsKeys: selectedAssets,
+      };
+      await this.assetsService.updateManyData(reassignAssets);
+      this.toastService.showSuccess('Assets updated');
+    } catch (error) {
+      this.toastService.showError(error);
+    } finally {
+      this.isLoading = false;
+    }
   }
 }

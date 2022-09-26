@@ -5,6 +5,10 @@
   display: grid;
   align-content: space-between;
 
+  &.is-assigning {
+    min-height: 600px;
+  }
+
   .assign-wrapper {
     margin-bottom: 24px;
 

@@ -89,6 +89,7 @@
           (blur)="onBlurInput()"
           [disabled]="hasError || isInputDisabled"
           [class.table-display]="isDisplayedOnTable"
+          [class.is-input-disabled]="isInputDisabled"
           [class.is-on-modal]="isOnModal"
           [class.is-soundtrack-category]="givenAsset.type === allAssetTypes.soundtrackCategory"
           type="text"

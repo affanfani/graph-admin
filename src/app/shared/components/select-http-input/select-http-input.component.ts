@@ -192,6 +192,7 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
   }
 
   onClearSelect() {
+    this.emitSelectedIndex.emit('');
     this.isOpenedSelect = true;
   }
 
