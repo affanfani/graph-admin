@@ -1,7 +1,10 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { Notable, NotableStatus } from 'src/app/shared/models/notable';
 import { NotableService } from 'src/app/shared/services/notable.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
+import { ConfirmationService } from '../../../../../shared/services/confirmation.service';
+import { DeviceVerificationDialogComponent } from './device-verification-dialog/device-verification-dialog.component';
 
 @Component({
   selector: 'app-notable-details',
@@ -19,7 +22,12 @@ export class NotableDetailsComponent implements OnChanges {
   isGenerateQrReadonly = false;
   isGenerateQrLoading = false;
 
-  constructor(private notableService: NotableService, private toast: ToastService) {}
+  constructor(
+    private notableService: NotableService,
+    private toast: ToastService,
+    private dialog: MatDialog,
+    private confirmationService: ConfirmationService
+  ) {}
 
   ngOnChanges(changes: SimpleChanges): void {
     if (this.user) {
@@ -38,9 +46,44 @@ export class NotableDetailsComponent implements OnChanges {
     }
   }
 
+  cancelEdit() {
+    this.isEditingQr = false;
+    this.isGenerateQrReadonly = true;
+    this.deviceSerialNumber = this.user.deviceVerification?.deviceSerialNumber ?? '';
+  }
+
   editQr() {
     this.isEditingQr = true;
     this.isGenerateQrReadonly = false;
+  }
+
+  viewQr() {
+    if (!this.user.deviceVerification) return;
+    this.dialog.open(DeviceVerificationDialogComponent, {
+      data: {
+        deviceVerification: this.user.deviceVerification,
+        notableName: this.user.fullName,
+      },
+      width: '560px',
+      height: '620px',
+      maxWidth: '95vw',
+      maxHeight: '90vh',
+      autoFocus: false,
+    });
+  }
+
+  async generateQr() {
+    if (this.isEditingQr) {
+      this.confirmationService.confirm({
+        message:
+          'Are you sure you want to generate a new QR verification code? This will overwrite the existing QR code.',
+        onSuccess: async () => {
+          await this.generateDeviceVerification();
+        },
+      });
+    } else {
+      await this.generateDeviceVerification();
+    }
   }
 
   async generateDeviceVerification() {
@@ -51,6 +94,8 @@ export class NotableDetailsComponent implements OnChanges {
       });
       this.isEditingQr = false;
       this.isGenerateQrReadonly = true;
+      this.user.deviceVerification = result;
+      this.viewQr();
     } catch (error) {
       this.error = error;
     } finally {

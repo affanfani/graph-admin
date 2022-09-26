@@ -1,0 +1,25 @@
+<div class="dialog-header">
+  <h1 mat-dialog-title>Generate QR</h1>
+  <button mat-dialog-close mat-icon-button class="close-button">
+    <img src="/assets/images/icons/close.svg" />
+  </button>
+</div>
+
+<div mat-dialog-content>
+  <div class="qr-code">
+    <qrcode
+      [qrdata]="data.deviceVerification.verificationCode"
+      [width]="1200"
+      [margin]="0"
+      [errorCorrectionLevel]="'H'"
+      #canvas
+    ></qrcode>
+    <p class="code">{{ data.deviceVerification.verificationCode }}</p>
+  </div>
+
+  <div mat-dialog-actions>
+    <button class="cancel" mat-stroked-button (click)="dialogRef.close()">Cancel</button>
+    <button class="primary" mat-flat-button color="primary" (click)="downdloadQr(canvas)">Download PNG</button>
+  </div>
+  <app-error [error]="error"></app-error>
+</div>
