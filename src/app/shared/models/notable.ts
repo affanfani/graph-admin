@@ -30,6 +30,13 @@ export interface NotableAssetForUpdate {
   name: string;
 }
 
+export interface DeviceVerification {
+  deviceSerialNumber: string;
+  verificationCode: string;
+  expiresAt: Date;
+  activatedAt?: Date;
+}
+
 export interface Notable extends BaseUser {
   status: NotableStatus;
   profession: string;
@@ -48,6 +55,7 @@ export interface Notable extends BaseUser {
   brushes?: NotableAssetDisplayed[];
   asset?: NotableAsset; // only for adding and update
   assetsKeys?: NotableAsset[]; // only for adding
+  deviceVerification?: DeviceVerification;
 }
 
 export enum NotableProfession {
