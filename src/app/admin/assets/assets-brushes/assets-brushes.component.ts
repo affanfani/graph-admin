@@ -51,15 +51,12 @@ export class AssetsBrushesComponent extends DataTableComponent<Asset> implements
       assetType: AssetType.brush,
       assetTab: this.currentTab,
     });
-    this.partialAssets = data.data.map((item) => {
-      const asset: NotableAsset = {
-        _id: item._id,
-        name: item.name,
-        type: item.type,
-        ...(item?.key && { key: item.url }),
-      };
-      return asset;
-    });
+    this.partialAssets = data.data.map((item) => ({
+      _id: item._id,
+      name: item.name,
+      type: item.type,
+      ...(item?.key && { key: item.url }),
+    }));
     return data;
   }
 

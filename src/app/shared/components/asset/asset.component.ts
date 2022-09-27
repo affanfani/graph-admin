@@ -5,6 +5,7 @@ import { NotableAsset } from '../../models/notable';
 import { StringUtils } from '../../utils/string.utils';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
 import { OverlayVideoService } from '../../services/overlay-video.service';
+import { take } from 'rxjs/operators';
 @Component({
   selector: 'app-asset',
   templateUrl: './asset.component.html',
@@ -169,10 +170,13 @@ export class AssetComponent implements OnInit, AfterViewInit {
       restoreFocus: false,
     });
 
-    dialogConfirmationRef.afterClosed().subscribe(async (result: boolean) => {
-      if (!result) return;
-      this.removeItemChange.emit(this.assetId);
-    });
+    dialogConfirmationRef
+      .afterClosed()
+      .pipe(take(1))
+      .subscribe(async (result: boolean) => {
+        if (!result) return;
+        this.removeItemChange.emit(this.assetId);
+      });
   }
 
   onSaveRename(event) {

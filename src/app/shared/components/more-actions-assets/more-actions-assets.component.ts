@@ -5,7 +5,7 @@ import { AuthService } from '../../services/auth.service';
 import { ToastService } from '../../services/toast.service';
 import { TabService } from '../../services/tab.service';
 import { Admin } from '../../models/admin';
-import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { MatDialog } from '@angular/material/dialog';
 import { Asset, AssetStatus, AssetType, ReassignAssets } from '../../models/asset';
 import { AssetsService } from '../../services/assets.service';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
@@ -15,6 +15,7 @@ import {
 } from '../upload-assets-dialog/upload-assets-dialog.component';
 import { NotableAsset } from '../../models/notable';
 import { SoundtrackAssetsCategory } from '../../services/soundtrack-category.service';
+import { take } from 'rxjs/operators';
 
 @Component({
   selector: 'app-more-actions-assets',
@@ -104,23 +105,25 @@ export class MoreActionsAssetsComponent implements OnInit {
   }
 
   openConfirmationDialogSingleDelete(title: string, message: string, actionMessage: string, color: 'warn' | 'info') {
-    const dialogConfirmationRef = this.dialogConfirmation.open(ConfirmationDialogComponent, {
-      data: {
-        title,
-        message,
-        actionMessage,
-        color,
-      },
-      autoFocus: false,
-      restoreFocus: false,
-    });
-
-    dialogConfirmationRef.afterClosed().subscribe(async (result: boolean) => {
-      if (!result) return;
-      await this.assetsService.deleteOne(this.selectedId);
-      this.afterAssetModify();
-      this.toastService.show('Asset deleted');
-    });
+    this.dialogConfirmation
+      .open(ConfirmationDialogComponent, {
+        data: {
+          title,
+          message,
+          actionMessage,
+          color,
+        },
+        autoFocus: false,
+        restoreFocus: false,
+      })
+      .afterClosed()
+      .pipe(take(1))
+      .subscribe(async (result: boolean) => {
+        if (!result) return;
+        await this.assetsService.deleteOne(this.selectedId);
+        this.afterAssetModify();
+        this.toastService.show('Asset deleted');
+      });
   }
 
   async bulkChangeAssetStatus(status: AssetStatus) {
@@ -153,23 +156,25 @@ export class MoreActionsAssetsComponent implements OnInit {
   }
 
   openConfirmationDialogBulkDelete(title: string, message: string, actionMessage: string, color: 'warn' | 'info') {
-    const dialogConfirmationRef = this.dialogConfirmation.open(ConfirmationDialogComponent, {
-      data: {
-        title,
-        message,
-        actionMessage,
-        color,
-      },
-      autoFocus: false,
-      restoreFocus: false,
-    });
-
-    dialogConfirmationRef.afterClosed().subscribe(async (result: boolean) => {
-      if (!result) return;
-      await this.assetsService.deleteMany(this.selection.selected);
-      this.afterAssetModify();
-      this.toastService.show('Assets deleted');
-    });
+    this.dialogConfirmation
+      .open(ConfirmationDialogComponent, {
+        data: {
+          title,
+          message,
+          actionMessage,
+          color,
+        },
+        autoFocus: false,
+        restoreFocus: false,
+      })
+      .afterClosed()
+      .pipe(take(1))
+      .subscribe(async (result: boolean) => {
+        if (!result) return;
+        await this.assetsService.deleteMany(this.selection.selected);
+        this.afterAssetModify();
+        this.toastService.show('Assets deleted');
+      });
   }
 
   private afterAssetModify() {
@@ -180,12 +185,6 @@ export class MoreActionsAssetsComponent implements OnInit {
     const selectedAssets = this.partialAssets.filter((item) => this.selection.selected.includes(item._id));
 
     if (this.selectedItem.type === AssetType.audio) {
-      const afterCloseDialog = () => {
-        dialogConfirmationRef.afterClosed().subscribe(async (result: boolean) => {
-          if (!result) return;
-          this.afterAssetModify();
-        });
-      };
       const data: UploadAssetDialogData = {
         assetType: this.selectedItem.type,
         isGeneral: this.isGeneralTab,
@@ -193,47 +192,43 @@ export class MoreActionsAssetsComponent implements OnInit {
         partialAssets: selectedAssets,
         soundtrackCategories: this.soundtrackCategories,
       };
-
-      let dialogConfirmationRef: MatDialogRef<UploadAssetsDialogComponent, any>;
-      if (this.isGeneralTab) {
-        dialogConfirmationRef = this.dialogConfirmation.open(UploadAssetsDialogComponent, {
+      this.dialogConfirmation
+        .open(UploadAssetsDialogComponent, {
           data,
           autoFocus: false,
           restoreFocus: false,
+        })
+        .afterClosed()
+        .pipe(take(1))
+        .subscribe(async (result: boolean) => {
+          if (!result) return;
+          this.afterAssetModify();
         });
-        afterCloseDialog();
-        return;
-      }
-
-      data.isGeneral = false;
-      dialogConfirmationRef = this.dialogConfirmation.open(UploadAssetsDialogComponent, {
-        data,
-        autoFocus: false,
-        restoreFocus: false,
-      });
-      afterCloseDialog();
       return;
     }
 
     // else, AssetType is brush
     if (!this.isGeneralTab) {
-      const dialogConfirmationRef = this.dialogConfirmation.open(ConfirmationDialogComponent, {
-        data: {
-          title: 'Move ' + (selectedAssets.length < 2 ? 'asset' : 'assets') + ' to General?',
-          message:
-            `This action will affect ${selectedAssets.length} ` + (selectedAssets.length < 2 ? 'item.' : 'items.'),
-          actionMessage: 'Yes',
-          color: 'info',
-        },
-        autoFocus: false,
-        restoreFocus: false,
-      });
-
-      dialogConfirmationRef.afterClosed().subscribe(async (result: boolean) => {
-        if (!result) return;
-        await this.moveAssetsToGeneral(selectedAssets);
-        this.afterAssetModify();
-      });
+      this.dialogConfirmation
+        .open(ConfirmationDialogComponent, {
+          data: {
+            title: `Move ${selectedAssets.length < 2 ? 'asset' : 'assets'} to General?`,
+            message: `This action will affect ${selectedAssets.length} ${
+              selectedAssets.length < 2 ? 'item.' : 'items.'
+            }`,
+            actionMessage: 'Yes',
+            color: 'info',
+          },
+          autoFocus: false,
+          restoreFocus: false,
+        })
+        .afterClosed()
+        .pipe(take(1))
+        .subscribe(async (result: boolean) => {
+          if (!result) return;
+          await this.moveAssetsToGeneral(selectedAssets);
+          this.afterAssetModify();
+        });
       return;
     }
 
@@ -243,16 +238,18 @@ export class MoreActionsAssetsComponent implements OnInit {
       isReassign: true,
       partialAssets: selectedAssets,
     };
-    const dialogConfirmationRef = this.dialogConfirmation.open(UploadAssetsDialogComponent, {
-      data,
-      autoFocus: false,
-      restoreFocus: false,
-    });
-
-    dialogConfirmationRef.afterClosed().subscribe(async (result: boolean) => {
-      if (!result) return;
-      this.afterAssetModify();
-    });
+    this.dialogConfirmation
+      .open(UploadAssetsDialogComponent, {
+        data,
+        autoFocus: false,
+        restoreFocus: false,
+      })
+      .afterClosed()
+      .pipe(take(1))
+      .subscribe(async (result: boolean) => {
+        if (!result) return;
+        this.afterAssetModify();
+      });
   }
 
   async moveAssetsToGeneral(selectedAssets: NotableAsset[]) {
