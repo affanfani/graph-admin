@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { SoundtrackAssetsCategory, SoundtrackCategoryService } from '../../services/soundtrack-category.service';
 import { EditSoundtracksCategoriesDialogComponent } from '../edit-soundtracks-categories-dialog/edit-soundtracks-categories-dialog.component';
@@ -15,7 +15,7 @@ export interface EditSoundtracksCategoriesDialogData {
 })
 export class SelectSoundtrackCategoryHeaderComponent implements OnInit {
   @Input() showCloseIconInput = true;
-  @Input() soundtrackCategoriesInput: any[];
+  @Input() soundtrackCategoriesInput: SoundtrackAssetsCategory[];
 
   constructor(public dialog: MatDialog, private soundtrackCategoryService: SoundtrackCategoryService) {
     soundtrackCategoryService.hasSavedChanges = false;
