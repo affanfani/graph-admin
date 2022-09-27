@@ -143,9 +143,19 @@ thead {
   height: 16px;
 }
 .mat-sort-header-container {
-  display: flex;
+  display: grid !important;
+  grid-auto-flow: column !important;
   justify-content: space-between !important;
   align-items: center !important;
+  grid-template-columns: 1fr;
+
+  p {
+    margin: 0px;
+  }
+}
+
+.mat-sort-header-content {
+  justify-content: space-between !important;
 }
 
 .mat-sort-header-arrow[style] {
