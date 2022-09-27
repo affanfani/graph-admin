@@ -10,10 +10,6 @@ import { Asset, AssetStatus, AssetTab, AssetType } from 'src/app/shared/models/a
 import { PagedResponse } from 'src/app/shared/models/paged-response';
 import { TableQueryParams } from 'src/app/shared/models/table-query-params';
 import { AssetsService } from 'src/app/shared/services/assets.service';
-import {
-  SoundtrackAssetsCategory,
-  SoundtrackCategoryService,
-} from 'src/app/shared/services/soundtrack-category.service';
 import { TabService } from 'src/app/shared/services/tab.service';
 import { Constants } from 'src/app/shared/utils/constants';
 
@@ -30,15 +26,9 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
   assetType = AssetType;
   assetTabs = AssetTab;
   currentTab: AssetTab;
-  soundtrackCategories: SoundtrackAssetsCategory[] = [];
   dialogRef: MatDialogRef<UploadAssetsDialogComponent, UploadAssetsDialogComponent>;
 
-  constructor(
-    private assetsService: AssetsService,
-    private soundtrackCategoryService: SoundtrackCategoryService,
-    public tabService: TabService,
-    public dialog: MatDialog
-  ) {
+  constructor(private assetsService: AssetsService, public tabService: TabService, public dialog: MatDialog) {
     super(assetsService, Constants.assetsTabs.soundtracks);
     this.currentTab = AssetTab.GENERAL;
   }
@@ -52,20 +42,9 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
       .subscribe(() => {
         this.reloadData();
       });
-
-    this.soundtrackCategoryService
-      .dataChanged$()
-      .pipe(untilDestroyed(this))
-      .subscribe(() => {
-        this.reloadData();
-      });
   }
 
   async fetchData(params: TableQueryParams): Promise<PagedResponse<Asset>> {
-    if (this.dialogRef) {
-      this.dialogRef.close();
-    }
-    this.soundtrackCategories = await this.soundtrackCategoryService.getSoundtracksCategories();
     const data = await this.assetsService.getAll({
       ...params,
       assetType: AssetType.audio,
@@ -79,12 +58,11 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
     await this.reloadData();
   }
 
-  openUploadDialog(showCloseIcon: boolean) {
+  openUploadDialog() {
     const data: UploadAssetDialogData = {
       assetType: AssetType.audio,
       isGeneral: this.currentTab === AssetTab.GENERAL ? true : false,
-      showCloseIcon,
-      soundtrackCategories: this.soundtrackCategories,
+      showCloseIcon: false,
     };
 
     this.dialogRef = this.dialog.open(UploadAssetsDialogComponent, {

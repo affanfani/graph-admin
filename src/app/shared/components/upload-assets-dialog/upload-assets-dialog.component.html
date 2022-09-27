@@ -40,14 +40,13 @@
           placeholder="Select a category"
           labelField="name"
           valueField="count"
-          additionalFields="order"
+          additionalFields="order,_id"
           [queryParams]="queryParamsUploadSoundtracks"
           [(ngModel)]="selectedSoundtrackCategoryName"
           [httpResultsScopeInput]="httpResultsScope.SOUNDTRACKS"
           [showCloseIconInput]="data.showCloseIcon"
-          [soundtrackCategoriesInput]="data?.soundtrackCategories"
           [typeToSearchTextInput]="'No category found. Start adding categories.'"
-          (emitSelectedIndex)="selectedSoundtrackCategoryIndex = $event"
+          (emitSelectedSoundtrackCategoryId)="selectedSoundtrackCategoryId = $event"
           name="selectedCategory"
         >
         </app-select-http-input>

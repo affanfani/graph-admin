@@ -35,7 +35,7 @@ export class UploadAssetsDialogComponent implements OnInit {
   queryParamsUploadSoundtracks = {
     assetType: AssetType.audio,
   };
-  selectedSoundtrackCategoryIndex: string;
+  selectedSoundtrackCategoryId: string;
 
   constructor(
     public dialogRef: MatDialogRef<UploadAssetsDialogComponent>,
@@ -113,8 +113,8 @@ export class UploadAssetsDialogComponent implements OnInit {
         assetsKeys,
         ...(this.selectedNotableId && { notableId: this.selectedNotableId }),
         ...(this.data.isGeneral &&
-          this.selectedSoundtrackCategoryIndex && {
-            soundtrackCategoryId: this.data.soundtrackCategories[this.selectedSoundtrackCategoryIndex]._id,
+          this.selectedSoundtrackCategoryId && {
+            soundtrackCategoryId: this.selectedSoundtrackCategoryId,
           }),
       };
       await this.assetService.addOne(createAsset);
