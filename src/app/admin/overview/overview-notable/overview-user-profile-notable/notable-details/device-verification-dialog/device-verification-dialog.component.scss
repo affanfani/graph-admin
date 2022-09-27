@@ -1,0 +1,68 @@
+:host {
+  display: flex;
+  padding: 20px 24px;
+  flex-direction: column;
+  height: 100%;
+}
+
+.mat-dialog-content {
+  flex-grow: 1;
+  margin: 0;
+  padding: 0;
+  display: flex !important;
+  flex-direction: column;
+
+  .qr-code {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+
+    .code {
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 20px;
+      text-align: center;
+      color: #373737;
+      margin-top: 20px;
+    }
+  }
+
+  qrcode {
+    width: 100%;
+    max-width: 335px;
+    display: block;
+
+    ::ng-deep {
+      canvas {
+        width: 100% !important;
+        height: auto !important;
+      }
+    }
+  }
+}
+
+.mat-dialog-actions {
+  margin-bottom: 0;
+  margin-top: auto;
+
+  button {
+    line-height: 40px;
+    border-radius: 0;
+
+    &.mat-stroked-button {
+      line-height: 38px;
+    }
+
+    &.cancel {
+      flex-grow: 1;
+      max-width: 180px;
+    }
+
+    &.primary {
+      flex-grow: 1;
+      background-color: #bd884b;
+    }
+  }
+}
