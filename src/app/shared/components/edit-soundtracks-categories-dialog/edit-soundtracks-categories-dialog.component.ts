@@ -40,8 +40,8 @@ export class EditSoundtracksCategoriesDialogComponent implements OnInit {
 
   ngOnInit(): void {}
 
-  closeDialog() {
-    this.soundtrackCategoryService.hasSavedChanges = false;
+  closeDialog(hasSavedChanges: boolean) {
+    this.soundtrackCategoryService.hasSavedChanges = hasSavedChanges;
     this.dialogRef.close();
   }
 
@@ -109,8 +109,7 @@ export class EditSoundtracksCategoriesDialogComponent implements OnInit {
         await this.soundtrackCategoryService.updateManyData(newOrder);
       }
       this.toastService.showSuccess('Soundtracks categories updated');
-      this.soundtrackCategoryService.hasSavedChanges = true;
-      this.dialogRef.close();
+      this.closeDialog(true);
     } catch (error) {
       this.toastService.showError(error);
     } finally {
