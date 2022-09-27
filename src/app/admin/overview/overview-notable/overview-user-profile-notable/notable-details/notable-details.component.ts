@@ -73,17 +73,16 @@ export class NotableDetailsComponent implements OnChanges {
   }
 
   async generateQr() {
-    if (this.isEditingQr) {
-      this.confirmationService.confirm({
-        message:
-          'Are you sure you want to generate a new QR verification code? This will overwrite the existing QR code.',
-        onSuccess: async () => {
-          await this.generateDeviceVerification();
-        },
-      });
-    } else {
-      await this.generateDeviceVerification();
+    if (!this.isEditingQr) {
+      return this.generateDeviceVerification();
     }
+    this.confirmationService.confirm({
+      message:
+        'Are you sure you want to generate a new QR verification code? This will overwrite the existing QR code.',
+      onSuccess: async () => {
+        await this.generateDeviceVerification();
+      },
+    });
   }
 
   async generateDeviceVerification() {
