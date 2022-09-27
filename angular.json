@@ -42,7 +42,7 @@
             "polyfills": "src/polyfills.ts",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
-            "allowedCommonJsDependencies": ["dayjs"],
+            "allowedCommonJsDependencies": ["dayjs", "@cordobo/qrcode"],
             "assets": ["src/favicon.ico", "src/assets"],
             "styles": [
               "./node_modules/normalize.css/normalize.css",
