@@ -69,9 +69,13 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
       .subscribe();
   }
 
-  masterToggle(event) {
+  async masterToggle(event) {
     this.isAllFromPageSelected ? this.selection.clear() : this.data.forEach((row) => this.selection.select(row._id));
     this.isAllFromPageSelected = !this.isAllFromPageSelected;
+    if (this.selection.selected.length === 1) {
+      this.selectedId = this.selection.selected[0];
+      await this.reloadSelectedItem();
+    }
   }
 
   toggleCheckbox(id) {
