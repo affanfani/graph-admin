@@ -20,8 +20,12 @@
     height: 256px;
     scrollbar-width: thin;
 
-    &.notable-selected {
+    &.is-notable-selected {
       height: 256px;
+    }
+
+    &.is-brush-asset-and-general-tab {
+      height: 248px;
     }
 
     &::-webkit-scrollbar {

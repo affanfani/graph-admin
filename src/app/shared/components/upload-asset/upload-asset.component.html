@@ -41,7 +41,9 @@
 
   <div
     *ngIf="pendingUploadFiles.length"
-    [class]="isNotableSelected ? 'uploaded-files notable-selected' : 'uploaded-files'"
+    class="uploaded-files"
+    [class.is-notable-selected]="isNotableSelected"
+    [class.is-brush-asset-and-general-tab]="assetType === allAssetType.brush && isGeneralTab"
   >
     <ng-container *ngFor="let pendingAsset of pendingUploadFiles; index as i">
       <app-asset

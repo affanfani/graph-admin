@@ -12,6 +12,7 @@ import { AssetType } from '../../models/asset';
 })
 export class UploadAssetComponent implements OnInit {
   @Input() isNotableSelected = true;
+  @Input() isGeneralTab = false;
   @Input() assetType: AssetType = AssetType.audio;
   @Output() changeFiles: EventEmitter<FileDetails[]> = new EventEmitter();
 
