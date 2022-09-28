@@ -18,10 +18,10 @@ export interface NotableAsset {
   key?: string | ArrayBuffer | SafeResourceUrl;
   name: string;
   type: AssetType;
+  _id?: string;
 }
 
 export interface NotableAssetDisplayed extends NotableAsset {
-  _id: string;
   status: AssetStatus;
   createdAt: Date;
 }

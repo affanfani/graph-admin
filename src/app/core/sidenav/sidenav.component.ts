@@ -12,6 +12,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatMenu } from '@angular/material/menu';
 import { Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { take } from 'rxjs/operators';
 import {
   ProfileDialogComponent,
   ProfileDialogCloseResult,
@@ -167,13 +168,16 @@ export class SidenavComponent implements OnInit {
       },
     });
 
-    dialogRef.afterClosed().subscribe(async (result: ProfileDialogCloseResult) => {
-      if (!result) return;
-      if (!result.hasUploadedFile) return;
+    dialogRef
+      .afterClosed()
+      .pipe(take(1))
+      .subscribe(async (result: ProfileDialogCloseResult) => {
+        if (!result) return;
+        if (!result.hasUploadedFile) return;
 
-      // when user changes photo we need to update the user
-      await this.authService.updateAdmin(await this.adminUserService.getMe());
-      this.user = this.authService.user;
-    });
+        // when user changes photo we need to update the user
+        await this.authService.updateAdmin(await this.adminUserService.getMe());
+        this.user = this.authService.user;
+      });
   }
 }

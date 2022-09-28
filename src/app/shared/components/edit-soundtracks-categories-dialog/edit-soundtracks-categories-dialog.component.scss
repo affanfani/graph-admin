@@ -43,7 +43,8 @@
     display: grid;
     grid-auto-flow: row;
     overflow-y: auto;
-    height: 405px;
+    height: 406px;
+    align-content: flex-start;
 
     &::-webkit-scrollbar {
       width: 2px;

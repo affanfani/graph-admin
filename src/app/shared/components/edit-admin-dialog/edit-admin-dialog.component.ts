@@ -1,5 +1,6 @@
 import { Component, Inject } from '@angular/core';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { take } from 'rxjs/operators';
 import { AdminTypeAll, AdminType, Concierge, AdminStatus } from '../../models/admin';
 import { UploadScope } from '../../models/upload';
 import { AdminUserService } from '../../services/admin-user.service';
@@ -118,16 +119,19 @@ export class EditAdminDialogComponent {
       restoreFocus: false,
     });
 
-    dialogConfirmationRef.afterClosed().subscribe(async (result: boolean) => {
-      if (!result) return;
-      if (status) return this.updateAdminStatus(status);
+    dialogConfirmationRef
+      .afterClosed()
+      .pipe(take(1))
+      .subscribe(async (result: boolean) => {
+        if (!result) return;
+        if (status) return this.updateAdminStatus(status);
 
-      const closeResult: CloseEditAdminDialogComponent = {
-        hasDeletedUser: true,
-      };
-      await this.deleteAccount();
-      this.dialogRef.close(closeResult);
-    });
+        const closeResult: CloseEditAdminDialogComponent = {
+          hasDeletedUser: true,
+        };
+        await this.deleteAccount();
+        this.dialogRef.close(closeResult);
+      });
   }
 
   async updateAdminStatus(status: AdminStatus) {
