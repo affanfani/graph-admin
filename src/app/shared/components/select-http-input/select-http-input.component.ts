@@ -199,7 +199,7 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
   }
 
   onClearSelect() {
-    this.emitSelectedIndex.emit('');
+    this.emitSelectedSoundtrackCategoryId.emit('');
     this.isOpenedSelect = true;
   }
 

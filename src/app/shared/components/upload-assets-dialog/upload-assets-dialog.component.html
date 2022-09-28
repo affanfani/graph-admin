@@ -58,7 +58,7 @@
       </div>
     </div>
 
-    <div class="upload-area-dialog">
+    <div>
       <div *ngIf="this.data.isReassign" class="uploaded-files">
         <ng-container *ngFor="let partialAsset of this.data.partialAssets; index as i">
           <app-asset [isOnModal]="true" [givenAsset]="partialAsset" [isInputDisabled]="true"></app-asset>
