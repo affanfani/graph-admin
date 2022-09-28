@@ -1,7 +1,6 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { take } from 'rxjs/operators';
-import { SoundtrackAssetsCategory } from '../../services/soundtrack-category.service';
+import { SoundtrackAssetsCategory, SoundtrackCategoryService } from '../../services/soundtrack-category.service';
 import { EditSoundtracksCategoriesDialogComponent } from '../edit-soundtracks-categories-dialog/edit-soundtracks-categories-dialog.component';
 
 export interface EditSoundtracksCategoriesDialogData {
@@ -16,29 +15,23 @@ export interface EditSoundtracksCategoriesDialogData {
 })
 export class SelectSoundtrackCategoryHeaderComponent implements OnInit {
   @Input() showCloseIconInput = true;
-  @Input() soundtrackCategoriesInput: SoundtrackAssetsCategory[] = [];
-  @Output() isDialogOpened: EventEmitter<boolean> = new EventEmitter();
+  @Input() soundtrackCategoriesInput: SoundtrackAssetsCategory[];
 
-  constructor(public dialog: MatDialog) {}
+  constructor(public dialog: MatDialog, private soundtrackCategoryService: SoundtrackCategoryService) {
+    soundtrackCategoryService.hasSavedChanges = false;
+  }
 
   ngOnInit(): void {}
 
   openEditCategoriesDialog() {
-    this.isDialogOpened.emit(true);
     const data: EditSoundtracksCategoriesDialogData = {
       showCloseIcon: this.showCloseIconInput,
       soundtrackCategories: this.soundtrackCategoriesInput,
     };
-    this.dialog
-      .open(EditSoundtracksCategoriesDialogComponent, {
-        width: '480px',
-        data,
-        autoFocus: true,
-      })
-      .afterClosed()
-      .pipe(take(1))
-      .subscribe(async () => {
-        this.isDialogOpened.emit(false);
-      });
+    this.dialog.open(EditSoundtracksCategoriesDialogComponent, {
+      width: '480px',
+      data,
+      autoFocus: true,
+    });
   }
 }

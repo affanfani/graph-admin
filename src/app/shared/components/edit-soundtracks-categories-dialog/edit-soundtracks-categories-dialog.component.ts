@@ -17,7 +17,6 @@ import { EditSoundtracksCategoriesDialogData } from '../select-soundtrack-catego
 })
 export class EditSoundtracksCategoriesDialogComponent implements OnInit {
   @ViewChild('categoryInput') categoryInput: ElementRef<HTMLInputElement>;
-  @ViewChild('categoryDisplay') categoryDisplay: ElementRef<HTMLInputElement>;
 
   isLoading = false;
   isAddingCategory = false;
@@ -42,7 +41,8 @@ export class EditSoundtracksCategoriesDialogComponent implements OnInit {
 
   ngOnInit(): void {}
 
-  closeDialog() {
+  closeDialog(hasSavedChanges: boolean) {
+    this.soundtrackCategoryService.hasSavedChanges = hasSavedChanges;
     this.dialogRef.close();
   }
 
@@ -110,12 +110,11 @@ export class EditSoundtracksCategoriesDialogComponent implements OnInit {
         await this.soundtrackCategoryService.updateManyData(newOrder);
       }
       this.toastService.showSuccess('Soundtracks categories updated');
-      this.matDialog.closeAll();
+      this.closeDialog(true);
     } catch (error) {
       this.toastService.showError(error);
     } finally {
       this.isLoading = false;
-      this.dialogRef.close();
     }
   }
 

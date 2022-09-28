@@ -28,13 +28,12 @@
         [clearSelection]="clearSelection"
         [isGeneralTab]="isGeneralTab()"
         [partialAssets]="partialAssets"
-        [soundtrackCategories]="soundtrackCategories"
       ></app-more-actions-assets>
     </div>
     <div class="flex-row-wrapper w100 search-bar-add-user-wrapper">
       <app-filters queryParams="status" [(displayedColumns)]="displayedColumns"> </app-filters>
       <div class="header-tools">
-        <button mat-flat-button class="add-button" color="primary" (click)="openUploadDialog(false)">Upload</button>
+        <button mat-flat-button class="add-button" color="primary" (click)="openUploadDialog()">Upload</button>
       </div>
     </div>
   </div>

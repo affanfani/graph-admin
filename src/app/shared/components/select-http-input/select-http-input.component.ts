@@ -6,7 +6,7 @@ import { UntilDestroy } from '@ngneat/until-destroy';
 import { map, distinctUntilChanged, startWith, debounceTime, tap, switchMap, catchError } from 'rxjs/operators';
 import { AutocompleteService } from '../../services/autocomplete.service';
 import { AbstractInputComponent } from '../abstract-input.component';
-import { SoundtrackAssetsCategory } from '../../services/soundtrack-category.service';
+import { SoundtrackCategoryService } from '../../services/soundtrack-category.service';
 
 export enum HttpResultsScope {
   NOTABLES = 'notables',
@@ -40,8 +40,7 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
   @Input() httpResultsScopeInput: HttpResultsScope;
   @Input() showCloseIconInput = true;
   @Input() typeToSearchTextInput = 'Type to search';
-  @Input() soundtrackCategoriesInput: SoundtrackAssetsCategory[] = [];
-  @Output() emitSelectedIndex: EventEmitter<string> = new EventEmitter();
+  @Output() emitSelectedSoundtrackCategoryId: EventEmitter<string> = new EventEmitter();
 
   isAfterFirstOpen = false;
   isOpenedSelect = false;
@@ -60,7 +59,10 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
 
   itemsSubject = new Subject();
 
-  constructor(private autocompleteService: AutocompleteService) {
+  constructor(
+    private autocompleteService: AutocompleteService,
+    private soundtrackCategoryService: SoundtrackCategoryService
+  ) {
     super();
   }
 
@@ -141,6 +143,7 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
       .pipe(
         map((val) => {
           return val.map((item) => ({
+            ...item,
             label: item[this.labelField] || this.labelFieldFunction(item),
             value: item[this.valueField],
             ...(this.imageField && { image: item[this.imageField] }),
@@ -176,8 +179,12 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
     this.isAfterFirstOpen = true;
   }
 
-  onFocusSelect() {
+  async onFocusSelect() {
     this.isOpenedSelect = true;
+    if (this.soundtrackCategoryService.hasSavedChanges) {
+      this.soundtrackCategoryService.hasSavedChanges = false;
+      await this.valueChanged();
+    }
   }
 
   onBlurSelect() {
@@ -192,15 +199,11 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
   }
 
   onClearSelect() {
-    this.emitSelectedIndex.emit('');
+    this.emitSelectedSoundtrackCategoryId.emit('');
     this.isOpenedSelect = true;
   }
 
-  handleEditCategoriesDialogOpenAndClose(value: boolean) {
-    this.isOpenedSelect = value;
-  }
-
   clickOption(selectedIndex: string) {
-    this.emitSelectedIndex.emit(selectedIndex);
+    this.emitSelectedSoundtrackCategoryId.emit(this.items[selectedIndex]._id);
   }
 }

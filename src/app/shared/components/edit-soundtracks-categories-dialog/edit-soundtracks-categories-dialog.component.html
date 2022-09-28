@@ -3,12 +3,12 @@
     <div class="header-row">
       <div class="grid-center-column-items justify-start front">
         <button *ngIf="!data.showCloseIcon" class="cursor-pointer">
-          <img src="/assets/images/icons/arrow-back.svg" matTooltip="Back" (click)="closeDialog()" />
+          <img src="/assets/images/icons/arrow-back.svg" matTooltip="Back" (click)="closeDialog(false)" />
         </button>
         <p>Edit categories</p>
       </div>
       <button *ngIf="data.showCloseIcon" class="cursor-pointer">
-        <img src="/assets/images/icons/close.svg" matTooltip="Close" (click)="closeDialog()" />
+        <img src="/assets/images/icons/close.svg" matTooltip="Close" (click)="closeDialog(false)" />
       </button>
     </div>
 

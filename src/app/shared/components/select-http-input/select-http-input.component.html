@@ -33,8 +33,7 @@
     <app-select-soundtrack-category-header
       *ngIf="httpResultsScopeInput === httpResultsScope.SOUNDTRACKS"
       [showCloseIconInput]="showCloseIconInput"
-      [soundtrackCategoriesInput]="soundtrackCategoriesInput"
-      (isDialogOpened)="handleEditCategoriesDialogOpenAndClose($event)"
+      [soundtrackCategoriesInput]="items$ | async"
     >
     </app-select-soundtrack-category-header>
   </ng-template>
