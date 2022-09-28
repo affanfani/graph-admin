@@ -5,12 +5,20 @@
   display: grid;
   align-content: space-between;
 
+  &.is-assigning {
+    min-height: 600px;
+  }
+
   .assign-wrapper {
     margin-bottom: 24px;
 
     &.adjust-spacing {
       margin-bottom: 16px;
     }
+  }
+
+  .upload-area-dialog {
+    height: 318px;
   }
 
   .header-row {

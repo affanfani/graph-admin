@@ -1,4 +1,9 @@
-<form #assetForm="ngForm" class="upload-assets-dialog" *ngIf="!isEditingCategories">
+<form
+  *ngIf="!isEditingCategories"
+  #assetForm="ngForm"
+  class="upload-assets-dialog"
+  [class.is-assigning]="data.assetType !== assetType.brush"
+>
   <div>
     <div class="header-row">
       <p>{{ uploadTitle }}</p>
@@ -8,7 +13,7 @@
     </div>
 
     <div
-      *ngIf="!this.data.isGeneral"
+      *ngIf="!this.data.isGeneral || (this.data.isReassign && this.data.assetType !== assetType.audio)"
       [class]="assets?.length ? 'form-group assign-wrapper adjust-spacing' : 'form-group assign-wrapper'"
     >
       <div class="form-group">
@@ -54,22 +59,43 @@
       </div>
     </div>
 
-    <div [appLoading]="isLoading">
-      <app-upload-asset
-        (changeFiles)="assets = $event"
-        [assetType]="data.assetType"
-        [isNotableSelected]="!!selectedNotableId"
-      >
-      </app-upload-asset>
+    <div class="upload-area-dialog">
+      <div *ngIf="this.data.isReassign" class="uploaded-files">
+        <ng-container *ngFor="let partialAsset of this.data.partialAssets; index as i">
+          <app-asset [isOnModal]="true" [givenAsset]="partialAsset" [isInputDisabled]="true"></app-asset>
+        </ng-container>
+      </div>
+      <div *ngIf="!this.data.isReassign" [appLoading]="isLoading">
+        <app-upload-asset
+          (changeFiles)="assets = $event"
+          [assetType]="data.assetType"
+          [isNotableSelected]="!!selectedNotableId"
+        >
+        </app-upload-asset>
+      </div>
     </div>
     <app-error [error]="error"></app-error>
   </div>
   <div
-    *ngIf="assets?.length && (this.data.isGeneral || selectedSoundtrackCategoryName || selectedNotableId)"
+    *ngIf="
+      !this.data.isReassign &&
+      assets?.length &&
+      (this.data.isGeneral || selectedSoundtrackCategoryIndex || selectedNotableId)
+    "
     class="actions"
   >
     <button (click)="upload()" [appLoading]="isLoading">
       <span>Upload</span>
+    </button>
+  </div>
+  <div *ngIf="this.data.isReassign" class="actions">
+    <button
+      (click)="reassignItems()"
+      [appLoading]="isLoading"
+      [disabled]="!selectedNotableId && !selectedSoundtrackCategoryIndex"
+    >
+      <span *ngIf="this.data.partialAssets.length < 2"> Move 1 item</span>
+      <span *ngIf="this.data.partialAssets.length >= 2">Move {{ this.data.partialAssets.length }} items</span>
     </button>
   </div>
 </form>
