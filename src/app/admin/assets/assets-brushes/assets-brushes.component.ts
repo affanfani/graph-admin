@@ -13,7 +13,6 @@ import { TableQueryParams } from 'src/app/shared/models/table-query-params';
 import { AssetsService } from 'src/app/shared/services/assets.service';
 import { TabService } from 'src/app/shared/services/tab.service';
 import { Constants } from 'src/app/shared/utils/constants';
-import { TableUtils } from 'src/app/shared/utils/table.utils';
 
 @UntilDestroy()
 @Component({
@@ -48,9 +47,6 @@ export class AssetsBrushesComponent extends DataTableComponent<Asset> implements
   }
 
   async fetchData(params: TableQueryParams): Promise<PagedResponse<Asset>> {
-    if (params.sortOrder) {
-      this.activeSortDirection = params.sortOrder;
-    }
     const data = await this.assetsService.getAll({
       ...params,
       assetType: AssetType.brush,

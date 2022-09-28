@@ -75,7 +75,9 @@ import { SelectSoundtrackCategoryHeaderComponent } from './components/select-sou
 import { EditSoundtracksCategoriesDialogComponent } from './components/edit-soundtracks-categories-dialog/edit-soundtracks-categories-dialog.component';
 import { ItemSelectionTextComponent } from './components/item-selection-text/item-selection-text.component';
 import { DragDropModule } from '@angular/cdk/drag-drop';
-import { SortByNameComponent } from './components/sort-by-name/sort-by-name.component';
+import { SortByColumnNameComponent } from './components/sort-by-column-name/sort-by-column-name.component';
+import { SortByCategoryComponent } from './components/sort-by-category/sort-by-category.component';
+import { SortByStatusComponent } from './components/sort-by-status/sort-by-status.component';
 registerLocaleData(localeEnGb);
 
 export const DATE_FORMATS: MatDateFormats = {
@@ -174,7 +176,9 @@ const usedModules = [
     EditSoundtracksCategoriesDialogComponent,
     ItemSelectionTextComponent,
     VideoOverlayComponent,
-    SortByNameComponent,
+    SortByColumnNameComponent,
+    SortByCategoryComponent,
+    SortByStatusComponent,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -230,7 +234,9 @@ const usedModules = [
     EditSoundtracksCategoriesDialogComponent,
     ItemSelectionTextComponent,
     VideoOverlayComponent,
-    SortByNameComponent,
+    SortByColumnNameComponent,
+    SortByCategoryComponent,
+    SortByStatusComponent,
   ],
   providers: [
     {

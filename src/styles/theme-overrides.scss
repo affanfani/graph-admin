@@ -90,6 +90,7 @@ button.mat-raised-button {
   }
 
   .mat-header-cell {
+    cursor: default;
     border-radius: 0px !important;
     color: #373737;
     font-weight: 600;
@@ -142,12 +143,14 @@ thead {
   width: 16px;
   height: 16px;
 }
+
 .mat-sort-header-container {
   display: grid !important;
   grid-auto-flow: column !important;
   justify-content: space-between !important;
   align-items: center !important;
   grid-template-columns: 1fr;
+  cursor: default !important;
 
   p {
     margin: 0px;
@@ -567,5 +570,17 @@ mat-expansion-panel {
     &:hover {
       background-color: #272727 !important;
     }
+  }
+
+  &.status-menu-wrapper {
+    margin-left: 8px !important;
+    width: 125px !important;
+    overflow: hidden;
+  }
+
+  .mat-menu-submenu-icon {
+    color: #ffffff;
+    width: 4.5px;
+    height: 7.5px;
   }
 }
