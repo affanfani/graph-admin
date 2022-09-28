@@ -80,7 +80,7 @@
     *ngIf="
       !this.data.isReassign &&
       assets?.length &&
-      (this.data.isGeneral || selectedSoundtrackCategoryIndex || selectedNotableId)
+      (this.data.isGeneral || selectedSoundtrackCategoryId || selectedNotableId)
     "
     class="actions"
   >
@@ -92,7 +92,7 @@
     <button
       (click)="reassignItems()"
       [appLoading]="isLoading"
-      [disabled]="!selectedNotableId && !selectedSoundtrackCategoryIndex"
+      [disabled]="!selectedNotableId && !selectedSoundtrackCategoryId"
     >
       <span *ngIf="this.data.partialAssets.length < 2"> Move 1 item</span>
       <span *ngIf="this.data.partialAssets.length >= 2">Move {{ this.data.partialAssets.length }} items</span>

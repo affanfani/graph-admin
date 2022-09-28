@@ -162,8 +162,8 @@ export class UploadAssetsDialogComponent implements OnInit {
       const reassignAssets: ReassignAssets = {
         assetsKeys: this.data.partialAssets,
         ...(this.selectedNotableId && { notableId: this.selectedNotableId }),
-        ...(this.selectedSoundtrackCategoryIndex && {
-          soundtrackCategoryId: this.data.soundtrackCategories[this.selectedSoundtrackCategoryIndex]._id,
+        ...(this.selectedSoundtrackCategoryId && {
+          soundtrackCategoryId: this.selectedSoundtrackCategoryId,
         }),
       };
       await this.assetsService.updateManyData(reassignAssets);
