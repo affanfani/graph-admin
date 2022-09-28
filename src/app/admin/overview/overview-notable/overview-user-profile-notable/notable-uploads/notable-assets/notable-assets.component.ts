@@ -68,6 +68,7 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
       user: this.user,
       assetType: this.assetType,
       isGeneral: true,
+      isReassign: false,
     };
 
     this.dialog.open(UploadAssetsDialogComponent, {

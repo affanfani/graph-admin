@@ -6,9 +6,16 @@ import { ToastService } from '../../services/toast.service';
 import { TabService } from '../../services/tab.service';
 import { Admin } from '../../models/admin';
 import { MatDialog } from '@angular/material/dialog';
-import { Asset, AssetStatus, AssetType } from '../../models/asset';
+import { Asset, AssetStatus, AssetType, ReassignAssets } from '../../models/asset';
 import { AssetsService } from '../../services/assets.service';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
+import {
+  UploadAssetDialogData,
+  UploadAssetsDialogComponent,
+} from '../upload-assets-dialog/upload-assets-dialog.component';
+import { NotableAsset } from '../../models/notable';
+import { SoundtrackAssetsCategory } from '../../services/soundtrack-category.service';
+import { take } from 'rxjs/operators';
 
 @Component({
   selector: 'app-more-actions-assets',
@@ -24,14 +31,19 @@ export class MoreActionsAssetsComponent implements OnInit {
   @Input() selectedId: string;
   @Input() selectedItem: Asset;
   @Input() isOnTableView = false;
-  @Input('clearSelection') clearSelection: () => void;
+  @Input() isGeneralTab = true;
+  @Input() partialAssets: NotableAsset[] = [];
+  @Input() hideMoveTo = false;
+  @Input() soundtrackCategories: SoundtrackAssetsCategory[] = [];
+  @Input('clearSelection')
+  clearSelection: () => void;
 
   loggedInUser: Admin;
 
   constructor(
     public route: ActivatedRoute,
     public router: Router,
-    private toast: ToastService,
+    private toastService: ToastService,
     private authService: AuthService,
     public tabService: TabService,
     private assetsService: AssetsService,
@@ -46,10 +58,8 @@ export class MoreActionsAssetsComponent implements OnInit {
     try {
       this.error = null;
       this.isLoading = true;
-
       await this.assetsService.updateOne(this.selectedId, { status });
-
-      this.toast.show('Asset updated');
+      this.toastService.show('Asset updated');
     } catch (error) {
       this.error = error;
     } finally {
@@ -95,23 +105,25 @@ export class MoreActionsAssetsComponent implements OnInit {
   }
 
   openConfirmationDialogSingleDelete(title: string, message: string, actionMessage: string, color: 'warn' | 'info') {
-    let dialogConfirmationRef = this.dialogConfirmation.open(ConfirmationDialogComponent, {
-      data: {
-        title,
-        message,
-        actionMessage,
-        color,
-      },
-      autoFocus: false,
-      restoreFocus: false,
-    });
-
-    dialogConfirmationRef.afterClosed().subscribe(async (result: boolean) => {
-      if (!result) return;
-      await this.assetsService.deleteOne(this.selectedId);
-      this.afterAssetDelete();
-      this.toast.show('Asset deleted');
-    });
+    this.dialogConfirmation
+      .open(ConfirmationDialogComponent, {
+        data: {
+          title,
+          message,
+          actionMessage,
+          color,
+        },
+        autoFocus: false,
+        restoreFocus: false,
+      })
+      .afterClosed()
+      .pipe(take(1))
+      .subscribe(async (result: boolean) => {
+        if (!result) return;
+        await this.assetsService.deleteOne(this.selectedId);
+        this.afterAssetModify();
+        this.toastService.show('Asset deleted');
+      });
   }
 
   async bulkChangeAssetStatus(status: AssetStatus) {
@@ -120,7 +132,7 @@ export class MoreActionsAssetsComponent implements OnInit {
       this.isLoading = true;
 
       await this.assetsService.updateManyStatus(this.selection.selected, status);
-      this.toast.show('Assets updated');
+      this.toastService.show('Assets updated');
     } catch (error) {
       this.error = error;
     } finally {
@@ -144,26 +156,114 @@ export class MoreActionsAssetsComponent implements OnInit {
   }
 
   openConfirmationDialogBulkDelete(title: string, message: string, actionMessage: string, color: 'warn' | 'info') {
-    let dialogConfirmationRef = this.dialogConfirmation.open(ConfirmationDialogComponent, {
-      data: {
-        title,
-        message,
-        actionMessage,
-        color,
-      },
-      autoFocus: false,
-      restoreFocus: false,
-    });
-
-    dialogConfirmationRef.afterClosed().subscribe(async (result: boolean) => {
-      if (!result) return;
-      await this.assetsService.deleteMany(this.selection.selected);
-      this.afterAssetDelete();
-      this.toast.show('Assets deleted');
-    });
+    this.dialogConfirmation
+      .open(ConfirmationDialogComponent, {
+        data: {
+          title,
+          message,
+          actionMessage,
+          color,
+        },
+        autoFocus: false,
+        restoreFocus: false,
+      })
+      .afterClosed()
+      .pipe(take(1))
+      .subscribe(async (result: boolean) => {
+        if (!result) return;
+        await this.assetsService.deleteMany(this.selection.selected);
+        this.afterAssetModify();
+        this.toastService.show('Assets deleted');
+      });
   }
 
-  private afterAssetDelete() {
+  private afterAssetModify() {
     this.clearSelection();
+  }
+
+  openMoveToDialog() {
+    const selectedAssets = this.partialAssets.filter((item) => this.selection.selected.includes(item._id));
+
+    if (this.selectedItem.type === AssetType.audio) {
+      const data: UploadAssetDialogData = {
+        assetType: this.selectedItem.type,
+        isGeneral: this.isGeneralTab,
+        isReassign: true,
+        partialAssets: selectedAssets,
+        soundtrackCategories: this.soundtrackCategories,
+      };
+      this.dialogConfirmation
+        .open(UploadAssetsDialogComponent, {
+          data,
+          autoFocus: false,
+          restoreFocus: false,
+        })
+        .afterClosed()
+        .pipe(take(1))
+        .subscribe(async (result: boolean) => {
+          if (!result) return;
+          this.afterAssetModify();
+        });
+      return;
+    }
+
+    // else, AssetType is brush
+    if (!this.isGeneralTab) {
+      this.dialogConfirmation
+        .open(ConfirmationDialogComponent, {
+          data: {
+            title: `Move ${selectedAssets.length < 2 ? 'asset' : 'assets'} to General?`,
+            message: `This action will affect ${selectedAssets.length} ${
+              selectedAssets.length < 2 ? 'item.' : 'items.'
+            }`,
+            actionMessage: 'Yes',
+            color: 'info',
+          },
+          autoFocus: false,
+          restoreFocus: false,
+        })
+        .afterClosed()
+        .pipe(take(1))
+        .subscribe(async (result: boolean) => {
+          if (!result) return;
+          await this.moveAssetsToGeneral(selectedAssets);
+          this.afterAssetModify();
+        });
+      return;
+    }
+
+    const data: UploadAssetDialogData = {
+      assetType: this.selectedItem.type,
+      isGeneral: this.isGeneralTab,
+      isReassign: true,
+      partialAssets: selectedAssets,
+    };
+    this.dialogConfirmation
+      .open(UploadAssetsDialogComponent, {
+        data,
+        autoFocus: false,
+        restoreFocus: false,
+      })
+      .afterClosed()
+      .pipe(take(1))
+      .subscribe(async (result: boolean) => {
+        if (!result) return;
+        this.afterAssetModify();
+      });
+  }
+
+  async moveAssetsToGeneral(selectedAssets: NotableAsset[]) {
+    try {
+      this.isLoading = true;
+      const reassignAssets: ReassignAssets = {
+        assetsKeys: selectedAssets,
+      };
+      await this.assetsService.updateManyData(reassignAssets);
+      this.toastService.showSuccess('Assets updated');
+    } catch (error) {
+      this.toastService.showError(error);
+    } finally {
+      this.isLoading = false;
+    }
   }
 }

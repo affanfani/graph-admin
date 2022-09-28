@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { take } from 'rxjs/operators';
 import { SoundtrackAssetsCategory } from '../../services/soundtrack-category.service';
 import { EditSoundtracksCategoriesDialogComponent } from '../edit-soundtracks-categories-dialog/edit-soundtracks-categories-dialog.component';
 
@@ -35,6 +36,7 @@ export class SelectSoundtrackCategoryHeaderComponent implements OnInit {
         autoFocus: true,
       })
       .afterClosed()
+      .pipe(take(1))
       .subscribe(async () => {
         this.isDialogOpened.emit(false);
       });

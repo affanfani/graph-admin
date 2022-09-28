@@ -45,7 +45,14 @@
     let-item="item"
   >
     <div class="image-option">
-      <app-avatar [src]="item.image" width="24" type="circle"></app-avatar>
+      <app-avatar
+        width="24"
+        height="24"
+        type="circle"
+        [initialsFontSize]="'12px'"
+        [src]="item.image"
+        [userFullName]="item.label || ''"
+      ></app-avatar>
       <p>{{ item.label }}</p>
     </div>
   </ng-template>
