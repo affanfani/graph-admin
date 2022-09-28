@@ -1,0 +1,18 @@
+<div class="mat-sort-header-container">
+  <p>Name</p>
+  <button class="filter-table-row-arrow" [matMenuTriggerFor]="nameSort">
+    <i></i>
+  </button>
+  <mat-menu #nameSort="matMenu" xPosition="before" class="menu-wrapper">
+    <button mat-menu-item (click)="sortAscendingByName()">
+      <span>Sort Ascending</span>
+      <img src="/assets/images/icons/sort-arrow-asc.svg" />
+      <i *ngIf="activeSortDirection === 'asc'" class="icon">check</i>
+    </button>
+    <button mat-menu-item (click)="sortDescendingByName()">
+      <span>Sort Descending</span>
+      <img class="rotate-180" src="/assets/images/icons/sort-arrow-asc.svg" />
+      <i *ngIf="activeSortDirection === 'desc'" class="icon">check</i>
+    </button>
+  </mat-menu>
+</div>

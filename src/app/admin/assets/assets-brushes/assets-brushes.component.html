@@ -55,11 +55,13 @@
       </ng-container>
 
       <ng-container matColumnDef="name">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header>
-          <p>Name</p>
-          <button class="filter-table-row-arrow">
-            <i></i>
-          </button>
+        <th mat-header-cell *matHeaderCellDef>
+          <app-sort-by-name
+            [activeSortDirection]="activeSortDirection"
+            [queryParams]="queryParams"
+            [setQueryParams]="setQueryParams"
+            [fragment]="constantsAssetTab.brushes"
+          ></app-sort-by-name>
         </th>
 
         <td mat-cell *matCellDef="let row; let i = index" class="cursor-pointer">
