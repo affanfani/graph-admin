@@ -52,7 +52,7 @@ export abstract class CrudService<T> {
 
   async updateManyStatus(ids: string[], status: UserStatus | AdminStatus | NotableStatus | AssetStatus) {
     const result = await this.http
-      .put<T>(`${this.endpoint}`, {
+      .put<T>(`${this.endpoint}/status`, {
         ids,
         status,
       })

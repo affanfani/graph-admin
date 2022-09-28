@@ -7,13 +7,10 @@ import {
   UploadAssetsDialogComponent,
 } from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
 import { Asset, AssetStatus, AssetTab, AssetType } from 'src/app/shared/models/asset';
+import { NotableAsset } from 'src/app/shared/models/notable';
 import { PagedResponse } from 'src/app/shared/models/paged-response';
 import { TableQueryParams } from 'src/app/shared/models/table-query-params';
 import { AssetsService } from 'src/app/shared/services/assets.service';
-import {
-  SoundtrackAssetsCategory,
-  SoundtrackCategoryService,
-} from 'src/app/shared/services/soundtrack-category.service';
 import { TabService } from 'src/app/shared/services/tab.service';
 import { Constants } from 'src/app/shared/utils/constants';
 
@@ -30,15 +27,10 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
   assetType = AssetType;
   assetTabs = AssetTab;
   currentTab: AssetTab;
-  soundtrackCategories: SoundtrackAssetsCategory[] = [];
   dialogRef: MatDialogRef<UploadAssetsDialogComponent, UploadAssetsDialogComponent>;
+  partialAssets: NotableAsset[] = [];
 
-  constructor(
-    private assetsService: AssetsService,
-    private soundtrackCategoryService: SoundtrackCategoryService,
-    public tabService: TabService,
-    public dialog: MatDialog
-  ) {
+  constructor(private assetsService: AssetsService, public tabService: TabService, public dialog: MatDialog) {
     super(assetsService, Constants.assetsTabs.soundtracks);
     this.currentTab = AssetTab.GENERAL;
   }
@@ -52,39 +44,42 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
       .subscribe(() => {
         this.reloadData();
       });
-
-    this.soundtrackCategoryService
-      .dataChanged$()
-      .pipe(untilDestroyed(this))
-      .subscribe(() => {
-        this.reloadData();
-      });
   }
 
   async fetchData(params: TableQueryParams): Promise<PagedResponse<Asset>> {
-    if (this.dialogRef) {
-      this.dialogRef.close();
-    }
-    this.soundtrackCategories = await this.soundtrackCategoryService.getSoundtracksCategories();
     const data = await this.assetsService.getAll({
       ...params,
       assetType: AssetType.audio,
       assetTab: this.currentTab,
+    });
+    this.partialAssets = data.data.map((item) => {
+      const asset: NotableAsset = {
+        _id: item._id,
+        name: item.name,
+        type: item.type,
+        ...(item?.key && { key: item.url }),
+      };
+      return asset;
     });
     return data;
   }
 
   async changeTab(tab: AssetTab) {
     this.currentTab = tab;
+    this.clearSelection();
     await this.reloadData();
   }
 
-  openUploadDialog(showCloseIcon: boolean) {
+  isGeneralTab() {
+    return this.currentTab === AssetTab.GENERAL;
+  }
+
+  openUploadDialog() {
     const data: UploadAssetDialogData = {
       assetType: AssetType.audio,
-      isGeneral: this.currentTab === AssetTab.GENERAL ? true : false,
-      showCloseIcon,
-      soundtrackCategories: this.soundtrackCategories,
+      isGeneral: this.isGeneralTab(),
+      showCloseIcon: false,
+      isReassign: false,
     };
 
     this.dialogRef = this.dialog.open(UploadAssetsDialogComponent, {

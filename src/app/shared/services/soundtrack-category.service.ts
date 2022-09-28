@@ -26,6 +26,8 @@ export interface SoundtrackAssetsCategoryUpdate {
   providedIn: 'root',
 })
 export class SoundtrackCategoryService extends CrudService<SoundtrackCategory> {
+  private hasChanges = false;
+
   constructor(http: HttpClient) {
     super(http, 'soundtracks-categories');
   }
@@ -35,5 +37,13 @@ export class SoundtrackCategoryService extends CrudService<SoundtrackCategory> {
       this.http.get<PagedResponse<SoundtrackAssetsCategory>>('soundtracks-categories/group')
     );
     return paged.data;
+  }
+
+  get hasSavedChanges(): boolean {
+    return this.hasChanges;
+  }
+
+  set hasSavedChanges(value: boolean) {
+    this.hasChanges = value;
   }
 }

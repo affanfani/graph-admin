@@ -1,6 +1,6 @@
 import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { Component, ElementRef, Inject, OnInit, ViewChild } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { AssetType } from '../../models/asset';
 import {
   SoundtrackAssetsCategoryEdit,
@@ -17,7 +17,6 @@ import { EditSoundtracksCategoriesDialogData } from '../select-soundtrack-catego
 })
 export class EditSoundtracksCategoriesDialogComponent implements OnInit {
   @ViewChild('categoryInput') categoryInput: ElementRef<HTMLInputElement>;
-  @ViewChild('categoryDisplay') categoryDisplay: ElementRef<HTMLInputElement>;
 
   isLoading = false;
   isAddingCategory = false;
@@ -34,6 +33,7 @@ export class EditSoundtracksCategoriesDialogComponent implements OnInit {
     public soundtrackCategoryService: SoundtrackCategoryService,
     public dialogRef: MatDialogRef<EditSoundtracksCategoriesDialogComponent>,
     private toastService: ToastService,
+    private matDialog: MatDialog,
     @Inject(MAT_DIALOG_DATA) public data: EditSoundtracksCategoriesDialogData
   ) {
     this.displayedCategories = [...data.soundtrackCategories];
@@ -41,7 +41,8 @@ export class EditSoundtracksCategoriesDialogComponent implements OnInit {
 
   ngOnInit(): void {}
 
-  closeDialog() {
+  closeDialog(hasSavedChanges: boolean) {
+    this.soundtrackCategoryService.hasSavedChanges = hasSavedChanges;
     this.dialogRef.close();
   }
 
@@ -109,11 +110,11 @@ export class EditSoundtracksCategoriesDialogComponent implements OnInit {
         await this.soundtrackCategoryService.updateManyData(newOrder);
       }
       this.toastService.showSuccess('Soundtracks categories updated');
+      this.closeDialog(true);
     } catch (error) {
       this.toastService.showError(error);
     } finally {
       this.isLoading = false;
-      this.dialogRef.close();
     }
   }
 

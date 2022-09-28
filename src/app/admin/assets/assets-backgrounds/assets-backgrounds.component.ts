@@ -53,6 +53,7 @@ export class AssetsBackgroundsComponent extends DataTableComponent<Asset> implem
       assetType: AssetType.video,
       isGeneral: false,
       showCloseIcon,
+      isReassign: false,
     };
 
     this.dialog.open(UploadAssetsDialogComponent, {
