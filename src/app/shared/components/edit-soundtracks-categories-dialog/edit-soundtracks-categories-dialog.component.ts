@@ -1,6 +1,6 @@
 import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { Component, ElementRef, Inject, OnInit, ViewChild } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { AssetType } from '../../models/asset';
 import {
   SoundtrackAssetsCategoryEdit,
@@ -33,6 +33,7 @@ export class EditSoundtracksCategoriesDialogComponent implements OnInit {
     public soundtrackCategoryService: SoundtrackCategoryService,
     public dialogRef: MatDialogRef<EditSoundtracksCategoriesDialogComponent>,
     private toastService: ToastService,
+    private matDialog: MatDialog,
     @Inject(MAT_DIALOG_DATA) public data: EditSoundtracksCategoriesDialogData
   ) {
     this.displayedCategories = [...data.soundtrackCategories];

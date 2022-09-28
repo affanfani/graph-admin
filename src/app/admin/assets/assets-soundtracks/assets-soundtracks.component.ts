@@ -7,6 +7,7 @@ import {
   UploadAssetsDialogComponent,
 } from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
 import { Asset, AssetStatus, AssetTab, AssetType } from 'src/app/shared/models/asset';
+import { NotableAsset } from 'src/app/shared/models/notable';
 import { PagedResponse } from 'src/app/shared/models/paged-response';
 import { TableQueryParams } from 'src/app/shared/models/table-query-params';
 import { AssetsService } from 'src/app/shared/services/assets.service';
@@ -27,6 +28,7 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
   assetTabs = AssetTab;
   currentTab: AssetTab;
   dialogRef: MatDialogRef<UploadAssetsDialogComponent, UploadAssetsDialogComponent>;
+  partialAssets: NotableAsset[] = [];
 
   constructor(private assetsService: AssetsService, public tabService: TabService, public dialog: MatDialog) {
     super(assetsService, Constants.assetsTabs.soundtracks);
@@ -50,19 +52,34 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
       assetType: AssetType.audio,
       assetTab: this.currentTab,
     });
+    this.partialAssets = data.data.map((item) => {
+      const asset: NotableAsset = {
+        _id: item._id,
+        name: item.name,
+        type: item.type,
+        ...(item?.key && { key: item.url }),
+      };
+      return asset;
+    });
     return data;
   }
 
   async changeTab(tab: AssetTab) {
     this.currentTab = tab;
+    this.clearSelection();
     await this.reloadData();
+  }
+
+  isGeneralTab() {
+    return this.currentTab === AssetTab.GENERAL;
   }
 
   openUploadDialog() {
     const data: UploadAssetDialogData = {
       assetType: AssetType.audio,
-      isGeneral: this.currentTab === AssetTab.GENERAL ? true : false,
+      isGeneral: this.isGeneralTab(),
       showCloseIcon: false,
+      isReassign: false,
     };
 
     this.dialogRef = this.dialog.open(UploadAssetsDialogComponent, {
