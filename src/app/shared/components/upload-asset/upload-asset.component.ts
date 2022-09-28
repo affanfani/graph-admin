@@ -23,6 +23,7 @@ export class UploadAssetComponent implements OnInit {
   acceptedFiles: AcceptedMimeTypes;
   fileCategoryMessage: string;
   iconDisplay: string;
+  allAssetType = AssetType;
 
   constructor(private toastService: ToastService, private sanitizer: DomSanitizer) {}
 
@@ -36,12 +37,12 @@ export class UploadAssetComponent implements OnInit {
       case AssetType.video:
         this.fileCategoryMessage = 'video files';
         this.iconDisplay = 'video';
-        this.acceptedFiles = AcceptedMimeTypes.videoAll;
+        this.acceptedFiles = AcceptedMimeTypes.videoAccepted;
         break;
       case AssetType.brush:
         this.fileCategoryMessage = 'brushes';
         this.iconDisplay = 'pen';
-        this.acceptedFiles = AcceptedMimeTypes.videoAll;
+        this.acceptedFiles = AcceptedMimeTypes.videoAccepted;
         break;
 
       default:

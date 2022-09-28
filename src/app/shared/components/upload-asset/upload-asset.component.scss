@@ -5,6 +5,14 @@
 }
 
 .upload-asset {
+  .accepted-formats {
+    margin: 0px 0px 4px;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 12px;
+    color: #636363;
+  }
+
   .uploaded-files {
     display: grid;
     align-content: flex-start;

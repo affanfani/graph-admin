@@ -1,4 +1,10 @@
 <section class="upload-asset">
+  <p *ngIf="assetType === allAssetType.video || assetType === allAssetType.brush" class="accepted-formats">
+    Accepted formats: .mov, .mp4, .mkv.
+  </p>
+  <p *ngIf="assetType === allAssetType.audio" class="accepted-formats">
+    Accepted formats: .mp3, .mp2, .m4a, .wav, .ogg.
+  </p>
   <div
     appDragDrop
     [appLoading]="isLoading"
