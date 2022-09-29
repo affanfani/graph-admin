@@ -1,5 +1,5 @@
 <div class="dialog-header">
-  <h1 mat-dialog-title>Generate QR</h1>
+  <h1 mat-dialog-title></h1>
   <button mat-dialog-close mat-icon-button class="close-button">
     <img src="/assets/images/icons/close.svg" />
   </button>
@@ -18,7 +18,6 @@
   </div>
 
   <div mat-dialog-actions>
-    <button class="cancel" mat-stroked-button (click)="dialogRef.close()">Cancel</button>
     <button class="primary" mat-flat-button color="primary" (click)="downdloadQr(canvas)">Download PNG</button>
   </div>
   <app-error [error]="error"></app-error>
