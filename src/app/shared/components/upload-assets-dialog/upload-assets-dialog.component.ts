@@ -219,10 +219,10 @@ export class UploadAssetsDialogComponent implements OnInit {
 
         // extract video thumbnail once seeking is complete
         videoPlayer.addEventListener('seeked', () => {
-          // define a canvas to have the same dimension as the video
+          // define canvas dimensions
           const canvas = document.createElement('canvas');
-          canvas.width = videoPlayer.videoWidth;
-          canvas.height = videoPlayer.videoHeight;
+          canvas.width = 1028;
+          canvas.height = 578;
 
           // draw the video frame to canvas
           const ctx = canvas.getContext('2d');
