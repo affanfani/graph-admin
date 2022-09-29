@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DataTableComponent } from 'src/app/shared/components/data-table.component';
+import { SortColumnType } from 'src/app/shared/components/sort-by-column-name/sort-by-column-name.component';
 import {
   UploadAssetDialogData,
   UploadAssetsDialogComponent,
@@ -29,6 +30,8 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
   currentTab: AssetTab;
   dialogRef: MatDialogRef<UploadAssetsDialogComponent, UploadAssetsDialogComponent>;
   partialAssets: NotableAsset[] = [];
+  constantsAssetTab = Constants.assetsTabs;
+  sortColumnType = SortColumnType;
 
   constructor(private assetsService: AssetsService, public tabService: TabService, public dialog: MatDialog) {
     super(assetsService, Constants.assetsTabs.soundtracks);

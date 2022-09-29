@@ -2,6 +2,12 @@ import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/cor
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { TableUtils } from '../../utils/table.utils';
 
+export enum SortColumnType {
+  ALPHABETICAL = 'alphabetical',
+  NUMERICAL = 'numerical',
+  DATE = 'date',
+}
+
 @Component({
   selector: 'app-sort-by-column-name',
   templateUrl: './sort-by-column-name.component.html',
@@ -12,8 +18,10 @@ export class SortByColumnNameComponent implements OnInit, OnChanges {
   @Input() fragment: string | null;
   @Input() columnName: string;
   @Input() columnDisplayName: string;
+  @Input() sortColumnTypeInput: SortColumnType;
   @Input('setQueryParams') setQueryParams: (queryParams: any) => Promise<void>;
 
+  sortColumnType = SortColumnType;
   activeSortOrder = '';
   activeSortColumn = '';
 
@@ -32,7 +40,7 @@ export class SortByColumnNameComponent implements OnInit, OnChanges {
   }
 
   async sortByName(sortOrder: 'asc' | 'desc' | '') {
-    if (this.activeSortOrder === sortOrder) {
+    if (this.activeSortOrder === sortOrder && this.activeSortColumn === this.columnName) {
       sortOrder = '';
     }
     const tableQueryParams = TableUtils.parseParams(this.queryParams);

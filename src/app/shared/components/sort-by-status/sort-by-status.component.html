@@ -4,23 +4,26 @@
     <i></i>
   </button>
   <mat-menu #nameSort="matMenu" xPosition="before" class="menu-wrapper">
-    <button mat-menu-item (click)="sortByName('asc')">
-      <span>Sort Active-Disabled</span>
-      <i *ngIf="activeSortOrder === 'asc' && activeSortColumn === columnName" class="icon">check</i>
+    <button mat-menu-item (click)="sortOrderByStatus('desc')">
+      <span class="text-capitalize">Sort {{ assetStatus.SHOWING }}-{{ assetStatus.DISABLED }}</span>
+      <i *ngIf="activeSortOrder === 'desc' && activeSortColumn === columnName && !activeStatus" class="icon">check</i>
     </button>
-    <button mat-menu-item (click)="sortByName('asc')">
-      <span>Sort Disabled-Active</span>
-      <i *ngIf="activeSortOrder === 'asc' && activeSortColumn === columnName" class="icon">check</i>
+    <button mat-menu-item (click)="sortOrderByStatus('asc')">
+      <span class="text-capitalize">Sort {{ assetStatus.DISABLED }}-{{ assetStatus.SHOWING }}</span>
+      <i *ngIf="activeSortOrder === 'asc' && activeSortColumn === columnName && !activeStatus" class="icon">check</i>
     </button>
     <button mat-menu-item [matMenuTriggerFor]="statuses">
       <span>Show only</span>
     </button>
   </mat-menu>
   <mat-menu #statuses="matMenu" xPosition="after" class="menu-wrapper status-menu-wrapper">
-    <button mat-menu-item>Active</button>
-    <button mat-menu-item>Inactive</button>
-    <button mat-menu-item>Pending</button>
-    <button mat-menu-item>Paused</button>
-    <button mat-menu-item>Disabled</button>
+    <button mat-menu-item (click)="sortByStatusOnly(assetStatus.SHOWING)">
+      <span class="text-capitalize">{{ assetStatus.SHOWING }}</span>
+      <i *ngIf="activeStatus === assetStatus.SHOWING && activeSortColumn === columnName" class="icon">check</i>
+    </button>
+    <button mat-menu-item (click)="sortByStatusOnly(assetStatus.DISABLED)">
+      <span class="text-capitalize">{{ assetStatus.DISABLED }}</span>
+      <i *ngIf="activeStatus === assetStatus.DISABLED && activeSortColumn === columnName" class="icon">check</i>
+    </button>
   </mat-menu>
 </div>

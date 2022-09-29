@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DataTableComponent } from 'src/app/shared/components/data-table.component';
+import { SortColumnType } from 'src/app/shared/components/sort-by-column-name/sort-by-column-name.component';
 import {
   UploadAssetDialogData,
   UploadAssetsDialogComponent,
@@ -24,6 +25,8 @@ export class AssetsBackgroundsComponent extends DataTableComponent<Asset> implem
   error: any;
   displayedColumns = ['select', 'name', 'preview', 'status', 'notableInfo', 'createdAt'];
   assetType = AssetType;
+  constantsAssetTab = Constants.assetsTabs;
+  sortColumnType = SortColumnType;
 
   constructor(private assetsService: AssetsService, public tabService: TabService, public dialog: MatDialog) {
     super(assetsService, Constants.assetsTabs.backgrounds);

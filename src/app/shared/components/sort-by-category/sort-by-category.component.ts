@@ -43,7 +43,7 @@ export class SortByCategoryComponent implements OnInit, OnChanges {
   }
 
   async sortByName(sortOrder: 'asc' | 'desc' | '') {
-    if (this.activeSortOrder === sortOrder) {
+    if (this.activeSortOrder === sortOrder && this.activeSortColumn === this.columnName) {
       sortOrder = '';
     }
     const tableQueryParams = TableUtils.parseParams(this.queryParams);

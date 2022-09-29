@@ -5,13 +5,29 @@
   </button>
   <mat-menu #nameSort="matMenu" xPosition="before" class="menu-wrapper">
     <button mat-menu-item (click)="sortByName('asc')">
-      <span>Sort Ascending</span>
-      <img src="/assets/images/icons/sort-arrow-asc.svg" />
+      <ng-container *ngIf="sortColumnTypeInput === sortColumnType.ALPHABETICAL">
+        <span>Sort A-Z</span>
+      </ng-container>
+      <ng-container *ngIf="sortColumnTypeInput === sortColumnType.NUMERICAL">
+        <span>Sort Ascending</span>
+        <img src="/assets/images/icons/sort-arrow-asc.svg" />
+      </ng-container>
+      <ng-container *ngIf="sortColumnTypeInput === sortColumnType.DATE">
+        <span>Newest first</span>
+      </ng-container>
       <i *ngIf="activeSortOrder === 'asc' && activeSortColumn === columnName" class="icon">check</i>
     </button>
     <button mat-menu-item (click)="sortByName('desc')">
-      <span>Sort Descending</span>
-      <img class="rotate-180" src="/assets/images/icons/sort-arrow-asc.svg" />
+      <ng-container *ngIf="sortColumnTypeInput === sortColumnType.ALPHABETICAL">
+        <span>Sort Z-A</span>
+      </ng-container>
+      <ng-container *ngIf="sortColumnTypeInput === sortColumnType.NUMERICAL">
+        <span>Sort Descending</span>
+        <img class="rotate-180" src="/assets/images/icons/sort-arrow-asc.svg" />
+      </ng-container>
+      <ng-container *ngIf="sortColumnTypeInput === sortColumnType.DATE">
+        <span>Oldest first</span>
+      </ng-container>
       <i *ngIf="activeSortOrder === 'desc' && activeSortColumn === columnName" class="icon">check</i>
     </button>
   </mat-menu>
