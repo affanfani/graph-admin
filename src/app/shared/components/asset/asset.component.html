@@ -1,5 +1,4 @@
 <div
-  [appLoading]="isLoading"
   class="asset-wrapper"
   [class.table-display]="isDisplayedOnTable"
   [class.is-audio]="allAssetTypes.audio"
@@ -14,7 +13,7 @@
         !(givenAsset.type !== allAssetTypes.video && givenAsset.type !== allAssetTypes.brush)
       "
     >
-      <div class="video-details" [class.table-display]="isDisplayedOnTable">
+      <div class="video-details" [class.table-display]="isDisplayedOnTable" [appLoading]="isLoading">
         <video [id]="assetId" #element>
           <source
             *ngIf="givenAsset.type !== allAssetTypes.soundtrackCategory && hasAskedToLoadAsset"
@@ -36,18 +35,24 @@
       </div>
     </section>
     <div class="asset-name-wrapper">
-      <button *ngIf="givenAsset.type === allAssetTypes.audio && !hideAsset">
-        <img
-          [src]="
-            !isLoading && !element.paused
-              ? '/assets/images/icons/round-pause.svg'
-              : '/assets/images/icons/round-play.svg'
-          "
-          [matTooltip]="!isLoading && !element.paused ? 'Pause audio' : 'Play audio'"
-          (click)="loadAsset()"
-          class="cursor-pointer"
-        />
-      </button>
+      <div
+        *ngIf="givenAsset.type === allAssetTypes.audio && !hideAsset"
+        [appLoading]="isLoading"
+        class="audio-play-wrapper"
+      >
+        <button>
+          <img
+            [src]="
+              !isLoading && !element.paused
+                ? '/assets/images/icons/round-pause.svg'
+                : '/assets/images/icons/round-play.svg'
+            "
+            [matTooltip]="!isLoading && !element.paused ? 'Pause audio' : 'Play audio'"
+            (click)="loadAsset()"
+            class="cursor-pointer"
+          />
+        </button>
+      </div>
       <svg *ngIf="givenAsset.type === allAssetTypes.audio && !hideAsset" class="progress">
         <circle
           class="progress-circle"

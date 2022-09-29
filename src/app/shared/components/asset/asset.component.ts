@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { AssetType } from '../../models/asset';
 import { NotableAsset } from '../../models/notable';
@@ -11,7 +11,7 @@ import { take } from 'rxjs/operators';
   templateUrl: './asset.component.html',
   styleUrls: ['./asset.component.scss'],
 })
-export class AssetComponent implements OnInit {
+export class AssetComponent implements OnInit, AfterViewInit {
   @Input() givenAsset: NotableAsset;
   @Input() isDisplayedOnTable = false;
   @Input() isOnModal = false;
@@ -45,6 +45,12 @@ export class AssetComponent implements OnInit {
     }
     this.assetName = StringUtils.trimFileNameExtension(this.givenAsset?.name);
     this.beforeBlurAssetName = this.beforeRenameAssetName = this.assetName;
+  }
+
+  ngAfterViewInit(): void {
+    if (this.givenAsset?.thumbnailUrl) {
+      this.assetElement.nativeElement.style.backgroundImage = `url('${this.givenAsset.thumbnailUrl}')`;
+    }
   }
 
   private isAssetPlaying() {

@@ -64,7 +64,8 @@
                 key: row.url,
                 type: assetType.video,
                 name: (row.name | trimFileExtension),
-                status: row.status
+                status: row.status,
+                thumbnailUrl: row.thumbnailUrl
               } as variableAsset"
             >
               <app-asset
@@ -87,7 +88,8 @@
               key: row.url,
               type: assetType.video,
               name: row.name,
-              status: row.status
+              status: row.status,
+              thumbnailUrl: row.thumbnailUrl
             } as variableAsset"
           >
             <app-asset [givenAsset]="variableAsset" [isDisplayedOnTable]="true"> </app-asset>
