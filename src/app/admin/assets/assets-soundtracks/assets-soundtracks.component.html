@@ -91,10 +91,16 @@
         <th
           mat-header-cell
           *matHeaderCellDef
-          mat-sort-header
           [class]="this.currentTab !== assetTabs.GENERAL ? 'hide-element-display' : ''"
         >
-          Category
+          <app-sort-by-category
+            [queryParams]="queryParams"
+            [setQueryParams]="setQueryParams"
+            [fragment]="constantsAssetTab.soundtracks"
+            [columnName]="'category'"
+            [columnDisplayName]="'Category'"
+            [soundtrackCategoriesInput]="soundtrackCategoriesGroup"
+          ></app-sort-by-category>
         </th>
         <td
           mat-cell

@@ -11,7 +11,7 @@ import { EditSoundtracksCategoriesDialogData } from '../select-soundtrack-catego
   templateUrl: './sort-by-category.component.html',
   styleUrls: ['./sort-by-category.component.scss'],
 })
-export class SortByCategoryComponent implements OnInit, OnChanges {
+export class SortByCategoryComponent implements OnChanges {
   @Input() queryParams: ParamMap;
   @Input() fragment: string | null;
   @Input() columnName: string;
@@ -21,6 +21,7 @@ export class SortByCategoryComponent implements OnInit, OnChanges {
 
   activeSortOrder = '';
   activeSortColumn = '';
+  activeCategoryId = '';
 
   constructor(
     private router: Router,
@@ -32,22 +33,22 @@ export class SortByCategoryComponent implements OnInit, OnChanges {
     soundtrackCategoryService.hasSavedChanges = false;
   }
 
-  ngOnInit(): void {
-    this.activeSortOrder = this.queryParams.get('sortOrder');
-    this.activeSortColumn = this.queryParams.get('column');
-  }
-
   ngOnChanges(changes: SimpleChanges): void {
     this.activeSortOrder = changes.queryParams.currentValue.get('sortOrder');
     this.activeSortColumn = changes.queryParams.currentValue.get('column');
+    this.activeCategoryId = changes.queryParams.currentValue.get('soundtrackCategoryId');
   }
 
-  async sortByName(sortOrder: 'asc' | 'desc' | '') {
-    if (this.activeSortOrder === sortOrder && this.activeSortColumn === this.columnName) {
-      sortOrder = '';
+  async sortByCategoryOnly(categoryId: string) {
+    if (this.activeCategoryId === categoryId && this.activeSortColumn === this.columnName) {
+      categoryId = '';
     }
     const tableQueryParams = TableUtils.parseParams(this.queryParams);
-    await this.setQueryParams({ ...tableQueryParams, column: this.columnName, sortOrder });
+    await this.setQueryParams({
+      ...tableQueryParams,
+      column: this.columnName,
+      soundtrackCategoryId: categoryId,
+    });
   }
 
   openEditCategoriesDialog() {

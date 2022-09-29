@@ -4,13 +4,19 @@
     <i></i>
   </button>
   <mat-menu #nameSort="matMenu" xPosition="before" class="menu-wrapper">
-    <button mat-menu-item (click)="sortByName('asc')">
-      <span>Sort Ascending</span>
-      <img src="/assets/images/icons/sort-arrow-asc.svg" />
-      <i *ngIf="activeSortOrder === 'asc' && activeSortColumn === columnName" class="icon">check</i>
+    <button mat-menu-item [matMenuTriggerFor]="categories">
+      <span>Show only</span>
     </button>
     <button mat-menu-item (click)="openEditCategoriesDialog()">
       <span>Edit categories</span>
     </button>
+  </mat-menu>
+  <mat-menu #categories="matMenu" xPosition="after" class="menu-wrapper status-menu-wrapper">
+    <ng-container *ngFor="let category of soundtrackCategoriesInput; index as i">
+      <button mat-menu-item (click)="sortByCategoryOnly(category._id)">
+        <span class="text-capitalize">{{ category.name }}</span>
+        <i *ngIf="activeCategoryId === category._id && activeSortColumn === columnName" class="icon">check</i>
+      </button>
+    </ng-container>
   </mat-menu>
 </div>
