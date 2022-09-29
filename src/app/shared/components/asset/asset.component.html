@@ -17,7 +17,7 @@
       <div class="video-details" [class.table-display]="isDisplayedOnTable">
         <video [id]="assetId" #element>
           <source
-            *ngIf="givenAsset.type !== allAssetTypes.soundtrackCategory"
+            *ngIf="givenAsset.type !== allAssetTypes.soundtrackCategory && hasAskedToLoadAsset"
             [src]="givenAsset.key"
             type="video/mp4"
           />
@@ -30,10 +30,8 @@
               : '/assets/images/icons/play-video.svg'
           "
           [matTooltip]="!isLoading && !element.paused ? 'Pause video' : 'Play video'"
-          (click)="overlayVideoService.openVideoOverlay(givenAsset)"
-          [class.cursor-pointer]="!hasError"
-          [class.control-icon]="!hasError"
-          [class.cursor-not-allowed]="hasError"
+          (click)="loadAsset()"
+          class="cursor-pointer control-icon"
         />
       </div>
     </section>
@@ -46,9 +44,8 @@
               : '/assets/images/icons/round-play.svg'
           "
           [matTooltip]="!isLoading && !element.paused ? 'Pause audio' : 'Play audio'"
-          (click)="playPauseAsset()"
-          [class.cursor-pointer]="!hasError"
-          [class.cursor-not-allowed]="hasError"
+          (click)="loadAsset()"
+          class="cursor-pointer"
         />
       </button>
       <svg *ngIf="givenAsset.type === allAssetTypes.audio && !hideAsset" class="progress">
@@ -87,7 +84,7 @@
           (keydown.enter)="onSaveRename($event)"
           (click)="onClickInput($event)"
           (blur)="onBlurInput()"
-          [disabled]="hasError || isInputDisabled"
+          [disabled]="isInputDisabled"
           [class.table-display]="isDisplayedOnTable"
           [class.is-input-disabled]="isInputDisabled"
           [class.is-on-modal]="isOnModal"
