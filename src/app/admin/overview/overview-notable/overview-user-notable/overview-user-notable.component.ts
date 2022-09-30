@@ -15,6 +15,13 @@ import { CustomValidators } from 'src/app/shared/utils/custom-validators';
 import { UploadService } from 'src/app/shared/services/upload.service';
 import { UploadScope } from 'src/app/shared/models/upload';
 import { TableUtils } from 'src/app/shared/utils/table.utils';
+import { MatDialog } from '@angular/material/dialog';
+import { SuccessScreenComponent } from 'src/app/core/success-screen/success-screen.component';
+import { AssetType } from 'src/app/shared/models/asset';
+
+export interface CreateNotableProfileDialog {
+  notableId: string;
+}
 
 @UntilDestroy()
 @Component({
@@ -31,6 +38,7 @@ export class OverviewUserNotableComponent implements OnInit {
     value: item,
   }));
   acceptedMimeTypes = AcceptedMimeTypes;
+  assetType = AssetType;
   mode: 'add' | 'edit' = 'edit';
   emails: string[] = [];
   emailCtrl = new FormControl('');
@@ -39,6 +47,7 @@ export class OverviewUserNotableComponent implements OnInit {
   isEmailFieldTouched = false;
   profilePictureFile: FileDetails;
   graphVideoFile: FileDetails;
+  backgroundVideosFiles: FileDetails[] = [];
 
   @Input() isLoading = false;
 
@@ -59,7 +68,8 @@ export class OverviewUserNotableComponent implements OnInit {
     private notableService: NotableService,
     private router: Router,
     private toast: ToastService,
-    private uploadService: UploadService
+    private uploadService: UploadService,
+    public dialog: MatDialog
   ) {}
 
   ngOnInit() {
@@ -86,6 +96,7 @@ export class OverviewUserNotableComponent implements OnInit {
             ...(this.user.graphPrice && { graphPrice: TableUtils.convertDollarsToCents(this.user.graphPrice) }),
           });
           await this.toast.show('Notable updated');
+          this.closeAddNotable();
           break;
         case 'add':
           const uploadProfilePicture = await this.uploadService.uploadFile({
@@ -120,12 +131,17 @@ export class OverviewUserNotableComponent implements OnInit {
           this.user.graphPrice = parseInt(TableUtils.convertDollarsToCents(this.user.graphPrice).toString());
           this.user.phone = format(this.user.phone, 'E.164');
 
-          await this.notableService.addOne(this.user);
-          await this.toast.show('Notable created');
+          const newNotable = await this.notableService.addOne(this.user);
+          this.dialog.open(SuccessScreenComponent, {
+            width: '100vw',
+            height: '100vh',
+            maxWidth: '100vw',
+            data: {
+              notableId: newNotable._id,
+            },
+          });
           break;
       }
-
-      this.closeAddNotable();
     } catch (error) {
       this.error = error;
     } finally {
@@ -192,5 +208,16 @@ export class OverviewUserNotableComponent implements OnInit {
       return true;
     }
     return false;
+  }
+
+  onUploadBackgroundVideos(event) {
+    if (!event.length) return;
+    event.map((item) => {
+      this.backgroundVideosFiles.push(item);
+    });
+  }
+
+  onRemoveBackgroundVideos(event, index: number) {
+    this.backgroundVideosFiles.splice(index, 1);
   }
 }

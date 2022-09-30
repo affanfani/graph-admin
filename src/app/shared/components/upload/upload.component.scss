@@ -8,6 +8,10 @@
   cursor: pointer;
   height: 100%;
 
+  .cursor-default-important {
+    cursor: default !important;
+  }
+
   &.condensed {
     padding: 0.2rem;
   }
@@ -23,7 +27,7 @@
     }
 
     &.video {
-      height: 200px;
+      height: 400px;
     }
 
     &.has-image {

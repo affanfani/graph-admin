@@ -590,6 +590,12 @@ img {
   grid-auto-flow: column;
 }
 
+.grid-center-row-items {
+  display: grid;
+  align-items: center;
+  grid-auto-flow: row;
+}
+
 .justify-between {
   justify-content: space-between;
 }
