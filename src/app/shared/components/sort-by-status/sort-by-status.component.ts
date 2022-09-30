@@ -25,8 +25,8 @@ export class SortByStatusComponent implements OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    this.activeSortOrder = changes.queryParams.currentValue.get('sortOrder');
-    this.activeSortColumn = changes.queryParams.currentValue.get('column');
+    this.activeSortOrder = changes.queryParams?.currentValue.get('sortOrder');
+    this.activeSortColumn = changes.queryParams?.currentValue.get('column');
     this.activeStatus = this.queryParams.get('status');
   }
 

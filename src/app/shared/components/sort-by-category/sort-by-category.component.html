@@ -11,7 +11,7 @@
       <span>Edit categories</span>
     </button>
   </mat-menu>
-  <mat-menu #categories="matMenu" xPosition="after" class="menu-wrapper status-menu-wrapper">
+  <mat-menu #categories="matMenu" xPosition="after" class="menu-wrapper category-menu-wrapper">
     <ng-container *ngFor="let category of soundtrackCategoriesInput; index as i">
       <button mat-menu-item (click)="sortByCategoryOnly(category._id)">
         <span class="text-capitalize">{{ category.name }}</span>

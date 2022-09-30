@@ -36,7 +36,7 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
   partialAssets: NotableAsset[] = [];
   constantsAssetTab = Constants.assetsTabs;
   sortColumnType = SortColumnType;
-  soundtrackCategoriesGroup: SoundtrackAssetsCategory[] = [];
+  soundtrackCategoriesGroupAll: SoundtrackAssetsCategory[] = [];
 
   constructor(
     private assetsService: AssetsService,
@@ -65,7 +65,7 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
       assetType: AssetType.audio,
       assetTab: this.currentTab,
     });
-    this.soundtrackCategoriesGroup = await this.soundtrackCategoryService.getSoundtracksCategories();
+    this.soundtrackCategoriesGroupAll = await this.soundtrackCategoryService.getSoundtracksCategories(1000);
     this.partialAssets = data.data.map((item) => {
       const asset: NotableAsset = {
         _id: item._id,
@@ -76,6 +76,10 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
       return asset;
     });
     return data;
+  }
+
+  async hasSavedChangesEditCategories() {
+    this.soundtrackCategoriesGroupAll = await this.soundtrackCategoryService.getSoundtracksCategories(1000);
   }
 
   async changeTab(tab: AssetTab) {

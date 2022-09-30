@@ -13,7 +13,7 @@ export enum SortColumnType {
   templateUrl: './sort-by-column-name.component.html',
   styleUrls: ['./sort-by-column-name.component.scss'],
 })
-export class SortByColumnNameComponent implements OnInit, OnChanges {
+export class SortByColumnNameComponent implements OnChanges {
   @Input() queryParams: ParamMap;
   @Input() fragment: string | null;
   @Input() columnName: string;
@@ -29,14 +29,9 @@ export class SortByColumnNameComponent implements OnInit, OnChanges {
     // router and route are needed in setQueryParams method on DataTableComponent
   }
 
-  ngOnInit(): void {
-    this.activeSortOrder = this.queryParams.get('sortOrder');
-    this.activeSortColumn = this.queryParams.get('column');
-  }
-
   ngOnChanges(changes: SimpleChanges): void {
-    this.activeSortOrder = changes.queryParams.currentValue.get('sortOrder');
-    this.activeSortColumn = changes.queryParams.currentValue.get('column');
+    this.activeSortOrder = changes.queryParams?.currentValue.get('sortOrder');
+    this.activeSortColumn = changes.queryParams?.currentValue.get('column');
   }
 
   async sortByName(sortOrder: 'asc' | 'desc' | '') {

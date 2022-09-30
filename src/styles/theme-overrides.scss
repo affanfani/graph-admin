@@ -580,6 +580,16 @@ mat-expansion-panel {
     }
   }
 
+  &.category-menu-wrapper {
+    margin-left: 8px !important;
+
+    .mat-menu-content {
+      min-width: 125px !important;
+      max-height: 432px !important;
+      overflow-y: auto !important;
+    }
+  }
+
   .mat-menu-submenu-icon {
     color: #ffffff;
     width: 4.5px;

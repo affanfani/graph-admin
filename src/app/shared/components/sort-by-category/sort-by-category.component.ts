@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { SoundtrackAssetsCategory, SoundtrackCategoryService } from '../../services/soundtrack-category.service';
@@ -18,6 +18,7 @@ export class SortByCategoryComponent implements OnChanges {
   @Input() columnDisplayName: string;
   @Input() soundtrackCategoriesInput: SoundtrackAssetsCategory[] = [];
   @Input('setQueryParams') setQueryParams: (queryParams: any) => Promise<void>;
+  @Output() hasEditedCategories: EventEmitter<void> = new EventEmitter();
 
   activeSortOrder = '';
   activeSortColumn = '';
@@ -34,9 +35,9 @@ export class SortByCategoryComponent implements OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    this.activeSortOrder = changes.queryParams.currentValue.get('sortOrder');
-    this.activeSortColumn = changes.queryParams.currentValue.get('column');
-    this.activeCategoryId = changes.queryParams.currentValue.get('soundtrackCategoryId');
+    this.activeSortOrder = changes.queryParams?.currentValue.get('sortOrder');
+    this.activeSortColumn = changes.queryParams?.currentValue.get('column');
+    this.activeCategoryId = changes.queryParams?.currentValue.get('soundtrackCategoryId');
   }
 
   async sortByCategoryOnly(categoryId: string) {
@@ -56,10 +57,18 @@ export class SortByCategoryComponent implements OnChanges {
       showCloseIcon: false,
       soundtrackCategories: this.soundtrackCategoriesInput,
     };
-    this.dialog.open(EditSoundtracksCategoriesDialogComponent, {
-      width: '480px',
-      data,
-      autoFocus: true,
-    });
+    this.dialog
+      .open(EditSoundtracksCategoriesDialogComponent, {
+        width: '480px',
+        data,
+        autoFocus: true,
+      })
+      .afterClosed()
+      .subscribe(() => {
+        if (this.soundtrackCategoryService.hasSavedChanges) {
+          this.soundtrackCategoryService.hasSavedChanges = false;
+          this.hasEditedCategories.emit();
+        }
+      });
   }
 }

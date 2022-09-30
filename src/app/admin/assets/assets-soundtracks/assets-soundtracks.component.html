@@ -99,7 +99,8 @@
             [fragment]="constantsAssetTab.soundtracks"
             [columnName]="'category'"
             [columnDisplayName]="'Category'"
-            [soundtrackCategoriesInput]="soundtrackCategoriesGroup"
+            [soundtrackCategoriesInput]="soundtrackCategoriesGroupAll"
+            (hasEditedCategories)="hasSavedChangesEditCategories()"
           ></app-sort-by-category>
         </th>
         <td
