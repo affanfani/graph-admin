@@ -16,7 +16,7 @@
       <div class="video-details" [class.table-display]="isDisplayedOnTable" [appLoading]="isLoading">
         <video [id]="assetId" #element>
           <source
-            *ngIf="givenAsset.type !== allAssetTypes.soundtrackCategory && hasAskedToLoadAsset"
+            *ngIf="givenAsset.type !== allAssetTypes.soundtrackCategory && isAssetLoaded"
             [src]="givenAsset.key"
             type="video/mp4"
           />

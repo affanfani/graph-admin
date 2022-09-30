@@ -1,4 +1,14 @@
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import {
+  AfterContentInit,
+  AfterViewInit,
+  Component,
+  ElementRef,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  ViewChild,
+} from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { AssetType } from '../../models/asset';
 import { NotableAsset } from '../../models/notable';
@@ -11,13 +21,14 @@ import { take } from 'rxjs/operators';
   templateUrl: './asset.component.html',
   styleUrls: ['./asset.component.scss'],
 })
-export class AssetComponent implements OnInit, AfterViewInit {
+export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
   @Input() givenAsset: NotableAsset;
   @Input() isDisplayedOnTable = false;
   @Input() isOnModal = false;
   @Input() isDisabledDragInput = false;
   @Input() hideAsset = false;
   @Input() isInputDisabled = false;
+  @Input() isLocalFile = false;
   @Output() saveRenameChange: EventEmitter<string> = new EventEmitter();
   @Output() removeItemChange: EventEmitter<string> = new EventEmitter();
   @Output() isInputFocusedEmit: EventEmitter<boolean> = new EventEmitter();
@@ -35,7 +46,7 @@ export class AssetComponent implements OnInit, AfterViewInit {
   beforeRenameAssetName: string;
   beforeBlurAssetName: string;
   allAssetTypes = AssetType;
-  hasAskedToLoadAsset = false;
+  isAssetLoaded = false;
 
   constructor(public dialogConfirmation: MatDialog, public overlayVideoService: OverlayVideoService) {}
 
@@ -51,6 +62,13 @@ export class AssetComponent implements OnInit, AfterViewInit {
     if (this.givenAsset?.thumbnailUrl) {
       this.assetElement.nativeElement.style.backgroundImage = `url('${this.givenAsset.thumbnailUrl}')`;
     }
+    if (this.isLocalFile) {
+      this.loadAsset(false);
+    }
+  }
+
+  ngAfterContentInit(): void {
+    this.isAssetLoaded = true;
   }
 
   private isAssetPlaying() {
@@ -168,19 +186,20 @@ export class AssetComponent implements OnInit, AfterViewInit {
     this.isInputFocusedEmit.emit(true);
   }
 
-  loadAsset() {
-    if (this.hasAskedToLoadAsset) {
+  loadAsset(shouldPlayAfterLoad = true) {
+    if (this.isAssetLoaded && shouldPlayAfterLoad) {
       this.playAsset();
       return;
     }
 
     this.isLoading = true;
-    this.hasAskedToLoadAsset = true;
     this.assetElement.nativeElement.addEventListener('loadedmetadata', async () => {
       this.assetDuration = Math.round(this.assetElement.nativeElement.duration);
       this.percentages = [...Array(this.assetDuration + 1).keys()];
       this.isLoading = false;
-      this.playAsset();
+      if (shouldPlayAfterLoad) {
+        this.playAsset();
+      }
     });
   }
 
@@ -190,6 +209,7 @@ export class AssetComponent implements OnInit, AfterViewInit {
         this.playPauseAudio();
         break;
       case this.allAssetTypes.video:
+      case this.allAssetTypes.brush:
         this.overlayVideoService.openVideoOverlay(this.givenAsset);
         break;
       default:
