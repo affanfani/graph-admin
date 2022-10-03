@@ -3,6 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DataTableComponent } from 'src/app/shared/components/data-table.component';
 import { SortColumnType } from 'src/app/shared/components/sort-by-column-name/sort-by-column-name.component';
+import { StatusEntity } from 'src/app/shared/components/sort-by-status/sort-by-status.component';
 import {
   UploadAssetDialogData,
   UploadAssetsDialogComponent,
@@ -27,6 +28,7 @@ export class AssetsBackgroundsComponent extends DataTableComponent<Asset> implem
   assetType = AssetType;
   constantsAssetTab = Constants.assetsTabs;
   sortColumnType = SortColumnType;
+  statusEntity = StatusEntity;
 
   constructor(private assetsService: AssetsService, public tabService: TabService, public dialog: MatDialog) {
     super(assetsService, Constants.assetsTabs.backgrounds);

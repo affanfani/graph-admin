@@ -1,7 +1,13 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { AssetStatus } from '../../models/asset';
+import { NotableStatus } from '../../models/notable';
 import { TableUtils } from '../../utils/table.utils';
+
+export enum StatusEntity {
+  NOTABLE = 'notable',
+  ASSET = 'asset',
+}
 
 @Component({
   selector: 'app-sort-by-status',
@@ -14,7 +20,10 @@ export class SortByStatusComponent implements OnChanges {
   @Input() columnName: string;
   @Input() columnDisplayName: string;
   @Input('setQueryParams') setQueryParams: (queryParams: any) => Promise<void>;
+  @Input() statusEntityInput: StatusEntity;
+
   assetStatus = AssetStatus;
+  statusEntity = StatusEntity;
 
   activeSortOrder = '';
   activeSortColumn = '';
@@ -38,7 +47,7 @@ export class SortByStatusComponent implements OnChanges {
     await this.setQueryParams({ ...tableQueryParams, column: this.columnName, status: '', sortOrder });
   }
 
-  async sortByStatusOnly(status: AssetStatus | '') {
+  async sortByStatusOnly(status: AssetStatus | NotableStatus | '') {
     if (this.activeStatus === status && this.activeSortColumn === this.columnName) {
       status = '';
     }
