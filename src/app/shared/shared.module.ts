@@ -76,7 +76,7 @@ import { EditSoundtracksCategoriesDialogComponent } from './components/edit-soun
 import { ItemSelectionTextComponent } from './components/item-selection-text/item-selection-text.component';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import { SortByColumnNameComponent } from './components/sort-by-column-name/sort-by-column-name.component';
-import { SortByCategoryComponent } from './components/sort-by-category/sort-by-category.component';
+import { SortBySoundtrackCategoryComponent } from './components/sort-by-soundtrack-category/sort-by-soundtrack-category.component';
 import { SortByStatusComponent } from './components/sort-by-status/sort-by-status.component';
 registerLocaleData(localeEnGb);
 
@@ -177,7 +177,7 @@ const usedModules = [
     ItemSelectionTextComponent,
     VideoOverlayComponent,
     SortByColumnNameComponent,
-    SortByCategoryComponent,
+    SortBySoundtrackCategoryComponent,
     SortByStatusComponent,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
@@ -235,7 +235,7 @@ const usedModules = [
     ItemSelectionTextComponent,
     VideoOverlayComponent,
     SortByColumnNameComponent,
-    SortByCategoryComponent,
+    SortBySoundtrackCategoryComponent,
     SortByStatusComponent,
   ],
   providers: [

@@ -93,7 +93,7 @@
           *matHeaderCellDef
           [class]="this.currentTab !== assetTabs.GENERAL ? 'hide-element-display' : ''"
         >
-          <app-sort-by-category
+          <app-sort-by-soundtrack-category
             [queryParams]="queryParams"
             [setQueryParams]="setQueryParams"
             [fragment]="constantsAssetTab.soundtracks"
@@ -101,7 +101,7 @@
             [columnDisplayName]="'Category'"
             [soundtrackCategoriesInput]="soundtrackCategoriesGroupAll"
             (hasEditedCategories)="hasSavedChangesEditCategories()"
-          ></app-sort-by-category>
+          ></app-sort-by-soundtrack-category>
         </th>
         <td
           mat-cell

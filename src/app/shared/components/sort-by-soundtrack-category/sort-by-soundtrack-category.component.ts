@@ -7,11 +7,11 @@ import { EditSoundtracksCategoriesDialogComponent } from '../edit-soundtracks-ca
 import { EditSoundtracksCategoriesDialogData } from '../select-soundtrack-category-header/select-soundtrack-category-header.component';
 
 @Component({
-  selector: 'app-sort-by-category',
-  templateUrl: './sort-by-category.component.html',
-  styleUrls: ['./sort-by-category.component.scss'],
+  selector: 'app-sort-by-soundtrack-category',
+  templateUrl: './sort-by-soundtrack-category.component.html',
+  styleUrls: ['./sort-by-soundtrack-category.component.scss'],
 })
-export class SortByCategoryComponent implements OnChanges {
+export class SortBySoundtrackCategoryComponent implements OnChanges {
   @Input() queryParams: ParamMap;
   @Input() fragment: string | null;
   @Input() columnName: string;
