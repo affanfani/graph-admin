@@ -17,7 +17,7 @@ export enum AssetTab {
   NOTABLES = 'notables',
 }
 
-export class CreateAsset {
+export class CreateAssets {
   assetsKeys: NotableAsset[];
   notableId: string;
   soundtrackCategoryId?: string;

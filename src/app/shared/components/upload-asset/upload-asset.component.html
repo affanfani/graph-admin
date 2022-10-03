@@ -27,11 +27,11 @@
       </div>
     </div>
 
-    <div *ngIf="isAddingNotable">
-      <div [class]="'img-wrapper center page-photo-upload'" [class.initial-image]="true" [ngClass]="'square'"></div>
-      <button class="photo-button">
-        <img src="/assets/images/icons/choose-photo.svg" />
-      </button>
+    <div *ngIf="isAddingNotable" class="upload-text-and-icon is-adding-notable">
+      <p class="message">Upload assets</p>
+      <div class="center">
+        <img src="/assets/images/icons/choose-video.svg" />
+      </div>
     </div>
 
     <input

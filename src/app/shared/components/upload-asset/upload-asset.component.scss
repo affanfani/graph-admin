@@ -74,6 +74,10 @@
       justify-content: center;
       gap: 20px;
 
+      &.is-adding-notable {
+        gap: 16px;
+      }
+
       img {
         width: 32px;
         height: 32px;

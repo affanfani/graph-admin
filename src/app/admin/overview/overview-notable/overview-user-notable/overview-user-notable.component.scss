@@ -70,7 +70,11 @@
 
         .item-upload {
           gap: 16px;
-          grid-template-columns: auto auto;
+          grid-template-columns: 1fr 1fr;
+
+          &.assets {
+            grid-template-columns: auto auto;
+          }
         }
 
         .full-name,

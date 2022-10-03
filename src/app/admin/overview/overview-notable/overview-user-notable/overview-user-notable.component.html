@@ -203,7 +203,7 @@
           >
           </app-upload-asset>
         </div>
-        <div *ngIf="backgroundVideosFiles.length" class="grid-center-row-items item-upload">
+        <div *ngIf="backgroundVideosFiles.length" class="grid-center-row-items item-upload assets">
           <ng-container *ngFor="let file of backgroundVideosFiles; index as i">
             <app-upload
               [showSmallUploadArea]="false"
@@ -228,13 +228,7 @@
           color="primary"
           type="submit"
           [appLoading]="isLoading"
-          [disabled]="
-            !userForm.form.valid ||
-            !isEmailFieldTouched ||
-            invalidEmailsIndexes.length > 0 ||
-            !profilePictureFile?.file ||
-            !graphVideoFile?.file
-          "
+          [disabled]="!userForm.form.valid || !isEmailFieldTouched || invalidEmailsIndexes.length > 0"
         >
           <ng-container *ngIf="mode === 'edit'">Update</ng-container>
           <ng-container *ngIf="mode === 'add'">Add notable</ng-container>

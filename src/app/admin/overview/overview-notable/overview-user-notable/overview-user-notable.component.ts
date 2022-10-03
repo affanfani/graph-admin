@@ -7,7 +7,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { format } from 'libphonenumber-js';
 
 import { AcceptedMimeTypes, FileDetails } from 'src/app/shared/components/upload/upload.component';
-import { Notable, NotableProfession, NotableStatus } from 'src/app/shared/models/notable';
+import { Notable, NotableAsset, NotableProfession, NotableStatus } from 'src/app/shared/models/notable';
 import { NotableService } from 'src/app/shared/services/notable.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { StringUtils } from 'src/app/shared/utils/string.utils';
@@ -17,7 +17,8 @@ import { UploadScope } from 'src/app/shared/models/upload';
 import { TableUtils } from 'src/app/shared/utils/table.utils';
 import { MatDialog } from '@angular/material/dialog';
 import { SuccessScreenComponent } from 'src/app/core/success-screen/success-screen.component';
-import { AssetType } from 'src/app/shared/models/asset';
+import { AssetType, CreateAssets } from 'src/app/shared/models/asset';
+import { AssetsService } from 'src/app/shared/services/assets.service';
 
 export interface CreateNotableProfileDialog {
   notableId: string;
@@ -66,6 +67,7 @@ export class OverviewUserNotableComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private notableService: NotableService,
+    private assetsService: AssetsService,
     private router: Router,
     private toast: ToastService,
     private uploadService: UploadService,
@@ -99,39 +101,72 @@ export class OverviewUserNotableComponent implements OnInit {
           this.closeAddNotable();
           break;
         case 'add':
-          const uploadProfilePicture = await this.uploadService.uploadFile({
-            name: this.profilePictureFile.filename,
-            scope: UploadScope.notableProfilePicture,
-            file: this.profilePictureFile.file,
-            metadata: {
-              filename: this.profilePictureFile.filename,
-              height: this.profilePictureFile.height,
-              width: this.profilePictureFile.width,
-              size: this.profilePictureFile.size,
-            },
-          });
+          if (this.profilePictureFile) {
+            const uploadProfilePicture = await this.uploadService.uploadFile({
+              name: this.profilePictureFile.filename,
+              scope: UploadScope.notableProfilePicture,
+              file: this.profilePictureFile.file,
+              metadata: {
+                filename: this.profilePictureFile.filename,
+                height: this.profilePictureFile.height,
+                width: this.profilePictureFile.width,
+                size: this.profilePictureFile.size,
+              },
+            });
+            this.user.profilePictureKey = uploadProfilePicture.key;
+          }
 
-          const uploadGraphVideo = await this.uploadService.uploadFile({
-            name: this.graphVideoFile.filename,
-            scope: UploadScope.graphVideo,
-            file: this.graphVideoFile.file,
-            metadata: {
-              filename: this.graphVideoFile.filename,
-              height: this.graphVideoFile.height,
-              width: this.graphVideoFile.width,
-              size: this.graphVideoFile.size,
-              duration: this.graphVideoFile.duration,
-            },
-          });
+          if (this.graphVideoFile) {
+            const uploadGraphVideo = await this.uploadService.uploadFile({
+              name: this.graphVideoFile.filename,
+              scope: UploadScope.graphVideo,
+              file: this.graphVideoFile.file,
+              metadata: {
+                filename: this.graphVideoFile.filename,
+                height: this.graphVideoFile.height,
+                width: this.graphVideoFile.width,
+                size: this.graphVideoFile.size,
+                duration: this.graphVideoFile.duration,
+              },
+            });
+            this.user.graphVideoKey = uploadGraphVideo.key;
+            this.user.graphVideoName = uploadGraphVideo.upload.metadata.filename;
+          }
 
-          this.user.profilePictureKey = uploadProfilePicture.key;
-          this.user.graphVideoKey = uploadGraphVideo.key;
-          this.user.graphVideoName = uploadGraphVideo.upload.metadata.filename;
           this.user.brokerTake = parseInt(this.user.brokerTake.toString());
           this.user.graphPrice = parseInt(TableUtils.convertDollarsToCents(this.user.graphPrice).toString());
           this.user.phone = format(this.user.phone, 'E.164');
-
           const newNotable = await this.notableService.addOne(this.user);
+
+          if (this.backgroundVideosFiles) {
+            const assetsKeys: NotableAsset[] = [];
+            const scope = UploadScope.notableBackgroundVideo;
+            await Promise.all(
+              this.backgroundVideosFiles.map(async (item) => {
+                const upload = await this.uploadService.uploadFile({
+                  name: item.filename,
+                  scope,
+                  file: item.file,
+                  metadata: {
+                    filename: item.filename,
+                    size: item.size,
+                    duration: item.duration,
+                  },
+                });
+                assetsKeys.push({
+                  key: upload.key,
+                  name: upload.upload.metadata.filename,
+                  type: this.assetType.video,
+                });
+              })
+            );
+            const createAssets: CreateAssets = {
+              assetsKeys,
+              notableId: newNotable._id,
+            };
+            await this.assetsService.addOne(createAssets);
+          }
+
           this.dialog.open(SuccessScreenComponent, {
             width: '100vw',
             height: '100vh',

@@ -8,6 +8,7 @@
 >
   <div
     *ngIf="!hideFile && (fileDetails?.dataUrl || dataUrl)"
+    class="cursor-pointer"
     [class]="showSmallUploadArea ? 'img-wrapper center' : 'page-photo-upload'"
     [class.initial-image]="(!!dataUrl && !fileDetails) || !showInfo"
     [ngClass]="shape"
@@ -32,6 +33,7 @@
   <ng-container *ngIf="showSmallUploadArea">
     <div
       *ngIf="!fileDetails?.dataUrl && !dataUrl && userFullName"
+      class="cursor-pointer"
       [class]="showSmallUploadArea ? 'img-wrapper center' : 'page-photo-upload'"
       [class.initial-image]="(!!dataUrl && !fileDetails) || !showInfo"
       [ngClass]="shape"
@@ -51,7 +53,7 @@
 
   <ng-container *ngIf="!showSmallUploadArea">
     <div
-      class="center no-file {{ dataType }}"
+      class="center no-file cursor-pointer {{ dataType }}"
       *ngIf="(!fileDetails && !dataUrl) || hideFile"
       [class.has-image]="dataUrl"
       [ngClass]="shape"
