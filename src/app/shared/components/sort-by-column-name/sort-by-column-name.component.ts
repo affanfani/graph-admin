@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { TableUtils } from '../../utils/table.utils';
 
@@ -35,7 +35,7 @@ export class SortByColumnNameComponent implements OnChanges {
   }
 
   async sortByName(sortOrder: 'asc' | 'desc' | '') {
-    if (this.activeSortOrder === sortOrder && this.activeSortColumn === this.columnName) {
+    if (this.activeSortOrder === sortOrder) {
       sortOrder = '';
     }
     const tableQueryParams = TableUtils.parseParams(this.queryParams);

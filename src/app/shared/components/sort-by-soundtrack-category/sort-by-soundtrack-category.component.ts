@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { SoundtrackAssetsCategory, SoundtrackCategoryService } from '../../services/soundtrack-category.service';
@@ -37,11 +37,13 @@ export class SortBySoundtrackCategoryComponent implements OnChanges {
   ngOnChanges(changes: SimpleChanges): void {
     this.activeSortOrder = changes.queryParams?.currentValue.get('sortOrder');
     this.activeSortColumn = changes.queryParams?.currentValue.get('column');
-    this.activeCategoryId = changes.queryParams?.currentValue.get('soundtrackCategoryId');
+    if (changes.queryParams?.currentValue?.get('soundtrackCategoryId')) {
+      this.activeCategoryId = changes.queryParams?.currentValue?.get('soundtrackCategoryId');
+    }
   }
 
   async sortByCategoryOnly(categoryId: string) {
-    if (this.activeCategoryId === categoryId && this.activeSortColumn === this.columnName) {
+    if (this.activeCategoryId === categoryId) {
       categoryId = '';
     }
     const tableQueryParams = TableUtils.parseParams(this.queryParams);

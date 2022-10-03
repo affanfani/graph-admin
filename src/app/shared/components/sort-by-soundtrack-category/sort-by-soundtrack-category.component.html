@@ -15,7 +15,7 @@
     <ng-container *ngFor="let category of soundtrackCategoriesInput; index as i">
       <button mat-menu-item (click)="sortByCategoryOnly(category._id)">
         <span class="text-capitalize">{{ category.name }}</span>
-        <i *ngIf="activeCategoryId === category._id && activeSortColumn === columnName" class="icon">check</i>
+        <i *ngIf="activeCategoryId === category._id" class="icon">check</i>
       </button>
     </ng-container>
   </mat-menu>

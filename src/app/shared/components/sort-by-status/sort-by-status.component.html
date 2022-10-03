@@ -7,11 +7,11 @@
     <mat-menu #nameSort="matMenu" xPosition="before" class="menu-wrapper">
       <button mat-menu-item (click)="sortOrderByStatus('desc')">
         <span class="text-capitalize">Sort {{ assetStatus.SHOWING }}-{{ assetStatus.DISABLED }}</span>
-        <i *ngIf="activeSortOrder === 'desc' && activeSortColumn === columnName && !activeStatus" class="icon">check</i>
+        <i *ngIf="activeSortOrder === 'desc' && !activeStatus" class="icon">check</i>
       </button>
       <button mat-menu-item (click)="sortOrderByStatus('asc')">
         <span class="text-capitalize">Sort {{ assetStatus.DISABLED }}-{{ assetStatus.SHOWING }}</span>
-        <i *ngIf="activeSortOrder === 'asc' && activeSortColumn === columnName && !activeStatus" class="icon">check</i>
+        <i *ngIf="activeSortOrder === 'asc' && !activeStatus" class="icon">check</i>
       </button>
       <button mat-menu-item [matMenuTriggerFor]="statuses">
         <span>Show only</span>
@@ -20,11 +20,11 @@
     <mat-menu #statuses="matMenu" xPosition="after" class="menu-wrapper status-menu-wrapper">
       <button mat-menu-item (click)="sortByStatusOnly(assetStatus.SHOWING)">
         <span class="text-capitalize">{{ assetStatus.SHOWING }}</span>
-        <i *ngIf="activeStatus === assetStatus.SHOWING && activeSortColumn === columnName" class="icon">check</i>
+        <i *ngIf="activeStatus === assetStatus.SHOWING" class="icon">check</i>
       </button>
       <button mat-menu-item (click)="sortByStatusOnly(assetStatus.DISABLED)">
         <span class="text-capitalize">{{ assetStatus.DISABLED }}</span>
-        <i *ngIf="activeStatus === assetStatus.DISABLED && activeSortColumn === columnName" class="icon">check</i>
+        <i *ngIf="activeStatus === assetStatus.DISABLED" class="icon">check</i>
       </button>
     </mat-menu>
   </ng-container>

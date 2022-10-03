@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { AssetStatus } from '../../models/asset';
 import { NotableStatus } from '../../models/notable';
@@ -40,7 +40,7 @@ export class SortByStatusComponent implements OnChanges {
   }
 
   async sortOrderByStatus(sortOrder: 'asc' | 'desc' | '') {
-    if (this.activeSortOrder === sortOrder && this.activeSortColumn === this.columnName) {
+    if (this.activeSortOrder === sortOrder) {
       sortOrder = '';
     }
     const tableQueryParams = TableUtils.parseParams(this.queryParams);
@@ -48,7 +48,7 @@ export class SortByStatusComponent implements OnChanges {
   }
 
   async sortByStatusOnly(status: AssetStatus | NotableStatus | '') {
-    if (this.activeStatus === status && this.activeSortColumn === this.columnName) {
+    if (this.activeStatus === status) {
       status = '';
     }
     const tableQueryParams = TableUtils.parseParams(this.queryParams);
