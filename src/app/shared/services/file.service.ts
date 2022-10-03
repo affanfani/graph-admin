@@ -4,7 +4,7 @@ import { Injectable } from '@angular/core';
   providedIn: 'root',
 })
 export class FileService {
-  async getVideoCover(file: File, seekTo = 1.0) {
+  async getVideoThumbnail(file: File, seekTo = 1.0) {
     // Original answer: https://stackoverflow.com/a/63474748/11322237
     return new Promise((resolve, reject) => {
       // load the file to a video player

@@ -19,6 +19,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { SuccessScreenComponent } from 'src/app/core/success-screen/success-screen.component';
 import { AssetType, CreateAssets } from 'src/app/shared/models/asset';
 import { AssetsService } from 'src/app/shared/services/assets.service';
+import { FileService } from 'src/app/shared/services/file.service';
 
 export interface CreateNotableProfileDialog {
   notableId: string;
@@ -68,6 +69,7 @@ export class OverviewUserNotableComponent implements OnInit {
     private route: ActivatedRoute,
     private notableService: NotableService,
     private assetsService: AssetsService,
+    private fileService: FileService,
     private router: Router,
     private toast: ToastService,
     private uploadService: UploadService,
@@ -143,7 +145,7 @@ export class OverviewUserNotableComponent implements OnInit {
             const scope = UploadScope.notableBackgroundVideo;
             await Promise.all(
               this.backgroundVideosFiles.map(async (item) => {
-                const upload = await this.uploadService.uploadFile({
+                const uploadVideoFile = await this.uploadService.uploadFile({
                   name: item.filename,
                   scope,
                   file: item.file,
@@ -153,10 +155,24 @@ export class OverviewUserNotableComponent implements OnInit {
                     duration: item.duration,
                   },
                 });
+                const thumbnailBlob = (await this.fileService.getVideoThumbnail(item.file)) as Blob;
+                const thumbnailFile = new File([thumbnailBlob], `thumbnail for ${item.filename}`, {
+                  type: 'image/jpeg',
+                });
+                const uploadThumbnailFile = await this.uploadService.uploadFile({
+                  name: thumbnailFile.name,
+                  scope: UploadScope.videoThumbnail,
+                  file: thumbnailFile,
+                  metadata: {
+                    filename: thumbnailFile.name,
+                    size: thumbnailFile.size,
+                  },
+                });
                 assetsKeys.push({
-                  key: upload.key,
-                  name: upload.upload.metadata.filename,
+                  key: uploadVideoFile.key,
+                  name: uploadVideoFile.upload.metadata.filename,
                   type: this.assetType.video,
+                  thumbnailKey: uploadThumbnailFile.key,
                 });
               })
             );

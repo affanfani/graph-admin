@@ -114,15 +114,15 @@ export class UploadAssetsDialogComponent implements OnInit {
 
           let uploadThumbnailFileKey: string;
           if (this.data.assetType === AssetType.video || this.data.assetType === AssetType.brush) {
-            const cover = (await this.fileService.getVideoCover(item.file)) as Blob;
-            const coverFile = new File([cover], `thumbnail for ${item.filename}`, { type: 'image/jpeg' });
+            const thumbnailBlob = (await this.fileService.getVideoThumbnail(item.file)) as Blob;
+            const thumbnailFile = new File([thumbnailBlob], `thumbnail for ${item.filename}`, { type: 'image/jpeg' });
             const uploadThumbnailFile = await this.uploadService.uploadFile({
-              name: coverFile.name,
+              name: thumbnailFile.name,
               scope: UploadScope.videoThumbnail,
-              file: coverFile,
+              file: thumbnailFile,
               metadata: {
-                filename: coverFile.name,
-                size: coverFile.size,
+                filename: thumbnailFile.name,
+                size: thumbnailFile.size,
               },
             });
             uploadThumbnailFileKey = uploadThumbnailFile.key;
