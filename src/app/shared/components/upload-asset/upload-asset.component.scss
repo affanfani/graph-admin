@@ -55,6 +55,10 @@
     &.large-box {
       height: 400px;
       grid-auto-flow: row;
+
+      &.is-adding-notable {
+        height: 200px;
+      }
     }
 
     &.small-box {
@@ -69,6 +73,10 @@
       align-items: center;
       justify-content: center;
       gap: 20px;
+
+      &.is-adding-notable {
+        gap: 16px;
+      }
 
       img {
         width: 32px;

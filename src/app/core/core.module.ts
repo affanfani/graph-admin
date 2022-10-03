@@ -7,7 +7,7 @@ import { ToolbarComponent } from './toolbar/toolbar.component';
 import { RecaptchaV3Module } from 'ng-recaptcha';
 import { ResetPasswordComponent } from './reset-password/reset-password.component';
 import { ForgotPasswordComponent } from './forgot-password/forgot-password.component';
-import { SuccessPasswordResetComponent } from './success-password-reset/success-password-reset.component';
+import { SuccessScreenComponent } from './success-screen/success-screen.component';
 import { JoinBusinessComponent } from './join-business/join-business.component';
 
 @NgModule({
@@ -17,7 +17,7 @@ import { JoinBusinessComponent } from './join-business/join-business.component';
     ToolbarComponent,
     ResetPasswordComponent,
     ForgotPasswordComponent,
-    SuccessPasswordResetComponent,
+    SuccessScreenComponent,
     JoinBusinessComponent,
   ],
   imports: [CommonModule, SharedModule, RecaptchaV3Module],

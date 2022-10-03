@@ -590,12 +590,23 @@ img {
   grid-auto-flow: column;
 }
 
+.grid-center-row-items {
+  display: grid;
+  align-items: center;
+  grid-auto-flow: row;
+}
+
 .justify-between {
   justify-content: space-between;
 }
 
 .justify-start {
   justify-content: flex-start;
+}
+
+.no-button-styling {
+  background-color: transparent;
+  border: none;
 }
 
 .filter-table-row-arrow {

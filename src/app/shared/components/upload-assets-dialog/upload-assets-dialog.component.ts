@@ -2,7 +2,7 @@ import { Component, Inject, OnInit } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Notable, NotableAsset } from '../../models/notable';
-import { AssetType, CreateAsset, ReassignAssets } from '../../models/asset';
+import { AssetType, CreateAssets, ReassignAssets } from '../../models/asset';
 import { UploadScope } from '../../models/upload';
 import { AssetsService } from '../../services/assets.service';
 import { ToastService } from '../../services/toast.service';
@@ -136,7 +136,7 @@ export class UploadAssetsDialogComponent implements OnInit {
           });
         })
       );
-      const createAsset: CreateAsset = {
+      const createAsset: CreateAssets = {
         assetsKeys,
         ...(this.selectedNotableId && { notableId: this.selectedNotableId }),
         ...(this.data.isGeneral &&

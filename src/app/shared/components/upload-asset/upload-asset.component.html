@@ -10,13 +10,12 @@
     [appLoading]="isLoading"
     (click)="multipleAudioFilesInput.click()"
     (fileDropped)="onMultipleFilesSelected($event)"
-    [class]="
-      pendingUploadFiles.length
-        ? 'placeholder-asset cursor-pointer small-box'
-        : 'placeholder-asset cursor-pointer large-box'
-    "
+    class="placeholder-asset cursor-pointer"
+    [class.small-box]="pendingUploadFiles.length"
+    [class.large-box]="!pendingUploadFiles.length"
+    [class.is-adding-notable]="isAddingNotable"
   >
-    <div [class]="pendingUploadFiles.length ? 'upload-text-and-icon resize' : 'upload-text-and-icon'">
+    <div *ngIf="!isAddingNotable" class="upload-text-and-icon" [class.resize]="pendingUploadFiles.length">
       <div class="center">
         <img src="/assets/images/icons/{{ iconDisplay }}.svg" />
       </div>
@@ -25,6 +24,13 @@
         <div class="text-wrapper">
           <p>Browse files</p>
         </div>
+      </div>
+    </div>
+
+    <div *ngIf="isAddingNotable" class="upload-text-and-icon is-adding-notable">
+      <p class="message">Upload assets</p>
+      <div class="center">
+        <img src="/assets/images/icons/choose-video.svg" />
       </div>
     </div>
 
