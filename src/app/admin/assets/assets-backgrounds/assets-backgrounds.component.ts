@@ -2,12 +2,13 @@ import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DataTableComponent } from 'src/app/shared/components/data-table.component';
+import { SortColumnType } from 'src/app/shared/components/sort-by-column-name/sort-by-column-name.component';
+import { StatusEntity } from 'src/app/shared/components/sort-by-status/sort-by-status.component';
 import {
-  AssetType,
   UploadAssetDialogData,
   UploadAssetsDialogComponent,
 } from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
-import { Asset, AssetStatus } from 'src/app/shared/models/asset';
+import { Asset, AssetStatus, AssetType } from 'src/app/shared/models/asset';
 import { PagedResponse } from 'src/app/shared/models/paged-response';
 import { TableQueryParams } from 'src/app/shared/models/table-query-params';
 import { AssetsService } from 'src/app/shared/services/assets.service';
@@ -25,6 +26,9 @@ export class AssetsBackgroundsComponent extends DataTableComponent<Asset> implem
   error: any;
   displayedColumns = ['select', 'name', 'preview', 'status', 'notableInfo', 'createdAt'];
   assetType = AssetType;
+  constantsAssetTab = Constants.assetsTabs;
+  sortColumnType = SortColumnType;
+  statusEntity = StatusEntity;
 
   constructor(private assetsService: AssetsService, public tabService: TabService, public dialog: MatDialog) {
     super(assetsService, Constants.assetsTabs.backgrounds);
@@ -49,10 +53,12 @@ export class AssetsBackgroundsComponent extends DataTableComponent<Asset> implem
     return data;
   }
 
-  openUploadDialog() {
+  openUploadDialog(showCloseIcon: boolean) {
     const data: UploadAssetDialogData = {
       assetType: AssetType.video,
       isGeneral: false,
+      showCloseIcon,
+      isReassign: false,
     };
 
     this.dialog.open(UploadAssetsDialogComponent, {
@@ -60,5 +66,9 @@ export class AssetsBackgroundsComponent extends DataTableComponent<Asset> implem
       data,
       autoFocus: false,
     });
+  }
+
+  async saveItemRename(newName: string, id: string) {
+    this.assetsService.updateOne(id, { name: newName });
   }
 }

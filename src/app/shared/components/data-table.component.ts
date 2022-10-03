@@ -12,6 +12,7 @@ import { PagedResponse } from '../models/paged-response';
 import { TableQueryParams } from '../models/table-query-params';
 import { CrudService } from '../services/crud.service';
 import { TabService } from '../services/tab.service';
+import { Constants } from '../utils/constants';
 
 import { TableUtils } from '../utils/table.utils';
 
@@ -38,7 +39,7 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
 
   selection = new SelectionModel<string>(true, []);
   selectedId: string;
-  selectedUser: T;
+  selectedItem: T;
   isAllFromPageSelected = false;
 
   protected router: Router;
@@ -68,9 +69,13 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
       .subscribe();
   }
 
-  masterToggle(event) {
+  async masterToggle(event) {
     this.isAllFromPageSelected ? this.selection.clear() : this.data.forEach((row) => this.selection.select(row._id));
     this.isAllFromPageSelected = !this.isAllFromPageSelected;
+    if (this.selection.selected.length === 1) {
+      this.selectedId = this.selection.selected[0];
+      await this.reloadSelectedItem();
+    }
   }
 
   toggleCheckbox(id) {
@@ -141,7 +146,7 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
 
     try {
       this.isLoading = true;
-      await this.reloadSelectedUser();
+      await this.reloadSelectedItem();
       const data = await this.fetchData(queryParams);
       this.data = data.data;
       this.dataLength = data.total;
@@ -157,11 +162,12 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
     return this.service.getAll(params);
   }
 
-  async reloadSelectedUser() {
-    // reload user to proper display change status buttons on single selection
-    if (this.selectedId) {
-      this.selectedUser = await this.service.getOne(this.selectedId);
+  async reloadSelectedItem() {
+    // reload item to proper display change status buttons on single selection
+    if (!this.fragment || !this.selectedId) {
+      return;
     }
+    this.selectedItem = await this.service.getOne(this.selectedId);
   }
 
   async handleClickSelect(event, rowId) {
@@ -176,6 +182,6 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
       }
     }
 
-    await this.reloadSelectedUser();
+    await this.reloadSelectedItem();
   }
 }

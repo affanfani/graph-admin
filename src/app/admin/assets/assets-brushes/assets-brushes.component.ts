@@ -2,8 +2,14 @@ import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DataTableComponent } from 'src/app/shared/components/data-table.component';
-import { AssetType } from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
-import { Asset, AssetStatus, AssetTabs } from 'src/app/shared/models/asset';
+import { SortColumnType } from 'src/app/shared/components/sort-by-column-name/sort-by-column-name.component';
+import { StatusEntity } from 'src/app/shared/components/sort-by-status/sort-by-status.component';
+import {
+  UploadAssetDialogData,
+  UploadAssetsDialogComponent,
+} from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
+import { Asset, AssetStatus, AssetTab, AssetType } from 'src/app/shared/models/asset';
+import { NotableAsset } from 'src/app/shared/models/notable';
 import { PagedResponse } from 'src/app/shared/models/paged-response';
 import { TableQueryParams } from 'src/app/shared/models/table-query-params';
 import { AssetsService } from 'src/app/shared/services/assets.service';
@@ -21,12 +27,16 @@ export class AssetsBrushesComponent extends DataTableComponent<Asset> implements
   error: any;
   displayedColumns = ['select', 'name', 'preview', 'status', 'notableInfo', 'createdAt'];
   assetType = AssetType;
-  assetTabs = AssetTabs;
-  currentTab: AssetTabs;
+  assetTabs = AssetTab;
+  currentTab: AssetTab;
+  partialAssets: NotableAsset[] = [];
+  constantsAssetTab = Constants.assetsTabs;
+  sortColumnType = SortColumnType;
+  statusEntity = StatusEntity;
 
   constructor(private assetsService: AssetsService, public tabService: TabService, public dialog: MatDialog) {
     super(assetsService, Constants.assetsTabs.brushes);
-    this.currentTab = AssetTabs.GENERAL;
+    this.currentTab = AssetTab.GENERAL;
   }
 
   async ngOnInit() {
@@ -44,11 +54,42 @@ export class AssetsBrushesComponent extends DataTableComponent<Asset> implements
     const data = await this.assetsService.getAll({
       ...params,
       assetType: AssetType.brush,
+      assetTab: this.currentTab,
     });
+    this.partialAssets = data.data.map((item) => ({
+      _id: item._id,
+      name: item.name,
+      type: item.type,
+      ...(item?.key && { key: item.url }),
+    }));
     return data;
   }
 
-  changeTab(tab: AssetTabs) {
+  async changeTab(tab: AssetTab) {
     this.currentTab = tab;
+    this.clearSelection();
+    await this.reloadData();
+  }
+
+  isGeneralTab() {
+    return this.currentTab === AssetTab.GENERAL;
+  }
+
+  openUploadDialog() {
+    const data: UploadAssetDialogData = {
+      assetType: AssetType.brush,
+      isGeneral: this.isGeneralTab(),
+      isReassign: false,
+    };
+
+    this.dialog.open(UploadAssetsDialogComponent, {
+      width: '560px',
+      data,
+      autoFocus: false,
+    });
+  }
+
+  async saveItemRename(newName: string, id: string) {
+    this.assetsService.updateOne(id, { name: newName });
   }
 }

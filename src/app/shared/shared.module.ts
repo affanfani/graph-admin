@@ -69,6 +69,15 @@ import { UploadAssetComponent } from './components/upload-asset/upload-asset.com
 import { AssetComponent } from './components/asset/asset.component';
 import { VideoOverlayComponent } from './components/video-overlay/video-overlay.component';
 import { TrimFileExtensionPipe } from './pipes/trim-file-extension.pipe';
+import { QRCodeModule } from 'angularx-qrcode';
+import { MoreActionsAssetsComponent } from './components/more-actions-assets/more-actions-assets.component';
+import { SelectSoundtrackCategoryHeaderComponent } from './components/select-soundtrack-category-header/select-soundtrack-category-header.component';
+import { EditSoundtracksCategoriesDialogComponent } from './components/edit-soundtracks-categories-dialog/edit-soundtracks-categories-dialog.component';
+import { ItemSelectionTextComponent } from './components/item-selection-text/item-selection-text.component';
+import { DragDropModule } from '@angular/cdk/drag-drop';
+import { SortByColumnNameComponent } from './components/sort-by-column-name/sort-by-column-name.component';
+import { SortBySoundtrackCategoryComponent } from './components/sort-by-soundtrack-category/sort-by-soundtrack-category.component';
+import { SortByStatusComponent } from './components/sort-by-status/sort-by-status.component';
 registerLocaleData(localeEnGb);
 
 export const DATE_FORMATS: MatDateFormats = {
@@ -102,7 +111,16 @@ const materialModules = [
   MatTabsModule,
 ];
 
-const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientModule, NgSelectModule, PickerModule];
+const usedModules = [
+  FormsModule,
+  ReactiveFormsModule,
+  DragDropModule,
+  RouterModule,
+  HttpClientModule,
+  NgSelectModule,
+  PickerModule,
+  QRCodeModule,
+];
 
 @NgModule({
   declarations: [
@@ -153,7 +171,14 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     UploadAssetsDialogComponent,
     UploadAssetComponent,
     AssetComponent,
+    MoreActionsAssetsComponent,
+    SelectSoundtrackCategoryHeaderComponent,
+    EditSoundtracksCategoriesDialogComponent,
+    ItemSelectionTextComponent,
     VideoOverlayComponent,
+    SortByColumnNameComponent,
+    SortBySoundtrackCategoryComponent,
+    SortByStatusComponent,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -204,7 +229,14 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     UploadAssetsDialogComponent,
     UploadAssetComponent,
     AssetComponent,
+    MoreActionsAssetsComponent,
+    SelectSoundtrackCategoryHeaderComponent,
+    EditSoundtracksCategoriesDialogComponent,
+    ItemSelectionTextComponent,
     VideoOverlayComponent,
+    SortByColumnNameComponent,
+    SortBySoundtrackCategoryComponent,
+    SortByStatusComponent,
   ],
   providers: [
     {

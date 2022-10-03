@@ -17,11 +17,6 @@
   gap: 12px;
 }
 
-.user-image-details-right-side {
-  justify-content: space-between;
-  padding: 16px 0px;
-}
-
 .user-details-wrapper {
   display: flex;
   justify-content: space-between;
@@ -32,27 +27,70 @@
   gap: 30px;
 }
 
-.user-bio {
-  display: grid;
-  grid-auto-flow: row;
-  gap: 28px;
-  align-items: center;
-}
+.user-image-details-right-side {
+  padding: 20px 24px;
 
-.user-occupation {
-  margin-top: 12px;
-}
+  .user-bio {
+    display: flex;
+    flex-direction: column;
 
-.status-and-more-actions {
-  justify-content: space-between;
-}
+    .user-name {
+      margin-top: 8px;
+    }
 
-.user-description {
-  font-weight: 400;
-  font-size: 14px;
-  line-height: 24px;
-  color: #373737;
-  margin-top: -96px;
+    .status-and-more-actions {
+      justify-content: space-between;
+    }
+
+    .user-occupation {
+      margin-top: 8px;
+    }
+  }
+
+  .user-description {
+    margin-top: 36px;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 24px;
+    color: #373737;
+  }
+
+  .notable-earnings {
+    margin-top: auto;
+  }
+
+  .serial-number {
+    align-items: flex-end;
+    margin-top: 24px;
+    gap: 12px;
+
+    input {
+      padding: 4px 8px;
+      height: 28px;
+
+      &:disabled {
+        color: #858585;
+      }
+    }
+
+    button {
+      line-height: 28px;
+      background-color: #f6f6f6;
+      color: #373737;
+      font-weight: 600;
+      font-size: 11px;
+      padding: 0 6px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      min-width: unset;
+      transition: all 150ms ease;
+
+      &:disabled {
+        background-color: #ededed;
+        color: #a6a6a6;
+      }
+    }
+  }
 }
 
 .money-details {

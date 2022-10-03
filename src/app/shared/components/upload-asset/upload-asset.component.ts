@@ -4,7 +4,7 @@ import { FileUtils } from '../../utils/file.utils';
 import { AcceptedMimeTypes, FileDetails } from '../upload/upload.component';
 import { DomSanitizer } from '@angular/platform-browser';
 import { NotableAsset } from '../../models/notable';
-import { AssetType } from '../upload-assets-dialog/upload-assets-dialog.component';
+import { AssetType } from '../../models/asset';
 @Component({
   selector: 'app-upload-asset',
   templateUrl: './upload-asset.component.html',
@@ -12,7 +12,9 @@ import { AssetType } from '../upload-assets-dialog/upload-assets-dialog.componen
 })
 export class UploadAssetComponent implements OnInit {
   @Input() isNotableSelected = true;
+  @Input() isGeneralTab = false;
   @Input() assetType: AssetType = AssetType.audio;
+  @Input() isAddingNotable = false;
   @Output() changeFiles: EventEmitter<FileDetails[]> = new EventEmitter();
 
   isLoading = false;
@@ -23,6 +25,7 @@ export class UploadAssetComponent implements OnInit {
   acceptedFiles: AcceptedMimeTypes;
   fileCategoryMessage: string;
   iconDisplay: string;
+  allAssetType = AssetType;
 
   constructor(private toastService: ToastService, private sanitizer: DomSanitizer) {}
 
@@ -36,12 +39,12 @@ export class UploadAssetComponent implements OnInit {
       case AssetType.video:
         this.fileCategoryMessage = 'video files';
         this.iconDisplay = 'video';
-        this.acceptedFiles = AcceptedMimeTypes.videoAll;
+        this.acceptedFiles = AcceptedMimeTypes.videoAccepted;
         break;
       case AssetType.brush:
         this.fileCategoryMessage = 'brushes';
         this.iconDisplay = 'pen';
-        this.acceptedFiles = AcceptedMimeTypes.videoAll;
+        this.acceptedFiles = AcceptedMimeTypes.videoAccepted;
         break;
 
       default:
@@ -84,7 +87,7 @@ export class UploadAssetComponent implements OnInit {
       });
       this.pendingUploadFiles.push({
         name: this.fileDetails.filename,
-        key: this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(this.fileDetails.file)),
+        key: this.fileDetails.dataUrl,
         type: this.assetType,
       });
     }
@@ -103,6 +106,7 @@ export class UploadAssetComponent implements OnInit {
       size: event.size,
       extension: /(?:\.([^.]+))?$/.exec(event.name)[0],
       type: event.type,
+      dataUrl: this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(event)),
     };
   }
 

@@ -2,3 +2,23 @@
   height: 100%;
   overflow-y: scroll;
 }
+
+.soundtracks-categories {
+  p {
+    margin: 0px;
+
+    &:nth-child(1) {
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 20px;
+      color: #373737;
+    }
+
+    &:nth-child(2) {
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 20px;
+      color: #afafaf;
+    }
+  }
+}

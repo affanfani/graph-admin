@@ -51,6 +51,9 @@ export enum UploadScope {
   graphVideo = 'notableGraphVideo',
   notableProfilePicture = 'notableProfilePicture',
   notableCustomSoundtrack = 'notableCustomSoundtrack',
+  generalSoundtrack = 'generalSoundtrack',
   notableBackgroundVideo = 'notableBackgroundVideo',
   notableCustomBrush = 'notableCustomBrush',
+  generalBrush = 'generalBrush',
+  videoThumbnail = 'videoThumbnail',
 }

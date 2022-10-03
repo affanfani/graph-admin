@@ -1,11 +1,17 @@
-import { Component, forwardRef, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, EventEmitter, forwardRef, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { NgSelectComponent } from '@ng-select/ng-select';
-import { Subject, Observable, concat, of, merge, combineLatest, firstValueFrom } from 'rxjs';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Subject, Observable, concat, of, merge, firstValueFrom } from 'rxjs';
+import { UntilDestroy } from '@ngneat/until-destroy';
 import { map, distinctUntilChanged, startWith, debounceTime, tap, switchMap, catchError } from 'rxjs/operators';
 import { AutocompleteService } from '../../services/autocomplete.service';
 import { AbstractInputComponent } from '../abstract-input.component';
+import { SoundtrackCategoryService } from '../../services/soundtrack-category.service';
+
+export enum HttpResultsScope {
+  NOTABLES = 'notables',
+  SOUNDTRACKS = 'soundtracks',
+}
 
 @UntilDestroy()
 @Component({
@@ -31,7 +37,14 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
   @Input() queryParams: { [key: string]: string } = {};
   @Input() maxSuggestions: number;
   @Input() labelFieldFunction: (item: any) => string;
+  @Input() httpResultsScopeInput: HttpResultsScope;
+  @Input() showCloseIconInput = true;
+  @Input() typeToSearchTextInput = 'Type to search';
+  @Output() emitSelectedSoundtrackCategoryId: EventEmitter<string> = new EventEmitter();
 
+  isAfterFirstOpen = false;
+  isOpenedSelect = false;
+  httpResultsScope = HttpResultsScope;
   isLoading = false;
 
   page = 0;
@@ -46,7 +59,10 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
 
   itemsSubject = new Subject();
 
-  constructor(private autocompleteService: AutocompleteService) {
+  constructor(
+    private autocompleteService: AutocompleteService,
+    private soundtrackCategoryService: SoundtrackCategoryService
+  ) {
     super();
   }
 
@@ -127,6 +143,7 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
       .pipe(
         map((val) => {
           return val.map((item) => ({
+            ...item,
             label: item[this.labelField] || this.labelFieldFunction(item),
             value: item[this.valueField],
             ...(this.imageField && { image: item[this.imageField] }),
@@ -151,5 +168,42 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
     } finally {
       this.isLoading = false;
     }
+  }
+
+  onClickSelect() {
+    if (this.isAfterFirstOpen) {
+      this.isOpenedSelect = !this.isOpenedSelect;
+      return;
+    }
+    this.isOpenedSelect = true;
+    this.isAfterFirstOpen = true;
+  }
+
+  async onFocusSelect() {
+    this.isOpenedSelect = true;
+    if (this.soundtrackCategoryService.hasSavedChanges) {
+      this.soundtrackCategoryService.hasSavedChanges = false;
+      await this.valueChanged();
+    }
+  }
+
+  onBlurSelect() {
+    if (this.httpResultsScopeInput !== this.httpResultsScope.NOTABLES) {
+      this.isOpenedSelect = false;
+    }
+    this.isAfterFirstOpen = false;
+  }
+
+  onChangeSelect() {
+    this.isOpenedSelect = false;
+  }
+
+  onClearSelect() {
+    this.emitSelectedSoundtrackCategoryId.emit('');
+    this.isOpenedSelect = true;
+  }
+
+  clickOption(selectedIndex: string) {
+    this.emitSelectedSoundtrackCategoryId.emit(this.items[selectedIndex]._id);
   }
 }

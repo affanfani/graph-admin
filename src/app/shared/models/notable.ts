@@ -1,6 +1,5 @@
 import { SafeResourceUrl } from '@angular/platform-browser';
-import { AssetType } from '../components/upload-assets-dialog/upload-assets-dialog.component';
-import { AssetStatus } from './asset';
+import { AssetStatus, AssetType } from './asset';
 import { BaseUser } from './user';
 
 export enum NotableStatus {
@@ -16,19 +15,28 @@ export enum NotableStatus {
 }
 
 export interface NotableAsset {
-  key: string | ArrayBuffer | SafeResourceUrl;
+  key?: string | ArrayBuffer | SafeResourceUrl;
+  thumbnailKey?: string | ArrayBuffer | SafeResourceUrl;
+  thumbnailUrl?: string;
   name: string;
   type: AssetType;
+  _id?: string;
 }
 
 export interface NotableAssetDisplayed extends NotableAsset {
-  _id: string;
   status: AssetStatus;
   createdAt: Date;
 }
 
 export interface NotableAssetForUpdate {
   name: string;
+}
+
+export interface DeviceVerification {
+  deviceSerialNumber: string;
+  verificationCode: string;
+  expiresAt: Date;
+  activatedAt?: Date;
 }
 
 export interface Notable extends BaseUser {
@@ -50,6 +58,7 @@ export interface Notable extends BaseUser {
   brushes?: NotableAssetDisplayed[];
   asset?: NotableAsset; // only for adding and update
   assetsKeys?: NotableAsset[]; // only for adding
+  deviceVerification?: DeviceVerification;
 }
 
 export enum NotableProfession {

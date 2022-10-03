@@ -5,19 +5,28 @@ export enum AssetStatus {
   DISABLED = 'disabled',
 }
 
-export enum SoundtrackCategory {
-  ENERGETIC = 'energetic',
+export enum AssetType {
+  audio = 'audio',
+  video = 'video',
+  brush = 'brush',
+  soundtrackCategory = 'soundtrackCategory', // enforced
 }
 
-export enum AssetTabs {
-  GENERAL = 'General',
-  NOTABLES = 'Notables',
+export enum AssetTab {
+  GENERAL = 'general',
+  NOTABLES = 'notables',
 }
 
-export class CreateAsset {
+export class CreateAssets {
   assetsKeys: NotableAsset[];
   notableId: string;
-  soundtrackCategory?: SoundtrackCategory;
+  soundtrackCategoryId?: string;
+}
+
+export interface ReassignAssets {
+  assetsKeys: NotableAsset[];
+  notableId?: string;
+  soundtrackCategoryId?: string;
 }
 
 export interface Asset {
@@ -28,6 +37,7 @@ export interface Asset {
   key?: string;
   url?: string;
   status: AssetStatus;
-  soundtrackCategory?: SoundtrackCategory;
+  soundtrackCategoryId?: string;
   notableId: string;
+  type: AssetType;
 }

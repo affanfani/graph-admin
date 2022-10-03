@@ -5,15 +5,27 @@
 }
 
 .upload-asset {
+  .accepted-formats {
+    margin: 0px 0px 4px;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 12px;
+    color: #636363;
+  }
+
   .uploaded-files {
     display: grid;
     align-content: flex-start;
     overflow: auto;
-    height: 338px;
+    height: 256px;
     scrollbar-width: thin;
 
-    &.notable-selected {
+    &.is-notable-selected {
       height: 256px;
+    }
+
+    &.is-brush-asset-and-general-tab {
+      height: 248px;
     }
 
     &::-webkit-scrollbar {
@@ -43,6 +55,10 @@
     &.large-box {
       height: 400px;
       grid-auto-flow: row;
+
+      &.is-adding-notable {
+        height: 200px;
+      }
     }
 
     &.small-box {
@@ -57,6 +73,10 @@
       align-items: center;
       justify-content: center;
       gap: 20px;
+
+      &.is-adding-notable {
+        gap: 16px;
+      }
 
       img {
         width: 32px;
