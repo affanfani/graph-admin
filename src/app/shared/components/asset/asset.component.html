@@ -7,6 +7,9 @@
 >
   <div class="asset-wrapper-icon-text" [class.table-display]="isDisplayedOnTable">
     <section
+      [class.hide-element-display]="
+        hideAsset || (givenAsset.type !== allAssetTypes.video && givenAsset.type !== allAssetTypes.brush)
+      "
       [class.video-wrapper-small]="givenAsset.type === allAssetTypes.video || givenAsset.type === allAssetTypes.brush"
     >
       <div class="video-details" [class.table-display]="isDisplayedOnTable">
