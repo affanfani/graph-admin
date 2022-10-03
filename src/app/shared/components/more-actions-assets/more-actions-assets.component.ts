@@ -59,6 +59,7 @@ export class MoreActionsAssetsComponent implements OnInit {
       this.error = null;
       this.isLoading = true;
       await this.assetsService.updateOne(this.selectedId, { status });
+      this.afterAssetModify();
       this.toastService.show('Asset updated');
     } catch (error) {
       this.error = error;
@@ -130,8 +131,8 @@ export class MoreActionsAssetsComponent implements OnInit {
     try {
       this.error = null;
       this.isLoading = true;
-
       await this.assetsService.updateManyStatus(this.selection.selected, status);
+      this.afterAssetModify();
       this.toastService.show('Assets updated');
     } catch (error) {
       this.error = error;
