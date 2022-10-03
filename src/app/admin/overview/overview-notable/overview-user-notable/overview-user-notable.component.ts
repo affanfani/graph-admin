@@ -1,9 +1,7 @@
-import { Component, Input, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, Inject, Input, ViewEncapsulation } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { COMMA, ENTER } from '@angular/cdk/keycodes';
 import { MatChipInputEvent } from '@angular/material/chips';
-import { ActivatedRoute, Router } from '@angular/router';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { format } from 'libphonenumber-js';
 
 import { AcceptedMimeTypes, FileDetails } from 'src/app/shared/components/upload/upload.component';
@@ -15,24 +13,24 @@ import { CustomValidators } from 'src/app/shared/utils/custom-validators';
 import { UploadService } from 'src/app/shared/services/upload.service';
 import { UploadScope } from 'src/app/shared/models/upload';
 import { TableUtils } from 'src/app/shared/utils/table.utils';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { SuccessScreenComponent } from 'src/app/core/success-screen/success-screen.component';
 import { AssetType, CreateAssets } from 'src/app/shared/models/asset';
 import { AssetsService } from 'src/app/shared/services/assets.service';
 import { FileService } from 'src/app/shared/services/file.service';
+import { AddOrEditNotableProfileDialog } from '../overview-user-profile-notable/notable-details/notable-details.component';
 
 export interface CreateNotableProfileDialog {
   notableId: string;
 }
 
-@UntilDestroy()
 @Component({
   selector: 'app-overview-user-notable',
   templateUrl: './overview-user-notable.component.html',
   styleUrls: ['./overview-user-notable.component.scss'],
   encapsulation: ViewEncapsulation.None,
 })
-export class OverviewUserNotableComponent implements OnInit {
+export class OverviewUserNotableComponent {
   error: any;
   notableStatuses = Object.values(NotableStatus).map((item) => ({ label: item, value: item }));
   notableProfession = Object.values(NotableProfession).map((item) => ({
@@ -50,6 +48,7 @@ export class OverviewUserNotableComponent implements OnInit {
   profilePictureFile: FileDetails;
   graphVideoFile: FileDetails;
   backgroundVideosFiles: FileDetails[] = [];
+  hasChangedAssets = false;
 
   @Input() isLoading = false;
 
@@ -66,27 +65,32 @@ export class OverviewUserNotableComponent implements OnInit {
   };
 
   constructor(
-    private route: ActivatedRoute,
     private notableService: NotableService,
     private assetsService: AssetsService,
     private fileService: FileService,
-    private router: Router,
     private toast: ToastService,
     private uploadService: UploadService,
-    public dialog: MatDialog
-  ) {}
+    public dialogRef: MatDialogRef<OverviewUserNotableComponent>,
+    public dialog: MatDialog,
+    @Inject(MAT_DIALOG_DATA) public editNotableData: AddOrEditNotableProfileDialog
+  ) {
+    if (this.editNotableData.mode === 'add') {
+      this.mode = 'add';
+      return;
+    }
 
-  ngOnInit() {
-    this.route.params.pipe(untilDestroyed(this)).subscribe(async (params) => {
-      if (params.id === 'add') {
-        this.mode = 'add';
-      } else {
-        this.mode = 'edit';
-        this.user = await this.notableService.getOne(params.id);
-        this.emails = [this.user?.email || this.user.emails[0]];
-        this.user.graphPrice = TableUtils.convertCentsToDollars(this.user.graphPrice);
-      }
-    });
+    this.mode = 'edit';
+    this.user = { ...this.editNotableData.notable };
+    this.profilePictureFile = {
+      dataUrl: this.user.profilePictureUrl,
+    };
+    if (this.user?.graphVideos && this.user.graphVideos[0]?.key) {
+      this.graphVideoFile = {
+        dataUrl: this.user?.graphVideos[0]?.key,
+      };
+    }
+    this.emails = [this.user?.email || this.user.emails[0]];
+    this.user.graphPrice = TableUtils.convertCentsToDollars(this.user.graphPrice);
   }
 
   async onSubmit() {
@@ -101,7 +105,7 @@ export class OverviewUserNotableComponent implements OnInit {
             ...(this.user.graphPrice && { graphPrice: TableUtils.convertDollarsToCents(this.user.graphPrice) }),
           });
           await this.toast.show('Notable updated');
-          this.closeAddNotable();
+          this.closeAddOrEditNotable();
           break;
         case 'add':
           if (this.profilePictureFile) {
@@ -192,6 +196,7 @@ export class OverviewUserNotableComponent implements OnInit {
               notableId: newNotable._id,
             },
           });
+          this.closeAddOrEditNotable();
           break;
       }
     } catch (error) {
@@ -232,8 +237,9 @@ export class OverviewUserNotableComponent implements OnInit {
     this.onBlurEmail();
   }
 
-  closeAddNotable() {
-    this.router.navigate(['/admin/overview'], { fragment: 'notables' });
+  closeAddOrEditNotable() {
+    document.body.classList.remove('hide-scrollbar');
+    this.dialogRef.close();
   }
 
   onBlurEmail() {
@@ -270,6 +276,29 @@ export class OverviewUserNotableComponent implements OnInit {
   }
 
   onRemoveBackgroundVideos(event, index: number) {
+    this.hasChangedAssets = true;
     this.backgroundVideosFiles.splice(index, 1);
+  }
+
+  handleChangeProfilePicture(event) {
+    this.hasChangedAssets = true;
+    if (this.mode === 'add') {
+      if (event && event.file) {
+        this.profilePictureFile = event;
+      }
+      return;
+    }
+    this.profilePictureFile = null;
+  }
+
+  handleChangeIntroVideo(event) {
+    this.hasChangedAssets = true;
+    if (this.mode === 'add') {
+      if (event && event.file) {
+        this.graphVideoFile = event;
+      }
+      return;
+    }
+    this.graphVideoFile = null;
   }
 }

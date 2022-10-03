@@ -23,7 +23,7 @@
             <i class="icon">more_vert</i>
           </button>
           <mat-menu #menu="matMenu" class="menu-wrapper">
-            <button mat-menu-item [routerLink]="['/admin/overview/notable', user?._id]">Edit</button>
+            <button mat-menu-item (click)="editProfile()">Edit</button>
             <button
               mat-menu-item
               *ngIf="user?.status !== notableStatus.paused"

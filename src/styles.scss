@@ -636,3 +636,12 @@ img {
 .rotate-180 {
   @include rotate-item(180deg);
 }
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

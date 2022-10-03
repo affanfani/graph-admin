@@ -55,6 +55,7 @@
       <app-asset
         [isOnModal]="true"
         [shouldPreloadAsset]="true"
+        [isLocalFile]="true"
         [givenAsset]="pendingAsset"
         (saveRenameChange)="onSaveRename($event, i)"
         (removeItemChange)="onRemove($event, i)"

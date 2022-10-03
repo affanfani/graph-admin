@@ -29,7 +29,7 @@ export class SuccessScreenComponent implements OnInit {
       return;
     }
     setTimeout(() => {
-      this.router.navigate([`admin/overview/notable/${this.notableId}/profile`]);
+      this.router.navigate([`admin/overview/notable/${this.notableId}`]);
       this.dialogRef.close();
     }, 3000);
   }

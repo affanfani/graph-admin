@@ -1,6 +1,10 @@
 .section-wrapper {
   display: grid;
   gap: 36px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0 26px 402px;
+  background-color: #f6f6f6;
 
   p {
     margin: 0px;

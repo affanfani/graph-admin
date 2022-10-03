@@ -29,6 +29,7 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
   @Input() hideAsset = false;
   @Input() isInputDisabled = false;
   @Input() shouldPreloadAsset = false;
+  @Input() isLocalFile = false;
   @Output() saveRenameChange: EventEmitter<string> = new EventEmitter();
   @Output() removeItemChange: EventEmitter<string> = new EventEmitter();
   @Output() isInputFocusedEmit: EventEmitter<boolean> = new EventEmitter();
@@ -197,12 +198,17 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
     }
 
     this.isLoading = true;
-    this.assetElement.nativeElement.src = this.givenAsset.key.toString();
+    if (!this.isLocalFile) {
+      // IMPORTANT: do not set src for local files
+      this.assetElement.nativeElement.src = this.givenAsset.key.toString();
+    }
     this.assetElement.nativeElement.addEventListener('loadedmetadata', async () => {
       this.assetDuration = Math.round(this.assetElement.nativeElement.duration);
       this.percentages = [...Array(this.assetDuration + 1).keys()];
       this.isLoading = false;
+      this.isAssetLoaded = true;
       if (!this.shouldPreloadAsset) {
+        // preloaded files have isAssetLoaded flag set in ngAfterContentInit
         this.isAssetLoaded = true;
       }
       if (shouldPlayAfterLoad) {
