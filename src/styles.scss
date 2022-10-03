@@ -597,3 +597,31 @@ img {
 .justify-start {
   justify-content: flex-start;
 }
+
+.filter-table-row-arrow {
+  display: grid;
+  align-items: center;
+  border: none;
+  background-color: transparent;
+
+  & > i {
+    padding: 4px;
+    width: 20px;
+    height: 20px;
+    background-image: url('/assets/images/icons/filter-table-row-arrow.svg');
+    background-repeat: no-repeat;
+
+    &:hover {
+      background-image: url('/assets/images/icons/filter-table-row-arrow-hover.svg');
+      background-repeat: no-repeat;
+    }
+  }
+}
+
+@mixin rotate-item($value) {
+  transform: rotate($value);
+}
+
+.rotate-180 {
+  @include rotate-item(180deg);
+}
