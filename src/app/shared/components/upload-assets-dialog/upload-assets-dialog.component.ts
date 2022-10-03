@@ -10,6 +10,7 @@ import { UploadService } from '../../services/upload.service';
 import { FileDetails } from '../upload/upload.component';
 import { HttpResultsScope } from '../select-http-input/select-http-input.component';
 import { EditSoundtracksCategoriesDialogData } from '../select-soundtrack-category-header/select-soundtrack-category-header.component';
+import { FileService } from '../../services/file.service';
 
 export interface UploadAssetDialogData extends EditSoundtracksCategoriesDialogData {
   assetType: AssetType;
@@ -43,6 +44,7 @@ export class UploadAssetsDialogComponent implements OnInit {
     public dialogRef: MatDialogRef<UploadAssetsDialogComponent>,
     private uploadService: UploadService,
     private assetsService: AssetsService,
+    private fileService: FileService,
     private toastService: ToastService,
     @Inject(MAT_DIALOG_DATA) public data: UploadAssetDialogData
   ) {
@@ -112,7 +114,7 @@ export class UploadAssetsDialogComponent implements OnInit {
 
           let uploadThumbnailFileKey: string;
           if (this.data.assetType === AssetType.video || this.data.assetType === AssetType.brush) {
-            const cover = (await this.getVideoCover(item.file)) as Blob;
+            const cover = (await this.fileService.getVideoCover(item.file)) as Blob;
             const coverFile = new File([cover], `thumbnail for ${item.filename}`, { type: 'image/jpeg' });
             const uploadThumbnailFile = await this.uploadService.uploadFile({
               name: coverFile.name,
@@ -192,52 +194,5 @@ export class UploadAssetsDialogComponent implements OnInit {
     } finally {
       this.isLoading = false;
     }
-  }
-
-  async getVideoCover(file, seekTo = 1.0) {
-    // Original answer: https://stackoverflow.com/a/63474748/11322237
-    return new Promise((resolve, reject) => {
-      // load the file to a video player
-      const videoPlayer = document.createElement('video');
-      videoPlayer.setAttribute('src', URL.createObjectURL(file));
-      videoPlayer.load();
-      videoPlayer.addEventListener('error', () => {
-        reject('error when loading video file');
-      });
-
-      // load metadata of the video to get video duration and dimensions
-      videoPlayer.addEventListener('loadedmetadata', () => {
-        // seek to desired timestamp (in seconds) if possible
-        if (videoPlayer.duration < seekTo) {
-          seekTo = 0.0;
-        }
-
-        // delay seeking or else 'seeked' event won't fire on Safari
-        setTimeout(() => {
-          videoPlayer.currentTime = seekTo;
-        }, 200);
-
-        // extract video thumbnail once seeking is complete
-        videoPlayer.addEventListener('seeked', () => {
-          // define canvas dimensions
-          const canvas = document.createElement('canvas');
-          canvas.width = 1028;
-          canvas.height = 578;
-
-          // draw the video frame to canvas
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(videoPlayer, 0, 0, canvas.width, canvas.height);
-
-          // return the canvas image as a blob
-          ctx.canvas.toBlob(
-            (blob) => {
-              resolve(blob);
-            },
-            'image/jpeg',
-            0.5 /* quality */
-          );
-        });
-      });
-    });
   }
 }

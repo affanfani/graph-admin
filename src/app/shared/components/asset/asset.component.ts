@@ -28,7 +28,7 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
   @Input() isDisabledDragInput = false;
   @Input() hideAsset = false;
   @Input() isInputDisabled = false;
-  @Input() isLocalFile = false;
+  @Input() shouldPreloadAsset = false;
   @Output() saveRenameChange: EventEmitter<string> = new EventEmitter();
   @Output() removeItemChange: EventEmitter<string> = new EventEmitter();
   @Output() isInputFocusedEmit: EventEmitter<boolean> = new EventEmitter();
@@ -62,13 +62,15 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
     if (this.givenAsset?.thumbnailUrl) {
       this.assetElement.nativeElement.style.backgroundImage = `url('${this.givenAsset.thumbnailUrl}')`;
     }
-    if (this.isLocalFile) {
+    if (this.shouldPreloadAsset) {
       this.loadAsset(false);
     }
   }
 
   ngAfterContentInit(): void {
-    this.isAssetLoaded = true;
+    if (this.shouldPreloadAsset) {
+      this.isAssetLoaded = true;
+    }
   }
 
   private isAssetPlaying() {
@@ -187,16 +189,22 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
   }
 
   loadAsset(shouldPlayAfterLoad = true) {
-    if (this.isAssetLoaded && shouldPlayAfterLoad) {
-      this.playAsset();
+    if (this.isAssetLoaded) {
+      if (shouldPlayAfterLoad) {
+        this.playAsset();
+      }
       return;
     }
 
     this.isLoading = true;
+    this.assetElement.nativeElement.src = this.givenAsset.key.toString();
     this.assetElement.nativeElement.addEventListener('loadedmetadata', async () => {
       this.assetDuration = Math.round(this.assetElement.nativeElement.duration);
       this.percentages = [...Array(this.assetDuration + 1).keys()];
       this.isLoading = false;
+      if (!this.shouldPreloadAsset) {
+        this.isAssetLoaded = true;
+      }
       if (shouldPlayAfterLoad) {
         this.playAsset();
       }
