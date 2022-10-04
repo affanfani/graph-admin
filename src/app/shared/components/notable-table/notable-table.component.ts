@@ -107,9 +107,8 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
     try {
       this.error = null;
       this.isLoading = true;
-
       await this.notableService.updateOne(id, { status });
-      await this.reloadSelectedItem();
+      this.clearSelection();
       this.toast.show('User updated');
     } catch (error) {
       this.error = error;
@@ -122,8 +121,8 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
     try {
       this.error = null;
       this.isLoading = true;
-
       await this.notableService.updateManyStatus(this.selection.selected, status);
+      this.clearSelection();
       this.toast.show('Users updated');
     } catch (error) {
       this.error = error;
@@ -138,11 +137,18 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
       mode,
       ...(mode === 'edit' && selectedItem && { notable: selectedItem }),
     };
-    this.dialog.open(OverviewUserNotableComponent, {
-      width: '100vw',
-      height: '100vh',
-      maxWidth: '100vw',
-      data,
-    });
+    this.dialog
+      .open(OverviewUserNotableComponent, {
+        width: '100vw',
+        height: '100vh',
+        maxWidth: '100vw',
+        data,
+      })
+      .afterClosed()
+      .subscribe((result) => {
+        if (!result) return;
+        // if result is true, changes have been made
+        this.clearSelection();
+      });
   }
 }

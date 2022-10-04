@@ -3,7 +3,7 @@
     <img src="/assets/images/logo.svg" class="logo" alt="Logo" />
     <h1 *ngIf="mode === 'edit'">Edit profile</h1>
     <h1 *ngIf="mode === 'add'">Add a new notable to your catalog</h1>
-    <button class="close-button cursor-pointer" (click)="closeAddOrEditNotable()">
+    <button class="close-button cursor-pointer" (click)="closeAddOrEditNotable(false)">
       <img src="/assets/images/icons/close.svg" />
     </button>
   </div>
@@ -243,6 +243,7 @@
           [appLoading]="isLoading"
           [disabled]="
             (!userForm.form.valid || !isEmailFieldTouched || invalidEmailsIndexes.length > 0) &&
+            !userForm.form.touched &&
             !hasChangedAssets.hasChangedGraphVideo &&
             !hasChangedAssets.hasChangedProfilePicture
           "

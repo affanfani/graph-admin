@@ -105,26 +105,47 @@ export class OverviewUserNotableComponent {
 
       switch (this.mode) {
         case 'edit':
+          let editedUser: Partial<Notable> = {};
+          if (this.user.firstName !== this.editNotableData.notable.firstName) {
+            editedUser.firstName = this.user.firstName;
+          }
+          if (this.user.lastName !== this.editNotableData.notable.lastName) {
+            editedUser.lastName = this.user.lastName;
+          }
+          if (this.user.profession !== this.editNotableData.notable.profession) {
+            editedUser.profession = this.user.profession;
+          }
+          if (this.user.bio !== this.editNotableData.notable.bio) {
+            editedUser.bio = this.user.bio;
+          }
+          if (this.user.graphPrice !== TableUtils.convertCentsToDollars(this.editNotableData.notable.graphPrice)) {
+            editedUser.graphPrice = TableUtils.convertDollarsToCents(this.user.graphPrice);
+          }
+          if (this.user.brokerTake !== this.editNotableData.notable.brokerTake) {
+            editedUser.brokerTake = this.user.brokerTake;
+          }
           if (this.hasChangedAssets.hasChangedProfilePicture) {
             if (this.profilePictureFile) {
               await this.uploadProfilePictureFile();
+              editedUser.profilePictureKey = this.user.profilePictureKey;
             } else {
               this.user.profilePictureKey = '';
+              editedUser.profilePictureKey = '';
             }
           }
           if (this.hasChangedAssets.hasChangedGraphVideo) {
             if (this.graphVideoFile) {
               await this.uploadIntroVideoFile();
+              editedUser.introVideoKey = this.user.introVideoKey;
+              editedUser.introVideoName = this.user.introVideoName;
             } else {
               this.user.introVideoKey = '';
+              editedUser.introVideoKey = '';
             }
           }
-          await this.notableService.updateOne(this.user._id, {
-            ...this.user,
-            ...(this.user.graphPrice && { graphPrice: TableUtils.convertDollarsToCents(this.user.graphPrice) }),
-          });
+          await this.notableService.updateOne(this.user._id, editedUser);
           await this.toast.show('Notable updated');
-          this.closeAddOrEditNotable();
+          this.closeAddOrEditNotable(true);
           break;
         case 'add':
           if (this.profilePictureFile) {
@@ -190,7 +211,7 @@ export class OverviewUserNotableComponent {
               notableId: newNotable._id,
             },
           });
-          this.closeAddOrEditNotable();
+          this.closeAddOrEditNotable(true);
           break;
         default:
           break;
@@ -233,9 +254,9 @@ export class OverviewUserNotableComponent {
     this.onBlurEmail();
   }
 
-  closeAddOrEditNotable() {
+  closeAddOrEditNotable(hasMadeChanges: boolean) {
     document.body.classList.remove('hide-scrollbar');
-    this.dialogRef.close();
+    this.dialogRef.close(hasMadeChanges);
   }
 
   onBlurEmail() {
@@ -300,7 +321,7 @@ export class OverviewUserNotableComponent {
   async uploadIntroVideoFile() {
     const uploadGraphVideo = await this.uploadService.uploadFile({
       name: this.graphVideoFile.filename,
-      scope: UploadScope.graphVideo,
+      scope: UploadScope.notableIntroVideo,
       file: this.graphVideoFile.file,
       metadata: {
         filename: this.graphVideoFile.filename,
