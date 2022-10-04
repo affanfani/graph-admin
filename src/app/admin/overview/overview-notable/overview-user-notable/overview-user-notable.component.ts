@@ -84,9 +84,11 @@ export class OverviewUserNotableComponent {
 
     this.mode = 'edit';
     this.user = { ...this.editNotableData.notable };
-    this.profilePictureFile = {
-      dataUrl: this.user.profilePictureUrl,
-    };
+    if (this.user?.profilePictureUrl) {
+      this.profilePictureFile = {
+        dataUrl: this.user.profilePictureUrl,
+      };
+    }
     if (this.user?.graphVideos && this.user.graphVideos[0]?.key) {
       this.graphVideoFile = {
         dataUrl: this.user.graphVideos[0].key,
