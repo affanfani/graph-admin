@@ -30,7 +30,10 @@
       ></app-more-actions-assets>
     </div>
     <div class="flex-row-wrapper w100 search-bar-add-user-wrapper">
-      <app-filters [(displayedColumns)]="displayedColumns" [searchPlaceholder]="'Search notable or brush'">
+      <app-filters
+        [(displayedColumns)]="displayedColumns"
+        [searchPlaceholder]="this.currentTab === assetTabs.NOTABLES ? 'Search notable or brush' : 'Search brush'"
+      >
       </app-filters>
       <div class="header-tools">
         <button mat-flat-button class="add-button" color="primary" (click)="openUploadDialog()">Upload</button>
