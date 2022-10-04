@@ -20,9 +20,25 @@
       [src]="fileDetails?.dataUrl || dataUrl"
     />
 
-    <video *ngIf="(fileDetails?.type | isVideo) || (dataType | isVideo)" style="width: 100%">
-      <source [src]="fileDetails?.dataUrl || dataUrl" />
-    </video>
+    <section [class.hide-element-display]="!isVideoFile()">
+      <div class="video-wrapper" [appLoading]="isLoading">
+        <video #videoElement>
+          <source [src]="fileDetails?.dataUrl || dataUrl" />
+          Cannot play video file
+        </video>
+        <img
+          [src]="
+            !isLoading && !videoElement.paused
+              ? '/assets/images/icons/pause-video-overlay.svg'
+              : '/assets/images/icons/play-video-notable.svg'
+          "
+          [matTooltip]="!isLoading && !videoElement.paused ? 'Pause video' : 'Play video'"
+          (click)="playVideo()"
+          class="cursor-pointer play-icon"
+        />
+      </div>
+    </section>
+
     <audio *ngIf="(fileDetails?.type | isAudio) || (dataType | isAudio)" controls style="width: 100%">
       <source [src]="fileDetails?.dataUrl || dataUrl" />
     </audio>
