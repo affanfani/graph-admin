@@ -183,10 +183,11 @@ export class MoreActionsAssetsComponent implements OnInit {
 
   openMoveToDialog() {
     const selectedAssets = this.partialAssets.filter((item) => this.selection.selected.includes(item._id));
+    const selectedAssetType = this.selectedItem?.type || selectedAssets[0].type;
 
-    if (this.selectedItem.type === AssetType.audio) {
+    if (selectedAssetType === AssetType.audio) {
       const data: UploadAssetDialogData = {
-        assetType: this.selectedItem.type,
+        assetType: selectedAssetType,
         isGeneral: this.isGeneralTab,
         isReassign: true,
         partialAssets: selectedAssets,
@@ -233,7 +234,7 @@ export class MoreActionsAssetsComponent implements OnInit {
     }
 
     const data: UploadAssetDialogData = {
-      assetType: this.selectedItem.type,
+      assetType: selectedAssetType,
       isGeneral: this.isGeneralTab,
       isReassign: true,
       partialAssets: selectedAssets,
