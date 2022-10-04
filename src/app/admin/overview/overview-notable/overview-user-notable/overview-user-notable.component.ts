@@ -64,7 +64,7 @@ export class OverviewUserNotableComponent {
     bio: '',
     graphPrice: undefined,
     brokerTake: undefined,
-    graphVideoName: '',
+    introVideoName: '',
   };
 
   constructor(
@@ -89,9 +89,9 @@ export class OverviewUserNotableComponent {
         dataUrl: this.user.profilePictureUrl,
       };
     }
-    if (this.user?.graphVideos && this.user.graphVideos[0]?.key) {
+    if (this.user?.introVideo && this.user.introVideo?.key) {
       this.graphVideoFile = {
-        dataUrl: this.user.graphVideos[0].key,
+        dataUrl: this.user.introVideo.key,
       };
     }
     this.emails = [this.user?.email || this.user.emails[0]];
@@ -105,43 +105,18 @@ export class OverviewUserNotableComponent {
 
       switch (this.mode) {
         case 'edit':
-          // see if profilePicture changed
           if (this.hasChangedAssets.hasChangedProfilePicture) {
             if (this.profilePictureFile) {
-              const uploadNewProfilePicture = await this.uploadService.uploadFile({
-                name: this.profilePictureFile.filename,
-                scope: UploadScope.notableProfilePicture,
-                file: this.profilePictureFile.file,
-                metadata: {
-                  filename: this.profilePictureFile.filename,
-                  height: this.profilePictureFile.height,
-                  width: this.profilePictureFile.width,
-                  size: this.profilePictureFile.size,
-                },
-              });
-              this.user.profilePictureKey = uploadNewProfilePicture.key;
+              await this.uploadProfilePictureFile();
             } else {
               this.user.profilePictureKey = '';
             }
           }
           if (this.hasChangedAssets.hasChangedGraphVideo) {
             if (this.graphVideoFile) {
-              const uploadNewGraphVideo = await this.uploadService.uploadFile({
-                name: this.graphVideoFile.filename,
-                scope: UploadScope.graphVideo,
-                file: this.graphVideoFile.file,
-                metadata: {
-                  filename: this.graphVideoFile.filename,
-                  height: this.graphVideoFile.height,
-                  width: this.graphVideoFile.width,
-                  size: this.graphVideoFile.size,
-                  duration: this.graphVideoFile.duration,
-                },
-              });
-              this.user.graphVideoKey = uploadNewGraphVideo.key;
-              this.user.graphVideoName = uploadNewGraphVideo.upload.metadata.filename;
+              await this.uploadIntroVideoFile();
             } else {
-              this.user.graphVideoKey = '';
+              this.user.introVideoKey = '';
             }
           }
           await this.notableService.updateOne(this.user._id, {
@@ -153,35 +128,10 @@ export class OverviewUserNotableComponent {
           break;
         case 'add':
           if (this.profilePictureFile) {
-            const uploadProfilePicture = await this.uploadService.uploadFile({
-              name: this.profilePictureFile.filename,
-              scope: UploadScope.notableProfilePicture,
-              file: this.profilePictureFile.file,
-              metadata: {
-                filename: this.profilePictureFile.filename,
-                height: this.profilePictureFile.height,
-                width: this.profilePictureFile.width,
-                size: this.profilePictureFile.size,
-              },
-            });
-            this.user.profilePictureKey = uploadProfilePicture.key;
+            await this.uploadProfilePictureFile();
           }
-
           if (this.graphVideoFile) {
-            const uploadGraphVideo = await this.uploadService.uploadFile({
-              name: this.graphVideoFile.filename,
-              scope: UploadScope.graphVideo,
-              file: this.graphVideoFile.file,
-              metadata: {
-                filename: this.graphVideoFile.filename,
-                height: this.graphVideoFile.height,
-                width: this.graphVideoFile.width,
-                size: this.graphVideoFile.size,
-                duration: this.graphVideoFile.duration,
-              },
-            });
-            this.user.graphVideoKey = uploadGraphVideo.key;
-            this.user.graphVideoName = uploadGraphVideo.upload.metadata.filename;
+            await this.uploadIntroVideoFile();
           }
 
           this.user.brokerTake = parseInt(this.user.brokerTake.toString());
@@ -327,25 +277,55 @@ export class OverviewUserNotableComponent {
 
   handleChangeProfilePicture(event) {
     this.hasChangedAssets.hasChangedProfilePicture = true;
-    if (event && event.file) {
+    if (event && event.file != null) {
       this.profilePictureFile = event;
       return;
     }
-    if (this.mode === 'edit') {
+    if (event && event.hasOwnProperty('filename') && event.filename == undefined) {
       this.profilePictureFile = null;
-      return;
     }
   }
 
   handleChangeIntroVideo(event) {
     this.hasChangedAssets.hasChangedGraphVideo = true;
-    if (event && event.file) {
+    if (event && event.file != null) {
       this.graphVideoFile = event;
       return;
     }
-    if (this.mode === 'edit') {
+    if (event && event.hasOwnProperty('filename') && event.filename == undefined) {
       this.graphVideoFile = null;
-      return;
     }
+  }
+
+  async uploadIntroVideoFile() {
+    const uploadGraphVideo = await this.uploadService.uploadFile({
+      name: this.graphVideoFile.filename,
+      scope: UploadScope.graphVideo,
+      file: this.graphVideoFile.file,
+      metadata: {
+        filename: this.graphVideoFile.filename,
+        height: this.graphVideoFile.height,
+        width: this.graphVideoFile.width,
+        size: this.graphVideoFile.size,
+        duration: this.graphVideoFile.duration,
+      },
+    });
+    this.user.introVideoKey = uploadGraphVideo.key;
+    this.user.introVideoName = uploadGraphVideo.upload.metadata.filename;
+  }
+
+  async uploadProfilePictureFile() {
+    const uploadProfilePicture = await this.uploadService.uploadFile({
+      name: this.profilePictureFile.filename,
+      scope: UploadScope.notableProfilePicture,
+      file: this.profilePictureFile.file,
+      metadata: {
+        filename: this.profilePictureFile.filename,
+        height: this.profilePictureFile.height,
+        width: this.profilePictureFile.width,
+        size: this.profilePictureFile.size,
+      },
+    });
+    this.user.profilePictureKey = uploadProfilePicture.key;
   }
 }
