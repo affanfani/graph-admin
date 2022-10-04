@@ -32,9 +32,13 @@ export class SoundtrackCategoryService extends CrudService<SoundtrackCategory> {
     super(http, 'soundtracks-categories');
   }
 
-  async getSoundtracksCategories() {
+  async getSoundtracksCategories(limit = 25) {
     const paged = await firstValueFrom(
-      this.http.get<PagedResponse<SoundtrackAssetsCategory>>('soundtracks-categories/group')
+      this.http.get<PagedResponse<SoundtrackAssetsCategory>>('soundtracks-categories/group', {
+        params: {
+          limit,
+        },
+      })
     );
     return paged.data;
   }
