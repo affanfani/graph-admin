@@ -55,7 +55,7 @@ export class SortBySoundtrackCategoryComponent implements OnChanges {
 
   openEditCategoriesDialog() {
     const data: EditSoundtracksCategoriesDialogData = {
-      showCloseIcon: false,
+      showCloseIcon: true,
       soundtrackCategories: this.soundtrackCategoriesInput,
     };
     this.dialog
