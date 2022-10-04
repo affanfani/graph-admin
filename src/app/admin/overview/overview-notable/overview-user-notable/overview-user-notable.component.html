@@ -1,13 +1,12 @@
 <section class="section-wrapper">
   <div class="form-header">
     <img src="/assets/images/logo.svg" class="logo" alt="Logo" />
-    <h1 *ngIf="mode === 'edit'">Update notable user</h1>
+    <h1 *ngIf="mode === 'edit'">Edit profile</h1>
     <h1 *ngIf="mode === 'add'">Add a new notable to your catalog</h1>
-    <button class="close-button cursor-pointer" (click)="closeAddNotable()">
+    <button class="close-button cursor-pointer" (click)="closeAddOrEditNotable(false)">
       <img src="/assets/images/icons/close.svg" />
     </button>
   </div>
-
   <div class="form-wrapper">
     <form #userForm="ngForm" (ngSubmit)="onSubmit()" [appLoading]="isLoading">
       <div class="form-box">
@@ -53,7 +52,7 @@
           </ng-select>
           <app-input-error>Profession is invalid.</app-input-error>
         </div>
-        <div class="item">
+        <div *ngIf="mode === 'add'" class="item">
           <label for="phone">Phone number</label>
           <input
             [(ngModel)]="user.phone"
@@ -67,7 +66,7 @@
 
           <app-input-error>Phone number is invalid.</app-input-error>
         </div>
-        <div class="item overflow-auto">
+        <div *ngIf="mode === 'add'" class="item overflow-auto">
           <label for="email">Notable Email</label>
           <mat-chip-list #chipList aria-label="Email selection" [class]="isOneInvalidEmail() ? 'invalid-field' : ''">
             <mat-chip
@@ -107,15 +106,27 @@
       <div class="form-box">
         <p>Profile photo</p>
         <div class="item"><label> This will be displayed on the notable’s official profile on Graph. </label></div>
-        <div class="width-50">
+        <div class="grid-center-column-items item-upload">
           <app-upload
             [showSmallUploadArea]="false"
             [showInfo]="false"
             [showActions]="true"
-            [accept]="acceptedMimeTypes.imageJpeg + ',' + acceptedMimeTypes.imagePng"
-            (change)="profilePictureFile = $event"
+            [accept]="acceptedMimeTypes.imageAccepted"
+            (change)="handleChangeProfilePicture($event)"
+            [fileDetails]="profilePictureFile"
             message="Upload profile picture"
             dataType="image"
+          ></app-upload>
+          <app-upload
+            [showSmallUploadArea]="false"
+            [showInfo]="false"
+            [showActions]="true"
+            [accept]="acceptedMimeTypes.videoAccepted"
+            (change)="handleChangeIntroVideo($event)"
+            [fileDetails]="graphVideoFile"
+            uploadIcon="choose-video.svg"
+            message="Upload intro video"
+            dataType="video"
           ></app-upload>
         </div>
       </div>
@@ -178,25 +189,36 @@
         </div>
       </div>
 
-      <div class="form-box">
-        <p>Upload Graph Asset</p>
+      <div *ngIf="mode === 'add'" class="form-box">
+        <p>Upload Graph background videos</p>
         <div class="item">
           <label for="graphAssetUrl"
-            >Will be used by the client for creating graphs. Please upload an animated background for your client to
-            sign on to.</label
+            >Will be used by the notable for creating graphs. Please upload at least 1 portrait image with the
+            background removed.</label
           >
         </div>
-        <div class="width-50">
-          <app-upload
-            [showSmallUploadArea]="false"
-            [showInfo]="false"
-            [showActions]="true"
-            [accept]="acceptedMimeTypes.videoAccepted"
-            (change)="graphVideoFile = $event"
-            message="Upload asset"
-            uploadIcon="video.svg"
-            dataType="video"
-          ></app-upload>
+        <div *ngIf="!backgroundVideosFiles.length" class="grid-center-row-items">
+          <app-upload-asset
+            [assetType]="assetType.video"
+            [isAddingNotable]="true"
+            (changeFiles)="onUploadBackgroundVideos($event)"
+          >
+          </app-upload-asset>
+        </div>
+        <div *ngIf="backgroundVideosFiles.length" class="grid-center-row-items item-upload assets">
+          <ng-container *ngFor="let file of backgroundVideosFiles; index as i">
+            <app-upload
+              [showSmallUploadArea]="false"
+              [showInfo]="false"
+              [showActions]="true"
+              [accept]="acceptedMimeTypes.videoAccepted"
+              (change)="onRemoveBackgroundVideos($event, i)"
+              [fileDetails]="file"
+              message="Upload asset"
+              uploadIcon="video.svg"
+              dataType="video"
+            ></app-upload>
+          </ng-container>
         </div>
       </div>
 
@@ -204,20 +226,29 @@
 
       <div class="actions">
         <button
+          *ngIf="mode === 'add'"
+          mat-flat-button
+          color="primary"
+          type="submit"
+          [appLoading]="isLoading"
+          [disabled]="!userForm.form.valid || !isEmailFieldTouched || invalidEmailsIndexes.length > 0"
+        >
+          Add notable
+        </button>
+        <button
+          *ngIf="mode === 'edit'"
           mat-flat-button
           color="primary"
           type="submit"
           [appLoading]="isLoading"
           [disabled]="
-            !userForm.form.valid ||
-            !isEmailFieldTouched ||
-            invalidEmailsIndexes.length > 0 ||
-            !profilePictureFile?.file ||
-            !graphVideoFile?.file
+            (!userForm.form.valid || !isEmailFieldTouched || invalidEmailsIndexes.length > 0) &&
+            !userForm.form.touched &&
+            !hasChangedAssets.hasChangedGraphVideo &&
+            !hasChangedAssets.hasChangedProfilePicture
           "
         >
-          <ng-container *ngIf="mode === 'edit'">Update</ng-container>
-          <ng-container *ngIf="mode === 'add'">Add notable</ng-container>
+          Save changes
         </button>
       </div>
     </form>

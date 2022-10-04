@@ -7,10 +7,12 @@
   (fileDropped)="onFileSelected($event['0'])"
 >
   <div
-    *ngIf="fileDetails?.dataUrl || dataUrl"
+    *ngIf="!hideFile && (fileDetails?.dataUrl || dataUrl)"
+    class="cursor-pointer"
     [class]="showSmallUploadArea ? 'img-wrapper center' : 'page-photo-upload'"
     [class.initial-image]="(!!dataUrl && !fileDetails) || !showInfo"
     [ngClass]="shape"
+    [class.cursor-default-important]="!!fileDetails"
   >
     <img
       *ngIf="(fileDetails?.type | isImage) || (dataType | isImage)"
@@ -18,19 +20,20 @@
       [src]="fileDetails?.dataUrl || dataUrl"
     />
 
-    <video *ngIf="(fileDetails?.type | isVideo) || (dataType | isVideo)" controls style="width: 100%">
+    <video *ngIf="(fileDetails?.type | isVideo) || (dataType | isVideo)" style="width: 100%">
       <source [src]="fileDetails?.dataUrl || dataUrl" />
     </video>
     <audio *ngIf="(fileDetails?.type | isAudio) || (dataType | isAudio)" controls style="width: 100%">
       <source [src]="fileDetails?.dataUrl || dataUrl" />
     </audio>
-    <div class="actions" *ngIf="showActions">
+    <div class="actions cursor-pointer" *ngIf="showActions">
       <img src="/assets/images/icons/trash-rounded.svg" matTooltip="Remove file" (click)="onCancel($event)" />
     </div>
   </div>
   <ng-container *ngIf="showSmallUploadArea">
     <div
       *ngIf="!fileDetails?.dataUrl && !dataUrl && userFullName"
+      class="cursor-pointer"
       [class]="showSmallUploadArea ? 'img-wrapper center' : 'page-photo-upload'"
       [class.initial-image]="(!!dataUrl && !fileDetails) || !showInfo"
       [ngClass]="shape"
@@ -50,8 +53,8 @@
 
   <ng-container *ngIf="!showSmallUploadArea">
     <div
-      class="center no-file {{ dataType }}"
-      *ngIf="!fileDetails && !dataUrl"
+      class="center no-file cursor-pointer {{ dataType }}"
+      *ngIf="(!fileDetails && !dataUrl) || hideFile"
       [class.has-image]="dataUrl"
       [ngClass]="shape"
     >
@@ -70,7 +73,7 @@
     </div>
   </ng-container>
 
-  <div *ngIf="fileDetails && showInfo" class="file-info" (click)="$event.stopPropagation()">
+  <div *ngIf="!hideFile && fileDetails && showInfo" class="file-info" (click)="$event.stopPropagation()">
     <span class="type">{{ fileDetails.extension }}</span>
     <p class="name">{{ fileDetails?.filename }}</p>
     <p class="size">
@@ -86,5 +89,6 @@
     [accept]="accept"
     (change)="onFileSelected($event.target.files['0'])"
     style="display: none"
+    [disabled]="!!fileDetails"
   />
 </div>

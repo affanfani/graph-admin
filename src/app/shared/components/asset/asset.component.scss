@@ -140,6 +140,9 @@
           video {
             width: 120px;
             height: 72px;
+            background-color: rgb(170, 170, 170);
+            background-position: center;
+            background-size: cover;
           }
 
           img {
@@ -181,6 +184,13 @@
       display: grid;
       grid-auto-flow: column;
       align-items: center;
+
+      .audio-play-wrapper {
+        display: grid;
+        grid-auto-flow: column;
+        width: 28px;
+        background-color: transparent;
+      }
 
       .progress {
         position: relative;

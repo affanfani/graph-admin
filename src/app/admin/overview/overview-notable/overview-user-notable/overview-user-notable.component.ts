@@ -1,13 +1,11 @@
-import { Component, Input, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, Inject, Input, ViewEncapsulation } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { COMMA, ENTER } from '@angular/cdk/keycodes';
 import { MatChipInputEvent } from '@angular/material/chips';
-import { ActivatedRoute, Router } from '@angular/router';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { format } from 'libphonenumber-js';
 
 import { AcceptedMimeTypes, FileDetails } from 'src/app/shared/components/upload/upload.component';
-import { Notable, NotableProfession, NotableStatus } from 'src/app/shared/models/notable';
+import { Notable, NotableAsset, NotableProfession, NotableStatus } from 'src/app/shared/models/notable';
 import { NotableService } from 'src/app/shared/services/notable.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { StringUtils } from 'src/app/shared/utils/string.utils';
@@ -15,15 +13,24 @@ import { CustomValidators } from 'src/app/shared/utils/custom-validators';
 import { UploadService } from 'src/app/shared/services/upload.service';
 import { UploadScope } from 'src/app/shared/models/upload';
 import { TableUtils } from 'src/app/shared/utils/table.utils';
+import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { SuccessScreenComponent } from 'src/app/core/success-screen/success-screen.component';
+import { AssetType, CreateAssets } from 'src/app/shared/models/asset';
+import { AssetsService } from 'src/app/shared/services/assets.service';
+import { FileService } from 'src/app/shared/services/file.service';
+import { AddOrEditNotableProfileDialog } from '../overview-user-profile-notable/notable-details/notable-details.component';
 
-@UntilDestroy()
+export interface CreateNotableProfileDialog {
+  notableId: string;
+}
+
 @Component({
   selector: 'app-overview-user-notable',
   templateUrl: './overview-user-notable.component.html',
   styleUrls: ['./overview-user-notable.component.scss'],
   encapsulation: ViewEncapsulation.None,
 })
-export class OverviewUserNotableComponent implements OnInit {
+export class OverviewUserNotableComponent {
   error: any;
   notableStatuses = Object.values(NotableStatus).map((item) => ({ label: item, value: item }));
   notableProfession = Object.values(NotableProfession).map((item) => ({
@@ -31,6 +38,7 @@ export class OverviewUserNotableComponent implements OnInit {
     value: item,
   }));
   acceptedMimeTypes = AcceptedMimeTypes;
+  assetType = AssetType;
   mode: 'add' | 'edit' = 'edit';
   emails: string[] = [];
   emailCtrl = new FormControl('');
@@ -39,6 +47,11 @@ export class OverviewUserNotableComponent implements OnInit {
   isEmailFieldTouched = false;
   profilePictureFile: FileDetails;
   graphVideoFile: FileDetails;
+  backgroundVideosFiles: FileDetails[] = [];
+  hasChangedAssets = {
+    hasChangedProfilePicture: false,
+    hasChangedGraphVideo: false,
+  };
 
   @Input() isLoading = false;
 
@@ -51,27 +64,38 @@ export class OverviewUserNotableComponent implements OnInit {
     bio: '',
     graphPrice: undefined,
     brokerTake: undefined,
-    graphVideoName: '',
+    introVideoName: '',
   };
 
   constructor(
-    private route: ActivatedRoute,
     private notableService: NotableService,
-    private router: Router,
+    private assetsService: AssetsService,
+    private fileService: FileService,
     private toast: ToastService,
-    private uploadService: UploadService
-  ) {}
+    private uploadService: UploadService,
+    public dialogRef: MatDialogRef<OverviewUserNotableComponent>,
+    public dialog: MatDialog,
+    @Inject(MAT_DIALOG_DATA) public editNotableData: AddOrEditNotableProfileDialog
+  ) {
+    if (this.editNotableData.mode === 'add') {
+      this.mode = 'add';
+      return;
+    }
 
-  ngOnInit() {
-    this.route.params.pipe(untilDestroyed(this)).subscribe(async (params) => {
-      if (params.id === 'add') {
-        this.mode = 'add';
-      } else {
-        this.mode = 'edit';
-        this.user = await this.notableService.getOne(params.id);
-        this.user.graphPrice = TableUtils.convertCentsToDollars(this.user.graphPrice);
-      }
-    });
+    this.mode = 'edit';
+    this.user = { ...this.editNotableData.notable };
+    if (this.user?.profilePictureUrl) {
+      this.profilePictureFile = {
+        dataUrl: this.user.profilePictureUrl,
+      };
+    }
+    if (this.user?.introVideo && this.user.introVideo?.key) {
+      this.graphVideoFile = {
+        dataUrl: this.user.introVideo.key,
+      };
+    }
+    this.emails = [this.user?.email || this.user.emails[0]];
+    this.user.graphPrice = TableUtils.convertCentsToDollars(this.user.graphPrice);
   }
 
   async onSubmit() {
@@ -81,51 +105,117 @@ export class OverviewUserNotableComponent implements OnInit {
 
       switch (this.mode) {
         case 'edit':
-          await this.notableService.updateOne(this.user._id, {
-            ...this.user,
-            ...(this.user.graphPrice && { graphPrice: TableUtils.convertDollarsToCents(this.user.graphPrice) }),
-          });
+          let editedUser: Partial<Notable> = {};
+          if (this.user.firstName !== this.editNotableData.notable.firstName) {
+            editedUser.firstName = this.user.firstName;
+          }
+          if (this.user.lastName !== this.editNotableData.notable.lastName) {
+            editedUser.lastName = this.user.lastName;
+          }
+          if (this.user.profession !== this.editNotableData.notable.profession) {
+            editedUser.profession = this.user.profession;
+          }
+          if (this.user.bio !== this.editNotableData.notable.bio) {
+            editedUser.bio = this.user.bio;
+          }
+          if (this.user.graphPrice !== TableUtils.convertCentsToDollars(this.editNotableData.notable.graphPrice)) {
+            editedUser.graphPrice = TableUtils.convertDollarsToCents(this.user.graphPrice);
+          }
+          if (this.user.brokerTake !== this.editNotableData.notable.brokerTake) {
+            editedUser.brokerTake = this.user.brokerTake;
+          }
+          if (this.hasChangedAssets.hasChangedProfilePicture) {
+            if (this.profilePictureFile) {
+              await this.uploadProfilePictureFile();
+              editedUser.profilePictureKey = this.user.profilePictureKey;
+            } else {
+              this.user.profilePictureKey = '';
+              editedUser.profilePictureKey = '';
+            }
+          }
+          if (this.hasChangedAssets.hasChangedGraphVideo) {
+            if (this.graphVideoFile) {
+              await this.uploadIntroVideoFile();
+              editedUser.introVideoKey = this.user.introVideoKey;
+              editedUser.introVideoName = this.user.introVideoName;
+            } else {
+              this.user.introVideoKey = '';
+              editedUser.introVideoKey = '';
+            }
+          }
+          await this.notableService.updateOne(this.user._id, editedUser);
           await this.toast.show('Notable updated');
+          this.closeAddOrEditNotable(true);
           break;
         case 'add':
-          const uploadProfilePicture = await this.uploadService.uploadFile({
-            name: this.profilePictureFile.filename,
-            scope: UploadScope.notableProfilePicture,
-            file: this.profilePictureFile.file,
-            metadata: {
-              filename: this.profilePictureFile.filename,
-              height: this.profilePictureFile.height,
-              width: this.profilePictureFile.width,
-              size: this.profilePictureFile.size,
-            },
-          });
+          if (this.profilePictureFile) {
+            await this.uploadProfilePictureFile();
+          }
+          if (this.graphVideoFile) {
+            await this.uploadIntroVideoFile();
+          }
 
-          const uploadGraphVideo = await this.uploadService.uploadFile({
-            name: this.graphVideoFile.filename,
-            scope: UploadScope.graphVideo,
-            file: this.graphVideoFile.file,
-            metadata: {
-              filename: this.graphVideoFile.filename,
-              height: this.graphVideoFile.height,
-              width: this.graphVideoFile.width,
-              size: this.graphVideoFile.size,
-              duration: this.graphVideoFile.duration,
-            },
-          });
-
-          this.user.profilePictureKey = uploadProfilePicture.key;
-          this.user.graphVideoKey = uploadGraphVideo.key;
-          this.user.graphVideoName = uploadGraphVideo.upload.metadata.filename;
           this.user.brokerTake = parseInt(this.user.brokerTake.toString());
           this.user.graphPrice = parseInt(TableUtils.convertDollarsToCents(this.user.graphPrice).toString());
           this.user.phone = format(this.user.phone, 'E.164');
+          const newNotable = await this.notableService.addOne(this.user);
 
-          await this.notableService.addOne(this.user);
-          await this.toast.show('Notable created');
+          if (this.backgroundVideosFiles) {
+            const assetsKeys: NotableAsset[] = [];
+            const scope = UploadScope.notableBackgroundVideo;
+            await Promise.all(
+              this.backgroundVideosFiles.map(async (item) => {
+                const uploadVideoFile = await this.uploadService.uploadFile({
+                  name: item.filename,
+                  scope,
+                  file: item.file,
+                  metadata: {
+                    filename: item.filename,
+                    size: item.size,
+                    duration: item.duration,
+                  },
+                });
+                const thumbnailBlob = (await this.fileService.getVideoThumbnail(item.file)) as Blob;
+                const thumbnailFile = new File([thumbnailBlob], `thumbnail for ${item.filename}`, {
+                  type: 'image/jpeg',
+                });
+                const uploadThumbnailFile = await this.uploadService.uploadFile({
+                  name: thumbnailFile.name,
+                  scope: UploadScope.videoThumbnail,
+                  file: thumbnailFile,
+                  metadata: {
+                    filename: thumbnailFile.name,
+                    size: thumbnailFile.size,
+                  },
+                });
+                assetsKeys.push({
+                  key: uploadVideoFile.key,
+                  name: uploadVideoFile.upload.metadata.filename,
+                  type: this.assetType.video,
+                  thumbnailKey: uploadThumbnailFile.key,
+                });
+              })
+            );
+            const createAssets: CreateAssets = {
+              assetsKeys,
+              notableId: newNotable._id,
+            };
+            await this.assetsService.addOne(createAssets);
+          }
+
+          this.dialog.open(SuccessScreenComponent, {
+            width: '100vw',
+            height: '100vh',
+            maxWidth: '100vw',
+            data: {
+              notableId: newNotable._id,
+            },
+          });
+          this.closeAddOrEditNotable(true);
+          break;
+        default:
           break;
       }
-
-      this.closeAddNotable();
     } catch (error) {
       this.error = error;
     } finally {
@@ -164,8 +254,9 @@ export class OverviewUserNotableComponent implements OnInit {
     this.onBlurEmail();
   }
 
-  closeAddNotable() {
-    this.router.navigate(['/admin/overview'], { fragment: 'notables' });
+  closeAddOrEditNotable(hasMadeChanges: boolean) {
+    document.body.classList.remove('hide-scrollbar');
+    this.dialogRef.close(hasMadeChanges);
   }
 
   onBlurEmail() {
@@ -192,5 +283,70 @@ export class OverviewUserNotableComponent implements OnInit {
       return true;
     }
     return false;
+  }
+
+  onUploadBackgroundVideos(event) {
+    if (!event.length) return;
+    event.map((item) => {
+      this.backgroundVideosFiles.push(item);
+    });
+  }
+
+  onRemoveBackgroundVideos(event, index: number) {
+    this.backgroundVideosFiles.splice(index, 1);
+  }
+
+  handleChangeProfilePicture(event) {
+    this.hasChangedAssets.hasChangedProfilePicture = true;
+    if (event && event.file != null) {
+      this.profilePictureFile = event;
+      return;
+    }
+    if (event && event.hasOwnProperty('filename') && event.filename == undefined) {
+      this.profilePictureFile = null;
+    }
+  }
+
+  handleChangeIntroVideo(event) {
+    this.hasChangedAssets.hasChangedGraphVideo = true;
+    if (event && event.file != null) {
+      this.graphVideoFile = event;
+      return;
+    }
+    if (event && event.hasOwnProperty('filename') && event.filename == undefined) {
+      this.graphVideoFile = null;
+    }
+  }
+
+  async uploadIntroVideoFile() {
+    const uploadGraphVideo = await this.uploadService.uploadFile({
+      name: this.graphVideoFile.filename,
+      scope: UploadScope.notableIntroVideo,
+      file: this.graphVideoFile.file,
+      metadata: {
+        filename: this.graphVideoFile.filename,
+        height: this.graphVideoFile.height,
+        width: this.graphVideoFile.width,
+        size: this.graphVideoFile.size,
+        duration: this.graphVideoFile.duration,
+      },
+    });
+    this.user.introVideoKey = uploadGraphVideo.key;
+    this.user.introVideoName = uploadGraphVideo.upload.metadata.filename;
+  }
+
+  async uploadProfilePictureFile() {
+    const uploadProfilePicture = await this.uploadService.uploadFile({
+      name: this.profilePictureFile.filename,
+      scope: UploadScope.notableProfilePicture,
+      file: this.profilePictureFile.file,
+      metadata: {
+        filename: this.profilePictureFile.filename,
+        height: this.profilePictureFile.height,
+        width: this.profilePictureFile.width,
+        size: this.profilePictureFile.size,
+      },
+    });
+    this.user.profilePictureKey = uploadProfilePicture.key;
   }
 }

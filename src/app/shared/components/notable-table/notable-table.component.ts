@@ -1,5 +1,8 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
+import { OverviewUserNotableComponent } from 'src/app/admin/overview/overview-notable/overview-user-notable/overview-user-notable.component';
+import { AddOrEditNotableProfileDialog } from 'src/app/admin/overview/overview-notable/overview-user-profile-notable/notable-details/notable-details.component';
 import { Notable, NotableStatus } from '../../models/notable';
 import { NotableService } from '../../services/notable.service';
 import { TabService } from '../../services/tab.service';
@@ -64,7 +67,8 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
     private notableService: NotableService,
     public router: Router,
     private toast: ToastService,
-    public tabService: TabService
+    public tabService: TabService,
+    public dialog: MatDialog
   ) {
     super(notableService, Constants.overviewTabs.notables);
   }
@@ -103,9 +107,8 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
     try {
       this.error = null;
       this.isLoading = true;
-
       await this.notableService.updateOne(id, { status });
-      await this.reloadSelectedItem();
+      this.clearSelection();
       this.toast.show('User updated');
     } catch (error) {
       this.error = error;
@@ -118,13 +121,34 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
     try {
       this.error = null;
       this.isLoading = true;
-
       await this.notableService.updateManyStatus(this.selection.selected, status);
+      this.clearSelection();
       this.toast.show('Users updated');
     } catch (error) {
       this.error = error;
     } finally {
       this.isLoading = false;
     }
+  }
+
+  addOrEditNotableProfile(mode: 'add' | 'edit', selectedItem?: Notable) {
+    document.body.classList.add('hide-scrollbar');
+    const data: AddOrEditNotableProfileDialog = {
+      mode,
+      ...(mode === 'edit' && selectedItem && { notable: selectedItem }),
+    };
+    this.dialog
+      .open(OverviewUserNotableComponent, {
+        width: '100vw',
+        height: '100vh',
+        maxWidth: '100vw',
+        data,
+      })
+      .afterClosed()
+      .subscribe((result) => {
+        if (!result) return;
+        // if result is true, changes have been made
+        this.clearSelection();
+      });
   }
 }
