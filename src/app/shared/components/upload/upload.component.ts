@@ -19,6 +19,7 @@ export interface FileDetails {
 export enum AcceptedMimeTypes {
   all = '*',
   imageAll = 'image/*',
+  imageAccepted = 'image/jpeg,image/png',
   imagePng = 'image/png',
   imageJpeg = 'image/jpeg',
   videoAccepted = 'video/mp4, .mkv, .mov',
@@ -95,7 +96,8 @@ export class UploadComponent implements OnChanges {
   // when file is canceled, both properties of emitted object are null
   @Output() change: EventEmitter<FileDetails> = new EventEmitter();
 
-  fileDetails: FileDetails; // Shown on the upload component
+  @Input() fileDetails: FileDetails; // Shown on the upload component
+  @Input() hideFile = false;
   finalFileDetails: FileDetails; // Emitted to the parent component on change (includes resize metadata)
 
   isLoading = false;

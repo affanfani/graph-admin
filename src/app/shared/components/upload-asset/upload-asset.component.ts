@@ -14,6 +14,7 @@ export class UploadAssetComponent implements OnInit {
   @Input() isNotableSelected = true;
   @Input() isGeneralTab = false;
   @Input() assetType: AssetType = AssetType.audio;
+  @Input() isAddingNotable = false;
   @Output() changeFiles: EventEmitter<FileDetails[]> = new EventEmitter();
 
   isLoading = false;
@@ -86,7 +87,7 @@ export class UploadAssetComponent implements OnInit {
       });
       this.pendingUploadFiles.push({
         name: this.fileDetails.filename,
-        key: this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(this.fileDetails.file)),
+        key: this.fileDetails.dataUrl,
         type: this.assetType,
       });
     }
@@ -105,6 +106,7 @@ export class UploadAssetComponent implements OnInit {
       size: event.size,
       extension: /(?:\.([^.]+))?$/.exec(event.name)[0],
       type: event.type,
+      dataUrl: this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(event)),
     };
   }
 
