@@ -59,6 +59,13 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
       .subscribe(() => {
         this.reloadData();
       });
+
+    this.soundtrackCategoryService
+      .dataChanged$()
+      .pipe(untilDestroyed(this))
+      .subscribe(() => {
+        this.reloadData();
+      });
   }
 
   async fetchData(params: TableQueryParams): Promise<PagedResponse<Asset>> {
@@ -78,10 +85,6 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
       return asset;
     });
     return data;
-  }
-
-  async hasSavedChangesEditCategories() {
-    this.soundtrackCategoriesGroupAll = await this.soundtrackCategoryService.getSoundtracksCategories(1000);
   }
 
   async changeTab(tab: AssetTab) {
