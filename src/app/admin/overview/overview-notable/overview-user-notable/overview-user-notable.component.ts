@@ -321,7 +321,7 @@ export class OverviewUserNotableComponent {
   async uploadIntroVideoFile() {
     const uploadGraphVideo = await this.uploadService.uploadFile({
       name: this.graphVideoFile.filename,
-      scope: UploadScope.graphVideo,
+      scope: UploadScope.notableIntroVideo,
       file: this.graphVideoFile.file,
       metadata: {
         filename: this.graphVideoFile.filename,
