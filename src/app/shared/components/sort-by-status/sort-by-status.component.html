@@ -6,11 +6,17 @@
     </button>
     <mat-menu #nameSort="matMenu" xPosition="before" class="menu-wrapper">
       <button mat-menu-item (click)="sortOrderByStatus('desc')">
-        <span class="text-capitalize">Sort {{ assetStatus.SHOWING }}-{{ assetStatus.DISABLED }}</span>
+        <div>
+          <span class="text-capitalize">Show {{ assetStatus.SHOWING }}</span
+          ><span> first</span>
+        </div>
         <i *ngIf="activeSortOrder === 'desc' && !activeStatus" class="icon">check</i>
       </button>
       <button mat-menu-item (click)="sortOrderByStatus('asc')">
-        <span class="text-capitalize">Sort {{ assetStatus.DISABLED }}-{{ assetStatus.SHOWING }}</span>
+        <div>
+          <span class="text-capitalize">Show {{ assetStatus.DISABLED }}</span
+          ><span> first</span>
+        </div>
         <i *ngIf="activeSortOrder === 'asc' && !activeStatus" class="icon">check</i>
       </button>
       <button mat-menu-item [matMenuTriggerFor]="statuses">
