@@ -48,19 +48,20 @@
           </mat-menu>
         </div>
       </div>
-
       <p class="user-name">{{ user?.firstName }} {{ user?.lastName }}</p>
       <p class="user-occupation">{{ user?.profession | textHumanize }}</p>
     </div>
+
     <p class="user-description">
       {{ user.bio ?? 'Bio is missing.'}}
     </p>
-    <div class="flex-row-wrapper">
+
+    <div class="flex-row-wrapper notable-earnings">
       <div class="flex-row-wrapper money-details">
         <div class="flex-row-wrapper w100">
           <div class="flex-column-wrapper item item-variant-1">
             <p>Graph price</p>
-            <p>$ {{ user.graphPrice }}</p>
+            <p>{{ user.graphPrice | moneyTransform }}</p>
           </div>
           <div class="flex-column-wrapper item item-variant-1">
             <p>Our Take</p>
@@ -76,6 +77,32 @@
           <p>$ 315 (hardcoded)</p>
         </div>
       </div>
+    </div>
+
+    <div class="flex-row-wrapper serial-number">
+      <div class="form-group">
+        <label for="serialNumber">iPad Serial Number</label>
+        <input
+          type="text"
+          name="serialNumber"
+          id="serialNumber"
+          [(ngModel)]="deviceSerialNumber"
+          [disabled]="isGenerateQrReadonly"
+        />
+      </div>
+      <button
+        mat-button
+        class="loading-dark"
+        *ngIf="!user.deviceVerification || isEditingQr"
+        (click)="generateQr()"
+        [disabled]="!deviceSerialNumber"
+        [appLoading]="isGenerateQrLoading"
+      >
+        Generate QR
+      </button>
+      <button mat-button *ngIf="user.deviceVerification && !isEditingQr" (click)="viewQr()">View generated QR</button>
+      <button mat-button *ngIf="user.deviceVerification && isGenerateQrReadonly" (click)="editQr()">Edit</button>
+      <button mat-button *ngIf="isEditingQr" (click)="cancelEdit()">Cancel edit</button>
     </div>
   </div>
 </div>

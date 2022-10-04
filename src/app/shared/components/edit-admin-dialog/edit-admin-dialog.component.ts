@@ -1,10 +1,11 @@
 import { Component, Inject } from '@angular/core';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { take } from 'rxjs/operators';
 import { AdminTypeAll, AdminType, Concierge, AdminStatus } from '../../models/admin';
 import { UploadScope } from '../../models/upload';
 import { AdminUserService } from '../../services/admin-user.service';
 import { AuthService } from '../../services/auth.service';
-import { OverviewService } from '../../services/overview.service';
+import { TabService } from '../../services/tab.service';
 import { ToastService } from '../../services/toast.service';
 import { UploadService } from '../../services/upload.service';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
@@ -38,7 +39,7 @@ export class EditAdminDialogComponent {
     private authService: AuthService,
     private adminUserService: AdminUserService,
     private uploadService: UploadService,
-    public overviewService: OverviewService,
+    public tabService: TabService,
     @Inject(MAT_DIALOG_DATA) public data: EditConciergeDialogData,
     public dialogConfirmation: MatDialog
   ) {}
@@ -118,16 +119,19 @@ export class EditAdminDialogComponent {
       restoreFocus: false,
     });
 
-    dialogConfirmationRef.afterClosed().subscribe(async (result: boolean) => {
-      if (!result) return;
-      if (status) return this.updateAdminStatus(status);
+    dialogConfirmationRef
+      .afterClosed()
+      .pipe(take(1))
+      .subscribe(async (result: boolean) => {
+        if (!result) return;
+        if (status) return this.updateAdminStatus(status);
 
-      const closeResult: CloseEditAdminDialogComponent = {
-        hasDeletedUser: true,
-      };
-      await this.deleteAccount();
-      this.dialogRef.close(closeResult);
-    });
+        const closeResult: CloseEditAdminDialogComponent = {
+          hasDeletedUser: true,
+        };
+        await this.deleteAccount();
+        this.dialogRef.close(closeResult);
+      });
   }
 
   async updateAdminStatus(status: AdminStatus) {

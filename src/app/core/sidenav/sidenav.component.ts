@@ -12,6 +12,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatMenu } from '@angular/material/menu';
 import { Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { take } from 'rxjs/operators';
 import {
   ProfileDialogComponent,
   ProfileDialogCloseResult,
@@ -35,15 +36,22 @@ const allMenuItems: MenuItem[] = [
   {
     title: 'Dashboard',
     link: '/admin/dashboard',
-    icon: 'trending_up',
+    icon: 'trending-up',
     roles: [AdminType.SUPERADMIN, AdminType.CONCIERGE, AdminType.BROKER],
   },
   {
     title: 'Overview',
     link: '/admin/overview',
     roles: [AdminType.SUPERADMIN, AdminType.CONCIERGE, AdminType.BROKER],
-    icon: 'people_outline',
+    icon: 'users',
   },
+  {
+    title: 'Assets',
+    link: '/admin/assets',
+    roles: [AdminType.SUPERADMIN, AdminType.CONCIERGE, AdminType.BROKER],
+    icon: 'assets',
+  },
+
   // {
   //   title: 'Users',
   //   link: '/admin/users',
@@ -67,7 +75,7 @@ export class SidenavComponent implements OnInit {
   @Output() menuToggle: EventEmitter<void> = new EventEmitter<void>();
   @Output() logout: EventEmitter<void> = new EventEmitter<void>();
 
-  userEntity: string;
+  tabEntity: string;
   isLoggingOut = false;
   user: Admin;
 
@@ -116,7 +124,7 @@ export class SidenavComponent implements OnInit {
   }
 
   urlChanged(url) {
-    this.userEntity = url.split('?')[0];
+    this.tabEntity = url.split('?')[0];
     this.setExpanded();
     this.cdr.detectChanges();
   }
@@ -125,7 +133,7 @@ export class SidenavComponent implements OnInit {
     this.menuItems
       .filter((item) => item.submenu != null)
       .forEach((item) => {
-        item.expanded = item.submenu.map((i) => i.link).includes(this.userEntity);
+        item.expanded = item.submenu.map((i) => i.link).includes(this.tabEntity);
       });
   }
 
@@ -160,13 +168,16 @@ export class SidenavComponent implements OnInit {
       },
     });
 
-    dialogRef.afterClosed().subscribe(async (result: ProfileDialogCloseResult) => {
-      if (!result) return;
-      if (!result.hasUploadedFile) return;
+    dialogRef
+      .afterClosed()
+      .pipe(take(1))
+      .subscribe(async (result: ProfileDialogCloseResult) => {
+        if (!result) return;
+        if (!result.hasUploadedFile) return;
 
-      // when user changes photo we need to update the user
-      await this.authService.updateAdmin(await this.adminUserService.getMe());
-      this.user = this.authService.user;
-    });
+        // when user changes photo we need to update the user
+        await this.authService.updateAdmin(await this.adminUserService.getMe());
+        this.user = this.authService.user;
+      });
   }
 }

@@ -15,7 +15,7 @@ export class ToolbarComponent implements OnInit {
 
   isMobile: boolean;
   pageName = 'Dashboard';
-  allAvailablePages = 'overview dashboard';
+  allAvailablePages = 'overview dashboard assets';
   isOnNotableAddPage = false;
 
   constructor(

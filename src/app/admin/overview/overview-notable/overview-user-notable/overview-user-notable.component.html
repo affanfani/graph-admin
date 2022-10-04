@@ -109,7 +109,7 @@
         <div class="item"><label> This will be displayed on the notable’s official profile on Graph. </label></div>
         <div class="width-50">
           <app-upload
-            [isOnModalDialog]="false"
+            [showSmallUploadArea]="false"
             [showInfo]="false"
             [showActions]="true"
             [accept]="acceptedMimeTypes.imageJpeg + ',' + acceptedMimeTypes.imagePng"
@@ -188,10 +188,10 @@
         </div>
         <div class="width-50">
           <app-upload
-            [isOnModalDialog]="false"
+            [showSmallUploadArea]="false"
             [showInfo]="false"
             [showActions]="true"
-            [accept]="acceptedMimeTypes.videoAll"
+            [accept]="acceptedMimeTypes.videoAccepted"
             (change)="graphVideoFile = $event"
             message="Upload asset"
             uploadIcon="video.svg"
@@ -212,8 +212,8 @@
             !userForm.form.valid ||
             !isEmailFieldTouched ||
             invalidEmailsIndexes.length > 0 ||
-            !profilePictureFile.file ||
-            !graphVideoFile.file
+            !profilePictureFile?.file ||
+            !graphVideoFile?.file
           "
         >
           <ng-container *ngIf="mode === 'edit'">Update</ng-container>

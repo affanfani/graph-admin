@@ -3,7 +3,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DataTableComponent } from '../../../shared/components/data-table.component';
 import { Notable } from '../../../shared/models/notable';
 import { NotableService } from '../../../shared/services/notable.service';
-import { OverviewService } from '../../../shared/services/overview.service';
+import { TabService } from '../../../shared/services/tab.service';
 import { Constants } from 'src/app/shared/utils/constants';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { AdminUserService } from 'src/app/shared/services/admin-user.service';
@@ -17,7 +17,7 @@ import { AdminUserService } from 'src/app/shared/services/admin-user.service';
 export class OverviewNotableComponent extends DataTableComponent<Notable> implements OnInit, AfterViewInit {
   constructor(
     private notableService: NotableService,
-    public overviewService: OverviewService,
+    public tabService: TabService,
     protected adminUserService: AdminUserService
   ) {
     super(notableService, Constants.overviewTabs.notables);

@@ -16,8 +16,14 @@
         line-height: 28px;
         color: #000000;
       }
+    }
 
-      &:nth-child(2) {
+    button {
+      padding: 0px;
+      background-color: transparent;
+      border: none;
+
+      span {
         font-weight: 600;
         font-size: 14px;
         line-height: 20px;

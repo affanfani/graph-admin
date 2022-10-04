@@ -24,7 +24,7 @@
           [matTooltipDisabled]="!condensed"
           matTooltipPosition="right"
         >
-          <i class="icon start-icon" *ngIf="item?.icon">{{ item?.icon }}</i>
+          <img *ngIf="item?.icon" class="icon" src="/assets/images/icons/{{ item?.icon }}.svg" class="cursor-pointer" />
           <span>{{ item.title }}</span>
           <i class="icon expand-icon" *ngIf="item?.submenu">expand_more</i>
         </button>
@@ -83,7 +83,7 @@
       height="40"
       [src]="user?.profilePictureUrl"
       [type]="'circle'"
-      [userFullName]="user.fullName || user.firstName.concat(' ').concat(user.lastName)"
+      [userFullName]="user?.fullName || user?.firstName.concat(' ').concat(user?.lastName) || 'A A'"
       [initialsFontSize]="'16px'"
     ></app-avatar>
   </div>

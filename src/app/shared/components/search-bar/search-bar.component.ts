@@ -1,9 +1,9 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
-import { OverviewService } from '../../services/overview.service';
+import { TabService } from '../../services/tab.service';
 import { StringUtils } from '../../utils/string.utils';
 
 @UntilDestroy()
@@ -14,6 +14,9 @@ import { StringUtils } from '../../utils/string.utils';
 })
 export class SearchBarComponent implements OnInit {
   @Input() showClear = true;
+  @Input() searchPlaceholder: string;
+  @Input() isForTableSearch = true;
+  @Output() searchValue: EventEmitter<string> = new EventEmitter();
 
   search = new FormControl('');
 
@@ -21,7 +24,7 @@ export class SearchBarComponent implements OnInit {
     return this.search.value;
   }
 
-  constructor(private route: ActivatedRoute, private router: Router, public overviewService: OverviewService) {}
+  constructor(private route: ActivatedRoute, private router: Router, public tabService: TabService) {}
 
   ngOnInit() {
     this.search.valueChanges
@@ -45,6 +48,11 @@ export class SearchBarComponent implements OnInit {
       value = null;
     }
 
+    if (!this.isForTableSearch) {
+      this.searchValue.emit(value);
+      return;
+    }
+
     this.router.navigate([], {
       relativeTo: this.route,
       queryParams: {
@@ -53,7 +61,7 @@ export class SearchBarComponent implements OnInit {
       },
       queryParamsHandling: 'merge',
       replaceUrl: true,
-      fragment: this.overviewService.userEntity,
+      fragment: this.tabService.tabEntity,
     });
   }
 }

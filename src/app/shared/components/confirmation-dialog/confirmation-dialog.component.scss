@@ -1,14 +1,18 @@
 .confirmation-dialog {
   width: 370px;
-  height: 272px;
-  padding: 36px 28px 32px 24px;
+  min-height: 236px;
+  max-height: 276px;
+  padding: 36px 28px 32px 28px;
+  display: grid;
+  gap: 24px;
+  overflow-y: auto;
 
   .mat-dialog-title {
     font-weight: 700;
     font-size: 20px;
     line-height: 28px;
     color: #373737;
-    margin: 0 0 24px;
+    margin: 0px;
     text-align: center;
   }
 
@@ -22,9 +26,9 @@
     font-size: 14px;
     line-height: 20px;
     color: #636363;
-    margin: 0 0 36px;
     text-align: center;
-    padding: 0 16px;
+    margin: 0px;
+    padding: 0px;
   }
 
   .mat-dialog-actions {
@@ -32,7 +36,9 @@
     grid-auto-flow: column;
     align-items: center;
     justify-content: space-between;
-    padding: 0;
+    margin: 12px 0px 0px 0px;
+    min-height: fit-content;
+    padding: 0px;
 
     button {
       padding: 10px 12px;

@@ -1,0 +1,219 @@
+.edit-soundtracks-categories-dialog {
+  padding: 20px 24px 32px 24px;
+  width: 480px;
+  display: grid;
+  align-content: space-between;
+
+  button {
+    img {
+      line-height: 0;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  .header-row {
+    display: grid;
+    grid-auto-flow: column;
+    justify-content: space-between;
+    margin-bottom: 32px;
+
+    .front {
+      gap: 12px;
+    }
+
+    button {
+      padding: 0px;
+      background-color: transparent;
+      border: none;
+    }
+
+    p {
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 28px;
+      color: #373737;
+      margin: 0px;
+    }
+  }
+
+  .dropdown-selection-wrapper {
+    display: grid;
+    grid-auto-flow: row;
+    overflow-y: auto;
+    height: 406px;
+    align-content: flex-start;
+
+    &::-webkit-scrollbar {
+      width: 2px;
+    }
+
+    &::-webkit-scrollbar-button {
+      background-color: transparent;
+    }
+
+    &::-webkit-scrollbar-track-piece {
+      background-color: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #dbdbdbee;
+    }
+
+    .order-cards {
+      display: grid;
+      grid-auto-flow: row;
+      cursor: grab;
+      gap: 8px;
+
+      &.is-disabled-grab {
+        cursor: not-allowed;
+      }
+
+      .cdk-drag-preview {
+        box-sizing: border-box;
+        border-radius: 4px;
+        box-shadow: 0 5px 5px -3px rgba(0, 0, 0, 0.2), 0 8px 10px 1px rgba(0, 0, 0, 0.14),
+          0 3px 14px 2px rgba(0, 0, 0, 0.12);
+      }
+
+      .cdk-drag-animating {
+        transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+      }
+
+      .cdk-drop-list-dragging .card:not(.cdk-drag-placeholder) {
+        transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+      }
+
+      .drag-placeholder {
+        background: var(--color-background-2);
+        border: dotted 3px #999;
+        min-height: 48px;
+        transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+        border-radius: 8px;
+      }
+    }
+
+    .dropdown-selection {
+      padding: 12px 24px 12px 0px;
+
+      button {
+        background-color: transparent;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+      }
+
+      input {
+        border: none;
+        padding: 0;
+        text-transform: capitalize;
+
+        &.rename-category {
+          padding: 10px;
+          height: 40px;
+          background: #fbfbfb;
+          border: 1px solid #636363;
+          box-shadow: inset 0px 2px 1px rgba(0, 0, 0, 0.12);
+          border-radius: 4px;
+          margin-left: 24px;
+          width: fit-content !important;
+          text-transform: none;
+        }
+      }
+
+      &.add-category {
+        gap: 32px;
+      }
+
+      .frame {
+        gap: 16px;
+        justify-content: flex-start;
+        text-transform: capitalize;
+
+        img {
+          width: 20px;
+          height: 20px;
+        }
+
+        span {
+          font-weight: 400;
+          font-size: 14px;
+          line-height: 20px;
+          color: #373737;
+
+          &.text-add {
+            font-weight: 600;
+            font-size: 14px;
+            line-height: 20px;
+            color: #373737;
+          }
+        }
+      }
+
+      .actions-add {
+        gap: 12px;
+
+        button {
+          span {
+            font-weight: 600;
+            font-size: 11px;
+            line-height: 12px;
+            text-align: right;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+          }
+
+          &:nth-child(1) {
+            span {
+              color: #bd884b !important;
+            }
+
+            &:disabled {
+              cursor: not-allowed;
+            }
+          }
+
+          &:nth-child(2) {
+            span {
+              color: #636363;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .actions {
+    padding-top: 42px;
+
+    button {
+      padding: 0px 16px;
+      font-weight: 600;
+      font-size: 16px;
+      height: 40px;
+      line-height: 24px;
+      background: transparent;
+      width: 100%;
+
+      &:nth-child(1) {
+        background: #bd884b;
+        border: none;
+
+        span {
+          color: #ffffff;
+        }
+
+        &:disabled {
+          background: #e6e6e6;
+
+          span {
+            color: #afafaf;
+          }
+        }
+      }
+    }
+  }
+}

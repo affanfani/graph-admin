@@ -1,3 +1,5 @@
+import { SafeResourceUrl } from '@angular/platform-browser';
+import { AssetStatus, AssetType } from './asset';
 import { BaseUser } from './user';
 
 export enum NotableStatus {
@@ -12,9 +14,27 @@ export enum NotableStatus {
   reported = 'reported',
 }
 
-export interface GraphVideo {
-  url: string;
+export interface NotableAsset {
+  key?: string | ArrayBuffer | SafeResourceUrl;
   name: string;
+  type: AssetType;
+  _id?: string;
+}
+
+export interface NotableAssetDisplayed extends NotableAsset {
+  status: AssetStatus;
+  createdAt: Date;
+}
+
+export interface NotableAssetForUpdate {
+  name: string;
+}
+
+export interface DeviceVerification {
+  deviceSerialNumber: string;
+  verificationCode: string;
+  expiresAt: Date;
+  activatedAt?: Date;
 }
 
 export interface Notable extends BaseUser {
@@ -26,8 +46,16 @@ export interface Notable extends BaseUser {
   email: string;
   bio: string;
   graphVideoKey: string;
-  graphVideos: GraphVideo[];
+  graphVideos: NotableAssetDisplayed[];
   graphVideoName?: string; // only for adding
+  soundtracksKeys?: NotableAsset[]; // only for adding
+  soundtracks?: NotableAssetDisplayed[];
+  backgroundVideosKeys?: NotableAsset[]; // only for adding
+  backgroundVideos?: NotableAssetDisplayed[];
+  brushes?: NotableAssetDisplayed[];
+  asset?: NotableAsset; // only for adding and update
+  assetsKeys?: NotableAsset[]; // only for adding
+  deviceVerification?: DeviceVerification;
 }
 
 export enum NotableProfession {

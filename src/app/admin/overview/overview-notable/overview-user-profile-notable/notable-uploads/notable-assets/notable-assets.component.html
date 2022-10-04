@@ -1,0 +1,18 @@
+<div class="flex-row-wrapper w100 custom-assets-wrapper">
+  <div class="flex-row-wrapper w100 section-wrapper-text">
+    <p>{{ headerText }}</p>
+    <button (click)="openUploadDialog()">
+      <span>Upload</span>
+    </button>
+  </div>
+  <div *ngIf="assetsToDisplay?.length" class="assets-wrapper">
+    <ng-container *ngFor="let asset of assetsToDisplay; index as i">
+      <app-asset
+        [givenAsset]="asset"
+        (saveRenameChange)="saveRenameChangeAsset($event, i)"
+        (removeItemChange)="removeItem($event, i)"
+      ></app-asset>
+    </ng-container>
+  </div>
+  <p class="no-assets" *ngIf="!assetsToDisplay?.length">{{ emptyAssetsText }}</p>
+</div>

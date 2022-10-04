@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
 import { Upload, UploadData, UploadRequest, UploadResponse } from '../models/upload';
 @Injectable({
   providedIn: 'root',
@@ -19,8 +20,7 @@ export class UploadService {
     });
     formData.append('file', data.file);
 
-    const resp = await this.http.post<UploadResponse>(uploadData.upload.url, formData).toPromise();
-    return resp;
+    return firstValueFrom(this.http.post<UploadResponse>(uploadData.upload.url, formData));
   }
 
   public async getUploadByKey(key: string): Promise<Upload> {

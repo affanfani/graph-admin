@@ -1,0 +1,114 @@
+<div
+  [appLoading]="isLoading"
+  class="asset-wrapper"
+  [class.table-display]="isDisplayedOnTable"
+  [class.is-audio]="allAssetTypes.audio"
+  [class.is-soundtrack-category]="allAssetTypes.soundtrackCategory"
+>
+  <div class="asset-wrapper-icon-text" [class.table-display]="isDisplayedOnTable">
+    <section
+      [class.hide-element-display]="
+        hideAsset || (givenAsset.type !== allAssetTypes.video && givenAsset.type !== allAssetTypes.brush)
+      "
+      [class.video-wrapper-small]="
+        !(givenAsset.type !== allAssetTypes.video && givenAsset.type !== allAssetTypes.brush)
+      "
+    >
+      <div class="video-details" [class.table-display]="isDisplayedOnTable">
+        <video [id]="assetId" #element>
+          <source
+            *ngIf="givenAsset.type !== allAssetTypes.soundtrackCategory"
+            [src]="givenAsset.key"
+            type="video/mp4"
+          />
+          Cannot play video file
+        </video>
+        <img
+          [src]="
+            !isLoading && !element.paused
+              ? '/assets/images/icons/pause-video-overlay.svg'
+              : '/assets/images/icons/play-video.svg'
+          "
+          [matTooltip]="!isLoading && !element.paused ? 'Pause video' : 'Play video'"
+          (click)="overlayVideoService.openVideoOverlay(givenAsset)"
+          [class.cursor-pointer]="!hasError"
+          [class.control-icon]="!hasError"
+          [class.cursor-not-allowed]="hasError"
+        />
+      </div>
+    </section>
+    <div class="asset-name-wrapper">
+      <button *ngIf="givenAsset.type === allAssetTypes.audio && !hideAsset">
+        <img
+          [src]="
+            !isLoading && !element.paused
+              ? '/assets/images/icons/round-pause.svg'
+              : '/assets/images/icons/round-play.svg'
+          "
+          [matTooltip]="!isLoading && !element.paused ? 'Pause audio' : 'Play audio'"
+          (click)="playPauseAsset()"
+          [class.cursor-pointer]="!hasError"
+          [class.cursor-not-allowed]="hasError"
+        />
+      </button>
+      <svg *ngIf="givenAsset.type === allAssetTypes.audio && !hideAsset" class="progress">
+        <circle
+          class="progress-circle"
+          #progressCircle
+          cx="0"
+          cy="0"
+          stroke="#BD884B"
+          r="13"
+          fill="transparent"
+          stroke-width="2"
+        />
+      </svg>
+      <div
+        *ngIf="!isDisplayedOnTable || hideAsset"
+        class="item"
+        [class.audio-input]="givenAsset.type === allAssetTypes.audio && !hideAsset"
+        [class.is-soundtrack-category]="givenAsset.type === allAssetTypes.soundtrackCategory"
+      >
+        <button
+          *ngIf="givenAsset.type === allAssetTypes.soundtrackCategory"
+          [disabled]="isDisabledDragInput"
+          [class.is-soundtrack-category]="givenAsset.type === allAssetTypes.soundtrackCategory"
+        >
+          <img
+            src="/assets/images/icons/order.svg"
+            [matTooltip]="isDisabledDragInput ? '' : 'Order'"
+            [class.is-disabled-grab]="isDisabledDragInput"
+            [class.is-soundtrack-category]="givenAsset.type === allAssetTypes.soundtrackCategory"
+          />
+        </button>
+        <input
+          [(ngModel)]="assetName"
+          [name]="assetName"
+          (keydown.enter)="onSaveRename($event)"
+          (click)="onClickInput($event)"
+          (blur)="onBlurInput()"
+          [disabled]="hasError || isInputDisabled"
+          [class.table-display]="isDisplayedOnTable"
+          [class.is-input-disabled]="isInputDisabled"
+          [class.is-on-modal]="isOnModal"
+          [class.is-soundtrack-category]="givenAsset.type === allAssetTypes.soundtrackCategory"
+          type="text"
+          placeholder="Enter file name"
+          maxlength="80"
+          required
+        />
+        <div class="rename-buttons">
+          <button (click)="onSaveRename($event)" [disabled]="!assetName">Save</button>
+          <button (click)="onCancelRename($event)">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <img
+    *ngIf="!isDisplayedOnTable && !isInputDisabled"
+    src="/assets/images/icons/trash.svg"
+    class="cursor-pointer remove-icon"
+    (click)="onRemove($event)"
+  />
+</div>

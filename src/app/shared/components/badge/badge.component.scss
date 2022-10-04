@@ -1,9 +1,10 @@
 span {
-  padding: 0 7px;
-  border-radius: 100px;
-  font-weight: 500;
-  font-size: 0.8rem;
+  border-radius: 8px;
+  font-weight: 400;
+  font-size: 12px;
   display: inline-flex;
+  padding: 2px 8px;
+  gap: 4px;
   min-width: 24px;
   min-height: 24px;
   align-items: center;
@@ -52,8 +53,25 @@ span {
     border-color: hsla(0, 80%, 29%, 0.16);
   }
 
-  &.badge-reported {
+  &.badge-reported,
+  &.badge-unknown,
+  &.badge-invited {
     color: hsla(0, 0%, 39%, 1);
     border-color: hsla(0, 0%, 90%, 1);
+  }
+
+  &.badge-showing {
+    color: hsla(158, 50%, 34%, 1);
+    border-color: hsla(158, 50%, 34%, 0.2);
+  }
+
+  &.badge-soundtrack-category {
+    background: rgba(39, 39, 39, 0.04);
+    border-radius: 4px;
+    border: none;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    color: #272727;
   }
 }

@@ -14,6 +14,7 @@ import { StringUtils } from 'src/app/shared/utils/string.utils';
 import { CustomValidators } from 'src/app/shared/utils/custom-validators';
 import { UploadService } from 'src/app/shared/services/upload.service';
 import { UploadScope } from 'src/app/shared/models/upload';
+import { TableUtils } from 'src/app/shared/utils/table.utils';
 
 @UntilDestroy()
 @Component({
@@ -68,6 +69,7 @@ export class OverviewUserNotableComponent implements OnInit {
       } else {
         this.mode = 'edit';
         this.user = await this.notableService.getOne(params.id);
+        this.user.graphPrice = TableUtils.convertCentsToDollars(this.user.graphPrice);
       }
     });
   }
@@ -79,7 +81,10 @@ export class OverviewUserNotableComponent implements OnInit {
 
       switch (this.mode) {
         case 'edit':
-          await this.notableService.updateOne(this.user._id, this.user);
+          await this.notableService.updateOne(this.user._id, {
+            ...this.user,
+            ...(this.user.graphPrice && { graphPrice: TableUtils.convertDollarsToCents(this.user.graphPrice) }),
+          });
           await this.toast.show('Notable updated');
           break;
         case 'add':
@@ -112,7 +117,7 @@ export class OverviewUserNotableComponent implements OnInit {
           this.user.graphVideoKey = uploadGraphVideo.key;
           this.user.graphVideoName = uploadGraphVideo.upload.metadata.filename;
           this.user.brokerTake = parseInt(this.user.brokerTake.toString());
-          this.user.graphPrice = parseInt(this.user.graphPrice.toString());
+          this.user.graphPrice = parseInt(TableUtils.convertDollarsToCents(this.user.graphPrice).toString());
           this.user.phone = format(this.user.phone, 'E.164');
 
           await this.notableService.addOne(this.user);

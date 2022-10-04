@@ -2,7 +2,7 @@ import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/cor
 import { ActivatedRoute, Router } from '@angular/router';
 import { Notable, NotableStatus } from '../../models/notable';
 import { NotableService } from '../../services/notable.service';
-import { OverviewService } from '../../services/overview.service';
+import { TabService } from '../../services/tab.service';
 import { ToastService } from '../../services/toast.service';
 import { Constants } from '../../utils/constants';
 import { DataTableComponent } from '../data-table.component';
@@ -64,7 +64,7 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
     private notableService: NotableService,
     public router: Router,
     private toast: ToastService,
-    public overviewService: OverviewService
+    public tabService: TabService
   ) {
     super(notableService, Constants.overviewTabs.notables);
   }
@@ -74,7 +74,7 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    this.data = changes.data.currentValue;
+    this.data = changes.data?.currentValue;
     this.dataLength = this.data?.length ?? 0;
   }
 
@@ -105,7 +105,7 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
       this.isLoading = true;
 
       await this.notableService.updateOne(id, { status });
-      await this.reloadSelectedUser();
+      await this.reloadSelectedItem();
       this.toast.show('User updated');
     } catch (error) {
       this.error = error;

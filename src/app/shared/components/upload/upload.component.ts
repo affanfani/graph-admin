@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChange, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 // import getBlobDuration from 'get-blob-duration';
 import { UploadService } from '../../services/upload.service';
@@ -21,10 +21,15 @@ export enum AcceptedMimeTypes {
   imageAll = 'image/*',
   imagePng = 'image/png',
   imageJpeg = 'image/jpeg',
-  videoAll = 'video/*,.mkv',
+  videoAccepted = 'video/mp4, .mkv, .mov',
   videoMp4 = '.mp4',
   videoMov = '.mov',
   videoMkv = '.mkv',
+  audioAccepted = 'audio/mpeg, audio/mp4, audio/x-wav, audio/ogg',
+  audioMpeg = 'audio/mpeg', // .mp3, .mp2
+  audioMp4 = 'audio/mp4', // .m4a
+  audioXWav = 'audio/x-wav', // .wav
+  audioOgg = 'audio/ogg', // .ogg
 }
 
 @Component({
@@ -72,14 +77,16 @@ export class UploadComponent implements OnChanges {
   // Condense paddings
   @Input() condensed = false;
 
-  // Show different upload photo experience on modal dialog
-  @Input() isOnModalDialog = true;
+  // Show different upload photo experience
+  @Input() showSmallUploadArea = true;
 
   // Default upload icon
   @Input() uploadIcon = 'upload-picture.svg';
 
   // User full name for displaying initials when empty dataUrl image
   @Input() userFullName: string;
+
+  @Input() allowBrowseFiles = false;
 
   // emits when file upload is finished and when file is canceled
   // emits an object with two properties

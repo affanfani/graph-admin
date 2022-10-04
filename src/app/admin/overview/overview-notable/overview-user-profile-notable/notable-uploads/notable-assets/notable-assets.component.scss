@@ -1,0 +1,20 @@
+.custom-assets-wrapper {
+  display: grid;
+  background-color: #fff;
+  align-content: flex-start;
+  height: fit-content;
+  padding: 16px;
+  gap: 24px;
+
+  .assets-wrapper {
+    display: grid;
+    grid-auto-flow: row;
+  }
+
+  .no-assets {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    color: #515151;
+  }
+}

@@ -6,7 +6,7 @@ import { AdminUserService } from '../../services/admin-user.service';
 import { AuthService } from '../../services/auth.service';
 import { ToastService } from '../../services/toast.service';
 import { ViewAsService } from '../../services/view-as.service';
-import { OverviewService } from '../../services/overview.service';
+import { TabService } from '../../services/tab.service';
 import { AdminStatus, AdminType, AdminTypeAll, Admin } from '../../models/admin';
 import { User } from '../../models/user';
 import { MatDialog } from '@angular/material/dialog';
@@ -14,6 +14,8 @@ import {
   CloseEditAdminDialogComponent,
   EditAdminDialogComponent,
 } from '../edit-admin-dialog/edit-admin-dialog.component';
+import { NotableAsset } from '../../models/notable';
+import { take } from 'rxjs/operators';
 
 @UntilDestroy()
 @Component({
@@ -30,8 +32,9 @@ export class MoreActionsComponent implements OnInit {
   @Input() isLoading = false;
   @Input() selection: SelectionModel<string>;
   @Input() selectedId: string;
-  @Input() selectedUser: User | Admin;
+  @Input() selectedItem: User | Admin;
   @Input() isOnTableView = false;
+  @Input() partialAssets: NotableAsset[] = [];
   @Input('clearSelection') clearSelection: () => void;
 
   showBanner = true;
@@ -47,7 +50,7 @@ export class MoreActionsComponent implements OnInit {
     private toast: ToastService,
     private authService: AuthService,
     private viewAsService: ViewAsService,
-    public overviewService: OverviewService,
+    public tabService: TabService,
     public dialog: MatDialog
   ) {}
 
@@ -127,7 +130,7 @@ export class MoreActionsComponent implements OnInit {
     // get return route
     const returnUrl = this.router.routerState.snapshot.url;
 
-    this.viewAsUser = this.selectedUser as Admin;
+    this.viewAsUser = this.selectedItem as Admin;
     this.buildUserFullName();
 
     // log in as view user
@@ -148,17 +151,18 @@ export class MoreActionsComponent implements OnInit {
       .open(EditAdminDialogComponent, {
         width: '560px',
         data: {
-          _id: this.selectedUser._id,
-          profilePictureUrl: this.selectedUser.profilePictureUrl,
-          firstName: this.selectedUser.firstName,
-          lastName: this.selectedUser.lastName,
-          status: this.selectedUser.status,
-          type: this.selectedUser.type,
-          initialType: this.selectedUser.type,
-          fullName: this.selectedUser.fullName || this.selectedUser.firstName + ' ' + this.selectedUser.lastName,
+          _id: this.selectedItem._id,
+          profilePictureUrl: this.selectedItem.profilePictureUrl,
+          firstName: this.selectedItem.firstName,
+          lastName: this.selectedItem.lastName,
+          status: this.selectedItem.status,
+          type: this.selectedItem.type,
+          initialType: this.selectedItem.type,
+          fullName: this.selectedItem.fullName || this.selectedItem.firstName + ' ' + this.selectedItem.lastName,
         },
       })
       .afterClosed()
+      .pipe(take(1))
       .subscribe((result: CloseEditAdminDialogComponent) => {
         if (result.hasChangedRole || result.hasDeletedUser) {
           this.clearSelection();

@@ -1,0 +1,139 @@
+:host {
+  display: grid;
+  align-items: center;
+  height: 100%;
+}
+
+.upload-asset {
+  .accepted-formats {
+    margin: 0px 0px 4px;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 12px;
+    color: #636363;
+  }
+
+  .uploaded-files {
+    display: grid;
+    align-content: flex-start;
+    overflow: auto;
+    height: 256px;
+    scrollbar-width: thin;
+
+    &.is-notable-selected {
+      height: 256px;
+    }
+
+    &.is-brush-asset-and-general-tab {
+      height: 248px;
+    }
+
+    &::-webkit-scrollbar {
+      height: 2px; /* height of horizontal scrollbar */
+      width: 2px; /* width of vertical scrollbar */
+    }
+
+    &::-webkit-scrollbar-track {
+      background: #ffffff;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      border-radius: 6px;
+      border: 3px solid #dbdbdb;
+    }
+  }
+
+  .placeholder-asset {
+    display: grid;
+    align-items: center;
+    height: 100%;
+    text-align: center;
+    background: #fbfbfb !important;
+    border: 1px dashed #dbdbdb;
+    border-radius: 8px;
+
+    &.large-box {
+      height: 400px;
+      grid-auto-flow: row;
+    }
+
+    &.small-box {
+      height: 60px;
+      margin-bottom: 10px;
+      grid-auto-flow: column;
+    }
+
+    .upload-text-and-icon {
+      display: grid;
+      grid-auto-flow: row;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+
+      img {
+        width: 32px;
+        height: 32px;
+      }
+
+      &.resize {
+        display: grid;
+        grid-auto-flow: column;
+        gap: 16px;
+
+        img {
+          width: 20px;
+          height: 20px;
+        }
+
+        .browse-files-text {
+          .text-wrapper {
+            margin-left: -8px;
+          }
+        }
+
+        .center {
+          line-height: 0px;
+        }
+      }
+
+      .browse-files-text {
+        display: grid;
+        grid-auto-flow: column;
+        justify-content: center;
+
+        .text-wrapper {
+          padding: 4px 8px;
+          border: 1px solid #fbfbfb;
+          border-radius: 4px;
+
+          p {
+            padding: 0;
+            font-weight: 600;
+            font-size: 14px;
+            line-height: 20px;
+            text-align: center;
+            color: #272727;
+          }
+
+          &:hover {
+            border: 1px solid #dbdbdb;
+          }
+        }
+      }
+    }
+
+    p {
+      color: var(--color-icon-input);
+      margin: 0px;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    .message {
+      font-weight: 400;
+      font-size: 14px;
+      color: var(--color-icon-input);
+    }
+  }
+}

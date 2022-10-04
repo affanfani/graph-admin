@@ -65,7 +65,7 @@
         <button
           mat-button
           class="save-changes-button"
-          [disabled]="(userForm.invalid || userForm.pristine) && !fileDetails"
+          [disabled]="(userForm.invalid || userForm.pristine) && !fileDetails?.file"
           (click)="onSaveChanges()"
           [appLoading]="isLoading"
         >
