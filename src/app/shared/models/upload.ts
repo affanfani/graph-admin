@@ -55,4 +55,5 @@ export enum UploadScope {
   notableBackgroundVideo = 'notableBackgroundVideo',
   notableCustomBrush = 'notableCustomBrush',
   generalBrush = 'generalBrush',
+  videoThumbnail = 'videoThumbnail',
 }
