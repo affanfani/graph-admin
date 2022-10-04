@@ -34,7 +34,7 @@
       </div>
     </div>
     <div
-      *ngIf="this.data.assetType === assetType.audio && this.data.isGeneral"
+      *ngIf="this.data.assetType === assetType.audio && this.data.isGeneral && !this.data.user"
       class="form-group assign-wrapper"
       [class.adjust-spacing]="assets?.length"
     >

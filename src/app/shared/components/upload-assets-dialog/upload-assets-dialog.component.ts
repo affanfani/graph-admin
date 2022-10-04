@@ -61,7 +61,8 @@ export class UploadAssetsDialogComponent implements OnInit {
 
     switch (this.data.assetType) {
       case AssetType.audio:
-        this.uploadTitle = this.data.isGeneral ? 'Upload general soundtracks' : 'Upload custom soundtracks';
+        this.uploadTitle =
+          this.data.isGeneral && !this.data.user ? 'Upload general soundtracks' : 'Upload custom soundtracks';
         break;
       case AssetType.video:
         this.uploadTitle = 'Upload background videos';

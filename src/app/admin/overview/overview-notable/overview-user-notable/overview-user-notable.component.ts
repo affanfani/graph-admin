@@ -48,7 +48,10 @@ export class OverviewUserNotableComponent {
   profilePictureFile: FileDetails;
   graphVideoFile: FileDetails;
   backgroundVideosFiles: FileDetails[] = [];
-  hasChangedAssets = false;
+  hasChangedAssets = {
+    hasChangedProfilePicture: false,
+    hasChangedGraphVideo: false,
+  };
 
   @Input() isLoading = false;
 
@@ -86,7 +89,7 @@ export class OverviewUserNotableComponent {
     };
     if (this.user?.graphVideos && this.user.graphVideos[0]?.key) {
       this.graphVideoFile = {
-        dataUrl: this.user?.graphVideos[0]?.key,
+        dataUrl: this.user.graphVideos[0].key,
       };
     }
     this.emails = [this.user?.email || this.user.emails[0]];
@@ -100,6 +103,45 @@ export class OverviewUserNotableComponent {
 
       switch (this.mode) {
         case 'edit':
+          // see if profilePicture changed
+          if (this.hasChangedAssets.hasChangedProfilePicture) {
+            if (this.profilePictureFile) {
+              const uploadNewProfilePicture = await this.uploadService.uploadFile({
+                name: this.profilePictureFile.filename,
+                scope: UploadScope.notableProfilePicture,
+                file: this.profilePictureFile.file,
+                metadata: {
+                  filename: this.profilePictureFile.filename,
+                  height: this.profilePictureFile.height,
+                  width: this.profilePictureFile.width,
+                  size: this.profilePictureFile.size,
+                },
+              });
+              this.user.profilePictureKey = uploadNewProfilePicture.key;
+            } else {
+              this.user.profilePictureKey = '';
+            }
+          }
+          if (this.hasChangedAssets.hasChangedGraphVideo) {
+            if (this.graphVideoFile) {
+              const uploadNewGraphVideo = await this.uploadService.uploadFile({
+                name: this.graphVideoFile.filename,
+                scope: UploadScope.graphVideo,
+                file: this.graphVideoFile.file,
+                metadata: {
+                  filename: this.graphVideoFile.filename,
+                  height: this.graphVideoFile.height,
+                  width: this.graphVideoFile.width,
+                  size: this.graphVideoFile.size,
+                  duration: this.graphVideoFile.duration,
+                },
+              });
+              this.user.graphVideoKey = uploadNewGraphVideo.key;
+              this.user.graphVideoName = uploadNewGraphVideo.upload.metadata.filename;
+            } else {
+              this.user.graphVideoKey = '';
+            }
+          }
           await this.notableService.updateOne(this.user._id, {
             ...this.user,
             ...(this.user.graphPrice && { graphPrice: TableUtils.convertDollarsToCents(this.user.graphPrice) }),
@@ -198,6 +240,8 @@ export class OverviewUserNotableComponent {
           });
           this.closeAddOrEditNotable();
           break;
+        default:
+          break;
       }
     } catch (error) {
       this.error = error;
@@ -276,29 +320,30 @@ export class OverviewUserNotableComponent {
   }
 
   onRemoveBackgroundVideos(event, index: number) {
-    this.hasChangedAssets = true;
     this.backgroundVideosFiles.splice(index, 1);
   }
 
   handleChangeProfilePicture(event) {
-    this.hasChangedAssets = true;
-    if (this.mode === 'add') {
-      if (event && event.file) {
-        this.profilePictureFile = event;
-      }
+    this.hasChangedAssets.hasChangedProfilePicture = true;
+    if (event && event.file) {
+      this.profilePictureFile = event;
       return;
     }
-    this.profilePictureFile = null;
+    if (this.mode === 'edit') {
+      this.profilePictureFile = null;
+      return;
+    }
   }
 
   handleChangeIntroVideo(event) {
-    this.hasChangedAssets = true;
-    if (this.mode === 'add') {
-      if (event && event.file) {
-        this.graphVideoFile = event;
-      }
+    this.hasChangedAssets.hasChangedGraphVideo = true;
+    if (event && event.file) {
+      this.graphVideoFile = event;
       return;
     }
-    this.graphVideoFile = null;
+    if (this.mode === 'edit') {
+      this.graphVideoFile = null;
+      return;
+    }
   }
 }

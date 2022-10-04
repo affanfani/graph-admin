@@ -242,7 +242,9 @@
           type="submit"
           [appLoading]="isLoading"
           [disabled]="
-            (!userForm.form.valid || !isEmailFieldTouched || invalidEmailsIndexes.length > 0) && !hasChangedAssets
+            (!userForm.form.valid || !isEmailFieldTouched || invalidEmailsIndexes.length > 0) &&
+            !hasChangedAssets.hasChangedGraphVideo &&
+            !hasChangedAssets.hasChangedProfilePicture
           "
         >
           Save changes
