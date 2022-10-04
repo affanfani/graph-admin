@@ -94,7 +94,7 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
 
   async setMasterToggleState() {
     if (!this.masterToggleCheckbox) return;
-    const pageIds = this.data.map((user) => user._id);
+    const pageIds = this.data?.map((user) => user._id) || [];
     let intersect = false;
     let containsAllFromPage = true;
     for (const id of pageIds) {

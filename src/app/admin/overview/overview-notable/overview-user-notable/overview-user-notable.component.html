@@ -1,9 +1,9 @@
 <section class="section-wrapper">
   <div class="form-header">
     <img src="/assets/images/logo.svg" class="logo" alt="Logo" />
-    <h1 *ngIf="mode === 'edit'">Update notable user</h1>
+    <h1 *ngIf="mode === 'edit'">Edit profile</h1>
     <h1 *ngIf="mode === 'add'">Add a new notable to your catalog</h1>
-    <button class="close-button cursor-pointer" (click)="closeAddNotable()">
+    <button class="close-button cursor-pointer" (click)="closeAddOrEditNotable()">
       <img src="/assets/images/icons/close.svg" />
     </button>
   </div>
@@ -52,7 +52,7 @@
           </ng-select>
           <app-input-error>Profession is invalid.</app-input-error>
         </div>
-        <div class="item">
+        <div *ngIf="mode === 'add'" class="item">
           <label for="phone">Phone number</label>
           <input
             [(ngModel)]="user.phone"
@@ -66,7 +66,7 @@
 
           <app-input-error>Phone number is invalid.</app-input-error>
         </div>
-        <div class="item overflow-auto">
+        <div *ngIf="mode === 'add'" class="item overflow-auto">
           <label for="email">Notable Email</label>
           <mat-chip-list #chipList aria-label="Email selection" [class]="isOneInvalidEmail() ? 'invalid-field' : ''">
             <mat-chip
@@ -112,7 +112,8 @@
             [showInfo]="false"
             [showActions]="true"
             [accept]="acceptedMimeTypes.imageAccepted"
-            (change)="profilePictureFile = $event"
+            (change)="handleChangeProfilePicture($event)"
+            [fileDetails]="profilePictureFile"
             message="Upload profile picture"
             dataType="image"
           ></app-upload>
@@ -121,7 +122,8 @@
             [showInfo]="false"
             [showActions]="true"
             [accept]="acceptedMimeTypes.videoAccepted"
-            (change)="graphVideoFile = $event"
+            (change)="handleChangeIntroVideo($event)"
+            [fileDetails]="graphVideoFile"
             uploadIcon="choose-video.svg"
             message="Upload intro video"
             dataType="video"
@@ -187,7 +189,7 @@
         </div>
       </div>
 
-      <div class="form-box">
+      <div *ngIf="mode === 'add'" class="form-box">
         <p>Upload Graph background videos</p>
         <div class="item">
           <label for="graphAssetUrl"
@@ -224,14 +226,28 @@
 
       <div class="actions">
         <button
+          *ngIf="mode === 'add'"
           mat-flat-button
           color="primary"
           type="submit"
           [appLoading]="isLoading"
           [disabled]="!userForm.form.valid || !isEmailFieldTouched || invalidEmailsIndexes.length > 0"
         >
-          <ng-container *ngIf="mode === 'edit'">Update</ng-container>
-          <ng-container *ngIf="mode === 'add'">Add notable</ng-container>
+          Add notable
+        </button>
+        <button
+          *ngIf="mode === 'edit'"
+          mat-flat-button
+          color="primary"
+          type="submit"
+          [appLoading]="isLoading"
+          [disabled]="
+            (!userForm.form.valid || !isEmailFieldTouched || invalidEmailsIndexes.length > 0) &&
+            !hasChangedAssets.hasChangedGraphVideo &&
+            !hasChangedAssets.hasChangedProfilePicture
+          "
+        >
+          Save changes
         </button>
       </div>
     </form>

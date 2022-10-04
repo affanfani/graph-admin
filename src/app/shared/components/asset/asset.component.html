@@ -13,7 +13,11 @@
     >
       <div class="video-details" [class.table-display]="isDisplayedOnTable" [appLoading]="isLoading">
         <video [id]="assetId" [poster]="this.givenAsset.thumbnailUrl || ''" #element>
-          <source *ngIf="givenAsset.type !== allAssetTypes.soundtrackCategory && isAssetLoaded" type="video/mp4" />
+          <source
+            *ngIf="givenAsset.type !== allAssetTypes.soundtrackCategory && isAssetLoaded"
+            type="video/mp4"
+            [src]="givenAsset.key"
+          />
           Cannot play video file
         </video>
         <img
