@@ -34,7 +34,13 @@
     gap: 20px;
 
     &.table-display {
+      grid-template-columns: 1fr min-content;
       gap: 0px;
+    }
+
+    &.is-audio {
+      justify-content: flex-start;
+      grid-template-columns: 1fr min-content;
     }
 
     .item {
@@ -55,7 +61,7 @@
         color: #373737;
         width: auto;
 
-        &.is-on-modal {
+        &.is-on-modal-and-video-asset {
           max-width: 190px;
         }
 
@@ -184,6 +190,11 @@
       display: grid;
       grid-auto-flow: column;
       align-items: center;
+      gap: 16px;
+
+      &.is-audio {
+        grid-template-columns: min-content 1fr;
+      }
 
       .audio-play-wrapper {
         display: grid;
@@ -196,7 +207,7 @@
         position: relative;
         top: -14px;
         bottom: 0;
-        left: -14px;
+        left: -26px;
         right: 0;
         margin: auto;
         overflow: visible;
@@ -219,10 +230,6 @@
         background-color: transparent;
         border: none;
         z-index: 100;
-      }
-
-      .audio-input {
-        margin-left: calc(0px - var(--progress-circle-width));
       }
 
       .item {
