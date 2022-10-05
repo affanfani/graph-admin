@@ -1,16 +1,16 @@
 <div
   class="asset-wrapper"
-  [class.table-display]="isDisplayedOnTable"
+  [class.is-on-table]="isDisplayedOnTable"
   [class.is-audio]="givenAsset.type === allAssetTypes.audio"
   [class.is-soundtrack-category]="givenAsset.type === allAssetTypes.soundtrackCategory"
 >
   <div
     class="asset-wrapper-icon-text"
     [class.is-audio]="givenAsset.type === allAssetTypes.audio"
-    [class.table-display]="isDisplayedOnTable"
+    [class.is-on-table]="isDisplayedOnTable"
   >
     <section [class.hide-element-display]="hideAsset || !isVideoAsset()" [class.video-wrapper-small]="isVideoAsset()">
-      <div class="video-details" [class.table-display]="isDisplayedOnTable" [appLoading]="isLoading">
+      <div class="video-details" [class.is-on-table]="isDisplayedOnTable" [appLoading]="isLoading">
         <video [id]="assetId" [poster]="this.givenAsset.thumbnailUrl || ''" #element>
           <source
             *ngIf="givenAsset.type !== allAssetTypes.soundtrackCategory && isAssetLoaded"
@@ -86,9 +86,10 @@
           (click)="onClickInput($event)"
           (blur)="onBlurInput()"
           [disabled]="isInputDisabled"
-          [class.table-display]="isDisplayedOnTable"
+          [class.is-on-table]="isDisplayedOnTable"
           [class.is-input-disabled]="isInputDisabled"
-          [class.is-on-modal-and-video-asset]="isOnModal && isVideoAsset()"
+          [class.is-on-modal]="isOnModal"
+          [class.is-video]="isVideoAsset()"
           [class.is-soundtrack-category]="givenAsset.type === allAssetTypes.soundtrackCategory"
           type="text"
           placeholder="Enter file name"

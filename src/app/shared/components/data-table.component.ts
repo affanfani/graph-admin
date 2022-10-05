@@ -23,7 +23,7 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
   @ViewChild(MatSort) sort: MatSort;
   @ViewChild('masterToggleCheckbox') masterToggleCheckbox: MatCheckbox;
 
-  data: any[] = [];
+  data: any[];
   dataLength = 0;
   isLoading = false;
   error: any;

@@ -22,7 +22,7 @@
     gap: 0px;
   }
 
-  &.table-display {
+  &.is-on-table {
     gap: 0px;
   }
 
@@ -33,7 +33,7 @@
     align-items: center;
     gap: 20px;
 
-    &.table-display {
+    &.is-on-table {
       grid-template-columns: 1fr min-content;
       gap: 0px;
     }
@@ -61,11 +61,13 @@
         color: #373737;
         width: auto;
 
-        &.is-on-modal-and-video-asset {
-          max-width: 190px;
+        &.is-on-modal {
+          &.is-video {
+            max-width: 190px;
+          }
         }
 
-        &.table-display {
+        &.is-on-table {
           height: 24px;
           font-weight: 600;
           font-size: 12px;
@@ -164,7 +166,7 @@
             height: 40px;
           }
 
-          &.table-display {
+          &.is-on-table {
             gap: 0px;
 
             .control-icon {
@@ -301,7 +303,7 @@
     }
   }
 
-  &.table-display {
+  &.is-on-table {
     padding: 0px;
 
     &.is-audio {
