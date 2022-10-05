@@ -36,6 +36,10 @@
           (click)="playVideo()"
           class="cursor-pointer play-icon"
         />
+        <div *ngIf="videoElement" class="video-duration">
+          <span *ngIf="!videoElement.duration" [appLoading]="!videoElement.duration"></span>
+          <span *ngIf="videoElement.duration"> {{ videoElement.duration | duration }} </span>
+        </div>
       </div>
     </section>
 
