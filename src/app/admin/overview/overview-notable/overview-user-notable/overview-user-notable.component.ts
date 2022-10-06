@@ -226,7 +226,7 @@ export class OverviewUserNotableComponent {
         customError.error?.includes('EntityTooLarge')
       ) {
         this.error =
-          'Your upload exceeds the maximum allowed size. Maximum allowed size for profile picture is 4MB and 300 MB for each video file.';
+          'Your upload exceeds the maximum allowed size. Maximum allowed size for profile picture is 2MB and 300 MB for each video file.';
         return;
       }
       this.error = ErrorUtils.toString(error);
