@@ -468,7 +468,8 @@ input {
 
     & > .form-group {
       & p {
-        &.title {
+        &.title,
+        &:first-child {
           font-style: normal;
           font-weight: 700;
           font-size: 24px;

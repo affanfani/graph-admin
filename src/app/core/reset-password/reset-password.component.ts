@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { Router, ActivatedRoute } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { AuthService } from 'src/app/shared/services/auth.service';
+import { SuccessDialogService } from 'src/app/shared/services/success-dialog.service';
 import { CustomValidators } from 'src/app/shared/utils/custom-validators';
-import { SuccessScreenComponent } from '../success-screen/success-screen.component';
 
 @UntilDestroy()
 @Component({
@@ -23,9 +23,9 @@ export class ResetPasswordComponent implements OnInit {
 
   constructor(
     private authService: AuthService,
-    private router: Router,
     private route: ActivatedRoute,
-    public dialog: MatDialog
+    public dialog: MatDialog,
+    private successDialogService: SuccessDialogService
   ) {}
 
   ngOnInit(): void {
@@ -53,19 +53,11 @@ export class ResetPasswordComponent implements OnInit {
       }
 
       await this.authService.changeAdminPasswordByEmailToken(this.token, this.password);
-      this.openSuccessDialog();
+      this.successDialogService.openSuccessDialog();
     } catch (error) {
       this.error = error;
     } finally {
       this.isLoading = false;
     }
-  }
-
-  openSuccessDialog() {
-    this.dialog.open(SuccessScreenComponent, {
-      width: '100vw',
-      height: '100vh',
-      maxWidth: '100vw',
-    });
   }
 }

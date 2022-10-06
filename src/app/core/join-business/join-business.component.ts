@@ -4,11 +4,10 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { CreateUserProfileDialog } from 'src/app/admin/overview/overview-notable/overview-user-notable/overview-user-notable.component';
 import { Admin, AdminStatus } from 'src/app/shared/models/admin';
-import { AdminUserService } from 'src/app/shared/services/admin-user.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
+import { SuccessDialogService } from 'src/app/shared/services/success-dialog.service';
 import { CustomValidators } from 'src/app/shared/utils/custom-validators';
 import { ErrorUtils } from 'src/app/shared/utils/error.utils';
-import { SuccessScreenComponent } from '../success-screen/success-screen.component';
 
 @UntilDestroy()
 @Component({
@@ -29,7 +28,8 @@ export class JoinBusinessComponent implements OnInit {
     private router: Router,
     private authService: AuthService,
     private route: ActivatedRoute,
-    public dialog: MatDialog
+    public dialog: MatDialog,
+    private successDialogService: SuccessDialogService
   ) {}
 
   async ngOnInit() {
@@ -67,23 +67,14 @@ export class JoinBusinessComponent implements OnInit {
         );
       }
       await this.authService.joinBusiness(this.token, this.password);
-      this.openSuccessDialog();
+      const data: CreateUserProfileDialog = {
+        hasCreatedAdminAccount: true,
+      };
+      this.successDialogService.openSuccessDialog(data);
     } catch (error) {
       this.error = error;
     } finally {
       this.isLoading = false;
     }
-  }
-
-  openSuccessDialog() {
-    const data: CreateUserProfileDialog = {
-      hasCreatedAdminAccount: true,
-    };
-    this.dialog.open(SuccessScreenComponent, {
-      width: '100vw',
-      height: '100vh',
-      maxWidth: '100vw',
-      data,
-    });
   }
 }

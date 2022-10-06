@@ -8,8 +8,7 @@ import { UploadService } from '../../services/upload.service';
 import { UploadScope } from '../../models/upload';
 import { ViewAsService } from '../../services/view-as.service';
 import { Admin, AdminTypeAll, AdminType } from '../../models/admin';
-import { Router } from '@angular/router';
-import { SuccessScreenComponent } from 'src/app/core/success-screen/success-screen.component';
+import { SuccessDialogService } from '../../services/success-dialog.service';
 
 export interface ProfileDialogData extends Partial<Admin> {
   newPassword?: string;
@@ -49,7 +48,7 @@ export class ProfileDialogComponent {
     private uploadService: UploadService,
     private viewAsService: ViewAsService,
     @Inject(MAT_DIALOG_DATA) public data: ProfileDialogData,
-    private router: Router
+    private successDialogService: SuccessDialogService
   ) {}
 
   getUploadScope() {
@@ -133,17 +132,9 @@ export class ProfileDialogComponent {
       await this.authService.changeAdminPasswordFromModal(this.data._id, this.data.password, this.data.newPassword);
       this.dialogRef.close();
       await this.authService.logout();
-      this.openSuccessDialog();
+      this.successDialogService.openSuccessDialog();
     } catch (error) {
       this.error = error;
     }
-  }
-
-  openSuccessDialog() {
-    this.dialogSuccess.open(SuccessScreenComponent, {
-      width: '100vw',
-      height: '100vh',
-      maxWidth: '100vw',
-    });
   }
 }
