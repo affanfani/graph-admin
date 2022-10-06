@@ -422,16 +422,13 @@ input {
   section {
     display: flex;
     flex-direction: column;
-    padding-top: 36px;
-    padding-bottom: 36px;
-    padding-right: 40px;
-    padding-left: 40px;
+    padding: 36px 40px;
     width: 440px;
     background: #ffffff;
     box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.16);
 
     > * + * {
-      margin-top: 32px;
+      margin-top: 20px;
     }
   }
 
@@ -464,14 +461,40 @@ input {
   & > section {
     & > .form-group {
       & p {
-        &:first-child {
+        &.title {
           font-style: normal;
           font-weight: 700;
           font-size: 24px;
           line-height: 32px;
           text-align: center;
           color: #373737;
-          margin-top: 0px;
+          margin: 0px;
+        }
+
+        &.highlight {
+          color: #bd884b;
+        }
+
+        span {
+          color: #373737;
+        }
+      }
+
+      .email {
+        border: 1px solid #dbdbdb;
+        border-radius: 16px;
+        margin: 32px 0 36px 0;
+        height: 28px;
+        width: fit-content;
+        padding: 4px 16px;
+        align-self: center;
+
+        p {
+          font-weight: 400;
+          font-size: 14px;
+          line-height: 20px;
+          text-align: center;
+          color: #858585;
         }
       }
 
@@ -644,4 +667,8 @@ img {
   &::-webkit-scrollbar {
     display: none;
   }
+}
+
+.no-margin {
+  margin: 0px;
 }
