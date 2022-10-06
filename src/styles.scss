@@ -459,6 +459,13 @@ input {
   }
 
   & > section {
+    .join-business-error {
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 20px;
+      color: #272727;
+    }
+
     & > .form-group {
       & p {
         &.title {
@@ -473,10 +480,25 @@ input {
 
         &.highlight {
           color: #bd884b;
+          text-transform: capitalize;
         }
 
         span {
           color: #373737;
+        }
+      }
+
+      &.is-login-page {
+        p {
+          margin-bottom: 32px;
+        }
+
+        & ~ button {
+          margin-top: 32px;
+
+          & ~ p {
+            margin-top: 32px;
+          }
         }
       }
 

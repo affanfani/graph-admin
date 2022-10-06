@@ -1,16 +1,16 @@
-<article class="entry-page">
+<article [appLoading]="isLoading" class="entry-page">
   <img src="/assets/images/logo.svg" class="logo" alt="Logo" />
-  <section>
+  <section *ngIf="invitedAdmin">
     <div class="form-group">
       <div class="grid-center-row-items">
         <p class="title">Create a password for your</p>
         <div class="grid-center-column-items">
-          <p class="title highlight">Graph Concierge <span>account</span></p>
+          <p class="title highlight">Graph {{ invitedAdmin.type }} <span>account</span></p>
         </div>
       </div>
 
       <div class="email">
-        <p class="no-margin">johnsmith@gmail.com</p>
+        <p class="no-margin">{{ invitedAdmin.email }}</p>
       </div>
 
       <div class="form-group">
@@ -53,5 +53,10 @@
     <button (click)="setPassword()" [disabled]="this.password == undefined">Create password</button>
 
     <app-error [error]="error"></app-error>
+  </section>
+  <section>
+    <p class="join-business-error">
+      {{ error }}
+    </p>
   </section>
 </article>

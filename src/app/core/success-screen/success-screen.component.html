@@ -5,7 +5,11 @@
       <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8" />
     </svg>
   </div>
-  <div *ngIf="!notableId">
+  <div *ngIf="data.hasCreatedAdminAccount">
+    <p>You’ve successfully created</p>
+    <p>your Graph password</p>
+  </div>
+  <div *ngIf="!notableId && !data.hasCreatedAdminAccount">
     <p>You’ve set up a</p>
     <p>new password</p>
   </div>

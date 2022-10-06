@@ -1,4 +1,4 @@
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Component, EventEmitter, Inject, Output } from '@angular/core';
 import { ToastService } from '../../services/toast.service';
 import { AuthService } from '../../services/auth.service';
@@ -9,6 +9,7 @@ import { UploadScope } from '../../models/upload';
 import { ViewAsService } from '../../services/view-as.service';
 import { Admin, AdminTypeAll, AdminType } from '../../models/admin';
 import { Router } from '@angular/router';
+import { SuccessScreenComponent } from 'src/app/core/success-screen/success-screen.component';
 
 export interface ProfileDialogData extends Partial<Admin> {
   newPassword?: string;
@@ -41,6 +42,7 @@ export class ProfileDialogComponent {
 
   constructor(
     public dialogRef: MatDialogRef<ProfileDialogComponent>,
+    public dialogSuccess: MatDialog,
     private toastService: ToastService,
     private authService: AuthService,
     private adminUserService: AdminUserService,
@@ -131,9 +133,17 @@ export class ProfileDialogComponent {
       await this.authService.changeAdminPasswordFromModal(this.data._id, this.data.password, this.data.newPassword);
       this.dialogRef.close();
       await this.authService.logout();
-      this.router.navigate(['/success-password-reset']);
+      this.openSuccessDialog();
     } catch (error) {
       this.error = error;
     }
+  }
+
+  openSuccessDialog() {
+    this.dialogSuccess.open(SuccessScreenComponent, {
+      width: '100vw',
+      height: '100vh',
+      maxWidth: '100vw',
+    });
   }
 }
