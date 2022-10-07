@@ -36,7 +36,8 @@ button.mat-raised-button {
 }
 
 .mat-menu-panel {
-  box-shadow: var(--shadow-menu);
+  box-shadow: var(--shadow-menu) !important;
+  min-height: auto !important;
 }
 
 .mat-tooltip {
