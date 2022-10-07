@@ -4,7 +4,7 @@ import { Notable, NotableStatus } from 'src/app/shared/models/notable';
 import { NotableService } from 'src/app/shared/services/notable.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { ConfirmationService } from '../../../../../shared/services/confirmation.service';
-import { OverviewUserNotableComponent } from '../../overview-user-notable/overview-user-notable.component';
+import { AddOrEditNotableComponent } from '../../add-or-edit-notable/add-or-edit-notable.component';
 import { DeviceVerificationDialogComponent } from './device-verification-dialog/device-verification-dialog.component';
 
 export interface AddOrEditNotableProfileDialog {
@@ -27,6 +27,7 @@ export class NotableDetailsComponent implements OnChanges {
   isEditingQr = false;
   isGenerateQrReadonly = false;
   isGenerateQrLoading = false;
+  isDeleteQrLoading = false;
 
   constructor(
     private notableService: NotableService,
@@ -91,6 +92,26 @@ export class NotableDetailsComponent implements OnChanges {
     });
   }
 
+  deleteQr() {
+    this.confirmationService.confirm({
+      message: 'Are you sure you want to delete the active QR verification code?',
+      onSuccess: async () => {
+        try {
+          this.isDeleteQrLoading = true;
+          await this.notableService.deleteDeviceVerification(this.user._id);
+          this.user.deviceVerification = null;
+          this.deviceSerialNumber = '';
+          this.isEditingQr = false;
+          this.isGenerateQrReadonly = false;
+        } catch (error) {
+          this.error = error;
+        } finally {
+          this.isDeleteQrLoading = false;
+        }
+      },
+    });
+  }
+
   async generateDeviceVerification() {
     try {
       this.isGenerateQrLoading = true;
@@ -114,7 +135,7 @@ export class NotableDetailsComponent implements OnChanges {
       notable: this.user,
       mode: 'edit',
     };
-    this.dialog.open(OverviewUserNotableComponent, {
+    this.dialog.open(AddOrEditNotableComponent, {
       width: '100vw',
       height: '100vh',
       maxWidth: '100vw',

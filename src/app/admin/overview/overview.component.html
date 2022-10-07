@@ -5,7 +5,7 @@
         mat-tab-link
         *ngFor="let tab of tabs"
         href="admin/overview#{{ tab }}"
-        (click)="tabService.tabEntity = tab"
+        (click)="changeTab(tab)"
         [active]="tabService.tabEntity + 's' === tab"
       >
         {{ tab === 'customers' ? 'Reported' : (tab | textHumanize) }}
@@ -19,7 +19,7 @@
         mat-tab-link
         *ngFor="let tab of tabsConcierge"
         href="admin/overview#{{ tab }}"
-        (click)="tabService.tabEntity = tab"
+        (click)="changeTab(tab)"
         [active]="tabService.tabEntity + 's' === tab"
       >
         {{ tab | textHumanize }}
