@@ -4,7 +4,7 @@
     <i></i>
   </button>
   <mat-menu #nameSort="matMenu" xPosition="before" class="menu-wrapper">
-    <button mat-menu-item [matMenuTriggerFor]="categories">
+    <button *ngIf="soundtrackCategoriesInput.length" mat-menu-item [matMenuTriggerFor]="categories">
       <span>Show only</span>
     </button>
     <button mat-menu-item (click)="openEditCategoriesDialog()">
