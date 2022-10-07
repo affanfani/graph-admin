@@ -172,6 +172,10 @@ export class AuthService {
     return firstValueFrom(this.http.post<any>('auth/join-business', { token, password }));
   }
 
+  async getAdminByInvitationToken(token: string) {
+    return firstValueFrom(this.http.get<any>(`auth/join-business/${token}`));
+  }
+
   async forgotAdminPassword(email: string) {
     return firstValueFrom(this.http.post<any>('auth/forgot-password', { email }));
   }

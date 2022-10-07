@@ -1,7 +1,7 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Router } from '@angular/router';
-import { CreateNotableProfileDialog } from 'src/app/admin/overview/overview-notable/add-or-edit-notable/add-or-edit-notable.component';
+import { CreateUserProfileDialog } from 'src/app/admin/overview/overview-notable/add-or-edit-notable/add-or-edit-notable.component';
 
 @Component({
   selector: 'app-success-screen',
@@ -14,7 +14,7 @@ export class SuccessScreenComponent implements OnInit {
   constructor(
     private router: Router,
     public dialogRef: MatDialogRef<SuccessScreenComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: CreateNotableProfileDialog
+    @Inject(MAT_DIALOG_DATA) public data: CreateUserProfileDialog
   ) {
     if (data && data.notableId) {
       this.notableId = data.notableId;
@@ -22,9 +22,10 @@ export class SuccessScreenComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    if (!this.notableId) {
+    if (!this.notableId || this.data?.hasCreatedAdminAccount) {
       setTimeout(() => {
         this.router.navigate(['/login']);
+        this.dialogRef.close();
       }, 3000);
       return;
     }

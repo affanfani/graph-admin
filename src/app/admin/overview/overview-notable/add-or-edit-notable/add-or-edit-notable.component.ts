@@ -20,8 +20,9 @@ import { AssetsService } from 'src/app/shared/services/assets.service';
 import { FileService } from 'src/app/shared/services/file.service';
 import { AddOrEditNotableProfileDialog } from '../overview-user-profile-notable/notable-details/notable-details.component';
 
-export interface CreateNotableProfileDialog {
-  notableId: string;
+export interface CreateUserProfileDialog {
+  notableId?: string;
+  hasCreatedAdminAccount?: boolean;
 }
 
 @Component({
