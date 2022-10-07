@@ -90,6 +90,7 @@ button.mat-raised-button {
   }
 
   .mat-header-cell {
+    cursor: default;
     border-radius: 0px !important;
     color: #373737;
     font-weight: 600;
@@ -142,10 +143,22 @@ thead {
   width: 16px;
   height: 16px;
 }
+
 .mat-sort-header-container {
-  display: flex;
+  display: grid !important;
+  grid-auto-flow: column !important;
   justify-content: space-between !important;
   align-items: center !important;
+  grid-template-columns: 1fr;
+  cursor: default !important;
+
+  p {
+    margin: 0px;
+  }
+}
+
+.mat-sort-header-content {
+  justify-content: space-between !important;
 }
 
 .mat-sort-header-arrow[style] {
@@ -545,4 +558,57 @@ mat-expansion-panel {
 .mat-dialog-container {
   padding: 0px !important;
   border-radius: 0px !important;
+}
+
+.menu-wrapper {
+  padding: 0px;
+  background-color: #373737 !important;
+  box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.16);
+  border-radius: 4px;
+
+  button {
+    &:hover {
+      background-color: #272727 !important;
+    }
+  }
+
+  &.status-menu-wrapper {
+    margin-left: 8px !important;
+
+    .mat-menu-content {
+      min-width: 125px !important;
+    }
+  }
+
+  &.category-menu-wrapper {
+    margin-left: 8px !important;
+    padding: 8px 8px 8px 0;
+
+    .mat-menu-content {
+      min-width: 125px !important;
+      max-height: 432px !important;
+      overflow-y: auto !important;
+      scrollbar-width: thin !important;
+
+      &::-webkit-scrollbar {
+        height: 2px; /* height of horizontal scrollbar */
+        width: 2px; /* width of vertical scrollbar */
+      }
+
+      &::-webkit-scrollbar-track {
+        background: #373737;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        border-radius: 6px;
+        border: 3px solid #dbdbdb;
+      }
+    }
+  }
+
+  .mat-menu-submenu-icon {
+    color: #ffffff;
+    width: 4.5px;
+    height: 7.5px;
+  }
 }

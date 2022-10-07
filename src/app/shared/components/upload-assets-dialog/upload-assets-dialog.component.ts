@@ -2,7 +2,7 @@ import { Component, Inject, OnInit } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Notable, NotableAsset } from '../../models/notable';
-import { AssetType, CreateAsset, ReassignAssets } from '../../models/asset';
+import { AssetType, CreateAssets, ReassignAssets } from '../../models/asset';
 import { UploadScope } from '../../models/upload';
 import { AssetsService } from '../../services/assets.service';
 import { ToastService } from '../../services/toast.service';
@@ -10,6 +10,7 @@ import { UploadService } from '../../services/upload.service';
 import { FileDetails } from '../upload/upload.component';
 import { HttpResultsScope } from '../select-http-input/select-http-input.component';
 import { EditSoundtracksCategoriesDialogData } from '../select-soundtrack-category-header/select-soundtrack-category-header.component';
+import { FileService } from '../../services/file.service';
 
 export interface UploadAssetDialogData extends EditSoundtracksCategoriesDialogData {
   assetType: AssetType;
@@ -43,6 +44,7 @@ export class UploadAssetsDialogComponent implements OnInit {
     public dialogRef: MatDialogRef<UploadAssetsDialogComponent>,
     private uploadService: UploadService,
     private assetsService: AssetsService,
+    private fileService: FileService,
     private toastService: ToastService,
     @Inject(MAT_DIALOG_DATA) public data: UploadAssetDialogData
   ) {
@@ -59,7 +61,8 @@ export class UploadAssetsDialogComponent implements OnInit {
 
     switch (this.data.assetType) {
       case AssetType.audio:
-        this.uploadTitle = this.data.isGeneral ? 'Upload general soundtracks' : 'Upload custom soundtracks';
+        this.uploadTitle =
+          this.data.isGeneral && !this.data.user ? 'Upload general soundtracks' : 'Upload custom soundtracks';
         break;
       case AssetType.video:
         this.uploadTitle = 'Upload background videos';
@@ -99,7 +102,7 @@ export class UploadAssetsDialogComponent implements OnInit {
       }
       await Promise.all(
         this.assets.map(async (item) => {
-          const upload = await this.uploadService.uploadFile({
+          const uploadAssetFile = await this.uploadService.uploadFile({
             name: item.filename,
             scope,
             file: item.file,
@@ -109,14 +112,32 @@ export class UploadAssetsDialogComponent implements OnInit {
               duration: item.duration,
             },
           });
+
+          let uploadThumbnailFileKey: string;
+          if (this.data.assetType === AssetType.video || this.data.assetType === AssetType.brush) {
+            const thumbnailBlob = (await this.fileService.getVideoThumbnail(item.file)) as Blob;
+            const thumbnailFile = new File([thumbnailBlob], `thumbnail for ${item.filename}`, { type: 'image/jpeg' });
+            const uploadThumbnailFile = await this.uploadService.uploadFile({
+              name: thumbnailFile.name,
+              scope: UploadScope.videoThumbnail,
+              file: thumbnailFile,
+              metadata: {
+                filename: thumbnailFile.name,
+                size: thumbnailFile.size,
+              },
+            });
+            uploadThumbnailFileKey = uploadThumbnailFile.key;
+          }
+
           assetsKeys.push({
-            key: upload.key,
-            name: upload.upload.metadata.filename,
+            key: uploadAssetFile.key,
+            name: uploadAssetFile.upload.metadata.filename,
             type: this.data.assetType,
+            ...(uploadThumbnailFileKey && { thumbnailKey: uploadThumbnailFileKey }),
           });
         })
       );
-      const createAsset: CreateAsset = {
+      const createAsset: CreateAssets = {
         assetsKeys,
         ...(this.selectedNotableId && { notableId: this.selectedNotableId }),
         ...(this.data.isGeneral &&

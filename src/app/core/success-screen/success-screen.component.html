@@ -5,8 +5,12 @@
       <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8" />
     </svg>
   </div>
-  <div>
+  <div *ngIf="!notableId">
     <p>You’ve set up a</p>
     <p>new password</p>
+  </div>
+  <div *ngIf="notableId">
+    <p>Profile created</p>
+    <p>successfully!</p>
   </div>
 </section>

@@ -4,7 +4,7 @@ import { ForgotPasswordComponent } from './core/forgot-password/forgot-password.
 import { JoinBusinessComponent } from './core/join-business/join-business.component';
 import { LoginComponent } from './core/login/login.component';
 import { ResetPasswordComponent } from './core/reset-password/reset-password.component';
-import { SuccessPasswordResetComponent } from './core/success-password-reset/success-password-reset.component';
+import { SuccessScreenComponent } from './core/success-screen/success-screen.component';
 
 const routes: Routes = [
   {
@@ -31,7 +31,11 @@ const routes: Routes = [
   },
   {
     path: 'success-password-reset',
-    component: SuccessPasswordResetComponent,
+    component: SuccessScreenComponent,
+  },
+  {
+    path: 'notable-created',
+    component: SuccessScreenComponent,
   },
   {
     path: 'join-business/:id',

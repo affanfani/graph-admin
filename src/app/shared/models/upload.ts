@@ -48,11 +48,12 @@ export interface UploadData {
 export enum UploadScope {
   userProfile = 'userProfilePicture',
   adminProfile = 'adminProfilePicture',
-  graphVideo = 'notableGraphVideo',
+  notableIntroVideo = 'notableIntroVideo',
   notableProfilePicture = 'notableProfilePicture',
   notableCustomSoundtrack = 'notableCustomSoundtrack',
   generalSoundtrack = 'generalSoundtrack',
   notableBackgroundVideo = 'notableBackgroundVideo',
   notableCustomBrush = 'notableCustomBrush',
   generalBrush = 'generalBrush',
+  videoThumbnail = 'videoThumbnail',
 }

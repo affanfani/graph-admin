@@ -34,7 +34,7 @@
       </div>
     </div>
     <div
-      *ngIf="this.data.assetType === assetType.audio && this.data.isGeneral"
+      *ngIf="this.data.assetType === assetType.audio && this.data.isGeneral && !this.data.user"
       class="form-group assign-wrapper"
       [class.adjust-spacing]="assets?.length"
     >
@@ -60,7 +60,7 @@
 
     <div>
       <div *ngIf="this.data.isReassign" class="uploaded-files">
-        <ng-container *ngFor="let partialAsset of this.data.partialAssets; index as i">
+        <ng-container *ngFor="let partialAsset of data.partialAssets; index as i">
           <app-asset [isOnModal]="true" [givenAsset]="partialAsset" [isInputDisabled]="true"></app-asset>
         </ng-container>
       </div>

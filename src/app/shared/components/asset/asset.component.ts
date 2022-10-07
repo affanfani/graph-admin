@@ -1,4 +1,14 @@
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import {
+  AfterContentInit,
+  AfterViewInit,
+  Component,
+  ElementRef,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  ViewChild,
+} from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { AssetType } from '../../models/asset';
 import { NotableAsset } from '../../models/notable';
@@ -11,13 +21,15 @@ import { take } from 'rxjs/operators';
   templateUrl: './asset.component.html',
   styleUrls: ['./asset.component.scss'],
 })
-export class AssetComponent implements OnInit, AfterViewInit {
+export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
   @Input() givenAsset: NotableAsset;
   @Input() isDisplayedOnTable = false;
   @Input() isOnModal = false;
   @Input() isDisabledDragInput = false;
   @Input() hideAsset = false;
   @Input() isInputDisabled = false;
+  @Input() shouldPreloadAsset = false;
+  @Input() isLocalFile = false;
   @Output() saveRenameChange: EventEmitter<string> = new EventEmitter();
   @Output() removeItemChange: EventEmitter<string> = new EventEmitter();
   @Output() isInputFocusedEmit: EventEmitter<boolean> = new EventEmitter();
@@ -25,7 +37,7 @@ export class AssetComponent implements OnInit, AfterViewInit {
   @ViewChild('element') assetElement: ElementRef<HTMLAudioElement | HTMLVideoElement>;
   @ViewChild('progressCircle') progressCircle: ElementRef<SVGCircleElement>;
 
-  isLoading: boolean;
+  isLoading = false;
   assetId: string;
   assetDuration: number; // in seconds
   percentages: number[];
@@ -34,10 +46,8 @@ export class AssetComponent implements OnInit, AfterViewInit {
   assetName: string;
   beforeRenameAssetName: string;
   beforeBlurAssetName: string;
-  hasError = false;
-  // https://dom.spec.whatwg.org/#interface-abortcontroller
-  abortController = new AbortController();
   allAssetTypes = AssetType;
+  isAssetLoaded = false;
 
   constructor(public dialogConfirmation: MatDialog, public overlayVideoService: OverlayVideoService) {}
 
@@ -47,58 +57,35 @@ export class AssetComponent implements OnInit, AfterViewInit {
     }
     this.assetName = StringUtils.trimFileNameExtension(this.givenAsset?.name);
     this.beforeBlurAssetName = this.beforeRenameAssetName = this.assetName;
-    this.isLoading = this.givenAsset.type !== this.allAssetTypes.soundtrackCategory && !this.hideAsset;
   }
 
-  ngAfterViewInit() {
-    if (this.givenAsset.type === this.allAssetTypes.soundtrackCategory) {
-      return;
+  ngAfterViewInit(): void {
+    if (this.givenAsset?.thumbnailUrl) {
+      this.assetElement.nativeElement.style.backgroundImage = `url('${this.givenAsset.thumbnailUrl}')`;
     }
+    if (this.shouldPreloadAsset) {
+      this.loadAsset(false);
+    }
+  }
 
-    this.assetElement.nativeElement.addEventListener(
-      'loadedmetadata',
-      async () => {
-        this.assetDuration = Math.round(this.assetElement.nativeElement.duration);
-        this.percentages = [...Array(this.assetDuration + 1).keys()];
-        this.isLoading = false;
-      },
-      {
-        signal: this.abortController.signal,
-      }
-    );
-
-    // After 60 seconds, if asset didn't load, remove listener and raise error
-    setTimeout(() => {
-      if (this.isLoading) {
-        this.abortController.abort();
-        this.hasError = true;
-        this.isLoading = false;
-      }
-    }, 60000);
+  ngAfterContentInit(): void {
+    if (this.shouldPreloadAsset) {
+      this.isAssetLoaded = true;
+    }
   }
 
   private isAssetPlaying() {
     return this.assetElement && !this.assetElement.nativeElement.paused;
   }
 
-  playPauseAsset() {
-    if (this.hasError) {
-      return;
-    }
-
+  playPauseAudio() {
     if (this.isAssetPlaying()) {
       this.assetElement.nativeElement.pause();
-      if (this.givenAsset.type === AssetType.audio) {
-        clearInterval(this.progressInterval);
-      }
+      clearInterval(this.progressInterval);
       return;
     }
 
     this.assetElement.nativeElement.play();
-    if (this.givenAsset.type !== AssetType.audio) {
-      return;
-    }
-
     this.progressInterval = setInterval(() => {
       this.progressCircle.nativeElement.style.strokeDashoffset = (
         100 -
@@ -200,5 +187,51 @@ export class AssetComponent implements OnInit, AfterViewInit {
 
     this.beforeRenameAssetName = this.assetName;
     this.isInputFocusedEmit.emit(true);
+  }
+
+  loadAsset(shouldPlayAfterLoad = true) {
+    if (this.isAssetLoaded) {
+      if (shouldPlayAfterLoad) {
+        this.playAsset();
+      }
+      return;
+    }
+
+    this.isLoading = true;
+    if (!this.isLocalFile) {
+      // IMPORTANT: do not set src for local files
+      this.assetElement.nativeElement.src = this.givenAsset.key.toString();
+    }
+    this.assetElement.nativeElement.addEventListener('loadedmetadata', async () => {
+      this.assetDuration = Math.round(this.assetElement.nativeElement.duration);
+      this.percentages = [...Array(this.assetDuration + 1).keys()];
+      this.isLoading = false;
+      this.isAssetLoaded = true;
+      if (!this.shouldPreloadAsset) {
+        // preloaded files have isAssetLoaded flag set in ngAfterContentInit
+        this.isAssetLoaded = true;
+      }
+      if (shouldPlayAfterLoad) {
+        this.playAsset();
+      }
+    });
+  }
+
+  playAsset() {
+    switch (this.givenAsset.type) {
+      case this.allAssetTypes.audio:
+        this.playPauseAudio();
+        break;
+      case this.allAssetTypes.video:
+      case this.allAssetTypes.brush:
+        this.overlayVideoService.openVideoOverlay(this.givenAsset);
+        break;
+      default:
+        break;
+    }
+  }
+
+  isVideoAsset() {
+    return this.givenAsset.type === this.allAssetTypes.video || this.givenAsset.type === this.allAssetTypes.brush;
   }
 }

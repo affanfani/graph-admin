@@ -15,11 +15,7 @@
       ></app-more-actions-assets>
     </div>
     <div class="flex-row-wrapper w100 search-bar-add-user-wrapper">
-      <app-filters
-        queryParams="status"
-        [(displayedColumns)]="displayedColumns"
-        [searchPlaceholder]="'Search notable or background name'"
-      >
+      <app-filters [(displayedColumns)]="displayedColumns" [searchPlaceholder]="'Search notable or background name'">
       </app-filters>
       <div class="header-tools">
         <button mat-flat-button class="add-button" color="primary" (click)="openUploadDialog(false)">Upload</button>
@@ -40,7 +36,16 @@
       </ng-container>
 
       <ng-container matColumnDef="name">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
+        <th mat-header-cell *matHeaderCellDef>
+          <app-sort-by-column-name
+            [queryParams]="queryParams"
+            [setQueryParams]="setQueryParams"
+            [fragment]="constantsAssetTab.backgrounds"
+            [columnName]="'name'"
+            [columnDisplayName]="'Name'"
+            [sortColumnTypeInput]="sortColumnType.ALPHABETICAL"
+          ></app-sort-by-column-name>
+        </th>
 
         <td mat-cell *matCellDef="let row; let i = index" class="cursor-pointer">
           <p class="name-display">
@@ -49,7 +54,8 @@
                 key: row.url,
                 type: assetType.video,
                 name: (row.name | trimFileExtension),
-                status: row.status
+                status: row.status,
+                thumbnailUrl: row.thumbnailUrl
               } as variableAsset"
             >
               <app-asset
@@ -72,7 +78,8 @@
               key: row.url,
               type: assetType.video,
               name: row.name,
-              status: row.status
+              status: row.status,
+              thumbnailUrl: row.thumbnailUrl
             } as variableAsset"
           >
             <app-asset [givenAsset]="variableAsset" [isDisplayedOnTable]="true"> </app-asset>
@@ -81,7 +88,16 @@
       </ng-container>
 
       <ng-container matColumnDef="status">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
+        <th mat-header-cell *matHeaderCellDef>
+          <app-sort-by-status
+            [queryParams]="queryParams"
+            [setQueryParams]="setQueryParams"
+            [fragment]="constantsAssetTab.backgrounds"
+            [columnName]="'status'"
+            [columnDisplayName]="'Status'"
+            [statusEntityInput]="statusEntity.ASSET"
+          ></app-sort-by-status>
+        </th>
         <td mat-cell *matCellDef="let row; let i = index">
           <app-badge [color]="row.status || 'unknown'">{{ (row.status | textHumanize) || 'Unknown' }}</app-badge>
         </td>
@@ -93,7 +109,7 @@
         <td
           mat-cell
           *matCellDef="let row; let i = index"
-          [routerLink]="['/admin/overview/notable', row.notableId, 'profile']"
+          [routerLink]="['/admin/overview/notable', row.notableId]"
           class="cursor-pointer"
         >
           <div class="user-image">
@@ -111,7 +127,16 @@
       </ng-container>
 
       <ng-container matColumnDef="createdAt">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header>Date added</th>
+        <th mat-header-cell *matHeaderCellDef>
+          <app-sort-by-column-name
+            [queryParams]="queryParams"
+            [setQueryParams]="setQueryParams"
+            [fragment]="constantsAssetTab.backgrounds"
+            [columnName]="'createdAt'"
+            [columnDisplayName]="'Date added'"
+            [sortColumnTypeInput]="sortColumnType.DATE"
+          ></app-sort-by-column-name>
+        </th>
         <td mat-cell *matCellDef="let row">{{ (row.createdAt | timeDisplay) || 'Unknown' }}</td>
       </ng-container>
 

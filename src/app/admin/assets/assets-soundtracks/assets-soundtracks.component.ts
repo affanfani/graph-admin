@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DataTableComponent } from 'src/app/shared/components/data-table.component';
+import { SortColumnType } from 'src/app/shared/components/sort-by-column-name/sort-by-column-name.component';
+import { StatusEntity } from 'src/app/shared/components/sort-by-status/sort-by-status.component';
 import {
   UploadAssetDialogData,
   UploadAssetsDialogComponent,
@@ -11,6 +13,10 @@ import { NotableAsset } from 'src/app/shared/models/notable';
 import { PagedResponse } from 'src/app/shared/models/paged-response';
 import { TableQueryParams } from 'src/app/shared/models/table-query-params';
 import { AssetsService } from 'src/app/shared/services/assets.service';
+import {
+  SoundtrackAssetsCategory,
+  SoundtrackCategoryService,
+} from 'src/app/shared/services/soundtrack-category.service';
 import { TabService } from 'src/app/shared/services/tab.service';
 import { Constants } from 'src/app/shared/utils/constants';
 
@@ -29,8 +35,17 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
   currentTab: AssetTab;
   dialogRef: MatDialogRef<UploadAssetsDialogComponent, UploadAssetsDialogComponent>;
   partialAssets: NotableAsset[] = [];
+  constantsAssetTab = Constants.assetsTabs;
+  sortColumnType = SortColumnType;
+  soundtrackCategoriesGroupAll: SoundtrackAssetsCategory[] = [];
+  statusEntity = StatusEntity;
 
-  constructor(private assetsService: AssetsService, public tabService: TabService, public dialog: MatDialog) {
+  constructor(
+    private assetsService: AssetsService,
+    private soundtrackCategoryService: SoundtrackCategoryService,
+    public tabService: TabService,
+    public dialog: MatDialog
+  ) {
     super(assetsService, Constants.assetsTabs.soundtracks);
     this.currentTab = AssetTab.GENERAL;
   }
@@ -44,6 +59,13 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
       .subscribe(() => {
         this.reloadData();
       });
+
+    this.soundtrackCategoryService
+      .dataChanged$()
+      .pipe(untilDestroyed(this))
+      .subscribe(() => {
+        this.reloadData();
+      });
   }
 
   async fetchData(params: TableQueryParams): Promise<PagedResponse<Asset>> {
@@ -52,6 +74,7 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
       assetType: AssetType.audio,
       assetTab: this.currentTab,
     });
+    this.soundtrackCategoriesGroupAll = await this.soundtrackCategoryService.getSoundtracksCategories(1000);
     this.partialAssets = data.data.map((item) => {
       const asset: NotableAsset = {
         _id: item._id,

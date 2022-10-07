@@ -4,7 +4,13 @@ import { Notable, NotableStatus } from 'src/app/shared/models/notable';
 import { NotableService } from 'src/app/shared/services/notable.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { ConfirmationService } from '../../../../../shared/services/confirmation.service';
+import { AddOrEditNotableComponent } from '../../add-or-edit-notable/add-or-edit-notable.component';
 import { DeviceVerificationDialogComponent } from './device-verification-dialog/device-verification-dialog.component';
+
+export interface AddOrEditNotableProfileDialog {
+  notable?: Notable;
+  mode: 'add' | 'edit';
+}
 
 @Component({
   selector: 'app-notable-details',
@@ -121,5 +127,19 @@ export class NotableDetailsComponent implements OnChanges {
     } finally {
       this.isGenerateQrLoading = false;
     }
+  }
+
+  editProfile() {
+    document.body.classList.add('hide-scrollbar');
+    const data: AddOrEditNotableProfileDialog = {
+      notable: this.user,
+      mode: 'edit',
+    };
+    this.dialog.open(AddOrEditNotableComponent, {
+      width: '100vw',
+      height: '100vh',
+      maxWidth: '100vw',
+      data,
+    });
   }
 }

@@ -59,6 +59,7 @@ export class MoreActionsAssetsComponent implements OnInit {
       this.error = null;
       this.isLoading = true;
       await this.assetsService.updateOne(this.selectedId, { status });
+      this.afterAssetModify();
       this.toastService.show('Asset updated');
     } catch (error) {
       this.error = error;
@@ -130,8 +131,8 @@ export class MoreActionsAssetsComponent implements OnInit {
     try {
       this.error = null;
       this.isLoading = true;
-
       await this.assetsService.updateManyStatus(this.selection.selected, status);
+      this.afterAssetModify();
       this.toastService.show('Assets updated');
     } catch (error) {
       this.error = error;
@@ -183,10 +184,11 @@ export class MoreActionsAssetsComponent implements OnInit {
 
   openMoveToDialog() {
     const selectedAssets = this.partialAssets.filter((item) => this.selection.selected.includes(item._id));
+    const selectedAssetType = this.selectedItem?.type || selectedAssets[0].type;
 
-    if (this.selectedItem.type === AssetType.audio) {
+    if (selectedAssetType === AssetType.audio) {
       const data: UploadAssetDialogData = {
-        assetType: this.selectedItem.type,
+        assetType: selectedAssetType,
         isGeneral: this.isGeneralTab,
         isReassign: true,
         partialAssets: selectedAssets,
@@ -233,7 +235,7 @@ export class MoreActionsAssetsComponent implements OnInit {
     }
 
     const data: UploadAssetDialogData = {
-      assetType: this.selectedItem.type,
+      assetType: selectedAssetType,
       isGeneral: this.isGeneralTab,
       isReassign: true,
       partialAssets: selectedAssets,

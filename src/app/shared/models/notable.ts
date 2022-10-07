@@ -16,6 +16,8 @@ export enum NotableStatus {
 
 export interface NotableAsset {
   key?: string | ArrayBuffer | SafeResourceUrl;
+  thumbnailKey?: string | ArrayBuffer | SafeResourceUrl;
+  thumbnailUrl?: string;
   name: string;
   type: AssetType;
   _id?: string;
@@ -44,10 +46,11 @@ export interface Notable extends BaseUser {
   graphPrice: number; // in cents
   brokerTake: number; // percentage
   email: string;
+  emails?: string[]; // deprecated - it was in initial implementation
   bio: string;
-  graphVideoKey: string;
-  graphVideos: NotableAssetDisplayed[];
-  graphVideoName?: string; // only for adding
+  introVideoKey: string;
+  introVideo: NotableAssetDisplayed;
+  introVideoName?: string; // only for adding
   soundtracksKeys?: NotableAsset[]; // only for adding
   soundtracks?: NotableAssetDisplayed[];
   backgroundVideosKeys?: NotableAsset[]; // only for adding
