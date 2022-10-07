@@ -22,17 +22,18 @@ import { AddOrEditNotableProfileDialog } from '../overview-user-profile-notable/
 import { HttpErrorResponse } from '@angular/common/http';
 import { ErrorUtils } from 'src/app/shared/utils/error.utils';
 
-export interface CreateNotableProfileDialog {
-  notableId: string;
+export interface CreateUserProfileDialog {
+  notableId?: string;
+  hasCreatedAdminAccount?: boolean;
 }
 
 @Component({
-  selector: 'app-overview-user-notable',
-  templateUrl: './overview-user-notable.component.html',
-  styleUrls: ['./overview-user-notable.component.scss'],
+  selector: 'app-add-or-edit-notable',
+  templateUrl: './add-or-edit-notable.component.html',
+  styleUrls: ['./add-or-edit-notable.component.scss'],
   encapsulation: ViewEncapsulation.None,
 })
-export class OverviewUserNotableComponent {
+export class AddOrEditNotableComponent {
   error: any;
   notableStatuses = Object.values(NotableStatus).map((item) => ({ label: item, value: item }));
   notableProfession = Object.values(NotableProfession).map((item) => ({
@@ -75,7 +76,7 @@ export class OverviewUserNotableComponent {
     private fileService: FileService,
     private toast: ToastService,
     private uploadService: UploadService,
-    public dialogRef: MatDialogRef<OverviewUserNotableComponent>,
+    public dialogRef: MatDialogRef<AddOrEditNotableComponent>,
     public dialog: MatDialog,
     @Inject(MAT_DIALOG_DATA) public editNotableData: AddOrEditNotableProfileDialog
   ) {

@@ -1,11 +1,20 @@
-<article class="entry-page">
+<article [appLoading]="isLoading" class="entry-page">
   <img src="/assets/images/logo.svg" class="logo" alt="Logo" />
-  <section>
+  <section *ngIf="invitedAdmin">
     <div class="form-group">
-      <p class="title">Invitation to Graph</p>
+      <div class="grid-center-row-items">
+        <p class="title">Create a password for your</p>
+        <div class="grid-center-column-items">
+          <p class="title highlight">Graph {{ invitedAdmin.type }} <span>account</span></p>
+        </div>
+      </div>
+
+      <div class="email">
+        <p class="no-margin">{{ invitedAdmin.email }}</p>
+      </div>
 
       <div class="form-group">
-        <label for="password">Password</label>
+        <label for="password">Your password</label>
         <div class="password-box">
           <input
             [(ngModel)]="password"
@@ -40,13 +49,14 @@
         }}</i>
       </div>
     </div>
-    <p>
-      Make sure your password is at least 8 characters long, uses a combination of numbers, uppercase and lowercase
-      letters and at least one special character.
-    </p>
-
-    <button (click)="setPassword()" [disabled]="this.password == undefined">Set password</button>
+    <app-password-constraints></app-password-constraints>
+    <button (click)="setPassword()" [disabled]="this.password == undefined">Create password</button>
 
     <app-error [error]="error"></app-error>
+  </section>
+  <section>
+    <p class="join-business-error">
+      {{ error }}
+    </p>
   </section>
 </article>

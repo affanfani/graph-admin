@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { Router, ActivatedRoute } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
+import { ActivatedRoute } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { AuthService } from 'src/app/shared/services/auth.service';
+import { SuccessDialogService } from 'src/app/shared/services/success-dialog.service';
 import { CustomValidators } from 'src/app/shared/utils/custom-validators';
 
 @UntilDestroy()
@@ -19,7 +21,12 @@ export class ResetPasswordComponent implements OnInit {
   error: any;
   token: string;
 
-  constructor(private authService: AuthService, private router: Router, private route: ActivatedRoute) {}
+  constructor(
+    private authService: AuthService,
+    private route: ActivatedRoute,
+    public dialog: MatDialog,
+    private successDialogService: SuccessDialogService
+  ) {}
 
   ngOnInit(): void {
     this.route.params.pipe(untilDestroyed(this)).subscribe((params) => {
@@ -46,7 +53,7 @@ export class ResetPasswordComponent implements OnInit {
       }
 
       await this.authService.changeAdminPasswordByEmailToken(this.token, this.password);
-      this.router.navigate(['/success-password-reset']);
+      this.successDialogService.openSuccessDialog();
     } catch (error) {
       this.error = error;
     } finally {

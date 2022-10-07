@@ -1,4 +1,4 @@
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Component, EventEmitter, Inject, Output } from '@angular/core';
 import { ToastService } from '../../services/toast.service';
 import { AuthService } from '../../services/auth.service';
@@ -8,7 +8,7 @@ import { UploadService } from '../../services/upload.service';
 import { UploadScope } from '../../models/upload';
 import { ViewAsService } from '../../services/view-as.service';
 import { Admin, AdminTypeAll, AdminType } from '../../models/admin';
-import { Router } from '@angular/router';
+import { SuccessDialogService } from '../../services/success-dialog.service';
 
 export interface ProfileDialogData extends Partial<Admin> {
   newPassword?: string;
@@ -41,13 +41,14 @@ export class ProfileDialogComponent {
 
   constructor(
     public dialogRef: MatDialogRef<ProfileDialogComponent>,
+    public dialogSuccess: MatDialog,
     private toastService: ToastService,
     private authService: AuthService,
     private adminUserService: AdminUserService,
     private uploadService: UploadService,
     private viewAsService: ViewAsService,
     @Inject(MAT_DIALOG_DATA) public data: ProfileDialogData,
-    private router: Router
+    private successDialogService: SuccessDialogService
   ) {}
 
   getUploadScope() {
@@ -131,7 +132,7 @@ export class ProfileDialogComponent {
       await this.authService.changeAdminPasswordFromModal(this.data._id, this.data.password, this.data.newPassword);
       this.dialogRef.close();
       await this.authService.logout();
-      this.router.navigate(['/success-password-reset']);
+      this.successDialogService.openSuccessDialog();
     } catch (error) {
       this.error = error;
     }

@@ -17,4 +17,10 @@ export class NotableService extends CrudService<Notable> {
       this.http.put<Notable['deviceVerification']>(`${this.endpoint}/${notableId}/device-verification`, data)
     );
   }
+
+  deleteDeviceVerification(notableId: string) {
+    return firstValueFrom(
+      this.http.delete<Notable['deviceVerification']>(`${this.endpoint}/${notableId}/device-verification`)
+    );
+  }
 }

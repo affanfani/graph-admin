@@ -18,7 +18,6 @@ export class SortBySoundtrackCategoryComponent implements OnChanges {
   @Input() columnDisplayName: string;
   @Input() soundtrackCategoriesInput: SoundtrackAssetsCategory[] = [];
   @Input('setQueryParams') setQueryParams: (queryParams: any) => Promise<void>;
-  @Output() hasEditedCategories: EventEmitter<void> = new EventEmitter();
 
   activeSortOrder = '';
   activeSortColumn = '';
@@ -56,7 +55,7 @@ export class SortBySoundtrackCategoryComponent implements OnChanges {
 
   openEditCategoriesDialog() {
     const data: EditSoundtracksCategoriesDialogData = {
-      showCloseIcon: false,
+      showCloseIcon: true,
       soundtrackCategories: this.soundtrackCategoriesInput,
     };
     this.dialog
@@ -69,7 +68,6 @@ export class SortBySoundtrackCategoryComponent implements OnChanges {
       .subscribe(() => {
         if (this.soundtrackCategoryService.hasSavedChanges) {
           this.soundtrackCategoryService.hasSavedChanges = false;
-          this.hasEditedCategories.emit();
         }
       });
   }
