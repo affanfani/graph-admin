@@ -94,7 +94,7 @@ button.mat-raised-button {
     cursor: default;
     border-radius: 0px !important;
     color: #373737;
-    font-weight: 600;
+    font-weight: 600 !important;
     border-left: 1px solid var(--color-cell-border);
     border-left: 1px solid var(--color-cell-border);
   }
@@ -154,6 +154,7 @@ thead {
   cursor: default !important;
 
   p {
+    font-weight: 600;
     margin: 0px;
   }
 }
