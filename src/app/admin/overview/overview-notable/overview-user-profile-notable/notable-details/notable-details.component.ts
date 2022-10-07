@@ -27,6 +27,7 @@ export class NotableDetailsComponent implements OnChanges {
   isEditingQr = false;
   isGenerateQrReadonly = false;
   isGenerateQrLoading = false;
+  isDeleteQrLoading = false;
 
   constructor(
     private notableService: NotableService,
@@ -87,6 +88,26 @@ export class NotableDetailsComponent implements OnChanges {
         'Are you sure you want to generate a new QR verification code? This will overwrite the existing QR code.',
       onSuccess: async () => {
         await this.generateDeviceVerification();
+      },
+    });
+  }
+
+  deleteQr() {
+    this.confirmationService.confirm({
+      message: 'Are you sure you want to delete the active QR verification code?',
+      onSuccess: async () => {
+        try {
+          this.isDeleteQrLoading = true;
+          await this.notableService.deleteDeviceVerification(this.user._id);
+          this.user.deviceVerification = null;
+          this.deviceSerialNumber = '';
+          this.isEditingQr = false;
+          this.isGenerateQrReadonly = false;
+        } catch (error) {
+          this.error = error;
+        } finally {
+          this.isDeleteQrLoading = false;
+        }
       },
     });
   }
