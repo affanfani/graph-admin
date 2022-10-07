@@ -19,6 +19,8 @@ import { AssetType, CreateAssets } from 'src/app/shared/models/asset';
 import { AssetsService } from 'src/app/shared/services/assets.service';
 import { FileService } from 'src/app/shared/services/file.service';
 import { AddOrEditNotableProfileDialog } from '../overview-user-profile-notable/notable-details/notable-details.component';
+import { HttpErrorResponse } from '@angular/common/http';
+import { ErrorUtils } from 'src/app/shared/utils/error.utils';
 
 export interface CreateUserProfileDialog {
   notableId?: string;
@@ -218,7 +220,17 @@ export class AddOrEditNotableComponent {
           break;
       }
     } catch (error) {
-      this.error = error;
+      const customError = error as HttpErrorResponse;
+      if (
+        customError?.error &&
+        typeof customError.error === 'string' &&
+        customError.error?.includes('EntityTooLarge')
+      ) {
+        this.error =
+          'Your upload exceeds the maximum allowed size. Maximum allowed size for profile picture is 5 MB and 300 MB for each video file.';
+        return;
+      }
+      this.error = ErrorUtils.toString(error);
     } finally {
       this.isLoading = false;
     }
