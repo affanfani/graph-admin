@@ -10,14 +10,14 @@
           <span class="text-capitalize">Show {{ assetStatus.SHOWING }}</span
           ><span> first</span>
         </div>
-        <i *ngIf="activeSortOrder === 'desc' && !activeStatus" class="icon">check</i>
+        <i *ngIf="activeSortOrder === 'desc' && activeStatus" class="icon">check</i>
       </button>
       <button mat-menu-item (click)="sortOrderByStatus('asc')">
         <div>
           <span class="text-capitalize">Show {{ assetStatus.DISABLED }}</span
           ><span> first</span>
         </div>
-        <i *ngIf="activeSortOrder === 'asc' && !activeStatus" class="icon">check</i>
+        <i *ngIf="activeSortOrder === 'asc' && activeStatus" class="icon">check</i>
       </button>
       <button mat-menu-item [matMenuTriggerFor]="statuses">
         <span>Show only</span>

@@ -230,4 +230,8 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
         break;
     }
   }
+
+  isVideoAsset() {
+    return this.givenAsset.type === this.allAssetTypes.video || this.givenAsset.type === this.allAssetTypes.brush;
+  }
 }

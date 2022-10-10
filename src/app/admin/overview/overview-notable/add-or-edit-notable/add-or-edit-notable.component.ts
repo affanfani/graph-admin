@@ -19,18 +19,21 @@ import { AssetType, CreateAssets } from 'src/app/shared/models/asset';
 import { AssetsService } from 'src/app/shared/services/assets.service';
 import { FileService } from 'src/app/shared/services/file.service';
 import { AddOrEditNotableProfileDialog } from '../overview-user-profile-notable/notable-details/notable-details.component';
+import { HttpErrorResponse } from '@angular/common/http';
+import { ErrorUtils } from 'src/app/shared/utils/error.utils';
 
-export interface CreateNotableProfileDialog {
-  notableId: string;
+export interface CreateUserProfileDialog {
+  notableId?: string;
+  hasCreatedAdminAccount?: boolean;
 }
 
 @Component({
-  selector: 'app-overview-user-notable',
-  templateUrl: './overview-user-notable.component.html',
-  styleUrls: ['./overview-user-notable.component.scss'],
+  selector: 'app-add-or-edit-notable',
+  templateUrl: './add-or-edit-notable.component.html',
+  styleUrls: ['./add-or-edit-notable.component.scss'],
   encapsulation: ViewEncapsulation.None,
 })
-export class OverviewUserNotableComponent {
+export class AddOrEditNotableComponent {
   error: any;
   notableStatuses = Object.values(NotableStatus).map((item) => ({ label: item, value: item }));
   notableProfession = Object.values(NotableProfession).map((item) => ({
@@ -73,7 +76,7 @@ export class OverviewUserNotableComponent {
     private fileService: FileService,
     private toast: ToastService,
     private uploadService: UploadService,
-    public dialogRef: MatDialogRef<OverviewUserNotableComponent>,
+    public dialogRef: MatDialogRef<AddOrEditNotableComponent>,
     public dialog: MatDialog,
     @Inject(MAT_DIALOG_DATA) public editNotableData: AddOrEditNotableProfileDialog
   ) {
@@ -217,7 +220,17 @@ export class OverviewUserNotableComponent {
           break;
       }
     } catch (error) {
-      this.error = error;
+      const customError = error as HttpErrorResponse;
+      if (
+        customError?.error &&
+        typeof customError.error === 'string' &&
+        customError.error?.includes('EntityTooLarge')
+      ) {
+        this.error =
+          'Your upload exceeds the maximum allowed size. Maximum allowed size for profile picture is 1 MB compressed and 300 MB for each video file.';
+        return;
+      }
+      this.error = ErrorUtils.toString(error);
     } finally {
       this.isLoading = false;
     }

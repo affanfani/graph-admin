@@ -1,7 +1,7 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
-import { OverviewUserNotableComponent } from 'src/app/admin/overview/overview-notable/overview-user-notable/overview-user-notable.component';
+import { AddOrEditNotableComponent } from 'src/app/admin/overview/overview-notable/add-or-edit-notable/add-or-edit-notable.component';
 import { AddOrEditNotableProfileDialog } from 'src/app/admin/overview/overview-notable/overview-user-profile-notable/notable-details/notable-details.component';
 import { Notable, NotableStatus } from '../../models/notable';
 import { NotableService } from '../../services/notable.service';
@@ -80,6 +80,9 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
   ngOnChanges(changes: SimpleChanges): void {
     this.data = changes.data?.currentValue;
     this.dataLength = this.data?.length ?? 0;
+    if (!this.data && this.dataTable) {
+      this.data = this.dataTable;
+    }
   }
 
   changeActiveTab(tab: NotableTabs) {
@@ -138,7 +141,7 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
       ...(mode === 'edit' && selectedItem && { notable: selectedItem }),
     };
     this.dialog
-      .open(OverviewUserNotableComponent, {
+      .open(AddOrEditNotableComponent, {
         width: '100vw',
         height: '100vh',
         maxWidth: '100vw',

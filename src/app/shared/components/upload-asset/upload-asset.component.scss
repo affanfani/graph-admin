@@ -18,7 +18,6 @@
     align-content: flex-start;
     overflow: auto;
     height: 256px;
-    scrollbar-width: thin;
 
     &.is-notable-selected {
       height: 256px;
@@ -26,20 +25,6 @@
 
     &.is-brush-asset-and-general-tab {
       height: 248px;
-    }
-
-    &::-webkit-scrollbar {
-      height: 2px; /* height of horizontal scrollbar */
-      width: 2px; /* width of vertical scrollbar */
-    }
-
-    &::-webkit-scrollbar-track {
-      background: #ffffff;
-    }
-
-    &::-webkit-scrollbar-thumb {
-      border-radius: 6px;
-      border: 3px solid #dbdbdb;
     }
   }
 
