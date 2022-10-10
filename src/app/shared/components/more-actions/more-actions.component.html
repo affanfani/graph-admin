@@ -3,9 +3,7 @@
     <i class="icon">more_vert</i>
   </button>
   <mat-menu #menu="matMenu" class="menu-wrapper">
-    <button mat-menu-item [routerLink]="['/admin/overview', viewAsUser.type.toLowerCase(), viewAsUser._id]">
-      Edit
-    </button>
+    <button mat-menu-item (click)="openEditAdminDialog()">Edit</button>
     <button mat-menu-item (click)="viewAs()" *ngIf="loggedInUser.type === adminTypesEnum.SUPERADMIN">View as...</button>
     <button
       mat-menu-item
