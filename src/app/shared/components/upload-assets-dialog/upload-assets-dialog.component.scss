@@ -40,6 +40,12 @@
     }
   }
 
+  .to-upload-assets-dialog {
+    overflow-y: auto;
+    max-height: 300px;
+    scrollbar-width: thin;
+  }
+
   .actions {
     padding-top: 42px;
 
