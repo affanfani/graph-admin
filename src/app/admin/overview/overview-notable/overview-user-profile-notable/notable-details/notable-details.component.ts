@@ -22,10 +22,7 @@ export class NotableDetailsComponent implements OnChanges {
 
   error: any;
   notableStatus = NotableStatus;
-  deviceSerialNumber: string;
 
-  isEditingQr = false;
-  isGenerateQrReadonly = false;
   isGenerateQrLoading = false;
   isDeleteQrLoading = false;
 
@@ -36,12 +33,7 @@ export class NotableDetailsComponent implements OnChanges {
     private confirmationService: ConfirmationService
   ) {}
 
-  ngOnChanges(changes: SimpleChanges): void {
-    if (this.user) {
-      this.deviceSerialNumber = this.user?.deviceVerification?.deviceSerialNumber ?? '';
-      this.isGenerateQrReadonly = !!this.deviceSerialNumber;
-    }
-  }
+  ngOnChanges(changes: SimpleChanges): void {}
 
   async changeUserStatus(id: string, status: NotableStatus) {
     try {
@@ -51,17 +43,6 @@ export class NotableDetailsComponent implements OnChanges {
     } catch (error) {
       this.error = error;
     }
-  }
-
-  cancelEdit() {
-    this.isEditingQr = false;
-    this.isGenerateQrReadonly = true;
-    this.deviceSerialNumber = this.user.deviceVerification?.deviceSerialNumber ?? '';
-  }
-
-  editQr() {
-    this.isEditingQr = true;
-    this.isGenerateQrReadonly = false;
   }
 
   viewQr() {
@@ -80,29 +61,28 @@ export class NotableDetailsComponent implements OnChanges {
   }
 
   async generateQr() {
-    if (!this.isEditingQr) {
-      return this.generateDeviceVerification();
+    if (this.user.deviceVerification) {
+      this.confirmationService.confirm({
+        message:
+          "Are you sure you want to generate a new QR verification code? This will overwrite the existing QR code and invalidate the notable's session.",
+        onSuccess: async () => {
+          await this.generateDeviceVerification();
+        },
+      });
+    } else {
+      await this.generateDeviceVerification();
     }
-    this.confirmationService.confirm({
-      message:
-        'Are you sure you want to generate a new QR verification code? This will overwrite the existing QR code.',
-      onSuccess: async () => {
-        await this.generateDeviceVerification();
-      },
-    });
   }
 
   deleteQr() {
     this.confirmationService.confirm({
-      message: 'Are you sure you want to delete the active QR verification code?',
+      message:
+        "Are you sure you want to delete the active QR verification code? This will invalidate the notable's session.",
       onSuccess: async () => {
         try {
           this.isDeleteQrLoading = true;
           await this.notableService.deleteDeviceVerification(this.user._id);
           this.user.deviceVerification = null;
-          this.deviceSerialNumber = '';
-          this.isEditingQr = false;
-          this.isGenerateQrReadonly = false;
         } catch (error) {
           this.error = error;
         } finally {
@@ -115,11 +95,7 @@ export class NotableDetailsComponent implements OnChanges {
   async generateDeviceVerification() {
     try {
       this.isGenerateQrLoading = true;
-      const result = await this.notableService.updateDeviceVerification(this.user._id, {
-        deviceSerialNumber: this.deviceSerialNumber,
-      });
-      this.isEditingQr = false;
-      this.isGenerateQrReadonly = true;
+      const result = await this.notableService.updateDeviceVerification(this.user._id, {});
       this.user.deviceVerification = result;
       this.viewQr();
     } catch (error) {
