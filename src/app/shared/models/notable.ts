@@ -33,7 +33,7 @@ export interface NotableAssetForUpdate {
 }
 
 export interface DeviceVerification {
-  deviceSerialNumber: string;
+  deviceSerialNumber?: string;
   verificationCode: string;
   expiresAt: Date;
   activatedAt?: Date;
