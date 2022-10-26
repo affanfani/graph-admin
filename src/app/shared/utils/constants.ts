@@ -12,6 +12,6 @@ export class Constants {
   static assetsTabs = {
     backgrounds: 'backgrounds',
     soundtracks: 'soundtracks',
-    brushes: 'brushes',
+    brushes: 'brushes', // not used
   };
 }

@@ -14,7 +14,7 @@ import { StringUtils } from 'src/app/shared/utils/string.utils';
   styleUrls: ['./assets.component.scss'],
 })
 export class AssetsComponent implements OnInit {
-  tabs = [Constants.assetsTabs.backgrounds, Constants.assetsTabs.soundtracks, Constants.assetsTabs.brushes];
+  tabs = [Constants.assetsTabs.backgrounds, Constants.assetsTabs.soundtracks];
   user: Admin;
   adminType = AdminType;
 
