@@ -97,9 +97,9 @@ export class UploadAssetComponent implements OnInit {
           this.toastService.show(`Video resolution width must be 1,920 pixels and 1,080 pixels height.`);
           continue;
         }
-        this.putAssetEventDetails(event);
       }
 
+      this.putAssetEventDetails(event);
       this.multipleFilesDetails.push({
         ...this.fileDetails,
       });
