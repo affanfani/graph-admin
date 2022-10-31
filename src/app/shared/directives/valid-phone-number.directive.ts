@@ -18,15 +18,20 @@ export class ValidPhoneNumberDirective implements Validator {
     return '+'.concat(phone);
   }
 
+  getAmericanPhoneNumber(phone: string) {
+    if (phone[0] === '1') return phone;
+    return '1'.concat(phone);
+  }
+
   validate(control: AbstractControl): ValidationErrors | null {
     const phoneNumber = control.value;
     if (!phoneNumber) return null;
 
-    const plusSignedNumber = this.addPlusSign(phoneNumber);
-    return !isValidPhoneNumber(plusSignedNumber)
-      ? {
+    return isValidPhoneNumber(this.addPlusSign(phoneNumber)) ||
+      isValidPhoneNumber(this.addPlusSign(this.getAmericanPhoneNumber(phoneNumber)))
+      ? null
+      : {
           invalidPhoneNumber: 'Phone number is invalid.',
-        }
-      : null;
+        };
   }
 }
