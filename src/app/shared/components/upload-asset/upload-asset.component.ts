@@ -90,7 +90,9 @@ export class UploadAssetComponent implements OnInit {
         this.validateVideoResolution(event);
         while (this.isValidResolution === 'loading') {
           // wait for metadata load
+          this.isLoading = true;
         }
+        this.isLoading = false;
         if (!this.isValidResolution) {
           this.toastService.show(`Video resolution width must be 1,920 pixels and 1,080 pixels height.`);
           continue;
@@ -112,7 +114,6 @@ export class UploadAssetComponent implements OnInit {
   }
 
   private validateVideoResolution(event: File) {
-    this.isLoading = true;
     const video = document.createElement('video');
     video.addEventListener('loadedmetadata', (event) => {
       if (video.videoWidth !== VIDEO_WIDTH || video.videoHeight !== VIDEO_HEIGHT) {
@@ -120,7 +121,6 @@ export class UploadAssetComponent implements OnInit {
         return;
       }
       this.isValidResolution = true;
-      this.isLoading = false;
     });
     video.src = URL.createObjectURL(event);
   }
