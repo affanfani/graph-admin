@@ -19,9 +19,10 @@ export class ValidPhoneNumberDirective implements Validator {
   }
 
   validate(control: AbstractControl): ValidationErrors | null {
-    if (!control.value) return null;
+    const phoneNumber = control.value;
+    if (!phoneNumber) return null;
 
-    const plusSignedNumber = this.addPlusSign(control.value);
+    const plusSignedNumber = this.addPlusSign(phoneNumber);
     return !isValidPhoneNumber(plusSignedNumber)
       ? {
           invalidPhoneNumber: 'Phone number is invalid.',

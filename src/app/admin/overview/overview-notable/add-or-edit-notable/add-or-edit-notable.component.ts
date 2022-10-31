@@ -237,20 +237,10 @@ export class AddOrEditNotableComponent {
   }
 
   addEmail(event: MatChipInputEvent): void {
-    const value = (event.value || '').trim();
-
-    // Add email
-    if (value && this.emails.length < 1) {
-      this.emails.push(value);
-    }
-
-    this.emailCtrl.disable({ onlySelf: true });
-
     // Clear the input value
     event.chipInput!.clear();
-
     this.emailCtrl.setValue(null);
-    this.onBlurEmail();
+    this.onBlurEmail(event);
   }
 
   removeEmail(email: string): void {
@@ -272,8 +262,12 @@ export class AddOrEditNotableComponent {
     this.dialogRef.close(hasMadeChanges);
   }
 
-  onBlurEmail() {
+  onBlurEmail(event?) {
     this.isEmailFieldTouched = true;
+    if (event && event?.value && this.emails.length === 0) {
+      this.emails.push(event.value);
+      this.emailCtrl.disable({ onlySelf: true });
+    }
 
     // no emails
     if (this.emails.length === 0) {
