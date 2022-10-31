@@ -5,6 +5,10 @@ import { AcceptedMimeTypes, FileDetails } from '../upload/upload.component';
 import { DomSanitizer } from '@angular/platform-browser';
 import { NotableAsset } from '../../models/notable';
 import { AssetType } from '../../models/asset';
+
+const VIDEO_WIDTH = 1920;
+const VIDEO_HEIGHT = 1080;
+
 @Component({
   selector: 'app-upload-asset',
   templateUrl: './upload-asset.component.html',
@@ -26,6 +30,7 @@ export class UploadAssetComponent implements OnInit {
   fileCategoryMessage: string;
   iconDisplay: string;
   allAssetType = AssetType;
+  isValidResolution: 'loading' | false | true;
 
   constructor(private toastService: ToastService, private sanitizer: DomSanitizer) {}
 
@@ -81,7 +86,20 @@ export class UploadAssetComponent implements OnInit {
         }
       }
 
-      this.putAssetEventDetails(event);
+      if (this.assetType === AssetType.video || this.assetType === AssetType.brush) {
+        this.validateVideoResolution(event);
+        while (this.isValidResolution === 'loading') {
+          // wait for metadata load
+          this.isLoading = true;
+        }
+        this.isLoading = false;
+        if (!this.isValidResolution) {
+          this.toastService.show(`Video resolution width must be 1,920 pixels and 1,080 pixels height.`);
+          continue;
+        }
+        this.putAssetEventDetails(event);
+      }
+
       this.multipleFilesDetails.push({
         ...this.fileDetails,
       });
@@ -93,6 +111,18 @@ export class UploadAssetComponent implements OnInit {
     }
 
     this.emitChanges();
+  }
+
+  private validateVideoResolution(event: File) {
+    const video = document.createElement('video');
+    video.addEventListener('loadedmetadata', (event) => {
+      if (video.videoWidth !== VIDEO_WIDTH || video.videoHeight !== VIDEO_HEIGHT) {
+        this.isValidResolution = false;
+        return;
+      }
+      this.isValidResolution = true;
+    });
+    video.src = URL.createObjectURL(event);
   }
 
   private isFileAlreadyPendingUpload(filename: string) {
