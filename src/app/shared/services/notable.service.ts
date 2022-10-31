@@ -12,7 +12,7 @@ export class NotableService extends CrudService<Notable> {
     super(http, 'notables');
   }
 
-  updateDeviceVerification(notableId: string, data: { deviceSerialNumber: string }) {
+  updateDeviceVerification(notableId: string, data: { deviceSerialNumber?: string }) {
     return firstValueFrom(
       this.http.put<Notable['deviceVerification']>(`${this.endpoint}/${notableId}/device-verification`, data)
     );

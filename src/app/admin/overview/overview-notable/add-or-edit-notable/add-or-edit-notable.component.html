@@ -57,7 +57,7 @@
           <input
             [(ngModel)]="user.phone"
             type="phone"
-            placeholder="i.e. +2124567890"
+            placeholder="i.e. 2124567890"
             id="phone"
             name="phone"
             required
@@ -91,7 +91,7 @@
               [matChipInputFor]="chipList"
               [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
               (matChipInputTokenEnd)="addEmail($event)"
-              (blur)="onBlurEmail()"
+              (blur)="onBlurEmail($event)"
             />
           </mat-chip-list>
           <app-input-error [class]="isOneInvalidEmail() ? '' : 'hide-element-display'">
