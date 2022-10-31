@@ -325,17 +325,6 @@ export class AddOrEditNotableComponent {
     }
   }
 
-  addOnBlur(event) {
-    console.log('trig 1');
-    return true;
-
-    // const target: HTMLElement = event.relatedTarget as HTMLElement;
-    // if (!target || target.tagName !== 'MAT-OPTION') {
-    //   const matChipEvent: MatChipInputEvent = {input: this.fruitInput.nativeElement, value : this.fruitInput.nativeElement.value};
-    //   this.add(matChipEvent);
-    // }
-  }
-
   async uploadIntroVideoFile() {
     const uploadGraphVideo = await this.uploadService.uploadFile({
       name: this.graphVideoFile.filename,
