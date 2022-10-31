@@ -91,7 +91,7 @@
               [matChipInputFor]="chipList"
               [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
               (matChipInputTokenEnd)="addEmail($event)"
-              (blur)="onBlurEmail()"
+              (blur)="onBlurEmail($event)"
             />
           </mat-chip-list>
           <app-input-error [class]="isOneInvalidEmail() ? '' : 'hide-element-display'">

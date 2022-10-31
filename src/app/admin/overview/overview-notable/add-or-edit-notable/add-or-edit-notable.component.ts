@@ -237,19 +237,10 @@ export class AddOrEditNotableComponent {
   }
 
   addEmail(event: MatChipInputEvent): void {
-    const value = (event.value || '').trim();
-
-    // Add email
-    if (value && this.emails.length < 1) {
-      this.emailCtrl.disable({ onlySelf: true });
-      this.emails.push(value);
-    }
-
     // Clear the input value
     event.chipInput!.clear();
-
     this.emailCtrl.setValue(null);
-    this.onBlurEmail();
+    this.onBlurEmail(event);
   }
 
   removeEmail(email: string): void {
@@ -271,8 +262,12 @@ export class AddOrEditNotableComponent {
     this.dialogRef.close(hasMadeChanges);
   }
 
-  onBlurEmail() {
+  onBlurEmail(event?) {
     this.isEmailFieldTouched = true;
+    if (event && event?.value && this.emails.length === 0) {
+      this.emails.push(event.value);
+      this.emailCtrl.disable({ onlySelf: true });
+    }
 
     // no emails
     if (this.emails.length === 0) {
@@ -328,6 +323,17 @@ export class AddOrEditNotableComponent {
     if (event && event.hasOwnProperty('filename') && event.filename == undefined) {
       this.graphVideoFile = null;
     }
+  }
+
+  addOnBlur(event) {
+    console.log('trig 1');
+    return true;
+
+    // const target: HTMLElement = event.relatedTarget as HTMLElement;
+    // if (!target || target.tagName !== 'MAT-OPTION') {
+    //   const matChipEvent: MatChipInputEvent = {input: this.fruitInput.nativeElement, value : this.fruitInput.nativeElement.value};
+    //   this.add(matChipEvent);
+    // }
   }
 
   async uploadIntroVideoFile() {
