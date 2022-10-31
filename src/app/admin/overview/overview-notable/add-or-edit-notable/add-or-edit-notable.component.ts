@@ -55,6 +55,7 @@ export class AddOrEditNotableComponent {
     hasChangedProfilePicture: false,
     hasChangedGraphVideo: false,
   };
+  notableBioTextLength = 500;
 
   @Input() isLoading = false;
 
