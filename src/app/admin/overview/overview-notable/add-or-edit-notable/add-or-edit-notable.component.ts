@@ -241,10 +241,9 @@ export class AddOrEditNotableComponent {
 
     // Add email
     if (value && this.emails.length < 1) {
+      this.emailCtrl.disable({ onlySelf: true });
       this.emails.push(value);
     }
-
-    this.emailCtrl.disable({ onlySelf: true });
 
     // Clear the input value
     event.chipInput!.clear();
