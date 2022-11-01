@@ -30,7 +30,6 @@ export class UploadAssetComponent implements OnInit {
   fileCategoryMessage: string;
   iconDisplay: string;
   allAssetType = AssetType;
-  isValidResolution: 'loading' | false | true;
 
   constructor(private toastService: ToastService, private sanitizer: DomSanitizer) {}
 
@@ -112,16 +111,13 @@ export class UploadAssetComponent implements OnInit {
     const video = document.createElement('video');
     video.addEventListener('loadedmetadata', () => {
       if (video.videoWidth !== VIDEO_WIDTH || video.videoHeight !== VIDEO_HEIGHT) {
-        this.isValidResolution = false;
+        // invalid resolution
+        this.toastService.show(`Video resolution width must be 1,920 pixels and 1,080 pixels height.`);
       } else {
-        this.isValidResolution = true;
+        // valid resolution
+        this.putFileEventDetails(file);
       }
       this.isLoading = false;
-      if (this.isValidResolution) {
-        this.putFileEventDetails(file);
-      } else {
-        this.toastService.show(`Video resolution width must be 1,920 pixels and 1,080 pixels height.`);
-      }
     });
     video.src = URL.createObjectURL(file);
   }
