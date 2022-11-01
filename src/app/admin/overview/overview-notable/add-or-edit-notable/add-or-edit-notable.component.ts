@@ -2,7 +2,7 @@ import { Component, Inject, Input, ViewEncapsulation } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { COMMA, ENTER } from '@angular/cdk/keycodes';
 import { MatChipInputEvent } from '@angular/material/chips';
-import { format } from 'libphonenumber-js';
+import { formatNumber, parseNumber, ParsedNumber } from 'libphonenumber-js';
 
 import { AcceptedMimeTypes, FileDetails } from 'src/app/shared/components/upload/upload.component';
 import { Notable, NotableAsset, NotableProfession, NotableStatus } from 'src/app/shared/models/notable';
@@ -161,7 +161,7 @@ export class AddOrEditNotableComponent {
 
           this.user.brokerTake = parseInt(this.user.brokerTake.toString());
           this.user.graphPrice = parseInt(TableUtils.convertDollarsToCents(this.user.graphPrice).toString());
-          this.user.phone = format(this.user.phone, 'E.164');
+          this.user.phone = formatNumber(parseNumber(this.user.phone, 'US') as ParsedNumber, 'E.164');
           const newNotable = await this.notableService.addOne(this.user);
 
           if (this.backgroundVideosFiles) {

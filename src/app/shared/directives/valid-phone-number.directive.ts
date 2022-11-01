@@ -27,8 +27,7 @@ export class ValidPhoneNumberDirective implements Validator {
     const phoneNumber = control.value;
     if (!phoneNumber) return null;
 
-    return isValidPhoneNumber(this.addPlusSign(phoneNumber)) ||
-      isValidPhoneNumber(this.addPlusSign(this.getAmericanPhoneNumber(phoneNumber)))
+    return isValidPhoneNumber(phoneNumber, 'US')
       ? null
       : {
           invalidPhoneNumber: 'Phone number is invalid.',
