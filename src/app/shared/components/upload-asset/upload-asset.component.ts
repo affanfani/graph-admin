@@ -88,41 +88,42 @@ export class UploadAssetComponent implements OnInit {
 
       if (this.assetType === AssetType.video || this.assetType === AssetType.brush) {
         this.validateVideoResolution(event);
-        while (this.isValidResolution === 'loading') {
-          // wait for metadata load
-          this.isLoading = true;
-        }
-        this.isLoading = false;
-        if (!this.isValidResolution) {
-          this.toastService.show(`Video resolution width must be 1,920 pixels and 1,080 pixels height.`);
-          continue;
-        }
+        continue;
       }
-
-      this.putAssetEventDetails(event);
-      this.multipleFilesDetails.push({
-        ...this.fileDetails,
-      });
-      this.pendingUploadFiles.push({
-        name: this.fileDetails.filename,
-        key: this.fileDetails.dataUrl,
-        type: this.assetType,
-      });
+      this.putFileEventDetails(event);
     }
-
     this.emitChanges();
   }
 
-  private validateVideoResolution(event: File) {
+  private putFileEventDetails(file: File) {
+    this.putAssetEventDetails(file);
+    this.multipleFilesDetails.push({
+      ...this.fileDetails,
+    });
+    this.pendingUploadFiles.push({
+      name: this.fileDetails.filename,
+      key: this.fileDetails.dataUrl,
+      type: this.assetType,
+    });
+  }
+
+  private validateVideoResolution(file: File) {
+    this.isLoading = true;
     const video = document.createElement('video');
-    video.addEventListener('loadedmetadata', (event) => {
+    video.addEventListener('loadedmetadata', () => {
       if (video.videoWidth !== VIDEO_WIDTH || video.videoHeight !== VIDEO_HEIGHT) {
         this.isValidResolution = false;
-        return;
+      } else {
+        this.isValidResolution = true;
       }
-      this.isValidResolution = true;
+      this.isLoading = false;
+      if (this.isValidResolution) {
+        this.putFileEventDetails(file);
+      } else {
+        this.toastService.show(`Video resolution width must be 1,920 pixels and 1,080 pixels height.`);
+      }
     });
-    video.src = URL.createObjectURL(event);
+    video.src = URL.createObjectURL(file);
   }
 
   private isFileAlreadyPendingUpload(filename: string) {
