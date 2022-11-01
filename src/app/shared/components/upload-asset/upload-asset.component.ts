@@ -109,6 +109,7 @@ export class UploadAssetComponent implements OnInit {
   private validateVideoResolution(file: File) {
     this.isLoading = true;
     const video = document.createElement('video');
+    video.src = URL.createObjectURL(file);
     video.addEventListener('loadedmetadata', () => {
       if (video.videoWidth !== VIDEO_WIDTH || video.videoHeight !== VIDEO_HEIGHT) {
         // invalid resolution
@@ -119,7 +120,6 @@ export class UploadAssetComponent implements OnInit {
       }
       this.isLoading = false;
     });
-    video.src = URL.createObjectURL(file);
   }
 
   private isFileAlreadyPendingUpload(filename: string) {
