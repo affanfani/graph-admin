@@ -113,7 +113,9 @@ export class UploadAssetComponent implements OnInit {
     video.addEventListener('loadedmetadata', () => {
       if (video.videoWidth !== VIDEO_WIDTH || video.videoHeight !== VIDEO_HEIGHT) {
         // invalid resolution
-        this.toastService.show(`Video ${file.name} resolution width must be 1,920 pixels and 1,080 pixels height.`);
+        this.toastService.show(
+          `Video ${file.name} resolution width must be ${VIDEO_WIDTH} pixels and ${VIDEO_HEIGHT} pixels height.`
+        );
       } else {
         // valid resolution
         this.putFileEventDetails(file);
