@@ -159,11 +159,11 @@ export class AddOrEditNotableComponent {
             await this.uploadIntroVideoFile();
           }
 
-          this.user.brokerTake = parseInt(this.user.brokerTake.toString());
-          this.user.phone = formatNumber(parseNumber(this.user.phone, 'US') as ParsedNumber, 'E.164');
           const newNotable = await this.notableService.addOne({
             ...this.user,
+            brokerTake: parseInt(this.user.brokerTake.toString()),
             graphPrice: parseInt(TableUtils.convertDollarsToCents(this.user.graphPrice).toString()),
+            phone: formatNumber(parseNumber(this.user.phone, 'US') as ParsedNumber, 'E.164'),
           });
 
           if (this.backgroundVideosFiles) {

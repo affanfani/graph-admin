@@ -32,6 +32,11 @@ export interface NotableAssetForUpdate {
   name: string;
 }
 
+export enum NotableAvailableForSigningStatus {
+  active = 'active',
+  inactive = 'inactive',
+}
+
 export interface DeviceVerification {
   deviceSerialNumber?: string;
   verificationCode: string;
@@ -59,6 +64,8 @@ export interface Notable extends BaseUser {
   asset?: NotableAsset; // only for adding and update
   assetsKeys?: NotableAsset[]; // only for adding
   deviceVerification?: DeviceVerification;
+  maxGraphRequestsCount: number;
+  availableForSigning: NotableAvailableForSigningStatus;
 }
 
 export enum NotableProfession {
