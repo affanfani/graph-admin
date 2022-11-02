@@ -5,7 +5,13 @@ import { MatChipInputEvent } from '@angular/material/chips';
 import { formatNumber, parseNumber, ParsedNumber } from 'libphonenumber-js';
 
 import { AcceptedMimeTypes, FileDetails } from 'src/app/shared/components/upload/upload.component';
-import { Notable, NotableAsset, NotableProfession, NotableStatus } from 'src/app/shared/models/notable';
+import {
+  Notable,
+  NotableAsset,
+  NotableAvailableForSigningStatus,
+  NotableProfession,
+  NotableStatus,
+} from 'src/app/shared/models/notable';
 import { NotableService } from 'src/app/shared/services/notable.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { StringUtils } from 'src/app/shared/utils/string.utils';
@@ -37,6 +43,10 @@ export class AddOrEditNotableComponent {
   error: any;
   notableStatuses = Object.values(NotableStatus).map((item) => ({ label: item, value: item }));
   notableProfession = Object.values(NotableProfession).map((item) => ({
+    label: StringUtils.capitalizeFirstLetter(item),
+    value: item,
+  }));
+  notableAvailableForSigning = Object.values(NotableAvailableForSigningStatus).map((item) => ({
     label: StringUtils.capitalizeFirstLetter(item),
     value: item,
   }));
@@ -127,6 +137,12 @@ export class AddOrEditNotableComponent {
           }
           if (this.user.brokerTake !== this.editNotableData.notable.brokerTake) {
             editedUser.brokerTake = this.user.brokerTake;
+          }
+          if (this.user.maxGraphRequestsCount !== this.editNotableData.notable.maxGraphRequestsCount) {
+            editedUser.maxGraphRequestsCount = this.user.maxGraphRequestsCount;
+          }
+          if (this.user.availableForSigning !== this.editNotableData.notable.availableForSigning) {
+            editedUser.availableForSigning = this.user.availableForSigning;
           }
           if (this.hasChangedAssets.hasChangedProfilePicture) {
             if (this.profilePictureFile) {

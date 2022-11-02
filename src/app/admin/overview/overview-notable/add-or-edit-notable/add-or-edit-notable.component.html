@@ -195,6 +195,43 @@
         </div>
       </div>
 
+      <div class="form-box">
+        <p>Graph request count</p>
+        <div class="item">
+          <div class="profit-take-box">
+            <input
+              [(ngModel)]="user.maxGraphRequestsCount"
+              type="maxGraphRequestsCount"
+              id="maxGraphRequestsCount"
+              name="maxGraphRequestsCount"
+              required
+              numbersOnly
+              placeholder="0"
+              maxlength="6"
+              class="text-left"
+            />
+            <app-input-error>Graph request count is invalid.</app-input-error>
+          </div>
+          <label> The maximum number of graphs the notable will sign. </label>
+        </div>
+      </div>
+
+      <div class="form-box">
+        <p>Signing availability</p>
+        <div class="item">
+          <ng-select
+            [(ngModel)]="user.availableForSigning"
+            [items]="notableAvailableForSigning"
+            placeholder="Select availability"
+            name="availableForSigning"
+            required
+          >
+          </ng-select>
+          <app-input-error>Signing availability is invalid.</app-input-error>
+        </div>
+        <label> This will be displayed to users if notable is available for signing. </label>
+      </div>
+
       <div *ngIf="mode === 'add'" class="form-box">
         <p>Upload Graph background videos (optional)</p>
         <div class="item">
