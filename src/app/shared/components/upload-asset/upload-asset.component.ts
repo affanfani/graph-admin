@@ -5,6 +5,10 @@ import { AcceptedMimeTypes, FileDetails } from '../upload/upload.component';
 import { DomSanitizer } from '@angular/platform-browser';
 import { NotableAsset } from '../../models/notable';
 import { AssetType } from '../../models/asset';
+
+const VIDEO_WIDTH = 1920;
+const VIDEO_HEIGHT = 1080;
+
 @Component({
   selector: 'app-upload-asset',
   templateUrl: './upload-asset.component.html',
@@ -81,18 +85,43 @@ export class UploadAssetComponent implements OnInit {
         }
       }
 
-      this.putAssetEventDetails(event);
-      this.multipleFilesDetails.push({
-        ...this.fileDetails,
-      });
-      this.pendingUploadFiles.push({
-        name: this.fileDetails.filename,
-        key: this.fileDetails.dataUrl,
-        type: this.assetType,
-      });
+      if (this.assetType === AssetType.video || this.assetType === AssetType.brush) {
+        this.validateVideoResolution(event);
+        continue;
+      }
+      this.putFileEventDetails(event);
     }
-
     this.emitChanges();
+  }
+
+  private putFileEventDetails(file: File) {
+    this.putAssetEventDetails(file);
+    this.multipleFilesDetails.push({
+      ...this.fileDetails,
+    });
+    this.pendingUploadFiles.push({
+      name: this.fileDetails.filename,
+      key: this.fileDetails.dataUrl,
+      type: this.assetType,
+    });
+  }
+
+  private validateVideoResolution(file: File) {
+    this.isLoading = true;
+    const video = document.createElement('video');
+    video.src = URL.createObjectURL(file);
+    video.addEventListener('loadedmetadata', () => {
+      if (video.videoWidth !== VIDEO_WIDTH || video.videoHeight !== VIDEO_HEIGHT) {
+        // invalid resolution
+        this.toastService.show(
+          `Video ${file.name} resolution width must be ${VIDEO_WIDTH} pixels and ${VIDEO_HEIGHT} pixels height.`
+        );
+      } else {
+        // valid resolution
+        this.putFileEventDetails(file);
+      }
+      this.isLoading = false;
+    });
   }
 
   private isFileAlreadyPendingUpload(filename: string) {
