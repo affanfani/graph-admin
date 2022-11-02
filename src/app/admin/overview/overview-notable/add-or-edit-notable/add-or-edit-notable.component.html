@@ -104,7 +104,7 @@
         </div>
       </div>
       <div class="form-box">
-        <p>Profile photo</p>
+        <p>Profile photo (optional)</p>
         <div class="item"><label> This will be displayed on the notable’s official profile on Graph. </label></div>
         <div class="grid-center-column-items item-upload">
           <app-upload
@@ -132,7 +132,7 @@
         </div>
       </div>
 
-      <div class="form-box">
+      <div class="form-box relative">
         <p>Notable bio</p>
         <div class="item">
           <textarea
@@ -140,10 +140,15 @@
             id="bio"
             name="bio"
             placeholder="Write a short summary of the artist..."
-            maxlength="500"
+            [maxlength]="notableBioTextLength"
             required
+            #notableBio
           ></textarea>
           <app-input-error>Notable bio is invalid.</app-input-error>
+          <div class="notable-bio-text">
+            <span>{{ notableBio.textLength }}</span
+            ><span>/{{ notableBioTextLength }}</span>
+          </div>
         </div>
       </div>
 
@@ -191,7 +196,7 @@
       </div>
 
       <div *ngIf="mode === 'add'" class="form-box">
-        <p>Upload Graph background videos</p>
+        <p>Upload Graph background videos (optional)</p>
         <div class="item">
           <label for="graphAssetUrl"
             >Will be used by the notable for creating graphs. Please upload at least 1 portrait image with the

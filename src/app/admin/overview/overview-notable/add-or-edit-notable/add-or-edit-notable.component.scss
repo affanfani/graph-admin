@@ -51,6 +51,18 @@
           color: #373737;
         }
 
+        .notable-bio-text {
+          position: absolute;
+          bottom: 56px;
+          right: 56px;
+          font-size: 14px;
+          font-weight: 400;
+          line-height: 20px;
+          color: #858585;
+          background-color: white;
+          padding: 8px 0;
+        }
+
         .item {
           label,
           ~ label {
@@ -170,6 +182,7 @@
 
       input {
         width: 80px;
+        text-align: right;
       }
 
       & ~ label {

@@ -13,20 +13,14 @@ import { isValidPhoneNumber } from 'libphonenumber-js';
   ],
 })
 export class ValidPhoneNumberDirective implements Validator {
-  addPlusSign(phone: string) {
-    if (phone[0] === '+') return phone;
-    return '+'.concat(phone);
-  }
-
   validate(control: AbstractControl): ValidationErrors | null {
     const phoneNumber = control.value;
     if (!phoneNumber) return null;
 
-    const plusSignedNumber = this.addPlusSign(phoneNumber);
-    return !isValidPhoneNumber(plusSignedNumber)
-      ? {
+    return isValidPhoneNumber(phoneNumber, 'US')
+      ? null
+      : {
           invalidPhoneNumber: 'Phone number is invalid.',
-        }
-      : null;
+        };
   }
 }
