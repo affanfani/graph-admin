@@ -160,9 +160,11 @@ export class AddOrEditNotableComponent {
           }
 
           this.user.brokerTake = parseInt(this.user.brokerTake.toString());
-          this.user.graphPrice = parseInt(TableUtils.convertDollarsToCents(this.user.graphPrice).toString());
           this.user.phone = formatNumber(parseNumber(this.user.phone, 'US') as ParsedNumber, 'E.164');
-          const newNotable = await this.notableService.addOne(this.user);
+          const newNotable = await this.notableService.addOne({
+            ...this.user,
+            graphPrice: parseInt(TableUtils.convertDollarsToCents(this.user.graphPrice).toString()),
+          });
 
           if (this.backgroundVideosFiles) {
             const assetsKeys: NotableAsset[] = [];
