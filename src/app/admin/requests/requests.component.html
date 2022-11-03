@@ -7,10 +7,22 @@
       <app-item-selection-text [count]="selection?.selected?.length"></app-item-selection-text>
     </div>
     <div class="flex-row-wrapper w100 search-bar-add-user-wrapper">
-      <app-filters searchPlaceholder="Search order" [(displayedColumns)]="displayedColumns"> </app-filters>
+      <div class="notable-filter">
+        <app-select-http-filter
+          field="notableId"
+          url="notables"
+          additionalFields="profilePicture"
+          imageField="profilePictureUrl"
+          labelField="fullName"
+          valueField="_id"
+          placeholder="Filter by notable"
+        >
+        </app-select-http-filter>
+      </div>
+      <app-filters searchPlaceholder="Search order by client name" [(displayedColumns)]="displayedColumns">
+      </app-filters>
     </div>
   </div>
-
   <div class="table-container">
     <table mat-table matSort [dataSource]="data" [matSortActive]="activeSort" [matSortDirection]="activeSortDirection">
       <ng-container matColumnDef="select">
@@ -58,6 +70,7 @@
           <app-sort-by-status
             [queryParams]="queryParams"
             [setQueryParams]="setQueryParams"
+            fragment=""
             columnName="status"
             columnDisplayName="Status"
             [statusEntityInput]="statusEntity.REQUEST"

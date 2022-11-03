@@ -25,7 +25,7 @@ const routes: Routes = [
         loadChildren: () => import('./assets/assets.module').then((m) => m.AssetsModule),
       },
       {
-        path: 'requests',
+        path: 'orders',
         loadChildren: () => import('./requests/requests.module').then((m) => m.RequestsModule),
       },
       // {
