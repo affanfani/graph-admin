@@ -1,6 +1,8 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AuthGuard } from '../shared/guards/auth.guard';
+import { RoleGuard } from '../shared/guards/role.guard';
+import { AdminType } from '../shared/models/admin';
 
 const routes: Routes = [
   {
@@ -26,6 +28,8 @@ const routes: Routes = [
       },
       {
         path: 'orders',
+        canActivate: [RoleGuard],
+        data: { allowedTypes: [AdminType.SUPERADMIN] },
         loadChildren: () => import('./requests/requests.module').then((m) => m.RequestsModule),
       },
       // {
