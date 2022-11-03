@@ -159,8 +159,6 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
   }
 
   async fetchData(params: TableQueryParams): Promise<PagedResponse<T>> {
-    const res = await this.service.getAll(params);
-    console.log('res', res);
     return this.service.getAll(params);
   }
 

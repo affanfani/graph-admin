@@ -34,4 +34,23 @@
       </button>
     </mat-menu>
   </ng-container>
+  <ng-container *ngIf="statusEntityInput === statusEntity.REQUEST">
+    <button class="filter-table-row-arrow" [matMenuTriggerFor]="requests">
+      <i></i>
+    </button>
+    <mat-menu #requests="matMenu" xPosition="before" class="menu-wrapper">
+      <button mat-menu-item (click)="sortByStatusOnly(requestStatus.PENDING)">
+        <span class="text-capitalize">{{ requestStatus.PENDING }}</span>
+        <i *ngIf="activeStatus === requestStatus.PENDING" class="icon">check</i>
+      </button>
+      <button mat-menu-item (click)="sortByStatusOnly(requestStatus.DELIVERED)">
+        <span class="text-capitalize">{{ requestStatus.DELIVERED }}</span>
+        <i *ngIf="activeStatus === requestStatus.DELIVERED" class="icon">check</i>
+      </button>
+      <button mat-menu-item (click)="sortByStatusOnly(requestStatus.DECLINED)">
+        <span class="text-capitalize">{{ requestStatus.DECLINED }}</span>
+        <i *ngIf="activeStatus === requestStatus.DECLINED" class="icon">check</i>
+      </button>
+    </mat-menu>
+  </ng-container>
 </div>

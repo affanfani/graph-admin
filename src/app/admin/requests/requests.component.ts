@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DataTableComponent } from 'src/app/shared/components/data-table.component';
+import { SortColumnType } from 'src/app/shared/components/sort-by-column-name/sort-by-column-name.component';
+import { StatusEntity } from 'src/app/shared/components/sort-by-status/sort-by-status.component';
 import { Request } from 'src/app/shared/models/request';
 import { RequestService } from 'src/app/shared/services/request.service';
 
@@ -16,7 +18,9 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
   }
 
   error: any;
-  // displayedColumns = ['select', 'name', 'preview', 'status', 'notableInfo', 'createdAt'];
+  statusEntity = StatusEntity;
+  sortColumnType = SortColumnType;
+  displayedColumns = ['select', 'clientName', 'orderId', 'notableName', 'status', 'totalCost', 'orderDate'];
 
   async ngOnInit() {
     super.ngOnInit();
