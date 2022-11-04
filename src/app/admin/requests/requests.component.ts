@@ -13,14 +13,14 @@ import { RequestService } from 'src/app/shared/services/request.service';
   styleUrls: ['./requests.component.scss'],
 })
 export class RequestsComponent extends DataTableComponent<Request> implements OnInit {
-  constructor(private requestService: RequestService) {
-    super(requestService);
-  }
-
   error: any;
   statusEntity = StatusEntity;
   sortColumnType = SortColumnType;
   displayedColumns = ['select', 'clientName', 'orderId', 'notableName', 'status', 'totalCost', 'orderDate'];
+
+  constructor(private requestService: RequestService) {
+    super(requestService);
+  }
 
   async ngOnInit() {
     super.ngOnInit();
