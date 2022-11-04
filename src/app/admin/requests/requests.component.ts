@@ -62,8 +62,6 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
         {
           headers,
           columns,
-          columnDelimiter: '|',
-          isOrderExport: true,
         }
       );
     } catch (error) {

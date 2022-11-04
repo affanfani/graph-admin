@@ -1,5 +1,4 @@
 import { BrushType } from './asset';
-import { BaseModel } from './base-model';
 import { Notable } from './notable';
 
 export enum Pronoun {
@@ -41,7 +40,10 @@ export class RequestAssets {
   // textureId: string;
   brushType: BrushType;
 }
-export interface Request extends BaseModel {
+export interface Request {
+  _id?: string;
+  createdAt?: Date | string;
+  updatedAt?: Date;
   userId: string;
   notableId: string;
   notable: Partial<Notable>;
@@ -53,5 +55,5 @@ export interface Request extends BaseModel {
   assets: RequestAssets;
   paymentStatus: RequestPaymentStatus;
   status: RequestStatus;
-  price: number;
+  price: number | string;
 }

@@ -1,8 +1,6 @@
 import { MatSort, MatSortHeader } from '@angular/material/sort';
 import { ParamMap } from '@angular/router';
 import { TableQueryParams } from '../models/table-query-params';
-import * as dayjs from 'dayjs';
-import { DatePipe } from '@angular/common';
 
 export class TableUtils {
   // Sets the Angular Material Sort header in the table programmatically by manually
@@ -92,27 +90,5 @@ export class TableUtils {
       sortOrder && { sortOrder },
       customParams
     );
-  }
-
-  static parseCreatedAtDate(value: Date) {
-    const daysSinceGivenDate = (date: Date) => {
-      return dayjs().diff(dayjs(date), 'days');
-    };
-
-    const uppercaseTimeFormat = (time: string) => {
-      // uppercase last 2 characters, meaning am/pm
-      return time.slice(0, -2).concat(time.slice(-2).toUpperCase());
-    };
-
-    if (!value) {
-      return null;
-    }
-    if (daysSinceGivenDate(value) === 0) {
-      return 'Today, '.concat(uppercaseTimeFormat(new DatePipe('en-US').transform(value, 'h:mm a')));
-    }
-    if (daysSinceGivenDate(value) >= 365) {
-      return uppercaseTimeFormat(new DatePipe('en-US').transform(value, 'MMMM d, y, h:mm a'));
-    }
-    return uppercaseTimeFormat(new DatePipe('en-US').transform(value, 'MMMM d, h:mm a'));
   }
 }

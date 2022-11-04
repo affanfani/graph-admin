@@ -83,17 +83,6 @@
     background-color: var(--color-accent) !important;
   }
 
-  .name-display {
-    font-weight: 700;
-    font-size: 12px;
-    color: #373737;
-    padding: 6px 0px;
-
-    &.is-audio {
-      padding: 0px;
-    }
-  }
-
   .mat-column-profilePictureUrl {
     /*
       First column of table needs this exact padding top and bottom

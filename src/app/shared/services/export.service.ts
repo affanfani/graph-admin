@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { TableQueryParams } from '../models/table-query-params';
 import { CrudService } from './crud.service';
-import { TableUtils } from '../utils/table.utils';
 
 @Injectable({
   providedIn: 'root',
@@ -18,16 +17,9 @@ export class ExportService {
       columns: string[];
       columnDelimiter?: string;
       lineDelimiter?: string;
-      isOrderExport?: boolean;
     }
   ) {
     let allData: T[] = await this.getCsvData(service, params);
-    if (options.isOrderExport) {
-      allData.forEach((item: any) => {
-        item.price = TableUtils.moneyFormatter(TableUtils.convertCentsToDollars(item.price));
-        item.createdAt = TableUtils.parseCreatedAtDate(item.createdAt);
-      });
-    }
 
     this.generateCsv(allData, filename, {
       headers: options.headers,
@@ -65,7 +57,7 @@ export class ExportService {
 
     let result = headers.join(columnDelimiter) + lineDelimiter;
     result += data
-      .map((item) => columns.map((column) => getDeepProperty(item, column)))
+      .map((item) => columns.map((column) => this.escapeCsvItem(getDeepProperty(item, column))))
       .map((item) => item.join(columnDelimiter))
       .join(lineDelimiter);
 
