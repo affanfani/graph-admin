@@ -6,7 +6,6 @@ import { StatusEntity } from 'src/app/shared/components/sort-by-status/sort-by-s
 import { Request } from 'src/app/shared/models/request';
 import { ExportService } from 'src/app/shared/services/export.service';
 import { RequestService } from 'src/app/shared/services/request.service';
-import { StringUtils } from 'src/app/shared/utils/string.utils';
 import { TableUtils } from 'src/app/shared/utils/table.utils';
 
 @UntilDestroy()
