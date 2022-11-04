@@ -1,19 +1,33 @@
 import { Injectable } from '@angular/core';
-import { StringUtils } from '../utils/string.utils';
 import { TableQueryParams } from '../models/table-query-params';
 import { CrudService } from './crud.service';
+import { TableUtils } from '../utils/table.utils';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ExportService {
+  constructor() {}
+
   async exportCsv<T, Service extends CrudService<T>>(
     service: Service,
     params: TableQueryParams,
     filename: string,
-    options: { headers: string[]; columns: string[]; columnDelimiter?: string; lineDelimiter?: string }
+    options: {
+      headers: string[];
+      columns: string[];
+      columnDelimiter?: string;
+      lineDelimiter?: string;
+      isOrderExport?: boolean;
+    }
   ) {
     let allData: T[] = await this.getCsvData(service, params);
+    if (options.isOrderExport) {
+      allData.forEach((item: any) => {
+        item.price = TableUtils.moneyFormatter(TableUtils.convertCentsToDollars(item.price));
+        item.createdAt = TableUtils.parseCreatedAtDate(item.createdAt);
+      });
+    }
 
     this.generateCsv(allData, filename, {
       headers: options.headers,
@@ -47,10 +61,11 @@ export class ExportService {
     const lineDelimiter = options.lineDelimiter || '\n';
     const columns = options.columns;
     const headers = options.headers;
+    const getDeepProperty = (item: any, prop: string) => prop.split('.').reduce((a, b) => a[b], item);
 
     let result = headers.join(columnDelimiter) + lineDelimiter;
     result += data
-      .map((item) => columns.map((column) => this.escapeCsvItem(`${item[column]}`)))
+      .map((item) => columns.map((column) => getDeepProperty(item, column)))
       .map((item) => item.join(columnDelimiter))
       .join(lineDelimiter);
 

@@ -2,4 +2,11 @@
   .notable-filter {
     min-width: 200px;
   }
+
+  .export-button {
+    display: grid !important;
+    align-content: center;
+    background-color: hsla(32, 46%, 52%, 1);
+    color: white;
+  }
 }

@@ -21,6 +21,11 @@
       </div>
       <app-filters searchPlaceholder="Search order by client name" [(displayedColumns)]="displayedColumns">
       </app-filters>
+      <div class="header-tools">
+        <button [appLoading]="exportLoading" mat-flat-button color="accent" class="export-button" (click)="exportCsv()">
+          <i class="icon">file_download</i> Export .CSV
+        </button>
+      </div>
     </div>
   </div>
   <div class="table-container">
