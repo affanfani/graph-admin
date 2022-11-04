@@ -262,6 +262,12 @@ export class AddOrEditNotableComponent {
     this.onBlurEmail(event);
   }
 
+  brokerTakeBlur() {
+    if (StringUtils.isEmpty(this.user.brokerTake.toString())) {
+      this.user.brokerTake = 0;
+    }
+  }
+
   removeEmail(email: string): void {
     const index = this.emails.indexOf(email);
 
