@@ -23,7 +23,7 @@ export class RequestService extends CrudService<Request> {
     );
     pagedData.data.forEach((item: Request) => {
       item.price = TableUtils.moneyFormatter(TableUtils.convertCentsToDollars(item.price as number));
-      item.createdAt = StringUtils.parseCreatedAtDate(item.createdAt as Date);
+      item.createdAt = StringUtils.parseCreatedAtDate(item.createdAt) as unknown as Date;
     });
     return pagedData;
   }

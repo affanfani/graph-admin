@@ -1,13 +1,14 @@
-<div class="flex-column-wrapper w100 latest-graph-wrapper">
-  <div class="video-text-wrapper">
-    <div class="flex-row-wrapper w100 section-wrapper-text">
-      <p>Latest graph</p>
-      <button>
-        <span>View all</span>
-      </button>
-    </div>
-    <div class="flex-column-wrapper">
-      <!-- <p>Sent 14.03.2022</p> -->
-    </div>
+<div class="flex-row-wrapper w100 custom-assets-wrapper">
+  <div class="flex-row-wrapper w100 section-wrapper-text">
+    <p>Latest graph</p>
+    <button>
+      <span>View all</span>
+    </button>
   </div>
+  <div *ngIf="user.graphs?.length" class="assets-wrapper">
+    <ng-container *ngFor="let graph of user.graphs; index as i">
+      <p>For {{ graph.for.name }}, sent at {{ graph.createdAt | timeDisplay }}.</p>
+    </ng-container>
+  </div>
+  <p class="no-assets" *ngIf="!user.graphs?.length">Notable hasn't signed any graphs yet.</p>
 </div>
