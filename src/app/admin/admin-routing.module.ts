@@ -28,8 +28,8 @@ const routes: Routes = [
       },
       {
         path: 'orders',
-        // canActivate: [RoleGuard],
-        // data: { allowedTypes: [AdminType.SUPERADMIN] },
+        canActivate: [RoleGuard],
+        data: { allowedTypes: [AdminType.SUPERADMIN] },
         loadChildren: () => import('./requests/requests.module').then((m) => m.RequestsModule),
       },
       // {
