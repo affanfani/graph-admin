@@ -21,6 +21,11 @@
       </div>
       <app-filters searchPlaceholder="Search order by client name" [(displayedColumns)]="displayedColumns">
       </app-filters>
+      <div class="header-tools">
+        <button [appLoading]="exportLoading" mat-flat-button color="accent" class="export-button" (click)="exportCsv()">
+          <i class="icon">file_download</i> Export .CSV
+        </button>
+      </div>
     </div>
   </div>
   <div class="table-container">
@@ -53,7 +58,7 @@
       <ng-container matColumnDef="orderId">
         <th mat-header-cell *matHeaderCellDef mat-sort-header>Order ID</th>
         <td mat-cell *matCellDef="let row; let i = index">
-          <p class="name-display">{{ row._id }}</p>
+          <p>{{ row._id }}</p>
         </td>
       </ng-container>
 
@@ -96,7 +101,7 @@
 
       <ng-container matColumnDef="totalCost">
         <th mat-header-cell *matHeaderCellDef mat-sort-header>Total Cost</th>
-        <td mat-cell *matCellDef="let row" class="cell-right">{{ row.price | moneyTransform }}</td>
+        <td mat-cell *matCellDef="let row" class="cell-right">{{ row.price }}</td>
       </ng-container>
 
       <ng-container matColumnDef="orderDate">
@@ -109,7 +114,7 @@
             [sortColumnTypeInput]="sortColumnType.DATE"
           ></app-sort-by-column-name>
         </th>
-        <td mat-cell *matCellDef="let row">{{ (row.createdAt | timeDisplay) || 'Unknown' }}</td>
+        <td mat-cell *matCellDef="let row">{{ row.createdAt || 'Unknown' }}</td>
       </ng-container>
 
       <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>

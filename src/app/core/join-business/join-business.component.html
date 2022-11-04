@@ -54,7 +54,7 @@
 
     <app-error [error]="error"></app-error>
   </section>
-  <section>
+  <section *ngIf="!invitedAdmin">
     <p class="join-business-error">
       {{ error }}
     </p>

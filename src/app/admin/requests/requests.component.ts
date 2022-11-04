@@ -4,7 +4,9 @@ import { DataTableComponent } from 'src/app/shared/components/data-table.compone
 import { SortColumnType } from 'src/app/shared/components/sort-by-column-name/sort-by-column-name.component';
 import { StatusEntity } from 'src/app/shared/components/sort-by-status/sort-by-status.component';
 import { Request } from 'src/app/shared/models/request';
+import { ExportService } from 'src/app/shared/services/export.service';
 import { RequestService } from 'src/app/shared/services/request.service';
+import { TableUtils } from 'src/app/shared/utils/table.utils';
 
 @UntilDestroy()
 @Component({
@@ -13,12 +15,13 @@ import { RequestService } from 'src/app/shared/services/request.service';
   styleUrls: ['./requests.component.scss'],
 })
 export class RequestsComponent extends DataTableComponent<Request> implements OnInit {
+  exportLoading = false;
   error: any;
   statusEntity = StatusEntity;
   sortColumnType = SortColumnType;
   displayedColumns = ['select', 'clientName', 'orderId', 'notableName', 'status', 'totalCost', 'orderDate'];
 
-  constructor(private requestService: RequestService) {
+  constructor(private requestService: RequestService, private exportService: ExportService) {
     super(requestService);
   }
 
@@ -31,5 +34,39 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
       .subscribe(() => {
         this.reloadData();
       });
+  }
+
+  async exportCsv() {
+    try {
+      this.exportLoading = true;
+
+      const batchSize = 1000;
+      const queryParams = {
+        ...TableUtils.parseParams(
+          this.queryParams,
+          this.activePage,
+          this.activeLength,
+          this.activeSort,
+          this.activeSortDirection
+        ),
+        length: batchSize,
+      };
+
+      const columns = [`from.name`, '_id', `notable.fullName`, 'status', 'price', 'createdAt'];
+      const headers = ['Client name', 'Order ID', 'Notable Name', 'Status', 'Total Cost', 'Order date'];
+      await this.exportService.exportCsv<Request, RequestService>(
+        this.requestService,
+        { ...queryParams, start: 0 },
+        'orders.csv',
+        {
+          headers,
+          columns,
+        }
+      );
+    } catch (error) {
+      this.error = error;
+    } finally {
+      this.exportLoading = false;
+    }
   }
 }
