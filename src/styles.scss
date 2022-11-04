@@ -478,6 +478,7 @@ input {
           text-align: center;
           color: #373737;
           margin: 0px;
+          margin-bottom: 32px;
         }
 
         &.highlight {
@@ -491,10 +492,6 @@ input {
       }
 
       &.is-login-page {
-        p {
-          margin-bottom: 32px;
-        }
-
         & ~ button {
           margin-top: 32px;
 
