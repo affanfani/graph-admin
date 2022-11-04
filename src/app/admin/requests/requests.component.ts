@@ -52,7 +52,7 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
         length: batchSize,
       };
 
-      const columns = [`from.name`, '_id', `notable.fullName`, 'status', 'price', 'createdAt'];
+      const columns = ['for.name', '_id', 'notable.fullName', 'status', 'price', 'createdAt'];
       const headers = ['Client name', 'Order ID', 'Notable Name', 'Status', 'Total Cost', 'Order date'];
       await this.exportService.exportCsv<Request, RequestService>(
         this.requestService,
