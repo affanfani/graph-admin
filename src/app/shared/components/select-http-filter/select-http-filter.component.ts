@@ -26,7 +26,7 @@ export class SelectHttpFilterComponent implements OnInit {
   @Input() additionalFields: string; // This fields will be passed to the "summary" query param
   @Input() multiple = false;
 
-  @Input() queryParams: { [key: string]: string } = {};
+  @Input() queryParams: { [key: string]: string } = { length: '25' };
   @Input() maxSuggestions: number;
   @Input() labelFieldFunction: (item: any) => string;
 

@@ -10,6 +10,7 @@
   [closeOnSelect]="!multiple"
   (ngModelChange)="valueChanged($event)"
   [class.image-select]="imageField"
+  class="select-http-filter"
   #select
 >
   <ng-template ng-multi-label-tmp let-items="items" let-clear="clear">
@@ -21,7 +22,15 @@
 
   <ng-template *ngIf="imageField" ng-label-tmp let-item="item">
     <div class="image-option">
-      <app-avatar [src]="item.image" width="32" type="square"></app-avatar>
+      <app-avatar
+        [src]="item.image"
+        type="square"
+        width="24"
+        height="24"
+        [type]="'circle'"
+        [initialsFontSize]="'12px'"
+        [userFullName]="item.label || ''"
+      ></app-avatar>
       {{ item.label }}
     </div>
   </ng-template>
@@ -35,7 +44,16 @@
     class="custom"
   >
     <div class="image-option">
-      <app-avatar [src]="item.image" type="square"></app-avatar>
+      <app-avatar
+        [src]="item.image"
+        type="square"
+        width="24"
+        height="24"
+        [type]="'circle'"
+        [initialsFontSize]="'12px'"
+        [userFullName]="item.label || ''"
+      ></app-avatar>
+
       <div>{{ item.label }}</div>
     </div>
   </ng-template>
