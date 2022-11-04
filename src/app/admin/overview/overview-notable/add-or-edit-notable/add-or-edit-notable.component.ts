@@ -268,6 +268,12 @@ export class AddOrEditNotableComponent {
     }
   }
 
+  maxGraphRequestsBlur() {
+    if (StringUtils.isEmpty(this.user.maxGraphRequestsCount.toString())) {
+      this.user.maxGraphRequestsCount = 0;
+    }
+  }
+
   removeEmail(email: string): void {
     const index = this.emails.indexOf(email);
 
