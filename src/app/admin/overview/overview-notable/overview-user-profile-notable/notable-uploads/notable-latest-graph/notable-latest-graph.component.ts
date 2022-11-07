@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Notable } from 'src/app/shared/models/notable';
+import { RequestService } from 'src/app/shared/services/request.service';
 
 @Component({
   selector: 'app-notable-latest-graph',
@@ -9,7 +10,9 @@ import { Notable } from 'src/app/shared/models/notable';
 export class NotableLatestGraphComponent implements OnInit {
   @Input() user: Notable;
 
-  constructor() {}
+  constructor(private requestService: RequestService) {}
 
-  ngOnInit(): void {}
+  async ngOnInit() {
+    this.user.graphs = (await this.requestService.getNotableRequests(this.user._id)).data;
+  }
 }

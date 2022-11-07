@@ -27,4 +27,8 @@ export class RequestService extends CrudService<Request> {
     });
     return pagedData;
   }
+
+  async getNotableRequests(notableId: string) {
+    return firstValueFrom(this.http.get<PagedResponse<Request>>(`${this.endpoint}/${notableId}`));
+  }
 }
