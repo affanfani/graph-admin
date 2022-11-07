@@ -54,7 +54,7 @@ export class UploadAssetComponent implements OnInit {
     }
   }
 
-  async onMultipleFilesSelected(events: File[]) {
+  onMultipleFilesSelected(events: File[]) {
     if (!events) return;
 
     for (const event of events) {
