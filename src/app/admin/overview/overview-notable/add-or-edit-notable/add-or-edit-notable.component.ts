@@ -21,7 +21,7 @@ import { UploadScope } from 'src/app/shared/models/upload';
 import { TableUtils } from 'src/app/shared/utils/table.utils';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { SuccessScreenComponent } from 'src/app/core/success-screen/success-screen.component';
-import { AssetType, CreateAssets } from 'src/app/shared/models/asset';
+import { AssetStatus, AssetType, CreateAssets } from 'src/app/shared/models/asset';
 import { AssetsService } from 'src/app/shared/services/assets.service';
 import { FileService } from 'src/app/shared/services/file.service';
 import { AddOrEditNotableProfileDialog } from '../overview-user-profile-notable/notable-details/notable-details.component';
@@ -78,7 +78,6 @@ export class AddOrEditNotableComponent {
     bio: '',
     graphPrice: undefined,
     brokerTake: undefined,
-    introVideoName: '',
   };
 
   constructor(
@@ -156,11 +155,10 @@ export class AddOrEditNotableComponent {
           if (this.hasChangedAssets.hasChangedGraphVideo) {
             if (this.graphVideoFile) {
               await this.uploadIntroVideoFile();
-              editedUser.introVideoKey = this.user.introVideoKey;
-              editedUser.introVideoName = this.user.introVideoName;
+              editedUser.introVideo = this.user.introVideo;
             } else {
-              this.user.introVideoKey = '';
-              editedUser.introVideoKey = '';
+              this.user.introVideo = null;
+              editedUser.introVideo = null;
             }
           }
           await this.notableService.updateOne(this.user._id, editedUser);
@@ -357,8 +355,26 @@ export class AddOrEditNotableComponent {
         duration: this.graphVideoFile.duration,
       },
     });
-    this.user.introVideoKey = uploadGraphVideo.key;
-    this.user.introVideoName = uploadGraphVideo.upload.metadata.filename;
+
+    const thumbnailBlob = (await this.fileService.getVideoThumbnail(this.graphVideoFile.file)) as Blob;
+    const thumbnailFile = new File([thumbnailBlob], `thumbnail for ${this.graphVideoFile.filename}`, {
+      type: 'image/jpeg',
+    });
+    const uploadThumbnailFile = await this.uploadService.uploadFile({
+      name: thumbnailFile.name,
+      scope: UploadScope.videoThumbnail,
+      file: thumbnailFile,
+      metadata: {
+        filename: thumbnailFile.name,
+        size: thumbnailFile.size,
+      },
+    });
+
+    this.user.introVideo = {
+      key: uploadGraphVideo.key,
+      name: uploadGraphVideo.upload.metadata.filename,
+      thumbnailKey: uploadThumbnailFile.key,
+    };
   }
 
   async uploadProfilePictureFile() {
