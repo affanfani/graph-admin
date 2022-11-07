@@ -136,10 +136,10 @@ export class AddOrEditNotableComponent {
             editedUser.graphPrice = TableUtils.convertDollarsToCents(this.user.graphPrice);
           }
           if (this.user.brokerTake !== this.editNotableData.notable.brokerTake) {
-            editedUser.brokerTake = this.user.brokerTake;
+            editedUser.brokerTake = parseInt(this.user.brokerTake.toString());
           }
           if (this.user.maxGraphRequestsCount !== this.editNotableData.notable.maxGraphRequestsCount) {
-            editedUser.maxGraphRequestsCount = this.user.maxGraphRequestsCount;
+            editedUser.maxGraphRequestsCount = parseInt(this.user.maxGraphRequestsCount.toString());
           }
           if (this.user.availableForSigning !== this.editNotableData.notable.availableForSigning) {
             editedUser.availableForSigning = this.user.availableForSigning;
