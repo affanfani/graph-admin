@@ -135,10 +135,10 @@ export class AddOrEditNotableComponent {
             editedUser.graphPrice = TableUtils.convertDollarsToCents(this.user.graphPrice);
           }
           if (this.user.brokerTake !== this.editNotableData.notable.brokerTake) {
-            editedUser.brokerTake = this.user.brokerTake;
+            editedUser.brokerTake = parseInt(this.user.brokerTake.toString());
           }
           if (this.user.maxGraphRequestsCount !== this.editNotableData.notable.maxGraphRequestsCount) {
-            editedUser.maxGraphRequestsCount = this.user.maxGraphRequestsCount;
+            editedUser.maxGraphRequestsCount = parseInt(this.user.maxGraphRequestsCount.toString());
           }
           if (this.user.availableForSigning !== this.editNotableData.notable.availableForSigning) {
             editedUser.availableForSigning = this.user.availableForSigning;
@@ -258,6 +258,18 @@ export class AddOrEditNotableComponent {
     event.chipInput!.clear();
     this.emailCtrl.setValue(null);
     this.onBlurEmail(event);
+  }
+
+  brokerTakeBlur() {
+    if (StringUtils.isEmpty(this.user.brokerTake.toString())) {
+      this.user.brokerTake = 0;
+    }
+  }
+
+  maxGraphRequestsBlur() {
+    if (StringUtils.isEmpty(this.user.maxGraphRequestsCount.toString())) {
+      this.user.maxGraphRequestsCount = 0;
+    }
   }
 
   removeEmail(email: string): void {

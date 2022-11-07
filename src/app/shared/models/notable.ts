@@ -34,8 +34,8 @@ export interface NotableAssetForUpdate {
 }
 
 export enum NotableAvailableForSigningStatus {
-  active = 'active',
-  inactive = 'inactive',
+  AVAILABLE = 'available',
+  UNAVAILABLE = 'unavailable',
 }
 
 export interface DeviceVerification {

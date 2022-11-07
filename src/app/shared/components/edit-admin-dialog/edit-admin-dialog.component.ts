@@ -8,6 +8,7 @@ import { AuthService } from '../../services/auth.service';
 import { TabService } from '../../services/tab.service';
 import { ToastService } from '../../services/toast.service';
 import { UploadService } from '../../services/upload.service';
+import { ErrorUtils } from '../../utils/error.utils';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
 import { AcceptedMimeTypes, FileDetails } from '../upload/upload.component';
 
@@ -77,7 +78,7 @@ export class EditAdminDialogComponent {
       this.dialogRef.close(closeResult);
       this.toastService.showSuccess('Profile updated');
     } catch (error) {
-      this.toastService.showError(error);
+      this.toastService.showError(ErrorUtils.toString(error));
     } finally {
       this.isLoading = false;
     }

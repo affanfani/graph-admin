@@ -247,7 +247,6 @@
         display: grid;
         grid-auto-flow: column;
         align-items: center;
-        gap: 16px;
         visibility: hidden;
 
         button {
@@ -264,6 +263,7 @@
 
           &:nth-child(1) {
             color: #bd884b;
+            padding: 8px;
 
             &:disabled {
               cursor: not-allowed;
@@ -272,6 +272,7 @@
 
           &:nth-child(2) {
             color: #636363;
+            padding: 8px;
           }
         }
       }

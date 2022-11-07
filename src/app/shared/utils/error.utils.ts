@@ -5,6 +5,9 @@ export class ErrorUtils {
       return error;
     }
     if (typeof error === 'object') {
+      if (error.error?.errors?.length) {
+        return error.error.errors[0];
+      }
       return (error.error || {}).message || error.message;
     }
     return '';
