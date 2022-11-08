@@ -1,9 +1,9 @@
 <div class="flex-row-wrapper w100 custom-assets-wrapper">
   <div class="flex-row-wrapper w100 section-wrapper-text">
     <p>Latest graph</p>
-    <button>
+    <!-- <button>
       <span>View all</span>
-    </button>
+    </button> -->
   </div>
   <div *ngIf="latestGraph" class="assets-wrapper">
     <p>For {{ latestGraph.for.name }}, sent at {{ latestGraph.createdAt | timeDisplay }}.</p>
