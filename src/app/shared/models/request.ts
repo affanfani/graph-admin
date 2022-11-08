@@ -42,7 +42,7 @@ export class RequestAssets {
 }
 export interface Request {
   _id?: string;
-  createdAt?: Date | string;
+  createdAt?: Date;
   updatedAt?: Date;
   userId: string;
   notableId: string;

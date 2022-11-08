@@ -5,9 +5,7 @@ import { AcceptedMimeTypes, FileDetails } from '../upload/upload.component';
 import { DomSanitizer } from '@angular/platform-browser';
 import { NotableAsset } from '../../models/notable';
 import { AssetType } from '../../models/asset';
-
-const VIDEO_WIDTH = 1920;
-const VIDEO_HEIGHT = 1080;
+import { FileService } from '../../services/file.service';
 
 @Component({
   selector: 'app-upload-asset',
@@ -31,7 +29,7 @@ export class UploadAssetComponent implements OnInit {
   iconDisplay: string;
   allAssetType = AssetType;
 
-  constructor(private toastService: ToastService, private sanitizer: DomSanitizer) {}
+  constructor(private toastService: ToastService, private sanitizer: DomSanitizer, private fileService: FileService) {}
 
   ngOnInit(): void {
     switch (this.assetType) {
@@ -86,15 +84,21 @@ export class UploadAssetComponent implements OnInit {
       }
 
       if (this.assetType === AssetType.video || this.assetType === AssetType.brush) {
-        this.validateVideoResolution(event);
-        continue;
+        this.fileService.validateVideoResolution(event, this.putFileEventDetails, this.startLoading, this.stopLoading);
       }
-      this.putFileEventDetails(event);
     }
     this.emitChanges();
   }
 
-  private putFileEventDetails(file: File) {
+  startLoading = () => {
+    this.isLoading = true;
+  };
+
+  stopLoading = () => {
+    this.isLoading = false;
+  };
+
+  putFileEventDetails = (file: File) => {
     this.putAssetEventDetails(file);
     this.multipleFilesDetails.push({
       ...this.fileDetails,
@@ -104,25 +108,7 @@ export class UploadAssetComponent implements OnInit {
       key: this.fileDetails.dataUrl,
       type: this.assetType,
     });
-  }
-
-  private validateVideoResolution(file: File) {
-    this.isLoading = true;
-    const video = document.createElement('video');
-    video.src = URL.createObjectURL(file);
-    video.addEventListener('loadedmetadata', () => {
-      if (video.videoWidth !== VIDEO_WIDTH || video.videoHeight !== VIDEO_HEIGHT) {
-        // invalid resolution
-        this.toastService.show(
-          `Video ${file.name} resolution width must be ${VIDEO_WIDTH} pixels and ${VIDEO_HEIGHT} pixels height.`
-        );
-      } else {
-        // valid resolution
-        this.putFileEventDetails(file);
-      }
-      this.isLoading = false;
-    });
-  }
+  };
 
   private isFileAlreadyPendingUpload(filename: string) {
     return this.multipleFilesDetails.findIndex((item) => item.filename === filename) !== -1;
