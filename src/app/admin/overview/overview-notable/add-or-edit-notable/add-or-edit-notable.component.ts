@@ -146,19 +146,18 @@ export class AddOrEditNotableComponent {
           if (this.hasChangedAssets.hasChangedProfilePicture) {
             if (this.profilePictureFile) {
               await this.uploadProfilePictureFile();
-              editedUser.profilePictureKey = this.user.profilePictureKey;
             } else {
-              this.user.profilePictureKey = '';
-              editedUser.profilePictureKey = '';
+              this.user.profilePictureKey = undefined;
+              editedUser.profilePictureKey = undefined;
             }
           }
           if (this.hasChangedAssets.hasChangedGraphVideo) {
             if (this.introVideoFile) {
               await this.uploadIntroVideoFile();
-              editedUser.introVideoKey = this.user.introVideoKey;
+              await this.uploadIntroVideoThumbnailFile();
             } else {
-              this.user.introVideoKey = null;
-              editedUser.introVideoKey = null;
+              this.user.introVideoKey = undefined;
+              editedUser.introVideoKey = undefined;
             }
           }
           await this.notableService.updateOne(this.user._id, editedUser);
@@ -355,7 +354,7 @@ export class AddOrEditNotableComponent {
   }
 
   async uploadIntroVideoFile() {
-    const uploadGraphVideo = await this.uploadService.uploadFile({
+    await this.uploadService.uploadFile({
       name: this.introVideoFile.filename,
       scope: UploadScope.notableIntroVideo,
       file: this.introVideoFile.file,
@@ -367,14 +366,16 @@ export class AddOrEditNotableComponent {
         duration: this.introVideoFile.duration,
       },
     });
+  }
 
+  async uploadIntroVideoThumbnailFile() {
     const thumbnailBlob = (await this.fileService.getVideoThumbnail(this.introVideoFile.file)) as Blob;
     const thumbnailFile = new File([thumbnailBlob], `thumbnail for ${this.introVideoFile.filename}`, {
       type: 'image/jpeg',
     });
-    const uploadThumbnailFile = await this.uploadService.uploadFile({
+    await this.uploadService.uploadFile({
       name: thumbnailFile.name,
-      scope: UploadScope.videoThumbnail,
+      scope: UploadScope.notableIntroVideoThumbnail,
       file: thumbnailFile,
       metadata: {
         filename: thumbnailFile.name,
@@ -384,7 +385,7 @@ export class AddOrEditNotableComponent {
   }
 
   async uploadProfilePictureFile() {
-    const uploadProfilePicture = await this.uploadService.uploadFile({
+    await this.uploadService.uploadFile({
       name: this.profilePictureFile.filename,
       scope: UploadScope.notableProfilePicture,
       file: this.profilePictureFile.file,
@@ -395,6 +396,5 @@ export class AddOrEditNotableComponent {
         size: this.profilePictureFile.size,
       },
     });
-    this.user.profilePictureKey = uploadProfilePicture.key;
   }
 }
