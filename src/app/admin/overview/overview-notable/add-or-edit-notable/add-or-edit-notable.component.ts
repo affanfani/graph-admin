@@ -63,7 +63,7 @@ export class AddOrEditNotableComponent {
   backgroundVideosFiles: FileDetails[] = [];
   hasChangedAssets = {
     hasChangedProfilePicture: false,
-    hasChangedGraphVideo: false,
+    hasChangedIntroVideo: false,
   };
   notableBioTextLength = 500;
 
@@ -151,7 +151,7 @@ export class AddOrEditNotableComponent {
               editedUser.profilePictureKey = null;
             }
           }
-          if (this.hasChangedAssets.hasChangedGraphVideo) {
+          if (this.hasChangedAssets.hasChangedIntroVideo) {
             if (this.introVideoFile) {
               await this.uploadIntroVideoFile(editedUserId);
               await this.uploadIntroVideoThumbnailFile(editedUserId);
@@ -259,18 +259,6 @@ export class AddOrEditNotableComponent {
     this.onBlurEmail(event);
   }
 
-  brokerTakeBlur() {
-    if (StringUtils.isEmpty(this.user.brokerTake.toString())) {
-      this.user.brokerTake = 0;
-    }
-  }
-
-  maxGraphRequestsBlur() {
-    if (StringUtils.isEmpty(this.user.maxGraphRequestsCount.toString())) {
-      this.user.maxGraphRequestsCount = 0;
-    }
-  }
-
   removeEmail(email: string): void {
     const index = this.emails.indexOf(email);
 
@@ -343,7 +331,7 @@ export class AddOrEditNotableComponent {
   }
 
   handleChangeIntroVideo(event) {
-    this.hasChangedAssets.hasChangedGraphVideo = true;
+    this.hasChangedAssets.hasChangedIntroVideo = true;
     if (event && event.file != null) {
       this.introVideoFile = event;
       return;

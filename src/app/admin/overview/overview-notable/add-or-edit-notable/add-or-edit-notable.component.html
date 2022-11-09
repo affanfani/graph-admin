@@ -188,7 +188,6 @@
               numbersOnly
               placeholder="0"
               maxlength="2"
-              (blur)="brokerTakeBlur()"
             />
             <app-input-error>Broker take is invalid.</app-input-error>
           </div>
@@ -210,7 +209,6 @@
               placeholder="0"
               maxlength="6"
               class="text-left"
-              (blur)="maxGraphRequestsBlur()"
             />
             <app-input-error>Graph request count is invalid.</app-input-error>
           </div>
@@ -286,10 +284,9 @@
           type="submit"
           [appLoading]="isLoading"
           [disabled]="
-            (!userForm.form.valid || !isEmailFieldTouched || invalidEmailsIndexes.length > 0) &&
-            !userForm.form.touched &&
-            !hasChangedAssets.hasChangedGraphVideo &&
-            !hasChangedAssets.hasChangedProfilePicture
+            (!userForm.form.valid || !userForm.form.dirty) &&
+            ((!hasChangedAssets.hasChangedProfilePicture && !hasChangedAssets.hasChangedIntroVideo) ||
+              !userForm.form.valid)
           "
         >
           Save changes
