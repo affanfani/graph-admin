@@ -61,13 +61,8 @@ export class FileService {
     });
   }
 
-  async validateVideoResolution(
-    file: File,
-    cbFn: (file: File) => void,
-    startLoading: () => void,
-    stopLoading: () => void
-  ) {
-    startLoading();
+  async validateVideoResolution(file: File, cbFn: void, startLoading: void, stopLoading: void) {
+    startLoading;
 
     const video = document.createElement('video');
     video.src = URL.createObjectURL(file);
@@ -79,9 +74,9 @@ export class FileService {
         );
       } else {
         // valid resolution
-        cbFn(file);
+        cbFn;
       }
-      stopLoading();
+      stopLoading;
     });
   }
 }
