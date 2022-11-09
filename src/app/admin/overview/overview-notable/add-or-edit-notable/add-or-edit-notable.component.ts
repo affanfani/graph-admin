@@ -321,10 +321,14 @@ export class AddOrEditNotableComponent {
   }
 
   onUploadBackgroundVideos(event) {
-    if (!event.length) return;
+    console.log('event', event);
+    console.log('event', event.length);
+    console.log('event[0]', event[0]);
+    if (!event) return;
     event.map((item) => {
       this.backgroundVideosFiles.push(item);
     });
+    console.log('backgroundVideosFiles.length', this.backgroundVideosFiles.length);
   }
 
   onRemoveBackgroundVideos(event, index: number) {

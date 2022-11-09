@@ -85,6 +85,8 @@ export class UploadAssetComponent implements OnInit {
 
       if (this.assetType === AssetType.video || this.assetType === AssetType.brush) {
         this.fileService.validateVideoResolution(event, this.putFileEventDetails, this.startLoading, this.stopLoading);
+      } else {
+        this.putFileEventDetails(event);
       }
     }
     this.emitChanges();

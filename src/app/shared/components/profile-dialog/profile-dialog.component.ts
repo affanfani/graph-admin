@@ -54,9 +54,9 @@ export class ProfileDialogComponent {
   getUploadScope() {
     const userType = this.authService.user.type;
     if (userType === AdminType.SUPERADMIN || userType === AdminType.CONCIERGE || userType === AdminType.BROKER) {
-      return UploadScope.adminProfile;
+      return UploadScope.adminProfilePicture;
     }
-    return UploadScope.userProfile;
+    return UploadScope.userProfilePicture;
   }
 
   async onSaveChanges(): Promise<void> {

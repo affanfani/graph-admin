@@ -191,6 +191,12 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
 
   loadAsset(shouldPlayAfterLoad = true) {
     if (this.isAssetLoaded) {
+      if (this.shouldPreloadAsset && !this.assetDuration) {
+        this.assetElement.nativeElement.addEventListener('loadedmetadata', async () => {
+          this.assetDuration = Math.round(this.assetElement.nativeElement.duration);
+          this.percentages = [...Array(this.assetDuration + 1).keys()];
+        });
+      }
       if (shouldPlayAfterLoad) {
         this.playAsset();
       }
