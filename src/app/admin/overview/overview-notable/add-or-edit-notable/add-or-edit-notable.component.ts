@@ -103,9 +103,9 @@ export class AddOrEditNotableComponent {
         dataUrl: this.user.profilePictureUrl,
       };
     }
-    if (this.user?.introVideo && this.user.introVideo?.key) {
+    if (this.user?.introVideoUrl) {
       this.graphVideoFile = {
-        dataUrl: this.user.introVideo.key,
+        dataUrl: this.user?.introVideoUrl,
       };
     }
     this.emails = [this.user?.email || this.user.emails[0]];
