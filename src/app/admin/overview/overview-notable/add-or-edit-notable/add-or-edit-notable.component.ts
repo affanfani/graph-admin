@@ -104,7 +104,7 @@ export class AddOrEditNotableComponent {
     }
     if (this.user?.introVideoUrl) {
       this.introVideoFile = {
-        dataUrl: this.user?.introVideoUrl,
+        dataUrl: this.user.introVideoUrl,
       };
     }
     this.emails = [this.user?.email || this.user.emails[0]];
