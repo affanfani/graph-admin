@@ -1,5 +1,6 @@
 import { SafeResourceUrl } from '@angular/platform-browser';
 import { AssetStatus, AssetType } from './asset';
+import { Request } from './request';
 import { BaseUser } from './user';
 
 export enum NotableStatus {
@@ -19,13 +20,13 @@ export interface NotableAsset {
   thumbnailKey?: string | ArrayBuffer | SafeResourceUrl;
   thumbnailUrl?: string;
   name: string;
-  type: AssetType;
+  type?: AssetType;
   _id?: string;
 }
 
 export interface NotableAssetDisplayed extends NotableAsset {
-  status: AssetStatus;
-  createdAt: Date;
+  status?: AssetStatus;
+  createdAt?: Date;
 }
 
 export interface NotableAssetForUpdate {
@@ -33,8 +34,8 @@ export interface NotableAssetForUpdate {
 }
 
 export enum NotableAvailableForSigningStatus {
-  active = 'active',
-  inactive = 'inactive',
+  AVAILABLE = 'available',
+  UNAVAILABLE = 'unavailable',
 }
 
 export interface DeviceVerification {
@@ -65,6 +66,7 @@ export interface Notable extends BaseUser {
   deviceVerification?: DeviceVerification;
   maxGraphRequestsCount: number;
   availableForSigning: NotableAvailableForSigningStatus;
+  graphs?: Request[];
 }
 
 export enum NotableProfession {

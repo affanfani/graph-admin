@@ -21,7 +21,7 @@ import { UploadScope } from 'src/app/shared/models/upload';
 import { TableUtils } from 'src/app/shared/utils/table.utils';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { SuccessScreenComponent } from 'src/app/core/success-screen/success-screen.component';
-import { AssetType, CreateAssets } from 'src/app/shared/models/asset';
+import { AssetStatus, AssetType, CreateAssets } from 'src/app/shared/models/asset';
 import { AssetsService } from 'src/app/shared/services/assets.service';
 import { FileService } from 'src/app/shared/services/file.service';
 import { AddOrEditNotableProfileDialog } from '../overview-user-profile-notable/notable-details/notable-details.component';
@@ -135,10 +135,10 @@ export class AddOrEditNotableComponent {
             editedUser.graphPrice = TableUtils.convertDollarsToCents(this.user.graphPrice);
           }
           if (this.user.brokerTake !== this.editNotableData.notable.brokerTake) {
-            editedUser.brokerTake = this.user.brokerTake;
+            editedUser.brokerTake = parseInt(this.user.brokerTake.toString());
           }
           if (this.user.maxGraphRequestsCount !== this.editNotableData.notable.maxGraphRequestsCount) {
-            editedUser.maxGraphRequestsCount = this.user.maxGraphRequestsCount;
+            editedUser.maxGraphRequestsCount = parseInt(this.user.maxGraphRequestsCount.toString());
           }
           if (this.user.availableForSigning !== this.editNotableData.notable.availableForSigning) {
             editedUser.availableForSigning = this.user.availableForSigning;
@@ -157,8 +157,8 @@ export class AddOrEditNotableComponent {
               await this.uploadIntroVideoFile();
               editedUser.introVideoKey = this.user.introVideoKey;
             } else {
-              this.user.introVideoKey = '';
-              editedUser.introVideoKey = '';
+              this.user.introVideoKey = null;
+              editedUser.introVideoKey = null;
             }
           }
           await this.notableService.updateOne(this.user._id, editedUser);
@@ -260,6 +260,18 @@ export class AddOrEditNotableComponent {
     this.onBlurEmail(event);
   }
 
+  brokerTakeBlur() {
+    if (StringUtils.isEmpty(this.user.brokerTake.toString())) {
+      this.user.brokerTake = 0;
+    }
+  }
+
+  maxGraphRequestsBlur() {
+    if (StringUtils.isEmpty(this.user.maxGraphRequestsCount.toString())) {
+      this.user.maxGraphRequestsCount = 0;
+    }
+  }
+
   removeEmail(email: string): void {
     const index = this.emails.indexOf(email);
 
@@ -355,7 +367,20 @@ export class AddOrEditNotableComponent {
         duration: this.introVideoFile.duration,
       },
     });
-    this.user.introVideoKey = uploadGraphVideo.key;
+
+    const thumbnailBlob = (await this.fileService.getVideoThumbnail(this.introVideoFile.file)) as Blob;
+    const thumbnailFile = new File([thumbnailBlob], `thumbnail for ${this.introVideoFile.filename}`, {
+      type: 'image/jpeg',
+    });
+    const uploadThumbnailFile = await this.uploadService.uploadFile({
+      name: thumbnailFile.name,
+      scope: UploadScope.videoThumbnail,
+      file: thumbnailFile,
+      metadata: {
+        filename: thumbnailFile.name,
+        size: thumbnailFile.size,
+      },
+    });
   }
 
   async uploadProfilePictureFile() {

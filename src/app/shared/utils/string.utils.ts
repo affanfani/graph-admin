@@ -43,4 +43,9 @@ export class StringUtils {
     }
     return uppercaseTimeFormat(new DatePipe('en-US').transform(value, 'MMMM d, h:mm a'));
   }
+
+  public static isEmpty(str: string | null | undefined) {
+    if (str === null || str === undefined || str === '') return true;
+    return false;
+  }
 }
