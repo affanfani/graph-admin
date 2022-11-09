@@ -320,9 +320,7 @@ export class AddOrEditNotableComponent {
   }
 
   handleChangeProfilePicture(event) {
-    console.log('was here');
     this.hasChangedAssets.hasChangedProfilePicture = true;
-    console.log('this.hasChangedAssets.hasChangedProfilePicture ', this.hasChangedAssets.hasChangedProfilePicture);
     if (event && event.file != null) {
       this.profilePictureFile = event;
       return;
