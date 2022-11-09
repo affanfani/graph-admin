@@ -119,6 +119,7 @@ export class AddOrEditNotableComponent {
       switch (this.mode) {
         case 'edit':
           let editedUser: Partial<Notable> = {};
+          const editedUserId = this.user._id;
           if (this.user.firstName !== this.editNotableData.notable.firstName) {
             editedUser.firstName = this.user.firstName;
           }
@@ -145,39 +146,38 @@ export class AddOrEditNotableComponent {
           }
           if (this.hasChangedAssets.hasChangedProfilePicture) {
             if (this.profilePictureFile) {
-              await this.uploadProfilePictureFile();
+              await this.uploadProfilePictureFile(editedUserId);
             } else {
-              this.user.profilePictureKey = undefined;
-              editedUser.profilePictureKey = undefined;
+              editedUser.profilePictureKey = null;
             }
           }
           if (this.hasChangedAssets.hasChangedGraphVideo) {
             if (this.introVideoFile) {
-              await this.uploadIntroVideoFile();
-              await this.uploadIntroVideoThumbnailFile();
+              await this.uploadIntroVideoFile(editedUserId);
+              await this.uploadIntroVideoThumbnailFile(editedUserId);
             } else {
-              this.user.introVideoKey = undefined;
-              editedUser.introVideoKey = undefined;
+              editedUser.introVideoKey = null;
             }
           }
-          await this.notableService.updateOne(this.user._id, editedUser);
+          await this.notableService.updateOne(editedUserId, editedUser);
           await this.toast.show('Notable updated');
           this.closeAddOrEditNotable(true);
           break;
         case 'add':
-          if (this.profilePictureFile) {
-            await this.uploadProfilePictureFile();
-          }
-          if (this.introVideoFile) {
-            await this.uploadIntroVideoFile();
-          }
-
           const newNotable = await this.notableService.addOne({
             ...this.user,
             brokerTake: parseInt(this.user.brokerTake.toString()),
             graphPrice: parseInt(TableUtils.convertDollarsToCents(this.user.graphPrice).toString()),
             phone: formatNumber(parseNumber(this.user.phone, 'US') as ParsedNumber, 'E.164'),
           });
+          const newNotableId = newNotable._id;
+
+          if (this.profilePictureFile) {
+            await this.uploadProfilePictureFile(newNotableId);
+          }
+          if (this.introVideoFile) {
+            await this.uploadIntroVideoFile(newNotableId);
+          }
 
           if (this.backgroundVideosFiles) {
             const assetsKeys: NotableAsset[] = [];
@@ -217,7 +217,7 @@ export class AddOrEditNotableComponent {
             );
             const createAssets: CreateAssets = {
               assetsKeys,
-              notableId: newNotable._id,
+              notableId: newNotableId,
             };
             await this.assetsService.addOne(createAssets);
           }
@@ -227,7 +227,7 @@ export class AddOrEditNotableComponent {
             height: '100vh',
             maxWidth: '100vw',
             data: {
-              notableId: newNotable._id,
+              notableId: newNotableId,
             },
           });
           this.closeAddOrEditNotable(true);
@@ -353,11 +353,12 @@ export class AddOrEditNotableComponent {
     }
   }
 
-  async uploadIntroVideoFile() {
+  async uploadIntroVideoFile(notableId: string) {
     await this.uploadService.uploadFile({
       name: this.introVideoFile.filename,
       scope: UploadScope.notableIntroVideo,
       file: this.introVideoFile.file,
+      owner: notableId,
       metadata: {
         filename: this.introVideoFile.filename,
         height: this.introVideoFile.height,
@@ -368,7 +369,7 @@ export class AddOrEditNotableComponent {
     });
   }
 
-  async uploadIntroVideoThumbnailFile() {
+  async uploadIntroVideoThumbnailFile(notableId: string) {
     const thumbnailBlob = (await this.fileService.getVideoThumbnail(this.introVideoFile.file)) as Blob;
     const thumbnailFile = new File([thumbnailBlob], `thumbnail for ${this.introVideoFile.filename}`, {
       type: 'image/jpeg',
@@ -377,6 +378,7 @@ export class AddOrEditNotableComponent {
       name: thumbnailFile.name,
       scope: UploadScope.notableIntroVideoThumbnail,
       file: thumbnailFile,
+      owner: notableId,
       metadata: {
         filename: thumbnailFile.name,
         size: thumbnailFile.size,
@@ -384,11 +386,12 @@ export class AddOrEditNotableComponent {
     });
   }
 
-  async uploadProfilePictureFile() {
+  async uploadProfilePictureFile(notableId: string) {
     await this.uploadService.uploadFile({
       name: this.profilePictureFile.filename,
       scope: UploadScope.notableProfilePicture,
       file: this.profilePictureFile.file,
+      owner: notableId,
       metadata: {
         filename: this.profilePictureFile.filename,
         height: this.profilePictureFile.height,
