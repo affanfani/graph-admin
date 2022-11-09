@@ -190,6 +190,23 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
   }
 
   loadAsset(shouldPlayAfterLoad = true) {
+    const loadAssetMetadata = () => {
+      this.assetElement.nativeElement.addEventListener('loadedmetadata', async () => {
+        this.assetDuration = Math.round(this.assetElement.nativeElement.duration);
+        this.percentages = [...Array(this.assetDuration + 1).keys()];
+        this.isLoading = false;
+        this.isAssetLoaded = true;
+        if (shouldPlayAfterLoad) {
+          this.playAsset();
+        }
+      });
+    };
+
+    if (this.shouldPreloadAsset && !this.assetDuration) {
+      loadAssetMetadata();
+      return;
+    }
+
     if (this.isAssetLoaded) {
       if (shouldPlayAfterLoad) {
         this.playAsset();
@@ -202,19 +219,7 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
       // IMPORTANT: do not set src for local files
       this.assetElement.nativeElement.src = this.givenAsset.key.toString();
     }
-    this.assetElement.nativeElement.addEventListener('loadedmetadata', async () => {
-      this.assetDuration = Math.round(this.assetElement.nativeElement.duration);
-      this.percentages = [...Array(this.assetDuration + 1).keys()];
-      this.isLoading = false;
-      this.isAssetLoaded = true;
-      if (!this.shouldPreloadAsset) {
-        // preloaded files have isAssetLoaded flag set in ngAfterContentInit
-        this.isAssetLoaded = true;
-      }
-      if (shouldPlayAfterLoad) {
-        this.playAsset();
-      }
-    });
+    loadAssetMetadata();
   }
 
   playAsset() {

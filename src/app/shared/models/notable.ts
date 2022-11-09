@@ -54,7 +54,8 @@ export interface Notable extends BaseUser {
   email: string;
   emails?: string[]; // deprecated - it was in initial implementation
   bio: string;
-  introVideo: NotableAssetDisplayed;
+  introVideoKey?: string;
+  introVideoUrl?: string;
   soundtracksKeys?: NotableAsset[]; // only for adding
   soundtracks?: NotableAssetDisplayed[];
   backgroundVideosKeys?: NotableAsset[]; // only for adding

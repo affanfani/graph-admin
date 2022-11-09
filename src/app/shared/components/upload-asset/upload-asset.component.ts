@@ -84,22 +84,36 @@ export class UploadAssetComponent implements OnInit {
       }
 
       if (this.assetType === AssetType.video || this.assetType === AssetType.brush) {
-        this.fileService.validateVideoResolution(event, this.putFileEventDetails, this.startLoading, this.stopLoading);
+        this.fileService.validateVideoResolution(
+          event,
+          this.putFileEventDetails(event),
+          this.startLoading(),
+          this.stopLoading()
+        );
+      } else {
+        this.putFileEventDetails(event);
       }
     }
     this.emitChanges();
   }
 
-  startLoading = () => {
+  startLoading() {
     this.isLoading = true;
-  };
+  }
 
-  stopLoading = () => {
+  stopLoading() {
     this.isLoading = false;
-  };
+  }
 
-  putFileEventDetails = (file: File) => {
-    this.putAssetEventDetails(file);
+  putFileEventDetails(file: File) {
+    this.fileDetails = {
+      file: file,
+      filename: file.name,
+      size: file.size,
+      extension: /(?:\.([^.]+))?$/.exec(file.name)[0],
+      type: file.type,
+      dataUrl: this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(file)),
+    };
     this.multipleFilesDetails.push({
       ...this.fileDetails,
     });
@@ -108,21 +122,10 @@ export class UploadAssetComponent implements OnInit {
       key: this.fileDetails.dataUrl,
       type: this.assetType,
     });
-  };
+  }
 
   private isFileAlreadyPendingUpload(filename: string) {
     return this.multipleFilesDetails.findIndex((item) => item.filename === filename) !== -1;
-  }
-
-  private putAssetEventDetails(event: File) {
-    this.fileDetails = {
-      file: event,
-      filename: event.name,
-      size: event.size,
-      extension: /(?:\.([^.]+))?$/.exec(event.name)[0],
-      type: event.type,
-      dataUrl: this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(event)),
-    };
   }
 
   private emitChanges() {
