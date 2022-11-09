@@ -25,6 +25,7 @@ export interface ProfileDialogCloseResult {
 })
 export class ProfileDialogComponent {
   error: any;
+  isLoading = false;
   hidePassword: boolean = true;
   hideNewPassword: boolean = true;
   hideConfirmPassword: boolean = true;
@@ -63,12 +64,12 @@ export class ProfileDialogComponent {
     const closeResult: ProfileDialogCloseResult = {
       hasUploadedFile: this.hasUploadedFile,
     };
-
+    this.isLoading = true;
     try {
       // Upload new image only if user selected an image
       if (this.fileDetails) {
         this.hasUploadedFile = true;
-        const upload = await this.uploadService.uploadFile({
+        await this.uploadService.uploadFile({
           name: this.fileDetails.filename,
           scope: this.getUploadScope(),
           owner: this.authService.user._id,
@@ -80,13 +81,14 @@ export class ProfileDialogComponent {
             size: this.fileDetails.size,
           },
         });
-        this.data.profilePictureKey = upload.key;
       }
       await this.adminUserService.updateOne(this.authService.user._id, this.data);
       this.dialogRef.close(closeResult);
       this.toastService.showSuccess('Changes were saved');
     } catch (error) {
       this.toastService.showError(error);
+    } finally {
+      this.isLoading = false;
     }
   }
 
@@ -120,6 +122,7 @@ export class ProfileDialogComponent {
   }
 
   async changePassword() {
+    this.isLoading = true;
     try {
       if (this.data.newPassword !== this.data.confirmPassword) {
         throw Error('New password and confirm password must match.');
@@ -135,6 +138,8 @@ export class ProfileDialogComponent {
       this.successDialogService.openSuccessDialog();
     } catch (error) {
       this.error = error;
+    } finally {
+      this.isLoading = false;
     }
   }
 }

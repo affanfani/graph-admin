@@ -56,11 +56,13 @@ export class EditAdminDialogComponent {
   async onSaveChanges(): Promise<void> {
     this.isLoading = true;
     try {
+      const updatedAdmin = await this.adminUserService.updateOne(this.data._id, this.data);
       if (this.fileDetails) {
-        const upload = await this.uploadService.uploadFile({
+        await this.uploadService.uploadFile({
           name: this.fileDetails.filename,
           scope: this.getUploadScope(),
           file: this.fileDetails.file,
+          owner: updatedAdmin._id,
           metadata: {
             filename: this.fileDetails.filename,
             height: this.fileDetails.height,
@@ -68,10 +70,8 @@ export class EditAdminDialogComponent {
             size: this.fileDetails.size,
           },
         });
-        this.data.profilePictureKey = upload.key;
+        this.adminUserService.markUpdate();
       }
-
-      await this.adminUserService.updateOne(this.data._id, this.data);
       const closeResult: CloseEditAdminDialogComponent = {
         hasChangedRole: this.data.type !== this.data.initialType,
       };
