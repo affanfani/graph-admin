@@ -59,7 +59,7 @@ export class AddOrEditNotableComponent {
   invalidEmailsIndexes: number[] = [];
   isEmailFieldTouched = false;
   profilePictureFile: FileDetails;
-  graphVideoFile: FileDetails;
+  introVideoFile: FileDetails;
   backgroundVideosFiles: FileDetails[] = [];
   hasChangedAssets = {
     hasChangedProfilePicture: false,
@@ -78,7 +78,6 @@ export class AddOrEditNotableComponent {
     bio: '',
     graphPrice: undefined,
     brokerTake: undefined,
-    introVideoName: '',
   };
 
   constructor(
@@ -104,7 +103,7 @@ export class AddOrEditNotableComponent {
       };
     }
     if (this.user?.introVideoUrl) {
-      this.graphVideoFile = {
+      this.introVideoFile = {
         dataUrl: this.user?.introVideoUrl,
       };
     }
@@ -154,10 +153,9 @@ export class AddOrEditNotableComponent {
             }
           }
           if (this.hasChangedAssets.hasChangedGraphVideo) {
-            if (this.graphVideoFile) {
+            if (this.introVideoFile) {
               await this.uploadIntroVideoFile();
               editedUser.introVideoKey = this.user.introVideoKey;
-              editedUser.introVideoName = this.user.introVideoName;
             } else {
               this.user.introVideoKey = '';
               editedUser.introVideoKey = '';
@@ -171,7 +169,7 @@ export class AddOrEditNotableComponent {
           if (this.profilePictureFile) {
             await this.uploadProfilePictureFile();
           }
-          if (this.graphVideoFile) {
+          if (this.introVideoFile) {
             await this.uploadIntroVideoFile();
           }
 
@@ -336,29 +334,28 @@ export class AddOrEditNotableComponent {
   handleChangeIntroVideo(event) {
     this.hasChangedAssets.hasChangedGraphVideo = true;
     if (event && event.file != null) {
-      this.graphVideoFile = event;
+      this.introVideoFile = event;
       return;
     }
     if (event && event.hasOwnProperty('filename') && event.filename == undefined) {
-      this.graphVideoFile = null;
+      this.introVideoFile = null;
     }
   }
 
   async uploadIntroVideoFile() {
     const uploadGraphVideo = await this.uploadService.uploadFile({
-      name: this.graphVideoFile.filename,
+      name: this.introVideoFile.filename,
       scope: UploadScope.notableIntroVideo,
-      file: this.graphVideoFile.file,
+      file: this.introVideoFile.file,
       metadata: {
-        filename: this.graphVideoFile.filename,
-        height: this.graphVideoFile.height,
-        width: this.graphVideoFile.width,
-        size: this.graphVideoFile.size,
-        duration: this.graphVideoFile.duration,
+        filename: this.introVideoFile.filename,
+        height: this.introVideoFile.height,
+        width: this.introVideoFile.width,
+        size: this.introVideoFile.size,
+        duration: this.introVideoFile.duration,
       },
     });
     this.user.introVideoKey = uploadGraphVideo.key;
-    this.user.introVideoName = uploadGraphVideo.upload.metadata.filename;
   }
 
   async uploadProfilePictureFile() {

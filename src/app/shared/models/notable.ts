@@ -55,7 +55,6 @@ export interface Notable extends BaseUser {
   bio: string;
   introVideoKey?: string;
   introVideoUrl?: string;
-  introVideoName?: string; // only for adding
   soundtracksKeys?: NotableAsset[]; // only for adding
   soundtracks?: NotableAssetDisplayed[];
   backgroundVideosKeys?: NotableAsset[]; // only for adding
