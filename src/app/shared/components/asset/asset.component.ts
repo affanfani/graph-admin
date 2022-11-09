@@ -190,11 +190,15 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
   }
 
   loadAsset(shouldPlayAfterLoad = true) {
+    const afterAssetLoaded = () => {
+      this.assetDuration = Math.round(this.assetElement.nativeElement.duration);
+      this.percentages = [...Array(this.assetDuration + 1).keys()];
+    };
+
     if (this.isAssetLoaded) {
       if (this.shouldPreloadAsset && !this.assetDuration) {
         this.assetElement.nativeElement.addEventListener('loadedmetadata', async () => {
-          this.assetDuration = Math.round(this.assetElement.nativeElement.duration);
-          this.percentages = [...Array(this.assetDuration + 1).keys()];
+          afterAssetLoaded();
         });
       }
       if (shouldPlayAfterLoad) {
@@ -209,8 +213,7 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
       this.assetElement.nativeElement.src = this.givenAsset.key.toString();
     }
     this.assetElement.nativeElement.addEventListener('loadedmetadata', async () => {
-      this.assetDuration = Math.round(this.assetElement.nativeElement.duration);
-      this.percentages = [...Array(this.assetDuration + 1).keys()];
+      afterAssetLoaded();
       this.isLoading = false;
       this.isAssetLoaded = true;
       if (!this.shouldPreloadAsset) {
