@@ -21,7 +21,7 @@ import { UploadScope } from 'src/app/shared/models/upload';
 import { TableUtils } from 'src/app/shared/utils/table.utils';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { SuccessScreenComponent } from 'src/app/core/success-screen/success-screen.component';
-import { AssetStatus, AssetType, CreateAssets } from 'src/app/shared/models/asset';
+import { AssetType, CreateAssets } from 'src/app/shared/models/asset';
 import { AssetsService } from 'src/app/shared/services/assets.service';
 import { FileService } from 'src/app/shared/services/file.service';
 import { AddOrEditNotableProfileDialog } from '../overview-user-profile-notable/notable-details/notable-details.component';
@@ -147,8 +147,12 @@ export class AddOrEditNotableComponent {
           if (this.hasChangedAssets.hasChangedProfilePicture) {
             if (this.profilePictureFile) {
               await this.uploadProfilePictureFile(editedUserId);
+              editedUser.profilePicturePlaceholderBlurhash = await this.fileService.encodeImageToBlurhash(
+                this.profilePictureFile.dataUrl
+              );
             } else {
               editedUser.profilePictureKey = null;
+              editedUser.profilePicturePlaceholderBlurhash = null;
             }
           }
           if (this.hasChangedAssets.hasChangedIntroVideo) {
@@ -164,6 +168,11 @@ export class AddOrEditNotableComponent {
           this.closeAddOrEditNotable(true);
           break;
         case 'add':
+          if (this.profilePictureFile.dataUrl) {
+            this.user.profilePicturePlaceholderBlurhash = await this.fileService.encodeImageToBlurhash(
+              this.profilePictureFile.dataUrl
+            );
+          }
           const newNotable = await this.notableService.addOne({
             ...this.user,
             brokerTake: parseInt(this.user.brokerTake.toString()),
