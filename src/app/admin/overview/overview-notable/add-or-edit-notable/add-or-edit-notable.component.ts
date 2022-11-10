@@ -147,12 +147,12 @@ export class AddOrEditNotableComponent {
           if (this.hasChangedAssets.hasChangedProfilePicture) {
             if (this.profilePictureFile) {
               await this.uploadProfilePictureFile(editedUserId);
-              editedUser.profilePicturePlaceholderBase64 = await this.fileService.encodeImageToBlurhash(
+              editedUser.profilePicturePlaceholderBlurhash = await this.fileService.encodeImageToBlurhash(
                 this.profilePictureFile.dataUrl
               );
             } else {
               editedUser.profilePictureKey = null;
-              editedUser.profilePicturePlaceholderBase64 = null;
+              editedUser.profilePicturePlaceholderBlurhash = null;
             }
           }
           if (this.hasChangedAssets.hasChangedIntroVideo) {
@@ -169,7 +169,7 @@ export class AddOrEditNotableComponent {
           break;
         case 'add':
           if (this.profilePictureFile.dataUrl) {
-            this.user.profilePicturePlaceholderBase64 = await this.fileService.encodeImageToBlurhash(
+            this.user.profilePicturePlaceholderBlurhash = await this.fileService.encodeImageToBlurhash(
               this.profilePictureFile.dataUrl
             );
           }

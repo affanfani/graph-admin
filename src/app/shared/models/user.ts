@@ -20,7 +20,7 @@ export interface BaseUser extends BaseModel {
   lastActivity?: Date;
   profilePictureUrl?: string;
   profilePictureKey?: string;
-  profilePicturePlaceholderBase64?: string;
+  profilePicturePlaceholderBlurhash?: string;
   // only for editing
   password?: string;
 }
