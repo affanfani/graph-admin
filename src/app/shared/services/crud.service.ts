@@ -70,4 +70,8 @@ export abstract class CrudService<T> {
     this.dataChangedSubject.next(true);
     return result;
   }
+
+  markUpdate() {
+    this.dataChangedSubject.next(true);
+  }
 }
