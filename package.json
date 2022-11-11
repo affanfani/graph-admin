@@ -32,7 +32,6 @@
     "@ng-select/ng-select": "^8.1.1",
     "@ngneat/until-destroy": "^9.0.0",
     "angularx-qrcode": "^13.0.15",
-    "blurhash": "^2.0.4",
     "dayjs": "^1.10.5",
     "include-media": "^1.4.10",
     "libphonenumber-js": "^1.10.11",

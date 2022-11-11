@@ -1,6 +1,4 @@
 import { Injectable } from '@angular/core';
-import { SafeResourceUrl } from '@angular/platform-browser';
-import { encode } from 'blurhash';
 import { drawImageOnCanvasCover } from '../utils/canvas.utils';
 import { ToastService } from './toast.service';
 
@@ -80,28 +78,5 @@ export class FileService {
       }
       stopLoading;
     });
-  }
-
-  async encodeImageToBlurhash(imageUrl: string | ArrayBuffer | SafeResourceUrl) {
-    const loadImage = async (imageUrl: string | ArrayBuffer | SafeResourceUrl) =>
-      new Promise<HTMLImageElement>((resolve, reject) => {
-        const img = new Image();
-        img.onload = () => resolve(img);
-        img.onerror = (...args) => reject(args);
-        img.src = imageUrl.toString();
-      });
-
-    const getImageData = (image: HTMLImageElement) => {
-      const canvas = document.createElement('canvas');
-      canvas.width = image.width;
-      canvas.height = image.height;
-      const context = canvas.getContext('2d');
-      context.drawImage(image, 0, 0);
-      return context.getImageData(0, 0, image.width, image.height);
-    };
-
-    const image = await loadImage(imageUrl);
-    const imageData = getImageData(image);
-    return encode(imageData.data, imageData.width, imageData.height, 4, 4);
   }
 }
