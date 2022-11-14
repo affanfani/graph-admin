@@ -21,7 +21,7 @@ import { UploadScope } from 'src/app/shared/models/upload';
 import { TableUtils } from 'src/app/shared/utils/table.utils';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { SuccessScreenComponent } from 'src/app/core/success-screen/success-screen.component';
-import { AssetStatus, AssetType, CreateAssets } from 'src/app/shared/models/asset';
+import { AssetType, CreateAssets } from 'src/app/shared/models/asset';
 import { AssetsService } from 'src/app/shared/services/assets.service';
 import { FileService } from 'src/app/shared/services/file.service';
 import { AddOrEditNotableProfileDialog } from '../overview-user-profile-notable/notable-details/notable-details.component';
@@ -157,6 +157,7 @@ export class AddOrEditNotableComponent {
               await this.uploadProfilePictureFile(editedUserId);
             } else {
               editedUser.profilePictureKey = null;
+              editedUser.profilePicturePlaceholderBlurhash = null;
             }
           }
           if (this.hasChangedAssets.hasChangedIntroVideo) {
