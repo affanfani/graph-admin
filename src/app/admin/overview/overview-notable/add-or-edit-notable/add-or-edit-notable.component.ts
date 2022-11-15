@@ -77,6 +77,7 @@ export class AddOrEditNotableComponent {
     email: '',
     bio: '',
     graphPrice: undefined,
+    graphWithVoiceOverPrice: undefined,
     brokerTake: undefined,
   };
 
@@ -109,6 +110,7 @@ export class AddOrEditNotableComponent {
     }
     this.emails = [this.user?.email || this.user.emails[0]];
     this.user.graphPrice = TableUtils.convertCentsToDollars(this.user.graphPrice);
+    this.user.graphWithVoiceOverPrice = TableUtils.convertCentsToDollars(this.user.graphWithVoiceOverPrice);
   }
 
   async onSubmit() {
@@ -134,6 +136,12 @@ export class AddOrEditNotableComponent {
           }
           if (this.user.graphPrice !== TableUtils.convertCentsToDollars(this.editNotableData.notable.graphPrice)) {
             editedUser.graphPrice = TableUtils.convertDollarsToCents(this.user.graphPrice);
+          }
+          if (
+            this.user.graphWithVoiceOverPrice !==
+            TableUtils.convertCentsToDollars(this.editNotableData.notable.graphWithVoiceOverPrice)
+          ) {
+            editedUser.graphWithVoiceOverPrice = TableUtils.convertDollarsToCents(this.user.graphWithVoiceOverPrice);
           }
           if (this.user.brokerTake !== this.editNotableData.notable.brokerTake) {
             editedUser.brokerTake = parseInt(this.user.brokerTake.toString());
@@ -169,6 +177,9 @@ export class AddOrEditNotableComponent {
             ...this.user,
             brokerTake: parseInt(this.user.brokerTake.toString()),
             graphPrice: parseInt(TableUtils.convertDollarsToCents(this.user.graphPrice).toString()),
+            graphWithVoiceOverPrice: parseInt(
+              TableUtils.convertDollarsToCents(this.user.graphWithVoiceOverPrice).toString()
+            ),
             phone: formatNumber(parseNumber(this.user.phone, 'US') as ParsedNumber, 'E.164'),
           });
           const newNotableId = newNotable._id;

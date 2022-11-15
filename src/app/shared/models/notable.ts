@@ -50,6 +50,7 @@ export interface Notable extends BaseUser {
   profession: string;
   phone: string;
   graphPrice: number; // in cents
+  graphWithVoiceOverPrice?: number; // in cents
   brokerTake: number; // percentage
   email: string;
   emails?: string[]; // deprecated - it was in initial implementation

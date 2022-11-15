@@ -175,6 +175,28 @@
       </div>
 
       <div class="form-box">
+        <p>Graph price with voice over</p>
+        <div class="item">
+          <div class="input-with-icon graph-price-box">
+            <span>$</span>
+            <input
+              [(ngModel)]="user.graphWithVoiceOverPrice"
+              type="graphWithVoiceOverPrice"
+              id="graphWithVoiceOverPrice"
+              name="graphWithVoiceOverPrice"
+              required
+              numbersOnly
+              greaterThanZero
+              placeholder="0"
+              min="1"
+              maxlength="20"
+            />
+            <app-input-error>Graph price with voice over is invalid.</app-input-error>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-box">
         <p>Profit take</p>
         <div class="item">
           <div class="input-with-icon profit-take-box">
