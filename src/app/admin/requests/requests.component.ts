@@ -37,7 +37,6 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
   }
 
   async exportCsv() {
-    console.log('selection');
     try {
       this.exportLoading = true;
 
