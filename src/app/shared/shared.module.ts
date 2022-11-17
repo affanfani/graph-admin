@@ -78,6 +78,7 @@ import { DragDropModule } from '@angular/cdk/drag-drop';
 import { SortByColumnNameComponent } from './components/sort-by-column-name/sort-by-column-name.component';
 import { SortBySoundtrackCategoryComponent } from './components/sort-by-soundtrack-category/sort-by-soundtrack-category.component';
 import { SortByStatusComponent } from './components/sort-by-status/sort-by-status.component';
+import { IntervalDisplayPipe } from './pipes/interval-display.pipe';
 registerLocaleData(localeEnGb);
 
 export const DATE_FORMATS: MatDateFormats = {
@@ -179,6 +180,7 @@ const usedModules = [
     SortByColumnNameComponent,
     SortBySoundtrackCategoryComponent,
     SortByStatusComponent,
+    IntervalDisplayPipe,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -237,6 +239,7 @@ const usedModules = [
     SortByColumnNameComponent,
     SortBySoundtrackCategoryComponent,
     SortByStatusComponent,
+    IntervalDisplayPipe,
   ],
   providers: [
     {

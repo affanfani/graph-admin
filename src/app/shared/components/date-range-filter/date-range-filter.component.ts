@@ -1,8 +1,8 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { take } from 'rxjs/operators';
 import * as dayjs from 'dayjs';
-import { DateFilterFn, MatCalendarCellClassFunction } from '@angular/material/datepicker';
+import { MatCalendarCellClassFunction } from '@angular/material/datepicker';
 
 @Component({
   selector: 'app-date-range-filter',
@@ -10,6 +10,8 @@ import { DateFilterFn, MatCalendarCellClassFunction } from '@angular/material/da
   styleUrls: ['./date-range-filter.component.scss'],
 })
 export class DateRangeFilterComponent implements OnInit {
+  @ViewChild('endInput') endInput: ElementRef<HTMLInputElement>;
+
   @Input() startField = 'startDate';
   @Input() endField = 'endDate';
   @Input() placeholder = 'Filter by date range';
@@ -40,8 +42,12 @@ export class DateRangeFilterComponent implements OnInit {
   dateChanged() {
     if (this.start && !this.end) {
       const dateStart = new Date(this.start.toISOString());
-      if (this.prevStart && this.start.getDate() === this.prevStart.getDate()) {
-        this.start = new Date(dateStart.getTime() + dateStart.getTimezoneOffset() * 60 * 1000);
+      if (this.prevStart) {
+        if (this.start.getDate() === this.prevStart.getDate()) {
+          this.start = new Date(dateStart.getTime());
+        } else {
+          this.start = new Date(dateStart.getTime() - dateStart.getTimezoneOffset() * 60 * 1000);
+        }
       } else {
         this.start = new Date(dateStart.getTime() - dateStart.getTimezoneOffset() * 60 * 1000);
       }
@@ -51,16 +57,18 @@ export class DateRangeFilterComponent implements OnInit {
       const dateEnd = new Date(this.end.toISOString());
       this.end = new Date(dateEnd.getTime() - dateEnd.getTimezoneOffset() * 60 * 1000);
 
-      if (this.start.getDate() === this.end.getDate()) {
-        // if same day, add 23:59:59 time to end date
-        let dayjsEnd = dayjs(this.end);
-        dayjsEnd = dayjsEnd.add(23, 'hours');
-        dayjsEnd = dayjsEnd.add(59, 'minutes');
-        dayjsEnd = dayjsEnd.add(59, 'seconds');
-        this.end = dayjsEnd.toDate();
-      }
+      let dayjsEnd = dayjs(this.end);
+      dayjsEnd = dayjsEnd.add(23, 'hours');
+      dayjsEnd = dayjsEnd.add(59, 'minutes');
+      dayjsEnd = dayjsEnd.add(59, 'seconds');
+      this.end = dayjsEnd.toDate();
     }
-    if (!this.start || !this.end || this.start.getDate() > this.end.getDate()) {
+    if (
+      !this.start ||
+      !this.end ||
+      this.start.getDate() > this.end.getDate() ||
+      (this.prevStart && this.prevStart.getDate() > this.start.getDate())
+    ) {
       return;
     }
     this.router.navigate([], {
