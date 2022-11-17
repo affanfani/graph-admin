@@ -19,8 +19,19 @@ export class TimeDisplayPipe extends DatePipe implements PipeTransform {
     if (!value) {
       return null;
     }
-    if (this.daysSinceGivenDate(value) === 0) {
+
+    const hoursSinceGivenDate = (date: Date) => {
+      return dayjs().diff(dayjs(date), 'hours');
+    };
+    const getTodayHoursSinceMidnight = () => new Date().getHours();
+    const isToday = () => getTodayHoursSinceMidnight() > hoursSinceGivenDate(value);
+    const isYesterday = () => hoursSinceGivenDate(value) < 48;
+
+    if (isToday()) {
       return 'Today, '.concat(this.uppercaseTimeFormat(super.transform(value, 'h:mm a')));
+    }
+    if (isYesterday()) {
+      return 'Yersterday, '.concat(this.uppercaseTimeFormat(super.transform(value, 'h:mm a')));
     }
     if (this.daysSinceGivenDate(value) >= 365) {
       return this.uppercaseTimeFormat(super.transform(value, 'MMMM d, y, h:mm a'));

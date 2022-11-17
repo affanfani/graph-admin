@@ -27,16 +27,28 @@ export class StringUtils {
       return dayjs().diff(dayjs(date), 'days');
     };
 
+    const hoursSinceGivenDate = (date: Date) => {
+      return dayjs().diff(dayjs(date), 'hours');
+    };
+
     const uppercaseTimeFormat = (time: string) => {
       // uppercase last 2 characters, meaning am/pm
       return time.slice(0, -2).concat(time.slice(-2).toUpperCase());
     };
 
+    const getTodayHoursSinceMidnight = () => new Date().getHours();
+    const isToday = () => getTodayHoursSinceMidnight() > hoursSinceGivenDate(value);
+    const isYesterday = () => hoursSinceGivenDate(value) < 48;
+
     if (!value) {
       return null;
     }
-    if (daysSinceGivenDate(value) === 0) {
+
+    if (isToday()) {
       return 'Today, '.concat(uppercaseTimeFormat(new DatePipe('en-US').transform(value, 'h:mm a')));
+    }
+    if (isYesterday()) {
+      return 'Yersterday, '.concat(uppercaseTimeFormat(new DatePipe('en-US').transform(value, 'h:mm a')));
     }
     if (daysSinceGivenDate(value) >= 365) {
       return uppercaseTimeFormat(new DatePipe('en-US').transform(value, 'MMMM d, y, h:mm a'));
