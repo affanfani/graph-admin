@@ -3,7 +3,7 @@
     type="text"
     [placeholder]="placeholder"
     readonly
-    [value]="startInput.value + (endInput.value ? ' - ' : '') + (endInput.value | intervalDisplay)"
+    [value]="startInput.value + (endInput.value ? ' - ' : '') + endInput.value"
     class="picker-date-range"
   />
 
