@@ -54,7 +54,7 @@ export class UploadAssetComponent implements OnInit {
     }
   }
 
-  onMultipleFilesSelected(events: File[]) {
+  async onMultipleFilesSelected(events: File[]) {
     if (!events) return;
 
     for (const event of events) {
@@ -84,12 +84,10 @@ export class UploadAssetComponent implements OnInit {
       }
 
       if (this.assetType === AssetType.video || this.assetType === AssetType.brush) {
-        this.fileService.validateVideoResolution(
-          event,
-          this.putFileEventDetails(event),
-          this.startLoading(),
-          this.stopLoading()
-        );
+        const isVideoResolutionValid = await this.fileService.isVideoResolutionValid(event);
+        if (isVideoResolutionValid) {
+          this.putFileEventDetails(event);
+        }
       } else {
         this.putFileEventDetails(event);
       }
