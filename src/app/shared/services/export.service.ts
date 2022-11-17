@@ -17,9 +17,13 @@ export class ExportService {
       columns: string[];
       columnDelimiter?: string;
       lineDelimiter?: string;
+      ids?: string[];
     }
   ) {
     let allData: T[] = await this.getCsvData(service, params);
+    if (options.ids?.length) {
+      allData = allData.filter((item: any) => options.ids.includes(item._id));
+    }
 
     this.generateCsv(allData, filename, {
       headers: options.headers,
@@ -56,10 +60,15 @@ export class ExportService {
     const getDeepProperty = (item: any, prop: string) => prop.split('.').reduce((a, b) => a[b], item);
 
     let result = headers.join(columnDelimiter) + lineDelimiter;
-    result += data
-      .map((item) => columns.map((column) => this.escapeCsvItem(getDeepProperty(item, column))))
-      .map((item) => item.join(columnDelimiter))
-      .join(lineDelimiter);
+    try {
+      result += data
+        .map((item) => columns.map((column) => this.escapeCsvItem(getDeepProperty(item, column))))
+        .map((item) => item.join(columnDelimiter))
+        .join(lineDelimiter);
+    } catch (error) {
+      // for debugging
+      console.error('error', error);
+    }
 
     const csv = 'data:text/csv;charset=utf-8,' + result;
     const blob = new Blob([result], { type: csv });
@@ -73,6 +82,7 @@ export class ExportService {
     if ('undefined' === value) {
       return '';
     }
+    value = value.toString();
     if (value.includes(',')) {
       value = value.replace('"', '""');
       return `"${value}"`;
