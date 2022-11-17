@@ -108,7 +108,15 @@
       </ng-container>
 
       <ng-container matColumnDef="totalCost">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header>Total Cost</th>
+        <th mat-header-cell *matHeaderCellDef>
+          <app-sort-by-column-name
+            [queryParams]="queryParams"
+            [setQueryParams]="setQueryParams"
+            columnName="price"
+            columnDisplayName="Total Cost"
+            [sortColumnTypeInput]="sortColumnType.NUMERICAL"
+          ></app-sort-by-column-name>
+        </th>
         <td mat-cell *matCellDef="let row" class="cell-right">{{ row.price }}</td>
       </ng-container>
 
