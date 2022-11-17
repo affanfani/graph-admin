@@ -18,6 +18,7 @@ export class DateRangeFilterComponent implements OnInit {
   @Input() max: Date;
   @Input() dateClass: MatCalendarCellClassFunction<Date>;
 
+  prevStart: Date;
   start: Date;
   end: Date;
 
@@ -37,11 +38,36 @@ export class DateRangeFilterComponent implements OnInit {
   }
 
   dateChanged() {
+    if (this.start && !this.end) {
+      const dateStart = new Date(this.start.toISOString());
+      if (this.prevStart && this.start.getDate() === this.prevStart.getDate()) {
+        this.start = new Date(dateStart.getTime() + dateStart.getTimezoneOffset() * 60 * 1000);
+      } else {
+        this.start = new Date(dateStart.getTime() - dateStart.getTimezoneOffset() * 60 * 1000);
+      }
+      this.prevStart = this.start;
+    }
+    if (this.end) {
+      const dateEnd = new Date(this.end.toISOString());
+      this.end = new Date(dateEnd.getTime() - dateEnd.getTimezoneOffset() * 60 * 1000);
+
+      if (this.start.getDate() === this.end.getDate()) {
+        // if same day, add 23:59:59 time to end date
+        let dayjsEnd = dayjs(this.end);
+        dayjsEnd = dayjsEnd.add(23, 'hours');
+        dayjsEnd = dayjsEnd.add(59, 'minutes');
+        dayjsEnd = dayjsEnd.add(59, 'seconds');
+        this.end = dayjsEnd.toDate();
+      }
+    }
+    if (!this.start || !this.end || this.start.getDate() > this.end.getDate()) {
+      return;
+    }
     this.router.navigate([], {
       relativeTo: this.route,
       queryParams: {
-        [this.startField]: this.start?.toISOString() ?? null,
-        [this.endField]: this.end?.toISOString() ?? null,
+        [this.startField]: this.start.toISOString(),
+        [this.endField]: this.end.toISOString(),
       },
       queryParamsHandling: 'merge',
       replaceUrl: true,
@@ -51,6 +77,14 @@ export class DateRangeFilterComponent implements OnInit {
   clear() {
     this.start = null;
     this.end = null;
-    this.dateChanged();
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: {
+        [this.startField]: null,
+        [this.endField]: null,
+      },
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    });
   }
 }
