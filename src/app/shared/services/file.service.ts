@@ -61,22 +61,22 @@ export class FileService {
     });
   }
 
-  async validateVideoResolution(file: File, cbFn: void, startLoading: void, stopLoading: void) {
-    startLoading;
-
-    const video = document.createElement('video');
-    video.src = URL.createObjectURL(file);
-    video.addEventListener('loadedmetadata', () => {
-      if (video.videoWidth !== VIDEO_WIDTH || video.videoHeight !== VIDEO_HEIGHT) {
-        // invalid resolution
-        this.toastService.show(
-          `Video ${file.name} resolution width must be ${VIDEO_WIDTH} pixels and ${VIDEO_HEIGHT} pixels height.`
-        );
-      } else {
-        // valid resolution
-        cbFn;
-      }
-      stopLoading;
+  async isVideoResolutionValid(file: File) {
+    return new Promise((resolve, reject) => {
+      const video = document.createElement('video');
+      video.src = URL.createObjectURL(file);
+      video.addEventListener('loadedmetadata', () => {
+        if (video.videoWidth !== VIDEO_WIDTH || video.videoHeight !== VIDEO_HEIGHT) {
+          // invalid resolution
+          this.toastService.show(
+            `Video ${file.name} resolution width must be ${VIDEO_WIDTH} pixels and ${VIDEO_HEIGHT} pixels height.`
+          );
+          resolve(false);
+        } else {
+          // valid resolution
+          resolve(true);
+        }
+      });
     });
   }
 }

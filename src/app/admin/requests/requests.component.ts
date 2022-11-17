@@ -52,8 +52,30 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
         length: batchSize,
       };
 
-      const columns = ['for.name', '_id', 'notable.fullName', 'status', 'price', 'createdAt'];
-      const headers = ['Client name', 'Order ID', 'Notable Name', 'Status', 'Total Cost', 'Order date'];
+      const columns = [
+        'for.name',
+        '_id',
+        'notable.fullName',
+        'status',
+        'price',
+        'notable.brokerTake',
+        'notable.brokerTake',
+        'notable.brokerTake',
+        'notable.brokerTake',
+        'createdAt',
+      ];
+      const headers = [
+        'Client name',
+        'Order ID',
+        'Notable Name',
+        'Status',
+        'Total Cost',
+        'Broker / Concierge Take',
+        'Stripe Cut (not real)',
+        'Graph cut (not real)',
+        'Notable Cut (not real)',
+        'Order date',
+      ];
       await this.exportService.exportCsv<Request, RequestService>(
         this.requestService,
         { ...queryParams, start: 0 },
@@ -61,6 +83,7 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
         {
           headers,
           columns,
+          ids: this.selection?.selected || [],
         }
       );
     } catch (error) {
