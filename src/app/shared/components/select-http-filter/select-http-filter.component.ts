@@ -89,7 +89,7 @@ export class SelectHttpFilterComponent implements OnInit {
       .pipe(
         map((val) =>
           val.map((item) => ({
-            label: item[this.labelField] || this.labelFieldFunction(item),
+            label: this.labelField ? item[this.labelField] : this.labelFieldFunction(item),
             value: item[this.valueField],
             ...(this.imageField && { image: item[this.imageField] }),
           }))
