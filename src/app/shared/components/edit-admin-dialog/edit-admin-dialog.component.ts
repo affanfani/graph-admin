@@ -8,6 +8,7 @@ import { AuthService } from '../../services/auth.service';
 import { TabService } from '../../services/tab.service';
 import { ToastService } from '../../services/toast.service';
 import { UploadService } from '../../services/upload.service';
+import { ErrorUtils } from '../../utils/error.utils';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
 import { AcceptedMimeTypes, FileDetails } from '../upload/upload.component';
 
@@ -47,19 +48,21 @@ export class EditAdminDialogComponent {
   getUploadScope() {
     const userType = this.authService.user.type;
     if (userType === AdminType.SUPERADMIN || userType === AdminType.CONCIERGE || userType === AdminType.BROKER) {
-      return UploadScope.adminProfile;
+      return UploadScope.adminProfilePicture;
     }
-    return UploadScope.userProfile;
+    return UploadScope.userProfilePicture;
   }
 
   async onSaveChanges(): Promise<void> {
     this.isLoading = true;
     try {
+      const updatedAdmin = await this.adminUserService.updateOne(this.data._id, this.data);
       if (this.fileDetails) {
-        const upload = await this.uploadService.uploadFile({
+        await this.uploadService.uploadFile({
           name: this.fileDetails.filename,
           scope: this.getUploadScope(),
           file: this.fileDetails.file,
+          owner: updatedAdmin._id,
           metadata: {
             filename: this.fileDetails.filename,
             height: this.fileDetails.height,
@@ -67,17 +70,15 @@ export class EditAdminDialogComponent {
             size: this.fileDetails.size,
           },
         });
-        this.data.profilePictureKey = upload.key;
+        this.adminUserService.markUpdate();
       }
-
-      await this.adminUserService.updateOne(this.data._id, this.data);
       const closeResult: CloseEditAdminDialogComponent = {
         hasChangedRole: this.data.type !== this.data.initialType,
       };
       this.dialogRef.close(closeResult);
       this.toastService.showSuccess('Profile updated');
     } catch (error) {
-      this.toastService.showError(error);
+      this.toastService.showError(ErrorUtils.toString(error));
     } finally {
       this.isLoading = false;
     }

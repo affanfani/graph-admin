@@ -4,6 +4,7 @@
     [placeholder]="placeholder"
     readonly
     [value]="startInput.value + (endInput.value ? ' - ' : '') + endInput.value"
+    class="picker-date-range"
   />
 
   <mat-date-range-input [rangePicker]="picker" [min]="min" [max]="max">

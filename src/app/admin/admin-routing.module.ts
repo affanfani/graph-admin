@@ -26,6 +26,12 @@ const routes: Routes = [
         path: 'assets',
         loadChildren: () => import('./assets/assets.module').then((m) => m.AssetsModule),
       },
+      {
+        path: 'orders',
+        canActivate: [RoleGuard],
+        data: { allowedTypes: [AdminType.SUPERADMIN] },
+        loadChildren: () => import('./requests/requests.module').then((m) => m.RequestsModule),
+      },
       // {
       //   path: 'users',
       //   loadChildren: () => import('./user/user.module').then((m) => m.UserModule),

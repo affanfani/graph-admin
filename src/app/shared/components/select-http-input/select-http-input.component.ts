@@ -144,7 +144,7 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
         map((val) => {
           return val.map((item) => ({
             ...item,
-            label: item[this.labelField] || this.labelFieldFunction(item),
+            label: this.labelField ? item[this.labelField] : this.labelFieldFunction(item),
             value: item[this.valueField],
             ...(this.imageField && { image: item[this.imageField] }),
           }));

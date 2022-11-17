@@ -1,5 +1,6 @@
 import { SafeResourceUrl } from '@angular/platform-browser';
 import { AssetStatus, AssetType } from './asset';
+import { Request } from './request';
 import { BaseUser } from './user';
 
 export enum NotableStatus {
@@ -19,13 +20,13 @@ export interface NotableAsset {
   thumbnailKey?: string | ArrayBuffer | SafeResourceUrl;
   thumbnailUrl?: string;
   name: string;
-  type: AssetType;
+  type?: AssetType;
   _id?: string;
 }
 
 export interface NotableAssetDisplayed extends NotableAsset {
-  status: AssetStatus;
-  createdAt: Date;
+  status?: AssetStatus;
+  createdAt?: Date;
 }
 
 export interface NotableAssetForUpdate {
@@ -33,8 +34,8 @@ export interface NotableAssetForUpdate {
 }
 
 export enum NotableAvailableForSigningStatus {
-  active = 'active',
-  inactive = 'inactive',
+  AVAILABLE = 'available',
+  UNAVAILABLE = 'unavailable',
 }
 
 export interface DeviceVerification {
@@ -49,13 +50,13 @@ export interface Notable extends BaseUser {
   profession: string;
   phone: string;
   graphPrice: number; // in cents
+  graphWithVoiceOverPrice?: number; // in cents
   brokerTake: number; // percentage
   email: string;
   emails?: string[]; // deprecated - it was in initial implementation
   bio: string;
-  introVideoKey: string;
-  introVideo: NotableAssetDisplayed;
-  introVideoName?: string; // only for adding
+  introVideoKey?: string;
+  introVideoUrl?: string;
   soundtracksKeys?: NotableAsset[]; // only for adding
   soundtracks?: NotableAssetDisplayed[];
   backgroundVideosKeys?: NotableAsset[]; // only for adding
@@ -66,6 +67,7 @@ export interface Notable extends BaseUser {
   deviceVerification?: DeviceVerification;
   maxGraphRequestsCount: number;
   availableForSigning: NotableAvailableForSigningStatus;
+  graphs?: Request[];
 }
 
 export enum NotableProfession {

@@ -12,6 +12,14 @@ export enum AssetType {
   soundtrackCategory = 'soundtrackCategory', // enforced
 }
 
+export enum BrushType {
+  WHITE = 'White',
+  GOLD = 'Gold',
+  SILVER = 'Silver',
+  ROYAL_BLUE = 'Royal blue',
+  EMERALD = 'Emerald',
+}
+
 export enum AssetTab {
   GENERAL = 'general',
   NOTABLES = 'notables',

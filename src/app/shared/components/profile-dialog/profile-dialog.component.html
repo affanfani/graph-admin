@@ -83,7 +83,7 @@
         </div>
       </div>
 
-      <div mat-dialog-actions>
+      <div mat-dialog-actions [appLoading]="isLoading">
         <button
           mat-button
           class="save-changes-button"
@@ -157,7 +157,12 @@
           />
         </div>
         <app-password-constraints></app-password-constraints>
-        <button class="save-changes-button" [disabled]="changePasswordForm.invalid" (click)="changePassword()">
+        <button
+          class="save-changes-button"
+          [appLoading]="isLoading"
+          [disabled]="changePasswordForm.invalid"
+          (click)="changePassword()"
+        >
           <span>Set new password</span>
         </button>
         <app-error [error]="error"></app-error>

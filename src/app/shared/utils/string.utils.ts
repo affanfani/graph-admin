@@ -1,3 +1,6 @@
+import * as dayjs from 'dayjs';
+import { DatePipe } from '@angular/common';
+
 export class StringUtils {
   public static textHumanize(value: string) {
     return (value || '').replace(/([A-Z])/g, ' $1').replace(/^./, (str) => str.toUpperCase());
@@ -17,5 +20,32 @@ export class StringUtils {
   public static trimFileNameExtension(value: string) {
     if (!value || value === '') return '';
     return value?.split('.').slice(0, -1).join('.') || value;
+  }
+
+  public static parseCreatedAtDate(value: Date) {
+    const daysSinceGivenDate = (date: Date) => {
+      return dayjs().diff(dayjs(date), 'days');
+    };
+
+    const uppercaseTimeFormat = (time: string) => {
+      // uppercase last 2 characters, meaning am/pm
+      return time.slice(0, -2).concat(time.slice(-2).toUpperCase());
+    };
+
+    if (!value) {
+      return null;
+    }
+    if (daysSinceGivenDate(value) === 0) {
+      return 'Today, '.concat(uppercaseTimeFormat(new DatePipe('en-US').transform(value, 'h:mm a')));
+    }
+    if (daysSinceGivenDate(value) >= 365) {
+      return uppercaseTimeFormat(new DatePipe('en-US').transform(value, 'MMMM d, y, h:mm a'));
+    }
+    return uppercaseTimeFormat(new DatePipe('en-US').transform(value, 'MMMM d, h:mm a'));
+  }
+
+  public static isEmpty(str: string | null | undefined) {
+    if (str === null || str === undefined || str === '') return true;
+    return false;
   }
 }

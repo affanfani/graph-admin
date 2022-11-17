@@ -5,9 +5,7 @@ import { AcceptedMimeTypes, FileDetails } from '../upload/upload.component';
 import { DomSanitizer } from '@angular/platform-browser';
 import { NotableAsset } from '../../models/notable';
 import { AssetType } from '../../models/asset';
-
-const VIDEO_WIDTH = 1920;
-const VIDEO_HEIGHT = 1080;
+import { FileService } from '../../services/file.service';
 
 @Component({
   selector: 'app-upload-asset',
@@ -31,7 +29,7 @@ export class UploadAssetComponent implements OnInit {
   iconDisplay: string;
   allAssetType = AssetType;
 
-  constructor(private toastService: ToastService, private sanitizer: DomSanitizer) {}
+  constructor(private toastService: ToastService, private sanitizer: DomSanitizer, private fileService: FileService) {}
 
   ngOnInit(): void {
     switch (this.assetType) {
@@ -56,7 +54,7 @@ export class UploadAssetComponent implements OnInit {
     }
   }
 
-  onMultipleFilesSelected(events: File[]) {
+  async onMultipleFilesSelected(events: File[]) {
     if (!events) return;
 
     for (const event of events) {
@@ -86,16 +84,34 @@ export class UploadAssetComponent implements OnInit {
       }
 
       if (this.assetType === AssetType.video || this.assetType === AssetType.brush) {
-        this.validateVideoResolution(event);
-        continue;
+        const isVideoResolutionValid = await this.fileService.isVideoResolutionValid(event);
+        if (isVideoResolutionValid) {
+          this.putFileEventDetails(event);
+        }
+      } else {
+        this.putFileEventDetails(event);
       }
-      this.putFileEventDetails(event);
     }
     this.emitChanges();
   }
 
-  private putFileEventDetails(file: File) {
-    this.putAssetEventDetails(file);
+  startLoading() {
+    this.isLoading = true;
+  }
+
+  stopLoading() {
+    this.isLoading = false;
+  }
+
+  putFileEventDetails(file: File) {
+    this.fileDetails = {
+      file: file,
+      filename: file.name,
+      size: file.size,
+      extension: /(?:\.([^.]+))?$/.exec(file.name)[0],
+      type: file.type,
+      dataUrl: this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(file)),
+    };
     this.multipleFilesDetails.push({
       ...this.fileDetails,
     });
@@ -106,37 +122,8 @@ export class UploadAssetComponent implements OnInit {
     });
   }
 
-  private validateVideoResolution(file: File) {
-    this.isLoading = true;
-    const video = document.createElement('video');
-    video.src = URL.createObjectURL(file);
-    video.addEventListener('loadedmetadata', () => {
-      if (video.videoWidth !== VIDEO_WIDTH || video.videoHeight !== VIDEO_HEIGHT) {
-        // invalid resolution
-        this.toastService.show(
-          `Video ${file.name} resolution width must be ${VIDEO_WIDTH} pixels and ${VIDEO_HEIGHT} pixels height.`
-        );
-      } else {
-        // valid resolution
-        this.putFileEventDetails(file);
-      }
-      this.isLoading = false;
-    });
-  }
-
   private isFileAlreadyPendingUpload(filename: string) {
     return this.multipleFilesDetails.findIndex((item) => item.filename === filename) !== -1;
-  }
-
-  private putAssetEventDetails(event: File) {
-    this.fileDetails = {
-      file: event,
-      filename: event.name,
-      size: event.size,
-      extension: /(?:\.([^.]+))?$/.exec(event.name)[0],
-      type: event.type,
-      dataUrl: this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(event)),
-    };
   }
 
   private emitChanges() {

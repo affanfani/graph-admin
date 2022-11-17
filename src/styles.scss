@@ -373,6 +373,7 @@
 
 .search-bar-add-user-wrapper {
   padding: 16px 16px 0px 8px;
+  gap: 16px;
 }
 
 .flex-row-wrapper .w100 {
@@ -477,6 +478,7 @@ input {
           text-align: center;
           color: #373737;
           margin: 0px;
+          margin-bottom: 32px;
         }
 
         &.highlight {
@@ -490,10 +492,6 @@ input {
       }
 
       &.is-login-page {
-        p {
-          margin-bottom: 32px;
-        }
-
         & ~ button {
           margin-top: 32px;
 
@@ -716,4 +714,39 @@ img {
 
 .relative {
   position: relative;
+}
+
+.table-wrapper,
+.tab-wrapper {
+  .name-display {
+    font-weight: 700;
+    font-size: 12px;
+    color: #373737;
+    padding: 6px 0px;
+
+    &.is-audio {
+      padding: 0px;
+    }
+  }
+}
+
+.custom-assets-wrapper {
+  display: grid;
+  background-color: #fff;
+  align-content: flex-start;
+  height: fit-content;
+  padding: 16px;
+  gap: 24px;
+
+  .assets-wrapper {
+    display: grid;
+    grid-auto-flow: row;
+  }
+
+  .no-assets {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    color: #515151;
+  }
 }

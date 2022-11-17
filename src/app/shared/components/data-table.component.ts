@@ -1,5 +1,5 @@
 import { SelectionModel } from '@angular/cdk/collections';
-import { AfterViewInit, Directive, Injector, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Directive, OnInit, ViewChild } from '@angular/core';
 import { MatCheckbox } from '@angular/material/checkbox';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
@@ -11,9 +11,6 @@ import { AppInjector } from 'src/app/app.module';
 import { PagedResponse } from '../models/paged-response';
 import { TableQueryParams } from '../models/table-query-params';
 import { CrudService } from '../services/crud.service';
-import { TabService } from '../services/tab.service';
-import { Constants } from '../utils/constants';
-
 import { TableUtils } from '../utils/table.utils';
 
 @UntilDestroy()

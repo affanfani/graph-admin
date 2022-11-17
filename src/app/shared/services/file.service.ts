@@ -1,10 +1,18 @@
 import { Injectable } from '@angular/core';
 import { drawImageOnCanvasCover } from '../utils/canvas.utils';
+import { ToastService } from './toast.service';
+
+export const VIDEO_WIDTH = 1920;
+export const VIDEO_HEIGHT = 1080;
 
 @Injectable({
   providedIn: 'root',
 })
 export class FileService {
+  isLoading: boolean;
+
+  constructor(private toastService: ToastService) {}
+
   async getVideoThumbnail(file: File, seekTo?: number) {
     // Original answer: https://stackoverflow.com/a/63474748/11322237
     return new Promise((resolve, reject) => {
@@ -49,6 +57,25 @@ export class FileService {
             0.7 /* quality */
           );
         });
+      });
+    });
+  }
+
+  async isVideoResolutionValid(file: File) {
+    return new Promise((resolve, reject) => {
+      const video = document.createElement('video');
+      video.src = URL.createObjectURL(file);
+      video.addEventListener('loadedmetadata', () => {
+        if (video.videoWidth !== VIDEO_WIDTH || video.videoHeight !== VIDEO_HEIGHT) {
+          // invalid resolution
+          this.toastService.show(
+            `Video ${file.name} resolution width must be ${VIDEO_WIDTH} pixels and ${VIDEO_HEIGHT} pixels height.`
+          );
+          resolve(false);
+        } else {
+          // valid resolution
+          resolve(true);
+        }
       });
     });
   }

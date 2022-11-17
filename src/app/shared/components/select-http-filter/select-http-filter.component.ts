@@ -26,7 +26,7 @@ export class SelectHttpFilterComponent implements OnInit {
   @Input() additionalFields: string; // This fields will be passed to the "summary" query param
   @Input() multiple = false;
 
-  @Input() queryParams: { [key: string]: string } = {};
+  @Input() queryParams: { [key: string]: string } = { length: '25' };
   @Input() maxSuggestions: number;
   @Input() labelFieldFunction: (item: any) => string;
 
@@ -89,7 +89,7 @@ export class SelectHttpFilterComponent implements OnInit {
       .pipe(
         map((val) =>
           val.map((item) => ({
-            label: item[this.labelField] || this.labelFieldFunction(item),
+            label: this.labelField ? item[this.labelField] : this.labelFieldFunction(item),
             value: item[this.valueField],
             ...(this.imageField && { image: item[this.imageField] }),
           }))

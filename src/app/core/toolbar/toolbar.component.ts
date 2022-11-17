@@ -15,7 +15,7 @@ export class ToolbarComponent implements OnInit {
 
   isMobile: boolean;
   pageName = 'Dashboard';
-  allAvailablePages = 'overview dashboard assets';
+  allAvailablePages = 'overview dashboard assets orders';
 
   constructor(
     private breakpointObserver: BreakpointObserver,

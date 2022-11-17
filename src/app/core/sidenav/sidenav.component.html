@@ -83,7 +83,7 @@
       height="40"
       [src]="user?.profilePictureUrl"
       [type]="'circle'"
-      [userFullName]="user?.fullName || user?.firstName.concat(' ').concat(user?.lastName) || 'A A'"
+      [userFullName]="user?.fullName || (user?.firstName || ' ').concat(' ').concat(user?.lastName || ' ') || 'A A'"
       [initialsFontSize]="'16px'"
     ></app-avatar>
   </div>
