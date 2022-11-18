@@ -7,7 +7,12 @@
   </div>
   <div *ngIf="latestGraph" class="assets-wrapper">
     <div class="latest-graph-video-wrapper">
-      <div class="latest-graph-video"></div>
+      <div class="latest-graph-video">
+        <div *ngIf="videoElement" class="video-duration">
+          <span *ngIf="!videoElement.duration" [appLoading]="!videoElement.duration"></span>
+          <span *ngIf="videoElement.duration"> {{ videoElement.duration | duration }} </span>
+        </div>
+      </div>
       <img
         src="/assets/images/icons/play-video-notable.svg"
         matTooltip="Play video"
@@ -16,6 +21,11 @@
       />
     </div>
     <p>Sent {{ latestGraph.graph.createdAt | timeDisplay }}.</p>
+    <div [hidden]="true">
+      <video #videoElement>
+        <source [src]="latestGraph.graph.videoUrl" />
+      </video>
+    </div>
   </div>
   <p class="no-assets" *ngIf="!latestGraph">Notable hasn't signed any graphs yet.</p>
 </div>
