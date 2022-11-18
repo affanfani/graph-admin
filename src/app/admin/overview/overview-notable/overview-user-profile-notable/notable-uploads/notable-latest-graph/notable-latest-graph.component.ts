@@ -13,7 +13,6 @@ import { RequestService } from 'src/app/shared/services/request.service';
 export class NotableLatestGraphComponent implements OnInit {
   @Input() user: Notable;
   latestGraph: Request;
-  isLoading = false;
   videoThumbnail: string;
 
   constructor(private requestService: RequestService, private overlayVideoService: OverlayVideoService) {}
