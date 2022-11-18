@@ -25,6 +25,11 @@ export enum AssetTab {
   NOTABLES = 'notables',
 }
 
+export enum BackgroundTextPosition {
+  LEFT = 'Left',
+  RIGHT = 'Right',
+}
+
 export class CreateAssets {
   assetsKeys: NotableAsset[];
   notableId: string;
@@ -48,4 +53,5 @@ export interface Asset {
   soundtrackCategoryId?: string;
   notableId: string;
   type: AssetType;
+  backgroundTextPosition?: BackgroundTextPosition;
 }

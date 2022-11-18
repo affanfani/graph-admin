@@ -31,6 +31,7 @@
         />
       </div>
     </section>
+
     <div class="asset-name-wrapper" [class.is-audio]="givenAsset.type === allAssetTypes.audio">
       <div
         *ngIf="givenAsset.type === allAssetTypes.audio && !hideAsset"
@@ -62,6 +63,7 @@
           />
         </svg>
       </div>
+
       <div
         *ngIf="!isDisplayedOnTable || hideAsset"
         class="item"
@@ -79,26 +81,46 @@
             [class.is-soundtrack-category]="givenAsset.type === allAssetTypes.soundtrackCategory"
           />
         </button>
-        <input
-          [(ngModel)]="assetName"
-          [name]="assetName"
-          (keydown.enter)="onSaveRename($event)"
-          (click)="onClickInput($event)"
-          (blur)="onBlurInput()"
-          [disabled]="isInputDisabled"
-          [class.is-on-table]="isDisplayedOnTable"
-          [class.is-input-disabled]="isInputDisabled"
-          [class.is-on-modal]="isOnModal"
-          [class.is-video]="isVideoAsset()"
-          [class.is-soundtrack-category]="givenAsset.type === allAssetTypes.soundtrackCategory"
-          type="text"
-          placeholder="Enter file name"
-          maxlength="80"
-          required
-        />
-        <div class="rename-buttons">
-          <button (click)="onSaveRename($event)" [disabled]="!assetName">Save</button>
-          <button (click)="onCancelRename($event)">Cancel</button>
+        <div class="item-details">
+          <div class="asset-name">
+            <input
+              [(ngModel)]="assetName"
+              [name]="assetName"
+              (keydown.enter)="onSaveRename($event)"
+              (click)="onClickInput($event)"
+              (blur)="onBlurInput()"
+              [disabled]="isInputDisabled"
+              [class.is-on-table]="isDisplayedOnTable"
+              [class.is-input-disabled]="isInputDisabled"
+              [class.is-on-modal]="isOnModal"
+              [class.is-video]="isVideoAsset()"
+              [class.is-soundtrack-category]="givenAsset.type === allAssetTypes.soundtrackCategory"
+              type="text"
+              placeholder="Enter file name"
+              maxlength="80"
+              required
+            />
+            <div class="rename-buttons">
+              <button (click)="onSaveRename($event)" [disabled]="!assetName">Save</button>
+              <button (click)="onCancelRename($event)">Cancel</button>
+            </div>
+          </div>
+
+          <div class="background-text-position" *ngIf="givenAsset.type === allAssetTypes.video && !isDisplayedOnTable">
+            <label>Text position:</label>
+            <mat-button-toggle-group
+              [(ngModel)]="backgroundTextPosition"
+              (ngModelChange)="backgroundTextPositionChange.emit($event)"
+              name="backgroundTextPosition"
+            >
+              <mat-button-toggle [value]="BackgroundTextPosition.LEFT">
+                {{ BackgroundTextPosition.LEFT }}
+              </mat-button-toggle>
+              <mat-button-toggle [value]="BackgroundTextPosition.RIGHT">
+                {{ BackgroundTextPosition.RIGHT }}
+              </mat-button-toggle>
+            </mat-button-toggle-group>
+          </div>
         </div>
       </div>
     </div>

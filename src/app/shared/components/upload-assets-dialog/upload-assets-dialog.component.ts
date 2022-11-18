@@ -134,6 +134,7 @@ export class UploadAssetsDialogComponent implements OnInit {
             name: uploadAssetFile.upload.metadata.filename,
             type: this.data.assetType,
             ...(uploadThumbnailFileKey && { thumbnailKey: uploadThumbnailFileKey }),
+            ...(item.backgroundTextPosition && { backgroundTextPosition: item.backgroundTextPosition }),
           });
         })
       );
