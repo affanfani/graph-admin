@@ -41,7 +41,10 @@ export class LoginComponent implements OnInit {
       this.isLoading = true;
       await this.authService.login(this.email, this.password);
       const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') || '/admin';
-      this.router.navigate([returnUrl]).then();
+      // http://localhost:4200/login?returnUrl=%2Fadmin%2Forders%3FstartDate%3D2022-11-16T00:00:00.000Z%26endDate%3D2022-11-19T23:59:59.000Z
+      console.log('returnUrl', returnUrl);
+      console.log('encodeURI(returnUrl)', encodeURI(returnUrl));
+      this.router.navigate(['/' + encodeURI(returnUrl)]).then();
     } catch (error) {
       this.error = error;
     } finally {
