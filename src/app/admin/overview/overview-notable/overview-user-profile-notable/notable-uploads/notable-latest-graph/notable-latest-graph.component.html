@@ -6,7 +6,16 @@
     </button> -->
   </div>
   <div *ngIf="latestGraph" class="assets-wrapper">
-    <p>For {{ latestGraph.for.name }}, sent at {{ latestGraph.createdAt | timeDisplay }}.</p>
+    <div class="latest-graph-video-wrapper" [appLoading]="isLoading">
+      <div class="latest-graph-video"></div>
+      <img
+        src="/assets/images/icons/play-video-notable.svg"
+        matTooltip="Play video"
+        class="cursor-pointer play-icon"
+        (click)="playVideo()"
+      />
+    </div>
+    <p>Sent {{ latestGraph.graph.createdAt | timeDisplay }}.</p>
   </div>
   <p class="no-assets" *ngIf="!user.graphs?.length">Notable hasn't signed any graphs yet.</p>
 </div>

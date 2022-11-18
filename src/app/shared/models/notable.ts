@@ -19,7 +19,7 @@ export interface NotableAsset {
   key?: string | ArrayBuffer | SafeResourceUrl;
   thumbnailKey?: string | ArrayBuffer | SafeResourceUrl;
   thumbnailUrl?: string;
-  name: string;
+  name?: string;
   type?: AssetType;
   _id?: string;
 }
