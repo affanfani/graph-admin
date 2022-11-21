@@ -1,4 +1,5 @@
 import { SafeResourceUrl } from '@angular/platform-browser';
+import { AssetResponseDto } from '../services/assets.service';
 import { AssetStatus, AssetType } from './asset';
 import { Request } from './request';
 import { BaseUser } from './user';
@@ -24,7 +25,7 @@ export interface NotableAsset {
   _id?: string;
 }
 
-export interface NotableAssetDisplayed extends NotableAsset {
+export interface NotableAssetDisplayed extends AssetResponseDto {
   status?: AssetStatus;
   createdAt?: Date;
 }

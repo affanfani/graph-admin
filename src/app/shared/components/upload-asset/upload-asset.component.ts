@@ -6,6 +6,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { NotableAsset } from '../../models/notable';
 import { AssetType, BackgroundTextPosition } from '../../models/asset';
 import { FileService } from '../../services/file.service';
+import { AssetResponseDto } from '../../services/assets.service';
 
 @Component({
   selector: 'app-upload-asset',
@@ -23,7 +24,7 @@ export class UploadAssetComponent implements OnInit {
   fileDetails: FileDetails;
   multipleFilesDetails: FileDetails[] = [];
   fileName: string;
-  pendingUploadFiles: NotableAsset[] = [];
+  pendingUploadFiles: AssetResponseDto[] = [];
   acceptedFiles: AcceptedMimeTypes;
   fileCategoryMessage: string;
   iconDisplay: string;
@@ -118,7 +119,7 @@ export class UploadAssetComponent implements OnInit {
     });
     this.pendingUploadFiles.push({
       name: this.fileDetails.filename,
-      key: this.fileDetails.dataUrl,
+      key: this.fileDetails.dataUrl as any,
       type: this.assetType,
     });
   }

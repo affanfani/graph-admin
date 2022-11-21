@@ -8,7 +8,7 @@ import { Notable } from 'src/app/shared/models/notable';
   styleUrls: ['./notable-uploads.component.scss'],
 })
 export class NotableUploadsComponent {
-  @Input() user: Notable;
+  @Input() notable: Notable;
 
   assetType = AssetType;
 }

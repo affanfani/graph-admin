@@ -1,0 +1,51 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { take } from 'rxjs';
+import { AssetType } from '../../../../../shared/models/asset';
+import { Notable } from '../../../../../shared/models/notable';
+import { NotableService } from '../../../../../shared/services/notable.service';
+import { NotableSelectAssetDialogComponent } from '../notable-select-asset-dialog/notable-select-asset-dialog.component';
+
+@Component({
+  selector: 'app-notable-intro-video-assets',
+  templateUrl: './notable-intro-video-assets.component.html',
+  styleUrls: ['./notable-intro-video-assets.component.scss'],
+})
+export class NotableIntroVideoAssetsComponent implements OnInit {
+  @Input() notable: Notable;
+
+  AssetType = AssetType;
+
+  constructor(private dialog: MatDialog, private notableService: NotableService) {}
+
+  ngOnInit(): void {}
+
+  selectAsset(assetType: AssetType) {
+    this.dialog
+      .open(NotableSelectAssetDialogComponent, {
+        width: 'auto',
+        height: 'auto',
+        minWidth: '500px',
+        maxWidth: '90vw',
+        maxHeight: '90vh',
+        autoFocus: false,
+        data: {
+          notable: this.notable,
+          assetType: assetType,
+        },
+      })
+      .afterClosed()
+      .pipe(take(1))
+      .subscribe((result) => {
+        console.log(result);
+        switch (assetType) {
+          case AssetType.video:
+            break;
+        }
+      });
+  }
+
+  selectBrush() {}
+
+  selectSoundtrack() {}
+}

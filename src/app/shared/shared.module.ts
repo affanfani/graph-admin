@@ -79,6 +79,7 @@ import { DragDropModule } from '@angular/cdk/drag-drop';
 import { SortByColumnNameComponent } from './components/sort-by-column-name/sort-by-column-name.component';
 import { SortBySoundtrackCategoryComponent } from './components/sort-by-soundtrack-category/sort-by-soundtrack-category.component';
 import { SortByStatusComponent } from './components/sort-by-status/sort-by-status.component';
+import { AssetPreviewComponent } from './components/asset-preview/asset-preview.component';
 
 registerLocaleData(localeEnGb);
 
@@ -182,6 +183,7 @@ const usedModules = [
     SortByColumnNameComponent,
     SortBySoundtrackCategoryComponent,
     SortByStatusComponent,
+    AssetPreviewComponent,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -240,6 +242,7 @@ const usedModules = [
     SortByColumnNameComponent,
     SortBySoundtrackCategoryComponent,
     SortByStatusComponent,
+    AssetPreviewComponent,
   ],
   providers: [
     {

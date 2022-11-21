@@ -4,7 +4,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Notable, NotableAsset } from '../../models/notable';
 import { AssetType, CreateAssets, ReassignAssets } from '../../models/asset';
 import { UploadScope } from '../../models/upload';
-import { AssetsService } from '../../services/assets.service';
+import { AssetResponseDto, AssetsService } from '../../services/assets.service';
 import { ToastService } from '../../services/toast.service';
 import { UploadService } from '../../services/upload.service';
 import { FileDetails } from '../upload/upload.component';
@@ -17,7 +17,7 @@ export interface UploadAssetDialogData extends EditSoundtracksCategoriesDialogDa
   user?: Notable;
   isGeneral: boolean;
   isReassign: boolean;
-  partialAssets?: NotableAsset[];
+  partialAssets?: AssetResponseDto[];
 }
 
 @Component({

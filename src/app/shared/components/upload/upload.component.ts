@@ -2,6 +2,7 @@ import { Component, ElementRef, EventEmitter, Input, OnChanges, Output, SimpleCh
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { AssetType, BackgroundTextPosition } from '../../models/asset';
 import { NotableAsset } from '../../models/notable';
+import { AssetResponseDto } from '../../services/assets.service';
 import { OverlayVideoService } from '../../services/overlay-video.service';
 // import getBlobDuration from 'get-blob-duration';
 import { UploadService } from '../../services/upload.service';
@@ -357,8 +358,8 @@ export class UploadComponent implements OnChanges {
   }
 
   playVideo() {
-    const asset: NotableAsset = {
-      key: this.fileDetails?.dataUrl || this.dataUrl,
+    const asset: AssetResponseDto = {
+      key: (this.fileDetails?.dataUrl || this.dataUrl) as any,
       name: this.fileDetails?.filename || '',
       type: AssetType.video,
     };

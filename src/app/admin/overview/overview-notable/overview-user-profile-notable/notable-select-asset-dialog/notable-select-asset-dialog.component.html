@@ -1,0 +1,37 @@
+<main>
+  <div class="title">
+    <h2>Select {{ titles[data.assetType] }}</h2>
+    <button mat-button (click)="dialogRef.close(null)" matTooltip="Cancel" class="close-button">
+      <img src="/assets/images/icons/close.svg" />
+    </button>
+  </div>
+  <div class="content" [appLoading]="isLoading">
+    <app-error [error]="error"></app-error>
+
+    <ng-container *ngIf="assets || data.assetType === AssetType.brush">
+      <section class="backgrounds" *ngIf="data.assetType === AssetType.video">
+        <div class="background-wrapper" *ngFor="let item of assets.backgrounds">
+          <p>{{ item.name }}</p>
+          <app-asset-preview [asset]="item"></app-asset-preview>
+          <button mat-flat-button (click)="select(item)">Select</button>
+        </div>
+      </section>
+
+      <section class="soundtracks" *ngIf="data.assetType === AssetType.audio">
+        <div class="soundtrack-wrapper" *ngFor="let item of assets.soundtracks">
+          <app-asset-preview [asset]="item"></app-asset-preview>
+          <p>{{ item.name }}</p>
+          <button mat-flat-button (click)="select(item)">Select</button>
+        </div>
+      </section>
+
+      <section class="brushes" *ngIf="data.assetType === AssetType.brush">
+        <div class="brush-wrapper" *ngFor="let item of brushes">
+          <img [src]="'/assets/' + item.thumbnailUrl" />
+          <p>{{ item.name }}</p>
+          <button mat-flat-button (click)="select(item)">Select</button>
+        </div>
+      </section>
+    </ng-container>
+  </div>
+</main>

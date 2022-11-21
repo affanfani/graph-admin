@@ -127,7 +127,7 @@
   </div>
 
   <img
-    *ngIf="!isDisplayedOnTable && !isInputDisabled"
+    *ngIf="!isDisplayedOnTable && !isInputDisabled && !hideRemove"
     src="/assets/images/icons/trash.svg"
     class="cursor-pointer remove-icon"
     (click)="onRemove($event)"

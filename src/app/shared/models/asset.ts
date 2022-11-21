@@ -54,4 +54,6 @@ export interface Asset {
   notableId: string;
   type: AssetType;
   backgroundTextPosition?: BackgroundTextPosition;
+  thumbnailKey?: string;
+  thumbnailUrl?: string;
 }

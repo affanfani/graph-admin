@@ -1,0 +1,33 @@
+<div class="flex-row-wrapper w100 custom-assets-wrapper">
+  <div class="flex-row-wrapper w100 section-wrapper-text">
+    <p>Intro graph assets</p>
+  </div>
+  <div class="intro-assets-wrapper">
+    <section>
+      <div class="title">
+        <h2>Background</h2>
+        <button (click)="selectAsset(AssetType.video)">Select</button>
+      </div>
+      <p class="empty-asset">No background selected.</p>
+    </section>
+    <section>
+      <div class="title">
+        <h2>Brush</h2>
+        <button (click)="selectAsset(AssetType.brush)">Select</button>
+      </div>
+      <p class="empty-asset">No brush selected.</p>
+    </section>
+    <section>
+      <div class="title">
+        <h2>Soundtrack</h2>
+        <button (click)="selectAsset(AssetType.audio)">Select</button>
+      </div>
+      <p class="empty-asset">No soundtrack selected.</p>
+    </section>
+    <!-- <ng-container *ngFor="let asset of assetsToDisplay; index as i">
+      <app-asset
+        [givenAsset]="asset"
+      ></app-asset>
+    </ng-container> -->
+  </div>
+</div>

@@ -16,13 +16,14 @@ import { StringUtils } from '../../utils/string.utils';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
 import { OverlayVideoService } from '../../services/overlay-video.service';
 import { take } from 'rxjs/operators';
+import { AssetResponseDto } from '../../services/assets.service';
 @Component({
   selector: 'app-asset',
   templateUrl: './asset.component.html',
   styleUrls: ['./asset.component.scss'],
 })
 export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
-  @Input() givenAsset: NotableAsset;
+  @Input() givenAsset: AssetResponseDto;
   @Input() isDisplayedOnTable = false;
   @Input() isOnModal = false;
   @Input() isDisabledDragInput = false;
@@ -30,6 +31,7 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
   @Input() isInputDisabled = false;
   @Input() shouldPreloadAsset = false;
   @Input() isLocalFile = false;
+  @Input() hideRemove = false;
   @Output() saveRenameChange: EventEmitter<string> = new EventEmitter();
   @Output() backgroundTextPositionChange: EventEmitter<BackgroundTextPosition> = new EventEmitter();
   @Output() removeItemChange: EventEmitter<string> = new EventEmitter();
