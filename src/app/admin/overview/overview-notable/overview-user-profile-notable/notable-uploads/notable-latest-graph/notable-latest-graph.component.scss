@@ -1,40 +1,12 @@
-.latest-graph-wrapper {
-  display: grid;
-  gap: 20px;
-
-  .video-text-wrapper {
-    display: grid;
-    padding: 16px;
-    background-color: #fff;
-    gap: 24px;
-  }
-}
-
-.flex-column-wrapper p:last-child {
-  font-weight: 400;
-  font-size: 12px;
-  line-height: 16px;
-  color: #515151;
-}
-.latest-graph-video-wrapper {
-  position: relative;
-
-  .latest-graph-video {
-    background-color: rgb(78, 78, 78);
-    width: 604px;
-    height: 320px;
-  }
-
-  .play-icon {
-    position: absolute;
-    top: 40%;
-    left: 40%;
-  }
-
-  & ~ p {
+.assets-wrapper {
+  p {
     font-weight: 400;
     font-size: 12px;
     line-height: 16px;
     color: #515151;
+  }
+
+  app-asset {
+    border-bottom: none !important;
   }
 }
