@@ -6,7 +6,13 @@
     </button> -->
   </div>
   <div *ngIf="latestGraph" class="assets-wrapper">
-    <p>For {{ latestGraph.for.name }}, sent at {{ latestGraph.createdAt | timeDisplay }}.</p>
+    <app-asset [givenAsset]="video" [shouldShowLargeVideo]="true" [shouldHideActions]="true"></app-asset>
+    <p>Sent {{ latestGraph.graph.createdAt | timeDisplay }}.</p>
+    <div [hidden]="true">
+      <video #videoElement>
+        <source [src]="latestGraph.graph.videoUrl" />
+      </video>
+    </div>
   </div>
-  <p class="no-assets" *ngIf="!user.graphs?.length">Notable hasn't signed any graphs yet.</p>
+  <p class="no-assets" *ngIf="!latestGraph">Notable hasn't signed any graphs yet.</p>
 </div>
