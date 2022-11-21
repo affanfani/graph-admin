@@ -56,4 +56,11 @@ export interface Request {
   paymentStatus: RequestPaymentStatus;
   status: RequestStatus;
   price: number | string;
+  graph?: {
+    _id: string;
+    videoKey: string;
+    videoUrl: string;
+    thumbnailKey: string;
+    thumbnailUrl: string;
+  };
 }
