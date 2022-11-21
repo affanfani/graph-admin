@@ -1,7 +1,7 @@
 export enum GraphStatus {
-  PENDING = 'pending',
-  COMPLETED = 'completed',
-  CANCELED = 'canceled',
+  PENDING = 'Pending',
+  COMPLETED = 'Completed',
+  CANCELED = 'Canceled',
 }
 
 export interface Graph {
