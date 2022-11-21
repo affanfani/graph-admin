@@ -19,7 +19,7 @@ export class NotableLatestGraphComponent implements OnInit {
 
   async ngOnInit() {
     this.user.graphs = (await this.requestService.getNotableRequests(this.user._id)).data;
-    if (this.user.graphs?.length) {
+    if (this.user.graphs?.length && this.user.graphs[0].graph?.videoUrl) {
       this.latestGraph = this.user.graphs[0];
       this.video = {
         key: this.latestGraph.graph.videoUrl,
