@@ -43,3 +43,7 @@
     </svg>
   </div>
 </div>
+
+<div *ngIf="asset.type === 'brushDefinition'" class="brush-definition-details">
+  <img [src]="'/assets/' + asset.thumbnailUrl" />
+</div>

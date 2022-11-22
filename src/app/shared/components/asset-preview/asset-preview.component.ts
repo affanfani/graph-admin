@@ -1,11 +1,10 @@
 import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { take } from 'rxjs';
 import { AssetType, BackgroundTextPosition } from '../../models/asset';
 import { AssetResponseDto } from '../../services/assets.service';
 import { OverlayVideoService } from '../../services/overlay-video.service';
+import { BrushDefinition } from '../../utils/constants';
 import { StringUtils } from '../../utils/string.utils';
-import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
 
 @Component({
   selector: 'app-asset-preview',
@@ -13,9 +12,9 @@ import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation
   styleUrls: ['./asset-preview.component.scss'],
 })
 export class AssetPreviewComponent implements OnInit {
-  @Input() asset: AssetResponseDto;
+  @Input() asset: AssetResponseDto | BrushDefinition;
 
-  @ViewChild('element') assetElement: ElementRef<HTMLAudioElement | HTMLVideoElement>;
+  @ViewChild('element') audioElement: ElementRef<HTMLAudioElement | HTMLVideoElement>;
   @ViewChild('progressCircle') progressCircle: ElementRef<SVGCircleElement>;
 
   isLoading = false;
@@ -36,31 +35,34 @@ export class AssetPreviewComponent implements OnInit {
   constructor(public dialogConfirmation: MatDialog, public overlayVideoService: OverlayVideoService) {}
 
   ngOnInit(): void {
-    if (this.asset.key) {
+    if ('key' in this.asset && this.asset.key) {
       this.assetId = this.asset.key.toString();
     }
+
     this.assetName = StringUtils.trimFileNameExtension(this.asset?.name);
     this.beforeBlurAssetName = this.beforeRenameAssetName = this.assetName;
   }
 
   ngAfterViewInit(): void {
-    if (this.asset?.thumbnailUrl) {
-      this.assetElement.nativeElement.style.backgroundImage = `url('${this.asset.thumbnailUrl}')`;
+    if (this.asset.type === AssetType.audio) {
+      if (this.asset?.thumbnailUrl) {
+        this.audioElement.nativeElement.style.backgroundImage = `url('${this.asset.thumbnailUrl}')`;
+      }
     }
   }
 
   private isAssetPlaying() {
-    return this.assetElement && !this.assetElement.nativeElement.paused;
+    return this.audioElement && !this.audioElement.nativeElement.paused;
   }
 
   playPauseAudio() {
     if (this.isAssetPlaying()) {
-      this.assetElement.nativeElement.pause();
+      this.audioElement.nativeElement.pause();
       clearInterval(this.progressInterval);
       return;
     }
 
-    this.assetElement.nativeElement.play();
+    this.audioElement.nativeElement.play();
     this.progressInterval = setInterval(() => {
       this.progressCircle.nativeElement.style.strokeDashoffset = (
         100 -
@@ -70,7 +72,7 @@ export class AssetPreviewComponent implements OnInit {
 
       if (this.percentageIndex === this.percentages.length - 1) {
         clearInterval(this.progressInterval);
-        this.assetElement.nativeElement.pause();
+        this.audioElement.nativeElement.pause();
         this.percentageIndex = 0;
         this.progressCircle.nativeElement.style.strokeDashoffset = '100';
       }
@@ -78,9 +80,11 @@ export class AssetPreviewComponent implements OnInit {
   }
 
   loadAsset(shouldPlayAfterLoad = true) {
+    if (!('url' in this.asset)) return;
+
     const loadAssetMetadata = () => {
-      this.assetElement.nativeElement.addEventListener('loadedmetadata', async () => {
-        this.assetDuration = Math.round(this.assetElement.nativeElement.duration);
+      this.audioElement.nativeElement.addEventListener('loadedmetadata', async () => {
+        this.assetDuration = Math.round(this.audioElement.nativeElement.duration);
         this.percentages = [...Array(this.assetDuration + 1).keys()];
         this.isLoading = false;
         this.isAssetLoaded = true;
@@ -98,25 +102,22 @@ export class AssetPreviewComponent implements OnInit {
     }
 
     this.isLoading = true;
-    this.assetElement.nativeElement.src = this.asset.url.toString();
+    this.audioElement.nativeElement.src = this.asset.url.toString();
     loadAssetMetadata();
   }
 
   playAsset() {
+    if (!('type' in this.asset)) return;
+
     switch (this.asset.type) {
       case this.AssetType.audio:
         this.playPauseAudio();
         break;
       case this.AssetType.video:
-      case this.AssetType.brush:
         this.overlayVideoService.openVideoOverlay(this.asset);
         break;
       default:
         break;
     }
-  }
-
-  isVideoAsset() {
-    return this.asset.type === this.AssetType.video || this.asset.type === this.AssetType.brush;
   }
 }

@@ -3,7 +3,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { AssetType } from '../../../../../shared/models/asset';
 import { Notable } from '../../../../../shared/models/notable';
 import { AssetResponseDto, AssetsService, NotableAssets } from '../../../../../shared/services/assets.service';
-import { Constants } from '../../../../../shared/utils/constants';
+import { BrushDefinition, Constants } from '../../../../../shared/utils/constants';
 
 @Component({
   selector: 'app-notable-select-asset-dialog',
@@ -42,7 +42,7 @@ export class NotableSelectAssetDialogComponent implements OnInit {
     }
   }
 
-  select(item: any) {
+  select(item: AssetResponseDto | BrushDefinition) {
     this.dialogRef.close(item);
   }
 }

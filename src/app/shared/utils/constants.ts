@@ -3,6 +3,7 @@ import { BrushType } from '../models/asset';
 export type BrushDefinition = {
   name: BrushType;
   thumbnailUrl: string;
+  type: 'brushDefinition';
 };
 
 export class Constants {
@@ -31,22 +32,27 @@ export class Constants {
     {
       name: BrushType.WHITE,
       thumbnailUrl: 'images/brushes/white.png',
+      type: 'brushDefinition',
     },
     {
       name: BrushType.GOLD,
       thumbnailUrl: 'images/brushes/gold.png',
+      type: 'brushDefinition',
     },
     {
       name: BrushType.SILVER,
       thumbnailUrl: 'images/brushes/silver.png',
+      type: 'brushDefinition',
     },
     {
       name: BrushType.ROYAL_BLUE,
       thumbnailUrl: 'images/brushes/royal_blue.png',
+      type: 'brushDefinition',
     },
     {
       name: BrushType.EMERALD,
       thumbnailUrl: 'images/brushes/emerald.png',
+      type: 'brushDefinition',
     },
   ];
 }

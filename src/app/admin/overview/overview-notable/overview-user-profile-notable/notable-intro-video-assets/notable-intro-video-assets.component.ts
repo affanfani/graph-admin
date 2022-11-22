@@ -3,7 +3,9 @@ import { MatDialog } from '@angular/material/dialog';
 import { take } from 'rxjs';
 import { AssetType } from '../../../../../shared/models/asset';
 import { Notable } from '../../../../../shared/models/notable';
+import { AssetResponseDto } from '../../../../../shared/services/assets.service';
 import { NotableService } from '../../../../../shared/services/notable.service';
+import { BrushDefinition } from '../../../../../shared/utils/constants';
 import { NotableSelectAssetDialogComponent } from '../notable-select-asset-dialog/notable-select-asset-dialog.component';
 
 @Component({
@@ -15,6 +17,10 @@ export class NotableIntroVideoAssetsComponent implements OnInit {
   @Input() notable: Notable;
 
   AssetType = AssetType;
+
+  isLoading = false;
+  loadingAssetType: string;
+  error: any;
 
   constructor(private dialog: MatDialog, private notableService: NotableService) {}
 
@@ -36,11 +42,44 @@ export class NotableIntroVideoAssetsComponent implements OnInit {
       })
       .afterClosed()
       .pipe(take(1))
-      .subscribe((result) => {
+      .subscribe(async (result: AssetResponseDto | BrushDefinition) => {
         console.log(result);
-        switch (assetType) {
-          case AssetType.video:
-            break;
+        try {
+          this.isLoading = true;
+          this.loadingAssetType = assetType;
+          switch (result.type) {
+            case AssetType.video:
+              await this.notableService.updateOne(this.notable._id, {
+                introVideoAssets: { backgroundId: result._id },
+              });
+              this.notable.introVideoAssets = {
+                ...this.notable.introVideoAssets,
+                background: result,
+              };
+              break;
+            case AssetType.audio:
+              await this.notableService.updateOne(this.notable._id, {
+                introVideoAssets: { soundtrackId: result._id },
+              });
+              this.notable.introVideoAssets = {
+                ...this.notable.introVideoAssets,
+                soundtrack: result,
+              };
+              break;
+            case 'brushDefinition':
+              await this.notableService.updateOne(this.notable._id, {
+                introVideoAssets: { brushType: result.name },
+              });
+              this.notable.introVideoAssets = {
+                ...this.notable.introVideoAssets,
+                brush: result,
+              };
+              break;
+          }
+        } catch (error) {
+          this.error = error;
+        } finally {
+          this.isLoading = false;
         }
       });
   }

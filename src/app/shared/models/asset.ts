@@ -1,3 +1,5 @@
+import { AssetResponseDto } from '../services/assets.service';
+import { BrushDefinition } from '../utils/constants';
 import { NotableAsset } from './notable';
 
 export enum AssetStatus {
@@ -56,4 +58,15 @@ export interface Asset {
   backgroundTextPosition?: BackgroundTextPosition;
   thumbnailKey?: string;
   thumbnailUrl?: string;
+}
+
+export class GraphAssets {
+  backgroundId?: string;
+  background?: AssetResponseDto;
+
+  soundtrackId?: string;
+  soundtrack?: AssetResponseDto;
+
+  brushType?: BrushType;
+  brush?: BrushDefinition;
 }

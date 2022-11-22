@@ -1,6 +1,6 @@
 import { SafeResourceUrl } from '@angular/platform-browser';
 import { AssetResponseDto } from '../services/assets.service';
-import { AssetStatus, AssetType } from './asset';
+import { AssetStatus, AssetType, GraphAssets } from './asset';
 import { Request } from './request';
 import { BaseUser } from './user';
 
@@ -69,6 +69,7 @@ export interface Notable extends BaseUser {
   maxGraphRequestsCount: number;
   availableForSigning: NotableAvailableForSigningStatus;
   graphs?: Request[];
+  introVideoAssets?: GraphAssets;
 }
 
 export enum NotableProfession {

@@ -36,18 +36,18 @@ export class OverviewUserProfileNotableComponent implements OnInit {
       .dataChanged$()
       .pipe(untilDestroyed(this))
       .subscribe(async () => {
-        await this.refreshUser();
+        await this.refreshNotable();
       });
 
     this.assetsService
       .dataChanged$()
       .pipe(untilDestroyed(this))
       .subscribe(async () => {
-        await this.refreshUser();
+        await this.refreshNotable();
       });
   }
 
-  async refreshUser() {
+  async refreshNotable() {
     this.notable = await this.notableService.getOne(this.notable._id);
   }
 }
