@@ -1,4 +1,5 @@
 import { BrushType } from './asset';
+import { Graph } from './graph';
 import { Notable } from './notable';
 
 export enum Pronoun {
@@ -56,11 +57,5 @@ export interface Request {
   paymentStatus: RequestPaymentStatus;
   status: RequestStatus;
   price: number | string;
-  graph?: {
-    _id: string;
-    videoKey: string;
-    videoUrl: string;
-    thumbnailKey: string;
-    thumbnailUrl: string;
-  };
+  graph?: Graph;
 }

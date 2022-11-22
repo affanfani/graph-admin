@@ -32,6 +32,8 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
   @Input() shouldPreloadAsset = false;
   @Input() isLocalFile = false;
   @Input() hideRemove = false;
+  @Input() shouldShowLargeVideo = false;
+  @Input() shouldHideActions = false;
   @Output() saveRenameChange: EventEmitter<string> = new EventEmitter();
   @Output() backgroundTextPositionChange: EventEmitter<BackgroundTextPosition> = new EventEmitter();
   @Output() removeItemChange: EventEmitter<string> = new EventEmitter();
