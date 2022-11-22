@@ -43,7 +43,7 @@ export class NotableIntroVideoAssetsComponent implements OnInit {
       .afterClosed()
       .pipe(take(1))
       .subscribe(async (result: AssetResponseDto | BrushDefinition) => {
-        console.log(result);
+        if (!result) return;
         try {
           this.isLoading = true;
           this.loadingAssetType = assetType;
