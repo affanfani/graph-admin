@@ -19,7 +19,7 @@ export class NotableIntroVideoAssetsComponent implements OnInit {
   AssetType = AssetType;
 
   isLoading = false;
-  loadingAssetType: string;
+  loadingAssetType: AssetType;
   error: any;
 
   constructor(private dialog: MatDialog, private notableService: NotableService) {}
@@ -66,13 +66,13 @@ export class NotableIntroVideoAssetsComponent implements OnInit {
                 soundtrack: result,
               };
               break;
-            case 'brushDefinition':
+            case AssetType.brushDefinition:
               await this.notableService.updateOne(this.notable._id, {
-                introVideoAssets: { brushType: result.name },
+                introVideoAssets: { brushType: (result as BrushDefinition).name },
               });
               this.notable.introVideoAssets = {
                 ...this.notable.introVideoAssets,
-                brush: result,
+                brush: result as BrushDefinition,
               };
               break;
           }
@@ -83,8 +83,4 @@ export class NotableIntroVideoAssetsComponent implements OnInit {
         }
       });
   }
-
-  selectBrush() {}
-
-  selectSoundtrack() {}
 }

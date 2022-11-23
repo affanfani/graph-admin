@@ -21,7 +21,7 @@
       </ng-template>
     </section>
 
-    <section [appLoading]="isLoading && loadingAssetType === 'brushDefinition'">
+    <section [appLoading]="isLoading && loadingAssetType === AssetType.brushDefinition">
       <div class="title">
         <h2>Brush</h2>
         <button (click)="selectAsset(AssetType.brush)">Select</button>
@@ -50,11 +50,5 @@
         </div>
       </ng-template>
     </section>
-
-    <!-- <ng-container *ngFor="let asset of assetsToDisplay; index as i">
-      <app-asset
-        [givenAsset]="asset"
-      ></app-asset>
-    </ng-container> -->
   </div>
 </div>

@@ -11,6 +11,7 @@ export enum AssetType {
   audio = 'audio',
   video = 'video',
   brush = 'brush',
+  brushDefinition = 'brushDefinition',
   soundtrackCategory = 'soundtrackCategory', // enforced
 }
 
