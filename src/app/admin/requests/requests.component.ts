@@ -7,6 +7,7 @@ import { Request } from 'src/app/shared/models/request';
 import { ExportService } from 'src/app/shared/services/export.service';
 import { RequestService } from 'src/app/shared/services/request.service';
 import { TableUtils } from 'src/app/shared/utils/table.utils';
+import { AssetType } from '../../shared/models/asset';
 
 @UntilDestroy()
 @Component({
@@ -19,7 +20,8 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
   error: any;
   statusEntity = StatusEntity;
   sortColumnType = SortColumnType;
-  displayedColumns = ['select', 'clientName', 'orderId', 'notableName', 'status', 'totalCost', 'orderDate'];
+  displayedColumns = ['select', 'clientName', 'orderId', 'notableName', 'status', 'totalCost', 'orderDate', 'preview'];
+  AssetType = AssetType;
 
   constructor(private requestService: RequestService, private exportService: ExportService) {
     super(requestService);

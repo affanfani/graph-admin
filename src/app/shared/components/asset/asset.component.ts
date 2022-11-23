@@ -10,19 +10,20 @@ import {
   ViewChild,
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { AssetType } from '../../models/asset';
+import { AssetType, BackgroundTextPosition } from '../../models/asset';
 import { NotableAsset } from '../../models/notable';
 import { StringUtils } from '../../utils/string.utils';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
 import { OverlayVideoService } from '../../services/overlay-video.service';
 import { take } from 'rxjs/operators';
+import { AssetResponseDto } from '../../services/assets.service';
 @Component({
   selector: 'app-asset',
   templateUrl: './asset.component.html',
   styleUrls: ['./asset.component.scss'],
 })
 export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
-  @Input() givenAsset: NotableAsset;
+  @Input() givenAsset: AssetResponseDto;
   @Input() isDisplayedOnTable = false;
   @Input() isOnModal = false;
   @Input() isDisabledDragInput = false;
@@ -30,9 +31,11 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
   @Input() isInputDisabled = false;
   @Input() shouldPreloadAsset = false;
   @Input() isLocalFile = false;
+  @Input() hideRemove = false;
   @Input() shouldShowLargeVideo = false;
   @Input() shouldHideActions = false;
   @Output() saveRenameChange: EventEmitter<string> = new EventEmitter();
+  @Output() backgroundTextPositionChange: EventEmitter<BackgroundTextPosition> = new EventEmitter();
   @Output() removeItemChange: EventEmitter<string> = new EventEmitter();
   @Output() isInputFocusedEmit: EventEmitter<boolean> = new EventEmitter();
 
@@ -50,6 +53,9 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
   beforeBlurAssetName: string;
   allAssetTypes = AssetType;
   isAssetLoaded = false;
+
+  BackgroundTextPosition = BackgroundTextPosition;
+  backgroundTextPosition = BackgroundTextPosition.LEFT;
 
   constructor(public dialogConfirmation: MatDialog, public overlayVideoService: OverlayVideoService) {}
 

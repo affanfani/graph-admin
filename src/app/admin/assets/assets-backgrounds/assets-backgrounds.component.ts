@@ -8,7 +8,7 @@ import {
   UploadAssetDialogData,
   UploadAssetsDialogComponent,
 } from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
-import { Asset, AssetStatus, AssetType } from 'src/app/shared/models/asset';
+import { Asset, AssetStatus, AssetType, BackgroundTextPosition } from 'src/app/shared/models/asset';
 import { PagedResponse } from 'src/app/shared/models/paged-response';
 import { TableQueryParams } from 'src/app/shared/models/table-query-params';
 import { AssetsService } from 'src/app/shared/services/assets.service';
@@ -24,11 +24,12 @@ import { Constants } from 'src/app/shared/utils/constants';
 export class AssetsBackgroundsComponent extends DataTableComponent<Asset> implements OnInit {
   assetStatus = AssetStatus;
   error: any;
-  displayedColumns = ['select', 'name', 'preview', 'status', 'notableInfo', 'createdAt'];
+  displayedColumns = ['select', 'name', 'backgroundTextPosition', 'preview', 'status', 'notableInfo', 'createdAt'];
   assetType = AssetType;
   constantsAssetTab = Constants.assetsTabs;
   sortColumnType = SortColumnType;
   statusEntity = StatusEntity;
+  BackgroundTextPosition = BackgroundTextPosition;
 
   constructor(private assetsService: AssetsService, public tabService: TabService, public dialog: MatDialog) {
     super(assetsService, Constants.assetsTabs.backgrounds);
@@ -69,6 +70,14 @@ export class AssetsBackgroundsComponent extends DataTableComponent<Asset> implem
   }
 
   async saveItemRename(newName: string, id: string) {
-    this.assetsService.updateOne(id, { name: newName });
+    this.assetsService.updateOne(id, { name: newName }, { skipTriggerChange: true });
+  }
+
+  async saveItemBackgroundTextPosition(item: Asset) {
+    this.assetsService.updateOne(
+      item._id,
+      { backgroundTextPosition: item.backgroundTextPosition },
+      { skipTriggerChange: true }
+    );
   }
 }

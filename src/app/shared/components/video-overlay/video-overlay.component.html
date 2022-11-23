@@ -2,7 +2,7 @@
   <div class="video-overlay-wrapper">
     <button (click)="playPauseVideoAsset($event)">
       <video #assetElement>
-        <source [src]="videoAsset.key" type="video/mp4" />
+        <source [src]="videoAsset.url ?? videoAsset.key" type="video/mp4" />
         Cannot play video file
       </video>
     </button>

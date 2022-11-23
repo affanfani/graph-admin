@@ -52,57 +52,83 @@
     }
 
     .item {
-      display: grid;
-      grid-auto-flow: column;
+      display: flex;
       align-items: center;
       justify-content: flex-start;
       gap: 32px;
-      grid-template-columns: 1fr min-content;
 
-      input {
-        border: none;
-        padding: 8px 4px;
-        border: 1px solid #ffffff;
-        font-weight: 600;
-        font-size: 14px;
-        line-height: 20px;
-        color: #373737;
-        width: auto;
+      .item-details {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        flex-grow: 1;
+        gap: 8px;
 
-        &.is-on-modal {
-          &.is-video {
-            max-width: 190px;
+        .asset-name {
+          display: flex;
+          align-items: center;
+          width: 100%;
+          justify-content: space-between;
+        }
+
+        .background-text-position {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          align-self: flex-start;
+
+          label {
+            font-size: 13px;
+            font-weight: 600;
           }
         }
 
-        &.is-on-table {
-          height: 24px;
+        input {
+          height: 32px;
+          border: none;
+          padding: 0 8px;
+          border: 1px solid #ffffff;
           font-weight: 600;
-          font-size: 12px;
-          line-height: 16px;
+          font-size: 14px;
+          line-height: 20px;
           color: #373737;
-          padding: 4px 4px;
-        }
+          flex-grow: 1;
 
-        &.is-soundtrack-category {
-          font-weight: 400;
-        }
+          &.is-on-modal {
+            &.is-video {
+              max-width: 190px;
+            }
+          }
 
-        &:hover {
-          background: rgba(39, 39, 39, 0.04) !important;
-          border-radius: 4px;
-        }
+          &.is-on-table {
+            height: 24px;
+            font-weight: 600;
+            font-size: 12px;
+            line-height: 16px;
+            color: #373737;
+            padding: 4px 4px;
+          }
 
-        &:focus-within {
-          background: transparent !important;
-          border: 1px solid #636363;
-          box-shadow: inset 0px 2px 1px rgba(0, 0, 0, 0.12);
-          border-radius: 4px;
-        }
+          &.is-soundtrack-category {
+            font-weight: 400;
+          }
 
-        &.is-input-disabled {
           &:hover {
-            background-color: transparent;
+            background: rgba(39, 39, 39, 0.04) !important;
+            border-radius: 4px;
+          }
+
+          &:focus-within {
+            background: transparent !important;
+            border: 1px solid #636363;
+            box-shadow: inset 0px 2px 1px rgba(0, 0, 0, 0.12);
+            border-radius: 4px;
+          }
+
+          &.is-input-disabled {
+            &:hover {
+              background-color: transparent;
+            }
           }
         }
       }
@@ -267,7 +293,7 @@
         z-index: 100;
       }
 
-      .item {
+      .asset-name {
         &:focus-within {
           .rename-buttons {
             display: grid;

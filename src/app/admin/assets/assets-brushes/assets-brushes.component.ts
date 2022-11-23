@@ -12,7 +12,7 @@ import { Asset, AssetStatus, AssetTab, AssetType } from 'src/app/shared/models/a
 import { NotableAsset } from 'src/app/shared/models/notable';
 import { PagedResponse } from 'src/app/shared/models/paged-response';
 import { TableQueryParams } from 'src/app/shared/models/table-query-params';
-import { AssetsService } from 'src/app/shared/services/assets.service';
+import { AssetResponseDto, AssetsService } from 'src/app/shared/services/assets.service';
 import { TabService } from 'src/app/shared/services/tab.service';
 import { Constants } from 'src/app/shared/utils/constants';
 
@@ -29,7 +29,7 @@ export class AssetsBrushesComponent extends DataTableComponent<Asset> implements
   assetType = AssetType;
   assetTabs = AssetTab;
   currentTab: AssetTab;
-  partialAssets: NotableAsset[] = [];
+  partialAssets: AssetResponseDto[] = [];
   constantsAssetTab = Constants.assetsTabs;
   sortColumnType = SortColumnType;
   statusEntity = StatusEntity;

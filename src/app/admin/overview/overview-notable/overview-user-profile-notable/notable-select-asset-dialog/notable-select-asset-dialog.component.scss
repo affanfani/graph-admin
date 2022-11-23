@@ -1,0 +1,153 @@
+@import 'include-media';
+
+main {
+  padding: 24px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+
+  .title {
+    margin-bottom: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    h2 {
+      margin: 0;
+    }
+
+    .close-button {
+      line-height: 40px;
+      width: 40px;
+      min-width: unset;
+      padding: 0;
+    }
+  }
+
+  .content {
+    flex-grow: 1;
+    min-height: 100px;
+
+    .backgrounds {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      max-width: 600px;
+      gap: 8px;
+
+      @include media('<desktop') {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      @include media('<tablet') {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .background-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        p {
+          margin: 0;
+          width: 100%;
+          text-align: center;
+          padding: 8px 0;
+          color: white;
+          background-color: var(--color-accent);
+          font-size: 14px;
+        }
+
+        button {
+          line-height: 32px;
+          width: 100%;
+          border-radius: 0;
+          border: 1px solid var(--color-accent);
+        }
+      }
+
+      ::ng-deep {
+        video {
+          width: 100% !important;
+        }
+      }
+    }
+
+    .soundtracks {
+      display: grid;
+      grid-template-columns: 1fr;
+      max-width: 600px;
+      gap: 8px;
+
+      .soundtrack-wrapper {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+
+        p {
+          margin: 0;
+          flex-grow: 1;
+          font-size: 14px;
+        }
+
+        button {
+          line-height: 32px;
+          border-radius: 0;
+          border: 1px solid var(--color-accent);
+        }
+      }
+
+      ::ng-deep {
+        video {
+          width: 100% !important;
+        }
+      }
+    }
+
+    .brushes {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      max-width: 600px;
+      gap: 8px;
+
+      @include media('<desktop') {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      @include media('<tablet') {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .brush-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+
+        p {
+          margin: 4px 0;
+          width: 100%;
+          text-align: center;
+          padding: 8px 0;
+          font-size: 14px;
+        }
+
+        button {
+          line-height: 32px;
+          width: 100%;
+          border-radius: 0;
+          border: 1px solid var(--color-accent);
+        }
+      }
+
+      ::ng-deep {
+        video {
+          width: 100% !important;
+        }
+      }
+    }
+  }
+}
