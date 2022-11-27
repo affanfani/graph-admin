@@ -73,8 +73,8 @@ export class AddOrEditNotableComponent {
     firstName: '',
     lastName: '',
     profession: undefined,
-    phone: '',
-    email: '',
+    phone: undefined,
+    email: undefined,
     bio: '',
     graphPrice: undefined,
     graphWithVoiceOverPrice: undefined,
@@ -180,7 +180,9 @@ export class AddOrEditNotableComponent {
             graphWithVoiceOverPrice: parseInt(
               TableUtils.convertDollarsToCents(this.user.graphWithVoiceOverPrice).toString()
             ),
-            phone: formatNumber(parseNumber(this.user.phone, 'US') as ParsedNumber, 'E.164'),
+            ...(this.user.phone && {
+              phone: formatNumber(parseNumber(this.user.phone, 'US') as ParsedNumber, 'E.164'),
+            }),
           });
           const newNotableId = newNotable._id;
 
@@ -314,7 +316,7 @@ export class AddOrEditNotableComponent {
   }
 
   isOneInvalidEmail() {
-    if ((this.emails.length === 0 || this.invalidEmailsIndexes.length > 0) && this.isEmailFieldTouched) {
+    if (this.invalidEmailsIndexes.length > 0 && this.isEmailFieldTouched) {
       return true;
     }
     return false;

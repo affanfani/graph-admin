@@ -93,6 +93,7 @@
           line-height: 20px;
           color: #373737;
           flex-grow: 1;
+          min-width: 100px;
 
           &.is-on-modal {
             &.is-video {

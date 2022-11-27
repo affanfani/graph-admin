@@ -60,7 +60,6 @@
             placeholder="i.e. 2124567890"
             id="phone"
             name="phone"
-            required
             validPhoneNumber
           />
 
@@ -83,7 +82,6 @@
               [placeholder]="emails.length === 1 ? '' : 'i.e. brad.pitt@global.com'"
               id="emails"
               name="emails"
-              required
               maxlength="100"
               email
               matChipInputAddOnBlur
@@ -295,7 +293,7 @@
           color="primary"
           type="submit"
           [appLoading]="isLoading"
-          [disabled]="!userForm.form.valid || !isEmailFieldTouched || invalidEmailsIndexes.length > 0"
+          [disabled]="!userForm.form.valid || invalidEmailsIndexes.length > 0"
         >
           Add notable
         </button>
