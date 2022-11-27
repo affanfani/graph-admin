@@ -22,6 +22,8 @@ export enum RequestForType {
 export enum RequestPaymentStatus {
   PENDING = 'pending',
   PAID = 'paid',
+  REFUNDED = 'refunded',
+  PARTIALLY_REFUNDED = 'partially refunded',
 }
 
 export class RequestFor {
