@@ -60,7 +60,7 @@ export class AddOrEditNotableComponent {
   isEmailFieldTouched = false;
   profilePictureFile: FileDetails;
   introVideoFile: FileDetails;
-  backgroundVideosFiles: FileDetails[] = [];
+  // backgroundVideosFiles: FileDetails[] = [];
   hasChangedAssets = {
     hasChangedProfilePicture: false,
     hasChangedIntroVideo: false,
@@ -193,48 +193,48 @@ export class AddOrEditNotableComponent {
             await this.uploadIntroVideoFile(newNotableId);
           }
 
-          if (this.backgroundVideosFiles) {
-            const assetsKeys: NotableAsset[] = [];
-            const scope = UploadScope.notableBackgroundVideo;
-            await Promise.all(
-              this.backgroundVideosFiles.map(async (item) => {
-                const uploadVideoFile = await this.uploadService.uploadFile({
-                  name: item.filename,
-                  scope,
-                  file: item.file,
-                  metadata: {
-                    filename: item.filename,
-                    size: item.size,
-                    duration: item.duration,
-                  },
-                });
-                const thumbnailBlob = (await this.fileService.getVideoThumbnail(item.file)) as Blob;
-                const thumbnailFile = new File([thumbnailBlob], `thumbnail for ${item.filename}`, {
-                  type: 'image/jpeg',
-                });
-                const uploadThumbnailFile = await this.uploadService.uploadFile({
-                  name: thumbnailFile.name,
-                  scope: UploadScope.videoThumbnail,
-                  file: thumbnailFile,
-                  metadata: {
-                    filename: thumbnailFile.name,
-                    size: thumbnailFile.size,
-                  },
-                });
-                assetsKeys.push({
-                  key: uploadVideoFile.key,
-                  name: uploadVideoFile.upload.metadata.filename,
-                  type: this.assetType.video,
-                  thumbnailKey: uploadThumbnailFile.key,
-                });
-              })
-            );
-            const createAssets: CreateAssets = {
-              assetsKeys,
-              notableId: newNotableId,
-            };
-            await this.assetsService.addOne(createAssets);
-          }
+          // if (this.backgroundVideosFiles) {
+          //   const assetsKeys: NotableAsset[] = [];
+          //   const scope = UploadScope.notableBackgroundVideo;
+          //   await Promise.all(
+          //     this.backgroundVideosFiles.map(async (item) => {
+          //       const uploadVideoFile = await this.uploadService.uploadFile({
+          //         name: item.filename,
+          //         scope,
+          //         file: item.file,
+          //         metadata: {
+          //           filename: item.filename,
+          //           size: item.size,
+          //           duration: item.duration,
+          //         },
+          //       });
+          //       const thumbnailBlob = (await this.fileService.getVideoThumbnail(item.file)) as Blob;
+          //       const thumbnailFile = new File([thumbnailBlob], `thumbnail for ${item.filename}`, {
+          //         type: 'image/jpeg',
+          //       });
+          //       const uploadThumbnailFile = await this.uploadService.uploadFile({
+          //         name: thumbnailFile.name,
+          //         scope: UploadScope.videoThumbnail,
+          //         file: thumbnailFile,
+          //         metadata: {
+          //           filename: thumbnailFile.name,
+          //           size: thumbnailFile.size,
+          //         },
+          //       });
+          //       assetsKeys.push({
+          //         key: uploadVideoFile.key,
+          //         name: uploadVideoFile.upload.metadata.filename,
+          //         type: this.assetType.video,
+          //         thumbnailKey: uploadThumbnailFile.key,
+          //       });
+          //     })
+          //   );
+          //   const createAssets: CreateAssets = {
+          //     assetsKeys,
+          //     notableId: newNotableId,
+          //   };
+          //   await this.assetsService.addOne(createAssets);
+          // }
 
           this.dialog.open(SuccessScreenComponent, {
             width: '100vw',
@@ -322,16 +322,16 @@ export class AddOrEditNotableComponent {
     return false;
   }
 
-  onUploadBackgroundVideos(event) {
-    if (!event.length) return;
-    event.map((item) => {
-      this.backgroundVideosFiles.push(item);
-    });
-  }
+  // onUploadBackgroundVideos(event) {
+  //   if (!event.length) return;
+  //   event.map((item) => {
+  //     this.backgroundVideosFiles.push(item);
+  //   });
+  // }
 
-  onRemoveBackgroundVideos(event, index: number) {
-    this.backgroundVideosFiles.splice(index, 1);
-  }
+  // onRemoveBackgroundVideos(event, index: number) {
+  //   this.backgroundVideosFiles.splice(index, 1);
+  // }
 
   handleChangeProfilePicture(event) {
     this.hasChangedAssets.hasChangedProfilePicture = true;
