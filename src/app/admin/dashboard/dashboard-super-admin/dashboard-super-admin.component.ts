@@ -7,6 +7,7 @@ export interface SuperAdminDashboardStats {
   brokersCount: number;
   conciergesCount: number;
   graphsSoldCount: number;
+  graphsCompletedCount: number;
 }
 
 @Component({
