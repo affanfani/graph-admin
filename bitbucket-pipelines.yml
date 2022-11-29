@@ -9,7 +9,6 @@ image: node:14.17.3
 # 1x <=> 4 GB, 2x <=> 8 GB, out of which 1024 - build, 512 - redis, 512 - mongo
 # More info: https://support.atlassian.com/bitbucket-cloud/docs/databases-and-service-containers/#UseservicesanddatabasesinBitbucketPipelines-Servicememorylimits
 
-
 pipelines:
   custom:
     production:
@@ -57,6 +56,13 @@ pipelines:
                 S3_BUCKET: $S3_BUCKET
                 LOCAL_PATH: 'dist'
                 ACL: 'public-read'
+            - pipe: atlassian/aws-cloudfront-invalidate:0.6.0
+              variables:
+                # You can find these variables in Bitbucket by going to Repository Settings > Pipelines > Deployments > Production
+                DISTRIBUTION_ID: $DISTRIBUTION_ID
+                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
 
     dev:
       - step:
