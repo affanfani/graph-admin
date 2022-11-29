@@ -1,10 +1,8 @@
 <section class="upload-asset">
   <p *ngIf="assetType === allAssetType.video || assetType === allAssetType.brush" class="accepted-formats">
-    Accepted formats: .mov, .mp4, .mkv.
+    Accepted formats: .mp4
   </p>
-  <p *ngIf="assetType === allAssetType.audio" class="accepted-formats">
-    Accepted formats: .mp3, .mp2, .m4a, .wav, .ogg.
-  </p>
+  <p *ngIf="assetType === allAssetType.audio" class="accepted-formats">Accepted formats: .mp3</p>
   <div
     appDragDrop
     [appLoading]="isLoading"
@@ -59,6 +57,7 @@
         [givenAsset]="pendingAsset"
         (saveRenameChange)="onSaveRename($event, i)"
         (removeItemChange)="onRemove($event, i)"
+        (backgroundTextPositionChange)="onBackgroundPositionChange($event, i)"
       ></app-asset>
     </ng-container>
   </div>

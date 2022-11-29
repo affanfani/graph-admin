@@ -18,7 +18,7 @@ export interface AddOrEditNotableProfileDialog {
   styleUrls: ['./notable-details.component.scss'],
 })
 export class NotableDetailsComponent implements OnChanges {
-  @Input() user: Notable;
+  @Input() notable: Notable;
 
   error: any;
   notableStatus = NotableStatus;
@@ -46,11 +46,11 @@ export class NotableDetailsComponent implements OnChanges {
   }
 
   viewQr() {
-    if (!this.user.deviceVerification) return;
+    if (!this.notable.deviceVerification) return;
     this.dialog.open(DeviceVerificationDialogComponent, {
       data: {
-        deviceVerification: this.user.deviceVerification,
-        notableName: this.user.fullName,
+        deviceVerification: this.notable.deviceVerification,
+        notableName: this.notable.fullName,
       },
       width: '560px',
       height: '620px',
@@ -61,7 +61,7 @@ export class NotableDetailsComponent implements OnChanges {
   }
 
   async generateQr() {
-    if (this.user.deviceVerification) {
+    if (this.notable.deviceVerification) {
       this.confirmationService.confirm({
         message:
           "Are you sure you want to generate a new QR verification code? This will overwrite the existing QR code and invalidate the notable's session.",
@@ -81,8 +81,8 @@ export class NotableDetailsComponent implements OnChanges {
       onSuccess: async () => {
         try {
           this.isDeleteQrLoading = true;
-          await this.notableService.deleteDeviceVerification(this.user._id);
-          this.user.deviceVerification = null;
+          await this.notableService.deleteDeviceVerification(this.notable._id);
+          this.notable.deviceVerification = null;
         } catch (error) {
           this.error = error;
         } finally {
@@ -95,8 +95,8 @@ export class NotableDetailsComponent implements OnChanges {
   async generateDeviceVerification() {
     try {
       this.isGenerateQrLoading = true;
-      const result = await this.notableService.updateDeviceVerification(this.user._id, {});
-      this.user.deviceVerification = result;
+      const result = await this.notableService.updateDeviceVerification(this.notable._id, {});
+      this.notable.deviceVerification = result;
       this.viewQr();
     } catch (error) {
       this.error = error;
@@ -108,7 +108,7 @@ export class NotableDetailsComponent implements OnChanges {
   editProfile() {
     document.body.classList.add('hide-scrollbar');
     const data: AddOrEditNotableProfileDialog = {
-      notable: this.user,
+      notable: this.notable,
       mode: 'edit',
     };
     this.dialog.open(AddOrEditNotableComponent, {

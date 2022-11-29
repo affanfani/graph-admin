@@ -1,4 +1,5 @@
 import { BrushType } from './asset';
+import { Graph } from './graph';
 import { Notable } from './notable';
 
 export enum Pronoun {
@@ -21,6 +22,8 @@ export enum RequestForType {
 export enum RequestPaymentStatus {
   PENDING = 'pending',
   PAID = 'paid',
+  REFUNDED = 'refunded',
+  PARTIALLY_REFUNDED = 'partially refunded',
 }
 
 export class RequestFor {
@@ -56,4 +59,5 @@ export interface Request {
   paymentStatus: RequestPaymentStatus;
   status: RequestStatus;
   price: number | string;
+  graph?: Graph;
 }

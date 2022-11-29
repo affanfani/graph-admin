@@ -38,9 +38,11 @@ export abstract class CrudService<T> {
     return result;
   }
 
-  async updateOne(id: string, data: Partial<T>) {
+  async updateOne(id: string, data: Partial<T>, { skipTriggerChange = false }: { skipTriggerChange?: boolean } = {}) {
     const result = await this.http.put<T>(`${this.endpoint}/${id}`, data).toPromise();
-    this.dataChangedSubject.next(true);
+    if (!skipTriggerChange) {
+      this.dataChangedSubject.next(true);
+    }
     return result;
   }
 

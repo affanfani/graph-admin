@@ -1,5 +1,6 @@
 import { Component, ElementRef, EventEmitter, HostListener, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { NotableAsset } from '../../models/notable';
+import { AssetResponseDto } from '../../services/assets.service';
 import { OverlayVideoService } from '../../services/overlay-video.service';
 
 @Component({
@@ -14,7 +15,7 @@ export class VideoOverlayComponent implements OnInit {
   @ViewChild('assetElement') assetElement: ElementRef<HTMLVideoElement>;
   @ViewChild('sliderElement') sliderElement: ElementRef<HTMLInputElement>;
 
-  videoAsset: NotableAsset;
+  videoAsset: AssetResponseDto;
   hasError = false;
   isLoading = true;
   assetDuration = 0.0; // in seconds

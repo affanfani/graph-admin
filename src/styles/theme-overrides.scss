@@ -265,6 +265,22 @@ mat-expansion-panel {
   }
 }
 
+.mat-button-toggle-group {
+  align-self: flex-start;
+  border-radius: 0;
+
+  .mat-button-toggle-label-content {
+    font-size: 13px;
+    line-height: 28px;
+  }
+
+  .mat-button-toggle-checked {
+    background-color: var(--color-accent);
+    color: white;
+    font-weight: 600;
+  }
+}
+
 // Other components
 
 .ng-select {

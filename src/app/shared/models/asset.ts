@@ -1,3 +1,5 @@
+import { AssetResponseDto } from '../services/assets.service';
+import { BrushDefinition } from '../utils/constants';
 import { NotableAsset } from './notable';
 
 export enum AssetStatus {
@@ -9,6 +11,7 @@ export enum AssetType {
   audio = 'audio',
   video = 'video',
   brush = 'brush',
+  brushDefinition = 'brushDefinition',
   soundtrackCategory = 'soundtrackCategory', // enforced
 }
 
@@ -23,6 +26,11 @@ export enum BrushType {
 export enum AssetTab {
   GENERAL = 'general',
   NOTABLES = 'notables',
+}
+
+export enum BackgroundTextPosition {
+  LEFT = 'Left',
+  RIGHT = 'Right',
 }
 
 export class CreateAssets {
@@ -48,4 +56,18 @@ export interface Asset {
   soundtrackCategoryId?: string;
   notableId: string;
   type: AssetType;
+  backgroundTextPosition?: BackgroundTextPosition;
+  thumbnailKey?: string;
+  thumbnailUrl?: string;
+}
+
+export class GraphAssets {
+  backgroundId?: string;
+  background?: AssetResponseDto;
+
+  soundtrackId?: string;
+  soundtrack?: AssetResponseDto;
+
+  brushType?: BrushType;
+  brush?: BrushDefinition;
 }

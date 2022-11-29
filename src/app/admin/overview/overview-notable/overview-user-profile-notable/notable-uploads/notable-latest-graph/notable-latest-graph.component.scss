@@ -1,24 +1,12 @@
-.latest-graph-wrapper {
-  display: grid;
-  gap: 20px;
-
-  .video-text-wrapper {
-    display: grid;
-    padding: 16px;
-    background-color: #fff;
-    gap: 24px;
+.assets-wrapper {
+  p {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    color: #515151;
   }
-}
 
-.flex-column-wrapper p:last-child {
-  font-weight: 400;
-  font-size: 12px;
-  line-height: 16px;
-  color: #515151;
-}
-
-.latest-graph-video {
-  background-color: rgb(78, 78, 78);
-  width: 100%;
-  height: 200px;
+  app-asset {
+    border-bottom: none !important;
+  }
 }

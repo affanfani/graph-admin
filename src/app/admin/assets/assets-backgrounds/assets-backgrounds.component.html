@@ -70,6 +70,24 @@
         </td>
       </ng-container>
 
+      <ng-container matColumnDef="backgroundTextPosition">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Text position</th>
+        <td mat-cell *matCellDef="let row; let i = index">
+          <mat-button-toggle-group
+            [(ngModel)]="row.backgroundTextPosition"
+            (ngModelChange)="saveItemBackgroundTextPosition(row)"
+            name="backgroundTextPosition"
+          >
+            <mat-button-toggle [value]="BackgroundTextPosition.LEFT">
+              {{ BackgroundTextPosition.LEFT }}
+            </mat-button-toggle>
+            <mat-button-toggle [value]="BackgroundTextPosition.RIGHT">
+              {{ BackgroundTextPosition.RIGHT }}
+            </mat-button-toggle>
+          </mat-button-toggle-group>
+        </td>
+      </ng-container>
+
       <ng-container matColumnDef="preview">
         <th mat-header-cell *matHeaderCellDef mat-sort-header>Preview</th>
         <td mat-cell *matCellDef="let row; let i = index">
