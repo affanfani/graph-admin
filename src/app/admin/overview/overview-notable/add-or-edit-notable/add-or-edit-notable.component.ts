@@ -53,8 +53,6 @@ export class AddOrEditNotableComponent {
   acceptedMimeTypes = AcceptedMimeTypes;
   assetType = AssetType;
   mode: 'add' | 'edit' = 'edit';
-  emails: string[] = [];
-  emailCtrl = new FormControl('');
   separatorKeysCodes: number[] = [ENTER, COMMA];
   invalidEmailsIndexes: number[] = [];
   isEmailFieldTouched = false;
@@ -65,6 +63,8 @@ export class AddOrEditNotableComponent {
     hasChangedProfilePicture: false,
     hasChangedIntroVideo: false,
   };
+  entityTooLargeMessage =
+    'Your upload exceeds the maximum allowed size. Maximum allowed size for profile picture is 1 MB compressed and 300 MB for each video file.';
   notableBioTextLength = 500;
 
   @Input() isLoading = false;
@@ -108,7 +108,6 @@ export class AddOrEditNotableComponent {
         dataUrl: this.user.introVideoUrl,
       };
     }
-    this.emails = [this.user?.email || this.user.emails[0]];
     this.user.graphPrice = TableUtils.convertCentsToDollars(this.user.graphPrice);
     this.user.graphWithVoiceOverPrice = TableUtils.convertCentsToDollars(this.user.graphWithVoiceOverPrice);
   }
@@ -173,6 +172,15 @@ export class AddOrEditNotableComponent {
           this.closeAddOrEditNotable(true);
           break;
         case 'add':
+          const oneMBInBytes = 1048576;
+          if (this.profilePictureFile.file && this.profilePictureFile.file.size >= oneMBInBytes) {
+            throw Error(this.entityTooLargeMessage);
+          }
+
+          if (this.introVideoFile && this.introVideoFile.size >= oneMBInBytes * 300) {
+            throw Error(this.entityTooLargeMessage);
+          }
+
           const newNotable = await this.notableService.addOne({
             ...this.user,
             brokerTake: parseInt(this.user.brokerTake.toString()),
@@ -256,8 +264,7 @@ export class AddOrEditNotableComponent {
         typeof customError.error === 'string' &&
         customError.error?.includes('EntityTooLarge')
       ) {
-        this.error =
-          'Your upload exceeds the maximum allowed size. Maximum allowed size for profile picture is 1 MB compressed and 300 MB for each video file.';
+        this.error = this.entityTooLargeMessage;
         return;
       }
       this.error = ErrorUtils.toString(error);
@@ -266,60 +273,9 @@ export class AddOrEditNotableComponent {
     }
   }
 
-  addEmail(event: MatChipInputEvent): void {
-    // Clear the input value
-    event.chipInput!.clear();
-    this.emailCtrl.setValue(null);
-    this.onBlurEmail(event);
-  }
-
-  removeEmail(email: string): void {
-    const index = this.emails.indexOf(email);
-
-    if (index >= 0) {
-      this.emails.splice(index, 1);
-    }
-
-    if (this.emails.length === 0) {
-      this.emailCtrl.enable({ onlySelf: true });
-    }
-
-    this.onBlurEmail();
-  }
-
   closeAddOrEditNotable(hasMadeChanges: boolean) {
     document.body.classList.remove('hide-scrollbar');
     this.dialogRef.close(hasMadeChanges);
-  }
-
-  onBlurEmail(event?) {
-    this.isEmailFieldTouched = true;
-    if (event && event?.value && this.emails.length === 0) {
-      this.emails.push(event.value);
-      this.emailCtrl.disable({ onlySelf: true });
-    }
-
-    // no emails
-    if (this.emails.length === 0) {
-      return;
-    }
-
-    const invalidEmailsIdx: number[] = [];
-    this.emails.map((email, index) => {
-      if (!CustomValidators.isEmailValid(email)) {
-        invalidEmailsIdx.push(index);
-      }
-    });
-
-    this.user.email = this.emails[0];
-    this.invalidEmailsIndexes = [...invalidEmailsIdx];
-  }
-
-  isOneInvalidEmail() {
-    if (this.invalidEmailsIndexes.length > 0 && this.isEmailFieldTouched) {
-      return true;
-    }
-    return false;
   }
 
   // onUploadBackgroundVideos(event) {
