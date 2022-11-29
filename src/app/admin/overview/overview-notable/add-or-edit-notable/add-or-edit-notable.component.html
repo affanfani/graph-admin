@@ -67,38 +67,17 @@
         </div>
         <div *ngIf="mode === 'add'" class="item overflow-auto">
           <label for="email">Notable Email</label>
-          <mat-chip-list #chipList aria-label="Email selection" [class]="isOneInvalidEmail() ? 'invalid-field' : ''">
-            <mat-chip
-              *ngFor="let email of emails; index as emailsIndex"
-              (removed)="removeEmail(email)"
-              [class]="invalidEmailsIndexes.includes(emailsIndex) ? 'invalid-field' : ''"
-            >
-              {{ email }}
-              <img src="/assets/images/icons/close-round.svg" matChipRemove />
-            </mat-chip>
-
-            <input
-              type="email"
-              [placeholder]="emails.length === 1 ? '' : 'i.e. brad.pitt@global.com'"
-              id="emails"
-              name="emails"
-              maxlength="100"
-              email
-              matChipInputAddOnBlur
-              [formControl]="emailCtrl"
-              [matChipInputFor]="chipList"
-              [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
-              (matChipInputTokenEnd)="addEmail($event)"
-              (blur)="onBlurEmail($event)"
-            />
-          </mat-chip-list>
-          <app-input-error [class]="isOneInvalidEmail() ? '' : 'hide-element-display'">
-            {{
-              invalidEmailsIndexes.length > 1
-                ? 'Please enter valid email addresses.'
-                : 'Please enter valid email address.'
-            }}
-          </app-input-error>
+          <input
+            [(ngModel)]="user.email"
+            type="email"
+            id="email"
+            name="email"
+            maxlength="100"
+            email
+            placeholder="i.e. brad.pitt@global.com"
+            autocomplete="email"
+          />
+          <app-input-error>Please enter valid email address.</app-input-error>
         </div>
       </div>
       <div class="form-box">
@@ -287,14 +266,7 @@
       <app-error [error]="error"></app-error>
 
       <div class="actions">
-        <button
-          *ngIf="mode === 'add'"
-          mat-flat-button
-          color="primary"
-          type="submit"
-          [appLoading]="isLoading"
-          [disabled]="!userForm.form.valid || invalidEmailsIndexes.length > 0"
-        >
+        <button *ngIf="mode === 'add'" mat-flat-button color="primary" type="submit" [appLoading]="isLoading">
           Add notable
         </button>
         <button
