@@ -75,7 +75,6 @@
             maxlength="100"
             email
             placeholder="i.e. brad.pitt@global.com"
-            autocomplete="email"
           />
           <app-input-error>Please enter valid email address.</app-input-error>
         </div>
@@ -266,7 +265,14 @@
       <app-error [error]="error"></app-error>
 
       <div class="actions">
-        <button *ngIf="mode === 'add'" mat-flat-button color="primary" type="submit" [appLoading]="isLoading">
+        <button
+          *ngIf="mode === 'add'"
+          mat-flat-button
+          color="primary"
+          type="submit"
+          [appLoading]="isLoading"
+          [disabled]="!userForm.form.valid || invalidEmailsIndexes.length > 0"
+        >
           Add notable
         </button>
         <button
