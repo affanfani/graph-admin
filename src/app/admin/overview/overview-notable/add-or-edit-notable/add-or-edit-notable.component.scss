@@ -85,8 +85,13 @@
         }
 
         .item-upload {
-          gap: 16px;
-          grid-template-columns: 1fr 1fr;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          app-upload {
+            max-width: 50%;
+          }
 
           &.assets {
             grid-template-columns: auto auto;
