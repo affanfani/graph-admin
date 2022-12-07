@@ -7,7 +7,7 @@ export type BrushDefinition = {
 };
 
 export class Constants {
-  static appName = 'Graph';
+  static appName = 'Neon Mango Dashboard';
 
   static profilePage = 'profile';
 

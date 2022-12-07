@@ -90,9 +90,9 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
         'Status',
         'Total Cost',
         'Broker / Concierge Take',
-        'Stripe Cut (not real)',
-        'Graph cut (not real)',
-        'Notable Cut (not real)',
+        "Stripe's Cut (not real)",
+        "Neon Mango's cut (not real)",
+        "Notable's Cut (not real)",
         'Order date',
       ];
       await this.exportService.exportCsv<Request, RequestService>(
