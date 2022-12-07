@@ -1,11 +1,13 @@
 <section class="section-wrapper">
   <div class="form-header">
-    <img src="/assets/images/logo.svg" class="logo" alt="Logo" />
+    <app-logo></app-logo>
     <h1 *ngIf="mode === 'edit'">Edit profile</h1>
     <h1 *ngIf="mode === 'add'">Add a new notable to your catalog</h1>
-    <button class="close-button cursor-pointer" (click)="closeAddOrEditNotable(false)">
-      <img src="/assets/images/icons/close.svg" />
-    </button>
+    <div class="close-wrapper">
+      <button class="close-button cursor-pointer" (click)="closeAddOrEditNotable(false)">
+        <img src="/assets/images/icons/close.svg" />
+      </button>
+    </div>
   </div>
   <div class="form-wrapper">
     <form #userForm="ngForm" (ngSubmit)="onSubmit()" [appLoading]="isLoading">

@@ -80,6 +80,7 @@ import { SortByColumnNameComponent } from './components/sort-by-column-name/sort
 import { SortBySoundtrackCategoryComponent } from './components/sort-by-soundtrack-category/sort-by-soundtrack-category.component';
 import { SortByStatusComponent } from './components/sort-by-status/sort-by-status.component';
 import { AssetPreviewComponent } from './components/asset-preview/asset-preview.component';
+import { LogoComponent } from './components/logo/logo.component';
 
 registerLocaleData(localeEnGb);
 
@@ -184,6 +185,7 @@ const usedModules = [
     SortBySoundtrackCategoryComponent,
     SortByStatusComponent,
     AssetPreviewComponent,
+    LogoComponent,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -243,6 +245,7 @@ const usedModules = [
     SortBySoundtrackCategoryComponent,
     SortByStatusComponent,
     AssetPreviewComponent,
+    LogoComponent,
   ],
   providers: [
     {
