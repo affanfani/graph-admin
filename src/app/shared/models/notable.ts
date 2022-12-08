@@ -70,6 +70,7 @@ export interface Notable extends BaseUser {
   availableForSigning: NotableAvailableForSigningStatus;
   graphs?: Request[];
   introVideoAssets?: GraphAssets;
+  stats: { activeRequests: number; fulfilledRequests: number; declinedRequests: number };
 }
 
 export enum NotableProfession {
