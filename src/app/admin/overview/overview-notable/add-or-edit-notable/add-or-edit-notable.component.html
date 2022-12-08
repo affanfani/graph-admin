@@ -17,7 +17,7 @@
           <div class="item">
             <label for="firstName">First name</label>
             <input
-              [(ngModel)]="user.firstName"
+              [(ngModel)]="notable.firstName"
               type="firstName"
               placeholder="First name"
               id="firstName"
@@ -30,7 +30,7 @@
           <div class="item">
             <label for="lastName">Last name</label>
             <input
-              [(ngModel)]="user.lastName"
+              [(ngModel)]="notable.lastName"
               type="lastName"
               placeholder="Last name"
               id="lastName"
@@ -45,7 +45,7 @@
         <div class="item">
           <label for="profession">Profession</label>
           <ng-select
-            [(ngModel)]="user.profession"
+            [(ngModel)]="notable.profession"
             [items]="notableProfession"
             placeholder="Select profession"
             name="profession"
@@ -55,9 +55,9 @@
           <app-input-error>Profession is invalid.</app-input-error>
         </div>
         <div *ngIf="mode === 'add'" class="item">
-          <label for="phone">Phone number</label>
+          <label for="phone">Phone number (optional)</label>
           <input
-            [(ngModel)]="user.phone"
+            [(ngModel)]="notable.phone"
             type="phone"
             placeholder="i.e. 2124567890"
             id="phone"
@@ -68,9 +68,9 @@
           <app-input-error>Phone number is invalid.</app-input-error>
         </div>
         <div *ngIf="mode === 'add'" class="item overflow-auto">
-          <label for="email">Notable Email</label>
+          <label for="email">Notable Email (optional)</label>
           <input
-            [(ngModel)]="user.email"
+            [(ngModel)]="notable.email"
             type="email"
             id="email"
             name="email"
@@ -83,7 +83,7 @@
       </div>
       <div class="form-box">
         <p>Profile photo (optional)</p>
-        <div class="item"><label> This will be displayed on the notable’s official profile on Graph. </label></div>
+        <div class="item"><label> This will be displayed on the notable's official profile on Graph. </label></div>
         <div class="grid-center-column-items item-upload">
           <app-upload
             [showSmallUploadArea]="false"
@@ -114,7 +114,7 @@
         <p>Notable bio</p>
         <div class="item">
           <textarea
-            [(ngModel)]="user.bio"
+            [(ngModel)]="notable.bio"
             id="bio"
             name="bio"
             placeholder="Write a short summary of the artist..."
@@ -136,7 +136,7 @@
           <div class="input-with-icon graph-price-box">
             <span>$</span>
             <input
-              [(ngModel)]="user.graphPrice"
+              [(ngModel)]="notable.graphPrice"
               type="graphPrice"
               id="graphPrice"
               name="graphPrice"
@@ -158,7 +158,7 @@
           <div class="input-with-icon graph-price-box">
             <span>$</span>
             <input
-              [(ngModel)]="user.graphWithVoiceOverPrice"
+              [(ngModel)]="notable.graphWithVoiceOverPrice"
               type="graphWithVoiceOverPrice"
               id="graphWithVoiceOverPrice"
               name="graphWithVoiceOverPrice"
@@ -175,12 +175,12 @@
       </div>
 
       <div class="form-box">
-        <p>Profit take</p>
+        <p>{{ isSuperadmin ? "Broker's take" : 'Profit take' }}</p>
         <div class="item">
           <div class="input-with-icon profit-take-box">
             <span>%</span>
             <input
-              [(ngModel)]="user.brokerTake"
+              [(ngModel)]="notable.brokerTake"
               type="brokerTake"
               id="brokerTake"
               name="brokerTake"
@@ -191,7 +191,9 @@
             />
             <app-input-error>Broker take is invalid.</app-input-error>
           </div>
-          <label> The percentage you take from the sale of each graph. </label>
+          <label
+            >The percentage {{ isSuperadmin ? 'the broker takes' : 'you take' }} from the sale of each graph.</label
+          >
         </div>
       </div>
 
@@ -200,7 +202,7 @@
         <div class="item">
           <div class="profit-take-box">
             <input
-              [(ngModel)]="user.maxGraphRequestsCount"
+              [(ngModel)]="notable.maxGraphRequestsCount"
               type="maxGraphRequestsCount"
               id="maxGraphRequestsCount"
               name="maxGraphRequestsCount"
@@ -220,7 +222,7 @@
         <p>Available for signing</p>
         <div class="item">
           <ng-select
-            [(ngModel)]="user.availableForSigning"
+            [(ngModel)]="notable.availableForSigning"
             [items]="notableAvailableForSigning"
             placeholder="Select availability"
             name="availableForSigning"
@@ -273,7 +275,7 @@
           color="primary"
           type="submit"
           [appLoading]="isLoading"
-          [disabled]="!userForm.form.valid || invalidEmailsIndexes.length > 0"
+          [disabled]="!userForm.form.valid || !profilePictureFile"
         >
           Add notable
         </button>
