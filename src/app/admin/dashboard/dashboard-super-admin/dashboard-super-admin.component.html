@@ -1,6 +1,5 @@
-<ng-container *ngIf="this.stats">
-  <div class="dashboard-wrapper">
-    <div class="dashboard-first-column">
+<div class="dashboard-wrapper" *ngIf="this.stats">
+  <!-- <div class="dashboard-first-column">
       <div class="column-style-only-box-shadow">
         <div class="top-earners column-style-no-box-shadow">
           <p>Top earners</p>
@@ -57,33 +56,28 @@
           </div>
         </div>
       </div>
-    </div>
-    <div class="dashboard-second-column">
-      <div class="second-column-stats">
-        <div class="item column-style">
-          <p>
-            {{ this.stats.clientsCount }}
-          </p>
-          <span>Notables</span>
-        </div>
-        <div class="item column-style">
-          <p>
-            {{ this.stats.brokersCount }}
-          </p>
-          <span>Brokers</span>
-        </div>
-        <div class="item column-style">
-          <p>
-            {{ this.stats.conciergesCount }}
-          </p>
-          <span>Concierges</span>
-        </div>
-        <div class="item column-style">
-          <p>{{ this.stats.graphsSoldCount }} (hardcoded)</p>
-          <span>Graphs sold</span>
-        </div>
-      </div>
-      <app-track-record [inputUserType]="user.type"></app-track-record>
-    </div>
-  </div>
-</ng-container>
+    </div> -->
+
+  <section class="stats">
+    <article>
+      <p>{{ this.stats.clientsCount }}</p>
+      <span>Notables</span>
+    </article>
+    <article>
+      <p>{{ this.stats.brokersCount }}</p>
+      <span>Brokers</span>
+    </article>
+    <article>
+      <p>{{ this.stats.conciergesCount }}</p>
+      <span>Concierges</span>
+    </article>
+    <article>
+      <p>{{ this.stats.graphsSoldCount }}</p>
+      <span>Graphs sold</span>
+    </article>
+    <article>
+      <p>{{ this.stats.graphsCompletedCount }}</p>
+      <span>Graphs delivered</span>
+    </article>
+  </section>
+</div>

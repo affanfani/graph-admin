@@ -1,7 +1,8 @@
 import { Component, ElementRef, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { AssetType } from '../../models/asset';
+import { AssetType, BackgroundTextPosition } from '../../models/asset';
 import { NotableAsset } from '../../models/notable';
+import { AssetResponseDto } from '../../services/assets.service';
 import { OverlayVideoService } from '../../services/overlay-video.service';
 // import getBlobDuration from 'get-blob-duration';
 import { UploadService } from '../../services/upload.service';
@@ -17,6 +18,7 @@ export interface FileDetails {
   height?: number;
   duration?: number;
   type?: string;
+  backgroundTextPosition?: BackgroundTextPosition;
 }
 
 export enum AcceptedMimeTypes {
@@ -25,11 +27,13 @@ export enum AcceptedMimeTypes {
   imageAccepted = 'image/jpeg,image/png',
   imagePng = 'image/png',
   imageJpeg = 'image/jpeg',
-  videoAccepted = 'video/mp4, .mkv, .mov',
+  // videoAccepted = 'video/mp4, .mkv, .mov',
+  videoAccepted = 'video/mp4',
   videoMp4 = '.mp4',
   videoMov = '.mov',
   videoMkv = '.mkv',
-  audioAccepted = 'audio/mpeg, audio/mp4, audio/x-wav, audio/ogg',
+  // audioAccepted = 'audio/mpeg, audio/mp4, audio/x-wav, audio/ogg',
+  audioAccepted = 'audio/mpeg',
   audioMpeg = 'audio/mpeg', // .mp3, .mp2
   audioMp4 = 'audio/mp4', // .m4a
   audioXWav = 'audio/x-wav', // .wav
@@ -354,8 +358,8 @@ export class UploadComponent implements OnChanges {
   }
 
   playVideo() {
-    const asset: NotableAsset = {
-      key: this.fileDetails?.dataUrl || this.dataUrl,
+    const asset: AssetResponseDto = {
+      key: (this.fileDetails?.dataUrl || this.dataUrl) as any,
       name: this.fileDetails?.filename || '',
       type: AssetType.video,
     };

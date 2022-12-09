@@ -1,11 +1,13 @@
 <section class="section-wrapper">
   <div class="form-header">
-    <img src="/assets/images/logo.svg" class="logo" alt="Logo" />
+    <app-logo></app-logo>
     <h1 *ngIf="mode === 'edit'">Edit profile</h1>
     <h1 *ngIf="mode === 'add'">Add a new notable to your catalog</h1>
-    <button class="close-button cursor-pointer" (click)="closeAddOrEditNotable(false)">
-      <img src="/assets/images/icons/close.svg" />
-    </button>
+    <div class="close-wrapper">
+      <button class="close-button cursor-pointer" (click)="closeAddOrEditNotable(false)">
+        <img src="/assets/images/icons/close.svg" />
+      </button>
+    </div>
   </div>
   <div class="form-wrapper">
     <form #userForm="ngForm" (ngSubmit)="onSubmit()" [appLoading]="isLoading">
@@ -15,7 +17,7 @@
           <div class="item">
             <label for="firstName">First name</label>
             <input
-              [(ngModel)]="user.firstName"
+              [(ngModel)]="notable.firstName"
               type="firstName"
               placeholder="First name"
               id="firstName"
@@ -28,7 +30,7 @@
           <div class="item">
             <label for="lastName">Last name</label>
             <input
-              [(ngModel)]="user.lastName"
+              [(ngModel)]="notable.lastName"
               type="lastName"
               placeholder="Last name"
               id="lastName"
@@ -43,7 +45,7 @@
         <div class="item">
           <label for="profession">Profession</label>
           <ng-select
-            [(ngModel)]="user.profession"
+            [(ngModel)]="notable.profession"
             [items]="notableProfession"
             placeholder="Select profession"
             name="profession"
@@ -53,59 +55,35 @@
           <app-input-error>Profession is invalid.</app-input-error>
         </div>
         <div *ngIf="mode === 'add'" class="item">
-          <label for="phone">Phone number</label>
+          <label for="phone">Phone number (optional)</label>
           <input
-            [(ngModel)]="user.phone"
+            [(ngModel)]="notable.phone"
             type="phone"
             placeholder="i.e. 2124567890"
             id="phone"
             name="phone"
-            required
             validPhoneNumber
           />
 
           <app-input-error>Phone number is invalid.</app-input-error>
         </div>
         <div *ngIf="mode === 'add'" class="item overflow-auto">
-          <label for="email">Notable Email</label>
-          <mat-chip-list #chipList aria-label="Email selection" [class]="isOneInvalidEmail() ? 'invalid-field' : ''">
-            <mat-chip
-              *ngFor="let email of emails; index as emailsIndex"
-              (removed)="removeEmail(email)"
-              [class]="invalidEmailsIndexes.includes(emailsIndex) ? 'invalid-field' : ''"
-            >
-              {{ email }}
-              <img src="/assets/images/icons/close-round.svg" matChipRemove />
-            </mat-chip>
-
-            <input
-              type="email"
-              [placeholder]="emails.length === 1 ? '' : 'i.e. brad.pitt@global.com'"
-              id="emails"
-              name="emails"
-              required
-              maxlength="100"
-              email
-              matChipInputAddOnBlur
-              [formControl]="emailCtrl"
-              [matChipInputFor]="chipList"
-              [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
-              (matChipInputTokenEnd)="addEmail($event)"
-              (blur)="onBlurEmail($event)"
-            />
-          </mat-chip-list>
-          <app-input-error [class]="isOneInvalidEmail() ? '' : 'hide-element-display'">
-            {{
-              invalidEmailsIndexes.length > 1
-                ? 'Please enter valid email addresses.'
-                : 'Please enter valid email address.'
-            }}
-          </app-input-error>
+          <label for="email">Notable Email (optional)</label>
+          <input
+            [(ngModel)]="notable.email"
+            type="email"
+            id="email"
+            name="email"
+            maxlength="100"
+            email
+            placeholder="i.e. brad.pitt@global.com"
+          />
+          <app-input-error>Please enter valid email address.</app-input-error>
         </div>
       </div>
       <div class="form-box">
-        <p>Profile photo (optional)</p>
-        <div class="item"><label> This will be displayed on the notable’s official profile on Graph. </label></div>
+        <p>Profile photo</p>
+        <div class="item"><label> This will be displayed on the notable's official profile on Graph. </label></div>
         <div class="grid-center-column-items item-upload">
           <app-upload
             [showSmallUploadArea]="false"
@@ -117,7 +95,7 @@
             message="Upload profile picture"
             dataType="image"
           ></app-upload>
-          <app-upload
+          <!-- <app-upload
             [showSmallUploadArea]="false"
             [showInfo]="false"
             [showActions]="true"
@@ -128,7 +106,7 @@
             uploadIcon="choose-video.svg"
             message="Upload intro video"
             dataType="video"
-          ></app-upload>
+          ></app-upload> -->
         </div>
       </div>
 
@@ -136,7 +114,7 @@
         <p>Notable bio</p>
         <div class="item">
           <textarea
-            [(ngModel)]="user.bio"
+            [(ngModel)]="notable.bio"
             id="bio"
             name="bio"
             placeholder="Write a short summary of the artist..."
@@ -144,7 +122,7 @@
             required
             #notableBio
           ></textarea>
-          <app-input-error>Notable bio is invalid.</app-input-error>
+          <app-input-error>Notable bio is mandatory.</app-input-error>
           <div class="notable-bio-text">
             <span>{{ notableBio.textLength }}</span
             ><span>/{{ notableBioTextLength }}</span>
@@ -158,7 +136,7 @@
           <div class="input-with-icon graph-price-box">
             <span>$</span>
             <input
-              [(ngModel)]="user.graphPrice"
+              [(ngModel)]="notable.graphPrice"
               type="graphPrice"
               id="graphPrice"
               name="graphPrice"
@@ -180,7 +158,7 @@
           <div class="input-with-icon graph-price-box">
             <span>$</span>
             <input
-              [(ngModel)]="user.graphWithVoiceOverPrice"
+              [(ngModel)]="notable.graphWithVoiceOverPrice"
               type="graphWithVoiceOverPrice"
               id="graphWithVoiceOverPrice"
               name="graphWithVoiceOverPrice"
@@ -197,12 +175,12 @@
       </div>
 
       <div class="form-box">
-        <p>Profit take</p>
+        <p>{{ isSuperadmin ? "Broker's take" : 'Profit take' }}</p>
         <div class="item">
           <div class="input-with-icon profit-take-box">
             <span>%</span>
             <input
-              [(ngModel)]="user.brokerTake"
+              [(ngModel)]="notable.brokerTake"
               type="brokerTake"
               id="brokerTake"
               name="brokerTake"
@@ -213,7 +191,9 @@
             />
             <app-input-error>Broker take is invalid.</app-input-error>
           </div>
-          <label> The percentage you take from the sale of each graph. </label>
+          <label
+            >The percentage {{ isSuperadmin ? 'the broker takes' : 'you take' }} from the sale of each graph.</label
+          >
         </div>
       </div>
 
@@ -222,7 +202,7 @@
         <div class="item">
           <div class="profit-take-box">
             <input
-              [(ngModel)]="user.maxGraphRequestsCount"
+              [(ngModel)]="notable.maxGraphRequestsCount"
               type="maxGraphRequestsCount"
               id="maxGraphRequestsCount"
               name="maxGraphRequestsCount"
@@ -242,7 +222,7 @@
         <p>Available for signing</p>
         <div class="item">
           <ng-select
-            [(ngModel)]="user.availableForSigning"
+            [(ngModel)]="notable.availableForSigning"
             [items]="notableAvailableForSigning"
             placeholder="Select availability"
             name="availableForSigning"
@@ -254,7 +234,7 @@
         <label> This will be displayed to users if notable is available for signing. </label>
       </div>
 
-      <div *ngIf="mode === 'add'" class="form-box">
+      <!-- <div *ngIf="mode === 'add'" class="form-box">
         <p>Upload Graph background videos (optional)</p>
         <div class="item">
           <label for="graphAssetUrl"
@@ -284,7 +264,7 @@
             ></app-upload>
           </ng-container>
         </div>
-      </div>
+      </div> -->
 
       <app-error [error]="error"></app-error>
 
@@ -295,7 +275,7 @@
           color="primary"
           type="submit"
           [appLoading]="isLoading"
-          [disabled]="!userForm.form.valid || !isEmailFieldTouched || invalidEmailsIndexes.length > 0"
+          [disabled]="!userForm.form.valid || !profilePictureFile"
         >
           Add notable
         </button>

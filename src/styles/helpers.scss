@@ -4,15 +4,24 @@
 
 // Background color helpers
 
+.bg-basic {
+  color: hsla(0, 0%, 39%, 1);
+  border-color: hsla(0, 0%, 90%, 1);
+  background-color: transparent;
+}
+
 .bg-warn {
+  color: white;
   background-color: var(--color-warn);
 }
 
 .bg-primary {
+  color: white;
   background-color: var(--color-primary);
 }
 
 .bg-success {
+  color: white;
   background-color: var(--color-success);
 }
 

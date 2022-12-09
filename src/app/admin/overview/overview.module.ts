@@ -18,6 +18,8 @@ import { NotableAssetsComponent } from './overview-notable/overview-user-profile
 import { NotableUploadsComponent } from './overview-notable/overview-user-profile-notable/notable-uploads/notable-uploads.component';
 import { NotableLatestGraphComponent } from './overview-notable/overview-user-profile-notable/notable-uploads/notable-latest-graph/notable-latest-graph.component';
 import { DeviceVerificationDialogComponent } from './overview-notable/overview-user-profile-notable/notable-details/device-verification-dialog/device-verification-dialog.component';
+import { NotableIntroVideoAssetsComponent } from './overview-notable/overview-user-profile-notable/notable-intro-video-assets/notable-intro-video-assets.component';
+import { NotableSelectAssetDialogComponent } from './overview-notable/overview-user-profile-notable/notable-select-asset-dialog/notable-select-asset-dialog.component';
 @NgModule({
   declarations: [
     OverviewComponent,
@@ -35,6 +37,8 @@ import { DeviceVerificationDialogComponent } from './overview-notable/overview-u
     NotableAssetsComponent,
     NotableUploadsComponent,
     DeviceVerificationDialogComponent,
+    NotableIntroVideoAssetsComponent,
+    NotableSelectAssetDialogComponent,
   ],
   imports: [CommonModule, OverviewRoutingModule, SharedModule],
 })

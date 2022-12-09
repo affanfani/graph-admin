@@ -46,6 +46,7 @@ import { SelectHttpFilterComponent } from './components/select-http-filter/selec
 import { SelectHttpInputComponent } from './components/select-http-input/select-http-input.component';
 import { DateRangeFilterComponent } from './components/date-range-filter/date-range-filter.component';
 import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatDateFormats, MatNativeDateModule, MAT_DATE_FORMATS, MAT_NATIVE_DATE_FORMATS } from '@angular/material/core';
 import { DateFilterComponent } from './components/date-filter/date-filter.component';
 import { DateInputComponent } from './components/date-input/date-input.component';
@@ -78,6 +79,9 @@ import { DragDropModule } from '@angular/cdk/drag-drop';
 import { SortByColumnNameComponent } from './components/sort-by-column-name/sort-by-column-name.component';
 import { SortBySoundtrackCategoryComponent } from './components/sort-by-soundtrack-category/sort-by-soundtrack-category.component';
 import { SortByStatusComponent } from './components/sort-by-status/sort-by-status.component';
+import { AssetPreviewComponent } from './components/asset-preview/asset-preview.component';
+import { LogoComponent } from './components/logo/logo.component';
+
 registerLocaleData(localeEnGb);
 
 export const DATE_FORMATS: MatDateFormats = {
@@ -109,6 +113,7 @@ const materialModules = [
   MatNativeDateModule,
   MatSnackBarModule,
   MatTabsModule,
+  MatButtonToggleModule,
 ];
 
 const usedModules = [
@@ -179,6 +184,8 @@ const usedModules = [
     SortByColumnNameComponent,
     SortBySoundtrackCategoryComponent,
     SortByStatusComponent,
+    AssetPreviewComponent,
+    LogoComponent,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -237,6 +244,8 @@ const usedModules = [
     SortByColumnNameComponent,
     SortBySoundtrackCategoryComponent,
     SortByStatusComponent,
+    AssetPreviewComponent,
+    LogoComponent,
   ],
   providers: [
     {

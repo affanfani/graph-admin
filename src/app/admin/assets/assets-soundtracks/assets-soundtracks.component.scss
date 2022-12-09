@@ -1,6 +1,13 @@
-.soundtrack-name-and-preview {
-  display: grid;
-  grid-auto-flow: column;
-  justify-content: space-between;
-  align-items: center;
+app-asset {
+  width: 100%;
+
+  ::ng-deep {
+    .asset-wrapper {
+      padding: 0;
+    }
+
+    input {
+      font-size: 12px !important;
+    }
+  }
 }

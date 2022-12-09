@@ -4,8 +4,9 @@ import { FileUtils } from '../../utils/file.utils';
 import { AcceptedMimeTypes, FileDetails } from '../upload/upload.component';
 import { DomSanitizer } from '@angular/platform-browser';
 import { NotableAsset } from '../../models/notable';
-import { AssetType } from '../../models/asset';
+import { AssetType, BackgroundTextPosition } from '../../models/asset';
 import { FileService } from '../../services/file.service';
+import { AssetResponseDto } from '../../services/assets.service';
 
 @Component({
   selector: 'app-upload-asset',
@@ -23,7 +24,7 @@ export class UploadAssetComponent implements OnInit {
   fileDetails: FileDetails;
   multipleFilesDetails: FileDetails[] = [];
   fileName: string;
-  pendingUploadFiles: NotableAsset[] = [];
+  pendingUploadFiles: AssetResponseDto[] = [];
   acceptedFiles: AcceptedMimeTypes;
   fileCategoryMessage: string;
   iconDisplay: string;
@@ -111,13 +112,14 @@ export class UploadAssetComponent implements OnInit {
       extension: /(?:\.([^.]+))?$/.exec(file.name)[0],
       type: file.type,
       dataUrl: this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(file)),
+      backgroundTextPosition: BackgroundTextPosition.LEFT,
     };
     this.multipleFilesDetails.push({
       ...this.fileDetails,
     });
     this.pendingUploadFiles.push({
       name: this.fileDetails.filename,
-      key: this.fileDetails.dataUrl,
+      key: this.fileDetails.dataUrl as any,
       type: this.assetType,
     });
   }
@@ -133,9 +135,16 @@ export class UploadAssetComponent implements OnInit {
   onRemove(event, index: number) {
     this.multipleFilesDetails.splice(index, 1);
     this.pendingUploadFiles.splice(index, 1);
+    this.emitChanges();
   }
 
   onSaveRename(newName: string, index: number) {
     this.multipleFilesDetails[index].filename = newName;
+    this.emitChanges();
+  }
+
+  onBackgroundPositionChange(backgroundTextPosition: BackgroundTextPosition, index: number) {
+    this.multipleFilesDetails[index].backgroundTextPosition = backgroundTextPosition;
+    this.emitChanges();
   }
 }

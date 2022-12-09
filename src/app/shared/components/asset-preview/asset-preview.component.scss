@@ -1,0 +1,83 @@
+:host {
+  display: block;
+}
+
+.video-details {
+  position: relative;
+  width: 100%;
+  font-size: 0;
+
+  video {
+    width: 100%;
+    background-color: rgb(170, 170, 170);
+    background-position: center;
+    background-size: cover;
+  }
+
+  .control-icon {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    top: 50%;
+    left: 50%;
+    transform: translateY(-50%) translateX(-50%);
+
+    img {
+      width: 28px;
+      height: 28px;
+    }
+  }
+}
+
+.audio-details {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 4px;
+
+  .audio-play-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  button {
+    display: grid;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    border: none;
+    z-index: 100;
+    padding: 0;
+  }
+
+  .progress {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: auto;
+    overflow: visible;
+    width: 28px;
+    height: 28px;
+    transform: rotate(-90deg);
+  }
+
+  .progress-circle {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    stroke-linecap: round;
+  }
+}
+
+.brush-definition-details {
+  width: 100%;
+
+  img {
+    width: 100%;
+    border-radius: 1000px;
+    max-width: 60px;
+  }
+}

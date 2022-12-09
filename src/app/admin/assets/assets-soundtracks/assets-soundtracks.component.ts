@@ -12,7 +12,7 @@ import { Asset, AssetStatus, AssetTab, AssetType } from 'src/app/shared/models/a
 import { NotableAsset } from 'src/app/shared/models/notable';
 import { PagedResponse } from 'src/app/shared/models/paged-response';
 import { TableQueryParams } from 'src/app/shared/models/table-query-params';
-import { AssetsService } from 'src/app/shared/services/assets.service';
+import { AssetResponseDto, AssetsService } from 'src/app/shared/services/assets.service';
 import {
   SoundtrackAssetsCategory,
   SoundtrackCategoryService,
@@ -34,7 +34,7 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
   assetTabs = AssetTab;
   currentTab: AssetTab;
   dialogRef: MatDialogRef<UploadAssetsDialogComponent, UploadAssetsDialogComponent>;
-  partialAssets: NotableAsset[] = [];
+  partialAssets: AssetResponseDto[] = [];
   constantsAssetTab = Constants.assetsTabs;
   sortColumnType = SortColumnType;
   soundtrackCategoriesGroupAll: SoundtrackAssetsCategory[] = [];
@@ -76,7 +76,7 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
     });
     this.soundtrackCategoriesGroupAll = await this.soundtrackCategoryService.getSoundtracksCategories(1000);
     this.partialAssets = data.data.map((item) => {
-      const asset: NotableAsset = {
+      const asset: AssetResponseDto = {
         _id: item._id,
         name: item.name,
         type: item.type,

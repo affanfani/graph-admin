@@ -17,7 +17,7 @@ export class OverviewUserProfileNotableComponent implements OnInit {
   adminStatuses = { ...AdminStatus };
   userTypes = UserTypeAll.map((item) => ({ label: item, value: item }));
 
-  user: Notable;
+  notable: Notable;
   userType = UserType;
 
   constructor(
@@ -29,25 +29,25 @@ export class OverviewUserProfileNotableComponent implements OnInit {
 
   ngOnInit() {
     this.route.params.pipe(untilDestroyed(this)).subscribe(async (params) => {
-      this.user = await this.notableService.getOne(params.id);
+      this.notable = await this.notableService.getOne(params.id);
     });
 
     this.notableService
       .dataChanged$()
       .pipe(untilDestroyed(this))
       .subscribe(async () => {
-        await this.refreshUser();
+        await this.refreshNotable();
       });
 
     this.assetsService
       .dataChanged$()
       .pipe(untilDestroyed(this))
       .subscribe(async () => {
-        await this.refreshUser();
+        await this.refreshNotable();
       });
   }
 
-  async refreshUser() {
-    this.user = await this.notableService.getOne(this.user._id);
+  async refreshNotable() {
+    this.notable = await this.notableService.getOne(this.notable._id);
   }
 }

@@ -7,7 +7,7 @@ import { TabService } from '../../services/tab.service';
 import { Admin } from '../../models/admin';
 import { MatDialog } from '@angular/material/dialog';
 import { Asset, AssetStatus, AssetType, ReassignAssets } from '../../models/asset';
-import { AssetsService } from '../../services/assets.service';
+import { AssetResponseDto, AssetsService } from '../../services/assets.service';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
 import {
   UploadAssetDialogData,
@@ -32,7 +32,7 @@ export class MoreActionsAssetsComponent implements OnInit {
   @Input() selectedItem: Asset;
   @Input() isOnTableView = false;
   @Input() isGeneralTab = true;
-  @Input() partialAssets: NotableAsset[] = [];
+  @Input() partialAssets: AssetResponseDto[] = [];
   @Input() hideMoveTo = false;
   @Input() soundtrackCategories: SoundtrackAssetsCategory[] = [];
   @Input('clearSelection')

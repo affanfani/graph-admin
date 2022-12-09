@@ -1,6 +1,7 @@
-<section *ngIf="user" class="section-wrapper">
-  <app-notable-details [user]="user"></app-notable-details>
-  <app-notable-stats></app-notable-stats>
-  <app-track-record [inputUserType]="userType.notable"></app-track-record>
-  <app-notable-uploads [user]="user"></app-notable-uploads>
+<section *ngIf="notable" class="section-wrapper">
+  <app-notable-details [notable]="notable"></app-notable-details>
+  <!-- <app-notable-stats></app-notable-stats> -->
+  <app-notable-intro-video-assets [notable]="notable"></app-notable-intro-video-assets>
+  <!-- <app-track-record [inputUserType]="userType.notable"></app-track-record> -->
+  <app-notable-uploads [notable]="notable"></app-notable-uploads>
 </section>

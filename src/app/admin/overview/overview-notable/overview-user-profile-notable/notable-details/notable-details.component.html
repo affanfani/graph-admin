@@ -4,9 +4,9 @@
     <app-avatar
       width="380"
       height="480"
-      [src]="user?.profilePictureUrl"
+      [src]="notable?.profilePictureUrl"
       [type]="'square'"
-      [userFullName]="user.fullName || user.firstName.concat(' ').concat(user.lastName)"
+      [userFullName]="notable.fullName || notable.firstName.concat(' ').concat(notable.lastName)"
       [initialsFontSize]="'100px'"
     ></app-avatar>
     <!-- <i class="icon">keyboard_arrow_right</i> -->
@@ -15,8 +15,8 @@
     <div class="user-bio">
       <div class="flex-row-wrapper w100 status-and-more-actions">
         <div class="flex-row-wrapper status-and-last-activity">
-          <app-badge [color]="user?.status">{{ user?.status | textHumanize }}</app-badge>
-          <p class="user-last-activity">{{ user?.lastActivity | timeDisplay }}.</p>
+          <app-badge [color]="notable?.status">{{ notable?.status | textHumanize }}</app-badge>
+          <p class="user-last-activity">{{ notable?.lastActivity | timeDisplay }}.</p>
         </div>
         <div>
           <button mat-icon-button [matMenuTriggerFor]="menu" matTooltip="More actions">
@@ -26,34 +26,34 @@
             <button mat-menu-item (click)="editProfile()">Edit</button>
             <button
               mat-menu-item
-              *ngIf="user?.status !== notableStatus.paused"
-              (click)="changeUserStatus(user?._id, notableStatus.paused)"
+              *ngIf="notable?.status !== notableStatus.paused"
+              (click)="changeUserStatus(notable?._id, notableStatus.paused)"
             >
               Pause
             </button>
             <button
               mat-menu-item
-              *ngIf="user?.status !== notableStatus.disabled"
-              (click)="changeUserStatus(user?._id, notableStatus.disabled)"
+              *ngIf="notable?.status !== notableStatus.disabled"
+              (click)="changeUserStatus(notable?._id, notableStatus.disabled)"
             >
               Disable
             </button>
             <button
               mat-menu-item
-              *ngIf="user?.status !== notableStatus.active"
-              (click)="changeUserStatus(user?._id, notableStatus.active)"
+              *ngIf="notable?.status !== notableStatus.active"
+              (click)="changeUserStatus(notable?._id, notableStatus.active)"
             >
               Activate
             </button>
           </mat-menu>
         </div>
       </div>
-      <p class="user-name">{{ user?.firstName }} {{ user?.lastName }}</p>
-      <p class="user-occupation">{{ user?.profession | textHumanize }}</p>
+      <p class="user-name">{{ notable?.firstName }} {{ notable?.lastName }}</p>
+      <p class="user-occupation">{{ notable?.profession | textHumanize }}</p>
     </div>
 
     <p class="user-description">
-      {{ user.bio ?? 'Bio is missing.'}}
+      {{ notable.bio ?? 'Bio is missing.'}}
     </p>
 
     <div class="flex-row-wrapper notable-earnings">
@@ -61,33 +61,33 @@
         <div class="flex-row-wrapper w100">
           <div class="flex-column-wrapper item item-variant-1">
             <p>Graph price</p>
-            <p>{{ user.graphPrice | moneyTransform }}</p>
+            <p>{{ notable.graphPrice | moneyTransform }}</p>
           </div>
-          <div class="flex-column-wrapper item item-variant-1">
-            <p>Our Take</p>
-            <p>20% (hardcoded)</p>
-          </div>
+          <!-- <div class="flex-column-wrapper item item-variant-1">
+            <p>Neon Mango's Take</p>
+            <p>{{ notable?.platformTake ?? '?' }}%</p>
+          </div> -->
           <div class="flex-column-wrapper item item-variant-2">
-            <p>Brokers Take</p>
-            <p>{{ user?.brokerTake ?? '?' }}%</p>
+            <p>Broker's Take</p>
+            <p>{{ notable?.brokerTake ?? '?' }}%</p>
           </div>
         </div>
-        <div class="flex-column-wrapper item item-variant-3">
+        <!-- <div class="flex-column-wrapper item item-variant-3">
           <p>Notable earns</p>
           <p>$ 315 (hardcoded)</p>
-        </div>
+        </div> -->
       </div>
     </div>
 
     <div class="flex-row-wrapper serial-number">
       <button mat-button class="loading-dark" (click)="generateQr()" [appLoading]="isGenerateQrLoading">
-        {{ user.deviceVerification ? 'Regenerate QR' : 'Generate QR' }}
+        {{ notable.deviceVerification ? 'Regenerate QR' : 'Generate QR' }}
       </button>
-      <button mat-button *ngIf="user.deviceVerification" (click)="viewQr()">View generated QR</button>
+      <button mat-button *ngIf="notable.deviceVerification" (click)="viewQr()">View generated QR</button>
       <button
         mat-button
         class="loading-dark"
-        *ngIf="user.deviceVerification"
+        *ngIf="notable.deviceVerification"
         [appLoading]="isDeleteQrLoading"
         (click)="deleteQr()"
       >
