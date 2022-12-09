@@ -32,6 +32,8 @@
           <div class="user-name-details">
             <div class="form-group">
               <label for="firstName">First name</label>
+              <!-- hidden input needed for disabling autofill -->
+              <input class="hide-element-display" type="text" name="firstName" />
               <input
                 [(ngModel)]="data.firstName"
                 type="text"
@@ -40,11 +42,14 @@
                 name="firstName"
                 maxlength="40"
                 #firstName
+                autocomplete="do-not-autofill"
               />
               <app-input-error>{{ firstName.validationMessage }}</app-input-error>
             </div>
             <div class="form-group">
               <label for="lastName">Last name</label>
+              <!-- hidden input needed for disabling autofill -->
+              <input class="hide-element-display" type="text" name="firstName" />
               <input
                 [(ngModel)]="data.lastName"
                 type="text"
@@ -53,6 +58,7 @@
                 name="lastName"
                 maxlength="40"
                 #lastName
+                autocomplete="do-not-autofill"
               />
               <app-input-error>{{ lastName.validationMessage }}</app-input-error>
             </div>
