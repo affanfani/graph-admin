@@ -33,7 +33,11 @@ export class DateRangeFilterComponent implements OnInit {
       const dayjsStart = dayjs(startStr);
       const dayjsEnd = dayjs(endStr);
 
-      if (dayjsStart.isValid()) this.start = dayjsStart.toDate();
+      if (dayjsStart.isValid()) {
+        this.start = dayjsStart.toDate();
+        // assigning value to prevStart here prevents request when only start date is selected after page load
+        this.prevStart = this.start;
+      }
       if (dayjsEnd.isValid()) {
         this.end = dayjsEnd.toDate();
         const dateEnd = new Date(this.end.toISOString());
@@ -52,7 +56,6 @@ export class DateRangeFilterComponent implements OnInit {
       }
       this.prevStart = this.start;
     }
-    // TODO: also prevent request when only start date is selected
     if (
       !this.start ||
       !this.end ||
@@ -75,6 +78,7 @@ export class DateRangeFilterComponent implements OnInit {
       queryParams: {
         [this.startField]: this.start.toISOString(),
         [this.endField]: this.end.toISOString(),
+        ['start']: 0,
       },
       queryParamsHandling: 'merge',
       replaceUrl: true,
