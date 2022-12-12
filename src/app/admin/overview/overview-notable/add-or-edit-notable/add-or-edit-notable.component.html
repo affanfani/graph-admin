@@ -18,25 +18,29 @@
             <label for="firstName">First name</label>
             <input
               [(ngModel)]="notable.firstName"
-              type="firstName"
+              type="text"
               placeholder="First name"
               id="firstName"
               name="firstName"
               required
               maxlength="200"
+              autocomplete="do-not-autofill"
             />
             <app-input-error>First name is invalid.</app-input-error>
           </div>
           <div class="item">
             <label for="lastName">Last name</label>
+            <!-- hidden input needed for disabling autofill -->
+            <input class="hide-element-display" type="text" name="email" />
             <input
               [(ngModel)]="notable.lastName"
-              type="lastName"
+              type="text"
               placeholder="Last name"
               id="lastName"
               name="lastName"
               required
               maxlength="200"
+              autocomplete="do-not-autofill"
             />
             <app-input-error>Last name is invalid.</app-input-error>
           </div>
@@ -63,6 +67,7 @@
             id="phone"
             name="phone"
             validPhoneNumber
+            autocomplete="do-not-autofill"
           />
 
           <app-input-error>Phone number is invalid.</app-input-error>
@@ -77,6 +82,7 @@
             maxlength="100"
             email
             placeholder="i.e. brad.pitt@global.com"
+            autocomplete="do-not-autofill"
           />
           <app-input-error>Please enter valid email address.</app-input-error>
         </div>
@@ -146,6 +152,7 @@
               placeholder="0"
               min="1"
               maxlength="20"
+              autocomplete="do-not-autofill"
             />
             <app-input-error>Graph price is invalid.</app-input-error>
           </div>
@@ -168,6 +175,7 @@
               placeholder="0"
               min="1"
               maxlength="20"
+              autocomplete="do-not-autofill"
             />
             <app-input-error>Graph price with voice over is invalid.</app-input-error>
           </div>
@@ -188,6 +196,7 @@
               numbersOnly
               placeholder="0"
               maxlength="2"
+              autocomplete="do-not-autofill"
             />
             <app-input-error>Broker take is invalid.</app-input-error>
           </div>
@@ -211,6 +220,7 @@
               placeholder="0"
               maxlength="6"
               class="text-left"
+              autocomplete="do-not-autofill"
             />
             <app-input-error>Graph request count is invalid.</app-input-error>
           </div>

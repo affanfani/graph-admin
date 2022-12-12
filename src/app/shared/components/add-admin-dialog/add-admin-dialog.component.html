@@ -32,12 +32,15 @@
               maxlength="40"
               #email
               required
+              autocomplete="do-not-autofill"
             />
             <app-input-error>{{ email.validationMessage }}</app-input-error>
           </div>
           <div class="user-name-details">
             <div class="form-group">
               <label for="firstName">First name</label>
+              <!-- hidden input needed for disabling autofill -->
+              <input class="hide-element-display" type="text" name="email" />
               <input
                 [(ngModel)]="data.firstName"
                 type="text"
@@ -47,6 +50,7 @@
                 maxlength="40"
                 #firstName
                 required
+                autocomplete="do-not-autofill"
               />
               <app-input-error>{{ firstName.validationMessage }}</app-input-error>
             </div>
@@ -61,6 +65,7 @@
                 maxlength="40"
                 #lastName
                 required
+                autocomplete="do-not-autofill"
               />
               <app-input-error>{{ lastName.validationMessage }}</app-input-error>
             </div>
