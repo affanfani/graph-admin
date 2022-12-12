@@ -3,6 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { take } from 'rxjs/operators';
 import * as dayjs from 'dayjs';
 import { MatCalendarCellClassFunction } from '@angular/material/datepicker';
+import { StringUtils } from '../../utils/string.utils';
 
 @Component({
   selector: 'app-date-range-filter',
@@ -32,7 +33,11 @@ export class DateRangeFilterComponent implements OnInit {
       const dayjsStart = dayjs(startStr);
       const dayjsEnd = dayjs(endStr);
 
-      if (dayjsStart.isValid()) this.start = dayjsStart.toDate();
+      if (dayjsStart.isValid()) {
+        this.start = dayjsStart.toDate();
+        // assigning value to prevStart here prevents request when only start date is selected after page load
+        this.prevStart = this.start;
+      }
       if (dayjsEnd.isValid()) {
         this.end = dayjsEnd.toDate();
         const dateEnd = new Date(this.end.toISOString());
@@ -41,28 +46,15 @@ export class DateRangeFilterComponent implements OnInit {
     });
   }
 
-  convertUTCDateToLocalDate(date: Date) {
-    return new Date(date.getTime() - date.getTimezoneOffset() * 60 * 1000);
-  }
-
   dateChanged() {
     if (this.start && !this.end) {
       const isoDateStart = new Date(this.start.toISOString());
       if (this.prevStart && this.start.getDate() === this.prevStart.getDate()) {
         this.start = isoDateStart;
       } else {
-        this.start = this.convertUTCDateToLocalDate(isoDateStart);
+        this.start = StringUtils.convertUTCDateToLocalDate(isoDateStart);
       }
       this.prevStart = this.start;
-    }
-    if (this.end) {
-      const dateEnd = new Date(this.end.toISOString());
-      this.end = new Date(dateEnd.getTime() - dateEnd.getTimezoneOffset() * 60 * 1000);
-      let dayjsEnd = dayjs(this.end);
-      dayjsEnd = dayjsEnd.add(23, 'hours');
-      dayjsEnd = dayjsEnd.add(59, 'minutes');
-      dayjsEnd = dayjsEnd.add(59, 'seconds');
-      this.end = dayjsEnd.toDate();
     }
     if (
       !this.start ||
@@ -72,17 +64,28 @@ export class DateRangeFilterComponent implements OnInit {
     ) {
       return;
     }
+    if (this.end) {
+      const dateEnd = new Date(this.end.toISOString());
+      this.end = StringUtils.convertUTCDateToLocalDate(dateEnd);
+      let dayjsEnd = dayjs(this.end);
+      dayjsEnd = dayjsEnd.add(23, 'hours');
+      dayjsEnd = dayjsEnd.add(59, 'minutes');
+      dayjsEnd = dayjsEnd.add(59, 'seconds');
+      this.end = dayjsEnd.toDate();
+    }
     this.router.navigate([], {
       relativeTo: this.route,
       queryParams: {
         [this.startField]: this.start.toISOString(),
         [this.endField]: this.end.toISOString(),
+        ['start']: 0,
       },
       queryParamsHandling: 'merge',
       replaceUrl: true,
     });
+    // for correct display of date picker
     const dateEnd = new Date(this.end.toISOString());
-    this.end = new Date(dateEnd.getTime() + dateEnd.getTimezoneOffset() * 60 * 1000);
+    this.end = StringUtils.convertLocalDateToUTCDate(dateEnd);
   }
 
   clear() {

@@ -22,6 +22,20 @@ export class StringUtils {
     return value?.split('.').slice(0, -1).join('.') || value;
   }
 
+  public static convertUTCDateToLocalDate(date: Date) {
+    if (!date) return null;
+
+    date = new Date(date);
+    return new Date(date.getTime() - date.getTimezoneOffset() * 60 * 1000);
+  }
+
+  public static convertLocalDateToUTCDate(date: Date) {
+    if (!date) return null;
+
+    date = new Date(date);
+    return new Date(date.getTime() + date.getTimezoneOffset() * 60 * 1000);
+  }
+
   public static parseCreatedAtDate(value: Date) {
     const daysSinceGivenDate = (date: Date) => {
       return dayjs().diff(dayjs(date), 'days');
@@ -50,6 +64,8 @@ export class StringUtils {
     if (isYesterday()) {
       return 'Yersterday, '.concat(uppercaseTimeFormat(new DatePipe('en-US').transform(value, 'h:mm a')));
     }
+
+    value = StringUtils.convertLocalDateToUTCDate(value);
     if (daysSinceGivenDate(value) >= 365) {
       return uppercaseTimeFormat(new DatePipe('en-US').transform(value, 'MMMM d, y, h:mm a'));
     }

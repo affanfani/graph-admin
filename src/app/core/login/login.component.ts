@@ -41,7 +41,7 @@ export class LoginComponent implements OnInit {
       this.isLoading = true;
       await this.authService.login(this.email, this.password);
       const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') || '/admin';
-      this.router.navigate([returnUrl]).then();
+      this.router.navigateByUrl(returnUrl);
     } catch (error) {
       this.error = error;
     } finally {
