@@ -195,9 +195,11 @@ export class AddOrEditNotableComponent {
             ...this.notable,
             brokerTake: parseInt(this.notable.brokerTake.toString()),
             graphPrice: parseInt(TableUtils.convertDollarsToCents(this.notable.graphPrice).toString()),
-            graphWithVoiceOverPrice: parseInt(
-              TableUtils.convertDollarsToCents(this.notable.graphWithVoiceOverPrice).toString()
-            ),
+            ...(this.notable.graphWithVoiceOverPrice && {
+              graphWithVoiceOverPrice: parseInt(
+                TableUtils.convertDollarsToCents(this.notable.graphWithVoiceOverPrice).toString()
+              ),
+            }),
             ...(this.notable.phone && {
               phone: formatNumber(parseNumber(this.notable.phone, 'US') as ParsedNumber, 'E.164'),
             }),
