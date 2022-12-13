@@ -63,19 +63,19 @@
             <p>Graph price</p>
             <p>{{ notable.graphPrice | moneyTransform }}</p>
           </div>
-          <div class="flex-column-wrapper item item-variant-1">
-            <p>Our Take</p>
-            <p>20% (hardcoded)</p>
-          </div>
+          <!-- <div class="flex-column-wrapper item item-variant-1">
+            <p>Neon Mango's Take</p>
+            <p>{{ notable?.platformTake ?? '?' }}%</p>
+          </div> -->
           <div class="flex-column-wrapper item item-variant-2">
-            <p>Brokers Take</p>
+            <p>Broker's Take</p>
             <p>{{ notable?.brokerTake ?? '?' }}%</p>
           </div>
         </div>
-        <div class="flex-column-wrapper item item-variant-3">
+        <!-- <div class="flex-column-wrapper item item-variant-3">
           <p>Notable earns</p>
           <p>$ 315 (hardcoded)</p>
-        </div>
+        </div> -->
       </div>
     </div>
 

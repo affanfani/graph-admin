@@ -35,7 +35,7 @@ export class SortByColumnNameComponent implements OnChanges {
   }
 
   async sortByName(sortOrder: 'asc' | 'desc' | '') {
-    if (this.activeSortOrder === sortOrder) {
+    if (this.activeSortOrder === sortOrder && this.columnName === this.activeSortColumn) {
       sortOrder = '';
     }
     const tableQueryParams = TableUtils.parseParams(this.queryParams);

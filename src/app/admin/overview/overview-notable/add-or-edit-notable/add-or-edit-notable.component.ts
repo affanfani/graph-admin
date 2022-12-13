@@ -27,6 +27,8 @@ import { FileService } from 'src/app/shared/services/file.service';
 import { AddOrEditNotableProfileDialog } from '../overview-user-profile-notable/notable-details/notable-details.component';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ErrorUtils } from 'src/app/shared/utils/error.utils';
+import { AuthService } from '../../../../shared/services/auth.service';
+import { AdminType } from '../../../../shared/models/admin';
 
 export interface CreateUserProfileDialog {
   notableId?: string;
@@ -40,6 +42,19 @@ export interface CreateUserProfileDialog {
   encapsulation: ViewEncapsulation.None,
 })
 export class AddOrEditNotableComponent {
+  @Input() isLoading = false;
+  @Input() notable: Partial<Notable> = {
+    firstName: '',
+    lastName: '',
+    profession: undefined,
+    phone: undefined,
+    email: undefined,
+    bio: '',
+    graphPrice: undefined,
+    graphWithVoiceOverPrice: undefined,
+    brokerTake: undefined,
+  };
+
   error: any;
   notableStatuses = Object.values(NotableStatus).map((item) => ({ label: item, value: item }));
   notableProfession = Object.values(NotableProfession).map((item) => ({
@@ -54,7 +69,6 @@ export class AddOrEditNotableComponent {
   assetType = AssetType;
   mode: 'add' | 'edit' = 'edit';
   separatorKeysCodes: number[] = [ENTER, COMMA];
-  invalidEmailsIndexes: number[] = [];
   isEmailFieldTouched = false;
   profilePictureFile: FileDetails;
   introVideoFile: FileDetails;
@@ -67,19 +81,7 @@ export class AddOrEditNotableComponent {
     'Your upload exceeds the maximum allowed size. Maximum allowed size for profile picture is 1 MB compressed and 300 MB for each video file.';
   notableBioTextLength = 500;
 
-  @Input() isLoading = false;
-
-  @Input() user: Partial<Notable> = {
-    firstName: '',
-    lastName: '',
-    profession: undefined,
-    phone: undefined,
-    email: undefined,
-    bio: '',
-    graphPrice: undefined,
-    graphWithVoiceOverPrice: undefined,
-    brokerTake: undefined,
-  };
+  AdminType = AdminType;
 
   constructor(
     private notableService: NotableService,
@@ -89,6 +91,7 @@ export class AddOrEditNotableComponent {
     private uploadService: UploadService,
     public dialogRef: MatDialogRef<AddOrEditNotableComponent>,
     public dialog: MatDialog,
+    public auth: AuthService,
     @Inject(MAT_DIALOG_DATA) public editNotableData: AddOrEditNotableProfileDialog
   ) {
     if (this.editNotableData.mode === 'add') {
@@ -97,22 +100,29 @@ export class AddOrEditNotableComponent {
     }
 
     this.mode = 'edit';
-    this.user = { ...this.editNotableData.notable };
-    if (this.user?.profilePictureUrl) {
+    this.notable = { ...this.editNotableData.notable };
+    if (this.notable?.profilePictureUrl) {
       this.profilePictureFile = {
-        dataUrl: this.user.profilePictureUrl,
+        dataUrl: this.notable.profilePictureUrl,
       };
     }
-    if (this.user?.introVideoUrl) {
+    if (this.notable?.introVideoUrl) {
       this.introVideoFile = {
-        dataUrl: this.user.introVideoUrl,
+        dataUrl: this.notable.introVideoUrl,
       };
     }
-    this.user.graphPrice = TableUtils.convertCentsToDollars(this.user.graphPrice);
-    this.user.graphWithVoiceOverPrice = TableUtils.convertCentsToDollars(this.user.graphWithVoiceOverPrice);
+    this.notable.graphPrice = TableUtils.convertCentsToDollars(this.notable.graphPrice);
+    this.notable.graphWithVoiceOverPrice = TableUtils.convertCentsToDollars(this.notable.graphWithVoiceOverPrice);
+  }
+
+  get isSuperadmin() {
+    return this.auth.user.type === AdminType.SUPERADMIN;
   }
 
   async onSubmit() {
+    if (!this.notable.phone) delete this.notable.phone;
+    if (!this.notable.email) delete this.notable.email;
+
     try {
       this.error = null;
       this.isLoading = true;
@@ -120,36 +130,36 @@ export class AddOrEditNotableComponent {
       switch (this.mode) {
         case 'edit':
           let editedUser: Partial<Notable> = {};
-          const editedUserId = this.user._id;
-          if (this.user.firstName !== this.editNotableData.notable.firstName) {
-            editedUser.firstName = this.user.firstName;
+          const editedUserId = this.notable._id;
+          if (this.notable.firstName !== this.editNotableData.notable.firstName) {
+            editedUser.firstName = this.notable.firstName;
           }
-          if (this.user.lastName !== this.editNotableData.notable.lastName) {
-            editedUser.lastName = this.user.lastName;
+          if (this.notable.lastName !== this.editNotableData.notable.lastName) {
+            editedUser.lastName = this.notable.lastName;
           }
-          if (this.user.profession !== this.editNotableData.notable.profession) {
-            editedUser.profession = this.user.profession;
+          if (this.notable.profession !== this.editNotableData.notable.profession) {
+            editedUser.profession = this.notable.profession;
           }
-          if (this.user.bio !== this.editNotableData.notable.bio) {
-            editedUser.bio = this.user.bio;
+          if (this.notable.bio !== this.editNotableData.notable.bio) {
+            editedUser.bio = this.notable.bio;
           }
-          if (this.user.graphPrice !== TableUtils.convertCentsToDollars(this.editNotableData.notable.graphPrice)) {
-            editedUser.graphPrice = TableUtils.convertDollarsToCents(this.user.graphPrice);
+          if (this.notable.graphPrice !== TableUtils.convertCentsToDollars(this.editNotableData.notable.graphPrice)) {
+            editedUser.graphPrice = TableUtils.convertDollarsToCents(this.notable.graphPrice);
           }
           if (
-            this.user.graphWithVoiceOverPrice !==
+            this.notable.graphWithVoiceOverPrice !==
             TableUtils.convertCentsToDollars(this.editNotableData.notable.graphWithVoiceOverPrice)
           ) {
-            editedUser.graphWithVoiceOverPrice = TableUtils.convertDollarsToCents(this.user.graphWithVoiceOverPrice);
+            editedUser.graphWithVoiceOverPrice = TableUtils.convertDollarsToCents(this.notable.graphWithVoiceOverPrice);
           }
-          if (this.user.brokerTake !== this.editNotableData.notable.brokerTake) {
-            editedUser.brokerTake = parseInt(this.user.brokerTake.toString());
+          if (this.notable.brokerTake !== this.editNotableData.notable.brokerTake) {
+            editedUser.brokerTake = parseInt(this.notable.brokerTake.toString());
           }
-          if (this.user.maxGraphRequestsCount !== this.editNotableData.notable.maxGraphRequestsCount) {
-            editedUser.maxGraphRequestsCount = parseInt(this.user.maxGraphRequestsCount.toString());
+          if (this.notable.maxGraphRequestsCount !== this.editNotableData.notable.maxGraphRequestsCount) {
+            editedUser.maxGraphRequestsCount = parseInt(this.notable.maxGraphRequestsCount.toString());
           }
-          if (this.user.availableForSigning !== this.editNotableData.notable.availableForSigning) {
-            editedUser.availableForSigning = this.user.availableForSigning;
+          if (this.notable.availableForSigning !== this.editNotableData.notable.availableForSigning) {
+            editedUser.availableForSigning = this.notable.availableForSigning;
           }
           if (this.hasChangedAssets.hasChangedProfilePicture) {
             if (this.profilePictureFile) {
@@ -182,14 +192,14 @@ export class AddOrEditNotableComponent {
           }
 
           const newNotable = await this.notableService.addOne({
-            ...this.user,
-            brokerTake: parseInt(this.user.brokerTake.toString()),
-            graphPrice: parseInt(TableUtils.convertDollarsToCents(this.user.graphPrice).toString()),
+            ...this.notable,
+            brokerTake: parseInt(this.notable.brokerTake.toString()),
+            graphPrice: parseInt(TableUtils.convertDollarsToCents(this.notable.graphPrice).toString()),
             graphWithVoiceOverPrice: parseInt(
-              TableUtils.convertDollarsToCents(this.user.graphWithVoiceOverPrice).toString()
+              TableUtils.convertDollarsToCents(this.notable.graphWithVoiceOverPrice).toString()
             ),
-            ...(this.user.phone && {
-              phone: formatNumber(parseNumber(this.user.phone, 'US') as ParsedNumber, 'E.164'),
+            ...(this.notable.phone && {
+              phone: formatNumber(parseNumber(this.notable.phone, 'US') as ParsedNumber, 'E.164'),
             }),
           });
           const newNotableId = newNotable._id;

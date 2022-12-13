@@ -3,7 +3,9 @@ import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AddOrEditNotableComponent } from 'src/app/admin/overview/overview-notable/add-or-edit-notable/add-or-edit-notable.component';
 import { AddOrEditNotableProfileDialog } from 'src/app/admin/overview/overview-notable/overview-user-profile-notable/notable-details/notable-details.component';
+import { AdminType } from '../../models/admin';
 import { Notable, NotableStatus } from '../../models/notable';
+import { AuthService } from '../../services/auth.service';
 import { NotableService } from '../../services/notable.service';
 import { TabService } from '../../services/tab.service';
 import { ToastService } from '../../services/toast.service';
@@ -12,8 +14,8 @@ import { DataTableComponent } from '../data-table.component';
 
 export enum NotableTabs {
   financials = 'Financials',
-  requests = 'Requests',
-  internal = 'Internal',
+  // requests = 'Requests',
+  // internal = 'Internal',
 }
 @Component({
   selector: 'app-notable-table',
@@ -28,22 +30,22 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
     'lastActivity',
     'graphPrice',
     'brokerTake',
-    'earnings',
-    'potentialEarnings',
+    // 'earnings',
+    // 'potentialEarnings',
   ];
 
-  displayedColumnsGraphs = [
-    'select',
-    'firstName',
-    'status',
-    'lastActivity',
-    'allRequests',
-    'unfulfilled',
-    'sold',
-    'declined',
-  ];
+  // displayedColumnsGraphs = [
+  //   'select',
+  //   'firstName',
+  //   'status',
+  //   'lastActivity',
+  //   'allRequests',
+  //   'unfulfilled',
+  //   'sold',
+  //   'declined',
+  // ];
 
-  displayedColumnsInternal = ['select', 'firstName', 'status', 'lastActivity', 'notes', 'socialLinks'];
+  // displayedColumnsInternal = ['select', 'firstName', 'status', 'lastActivity', 'notes', 'socialLinks'];
 
   userStatuses = NotableStatus;
 
@@ -68,7 +70,8 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
     public router: Router,
     private toast: ToastService,
     public tabService: TabService,
-    public dialog: MatDialog
+    public dialog: MatDialog,
+    public auth: AuthService
   ) {
     super(notableService, Constants.overviewTabs.notables);
   }
@@ -85,6 +88,10 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
     }
   }
 
+  get isSuperadmin() {
+    return this.auth.user.type === AdminType.SUPERADMIN;
+  }
+
   changeActiveTab(tab: NotableTabs) {
     this.activeTab = tab;
   }
@@ -97,10 +104,10 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
     switch (this.activeTab) {
       case this.tabs.financials:
         return this.displayedColumns;
-      case this.tabs.requests:
-        return this.displayedColumnsGraphs;
-      case this.tabs.internal:
-        return this.displayedColumnsInternal;
+      // case this.tabs.requests:
+      //   return this.displayedColumnsGraphs;
+      // case this.tabs.internal:
+      //   return this.displayedColumnsInternal;
       default:
         return this.displayedColumns;
     }
