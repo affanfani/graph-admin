@@ -122,6 +122,7 @@ export class AddOrEditNotableComponent {
   async onSubmit() {
     if (!this.notable.phone) delete this.notable.phone;
     if (!this.notable.email) delete this.notable.email;
+    if (this.notable.graphWithVoiceOverPrice === 0) delete this.notable.graphWithVoiceOverPrice;
 
     try {
       this.error = null;

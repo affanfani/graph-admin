@@ -170,15 +170,15 @@
               id="graphWithVoiceOverPrice"
               name="graphWithVoiceOverPrice"
               numbersOnly
-              greaterThanZero
               placeholder="0"
-              min="1"
+              min="0"
               maxlength="6"
               autocomplete="do-not-autofill"
             />
             <app-input-error>Graph price with voice over is invalid.</app-input-error>
           </div>
         </div>
+        <label *ngIf="mode === 'edit'">To remove graph price with voice over, set the input value to 0.</label>
       </div>
 
       <div class="form-box">
