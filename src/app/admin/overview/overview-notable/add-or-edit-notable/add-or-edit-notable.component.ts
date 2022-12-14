@@ -122,6 +122,7 @@ export class AddOrEditNotableComponent {
   async onSubmit() {
     if (!this.notable.phone) delete this.notable.phone;
     if (!this.notable.email) delete this.notable.email;
+    if (this.notable.graphWithVoiceOverPrice === 0) delete this.notable.graphWithVoiceOverPrice;
 
     try {
       this.error = null;
@@ -166,7 +167,7 @@ export class AddOrEditNotableComponent {
               await this.uploadProfilePictureFile(editedUserId);
             } else {
               editedUser.profilePictureKey = null;
-              editedUser.profilePicturePlaceholderBlurhash = null;
+              editedUser.profilePicturePlaceholderBase64 = null;
             }
           }
           if (this.hasChangedAssets.hasChangedIntroVideo) {
@@ -195,9 +196,11 @@ export class AddOrEditNotableComponent {
             ...this.notable,
             brokerTake: parseInt(this.notable.brokerTake.toString()),
             graphPrice: parseInt(TableUtils.convertDollarsToCents(this.notable.graphPrice).toString()),
-            graphWithVoiceOverPrice: parseInt(
-              TableUtils.convertDollarsToCents(this.notable.graphWithVoiceOverPrice).toString()
-            ),
+            ...(this.notable.graphWithVoiceOverPrice && {
+              graphWithVoiceOverPrice: parseInt(
+                TableUtils.convertDollarsToCents(this.notable.graphWithVoiceOverPrice).toString()
+              ),
+            }),
             ...(this.notable.phone && {
               phone: formatNumber(parseNumber(this.notable.phone, 'US') as ParsedNumber, 'E.164'),
             }),
