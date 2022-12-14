@@ -167,7 +167,7 @@ export class AddOrEditNotableComponent {
               await this.uploadProfilePictureFile(editedUserId);
             } else {
               editedUser.profilePictureKey = null;
-              editedUser.profilePicturePlaceholderBlurhash = null;
+              editedUser.profilePicturePlaceholderBase64 = null;
             }
           }
           if (this.hasChangedAssets.hasChangedIntroVideo) {
