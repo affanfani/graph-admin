@@ -110,6 +110,8 @@ export class UploadComponent implements OnChanges {
 
   isLoading = false;
 
+  selectedFile: any;
+
   constructor(
     private uploadService: UploadService,
     private sanitizer: DomSanitizer,
@@ -207,6 +209,7 @@ export class UploadComponent implements OnChanges {
     this.uploadKey = null;
     // this.dataType = null;
     this.emitChanges();
+    this.selectedFile = null;
   }
 
   onImageLoaded(result: any) {

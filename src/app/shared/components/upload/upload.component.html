@@ -106,6 +106,7 @@
   <input
     type="file"
     #fileInput
+    [(ngModel)]="selectedFile"
     [accept]="accept"
     (change)="onFileSelected($event.target.files['0'])"
     style="display: none"
