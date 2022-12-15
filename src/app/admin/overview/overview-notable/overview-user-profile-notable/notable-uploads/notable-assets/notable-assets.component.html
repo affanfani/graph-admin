@@ -11,6 +11,7 @@
         [givenAsset]="asset"
         (saveRenameChange)="saveRenameChangeAsset($event, i)"
         (removeItemChange)="removeItem($event, i)"
+        (backgroundTextPositionChange)="saveItemBackgroundTextPosition(asset, $event)"
       ></app-asset>
     </ng-container>
   </div>
