@@ -16,7 +16,7 @@
       <div class="flex-row-wrapper w100 status-and-more-actions">
         <div class="flex-row-wrapper status-and-last-activity">
           <app-badge [color]="notable?.status">{{ notable?.status | textHumanize }}</app-badge>
-          <p class="user-last-activity">{{ notable?.lastActivity | timeDisplay }}.</p>
+          <p *ngIf="notable?.lastActivity" class="user-last-activity">{{ notable.lastActivity | timeDisplay }}.</p>
         </div>
         <div>
           <button mat-icon-button [matMenuTriggerFor]="menu" matTooltip="More actions">
@@ -53,7 +53,7 @@
     </div>
 
     <p class="user-description">
-      {{ notable.bio ?? 'Bio is missing.'}}
+      {{ notable.bio ?? 'Bio is missing.' }}
     </p>
 
     <div class="flex-row-wrapper notable-earnings">

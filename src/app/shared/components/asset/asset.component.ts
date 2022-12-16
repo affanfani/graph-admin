@@ -82,6 +82,10 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
     }
   }
 
+  ngOnChanges() {
+    this.backgroundTextPosition = this.givenAsset?.backgroundTextPosition ?? BackgroundTextPosition.LEFT;
+  }
+
   private isAssetPlaying() {
     return this.assetElement && !this.assetElement.nativeElement.paused;
   }
