@@ -16,7 +16,8 @@ export enum AssetType {
 }
 
 export enum BrushType {
-  WHITE = 'White',
+  // WHITE = 'White',
+  RUBIN = 'Rubin',
   GOLD = 'Gold',
   SILVER = 'Silver',
   ROYAL_BLUE = 'Royal blue',

@@ -29,9 +29,14 @@ export class Constants {
   };
 
   static brushes: BrushDefinition[] = [
+    // {
+    //   name: BrushType.WHITE,
+    //   thumbnailUrl: 'images/brushes/white.png',
+    //   type: AssetType.brushDefinition,
+    // },
     {
-      name: BrushType.WHITE,
-      thumbnailUrl: 'images/brushes/white.png',
+      name: BrushType.RUBIN,
+      thumbnailUrl: 'images/brushes/rubin.png',
       type: AssetType.brushDefinition,
     },
     {
