@@ -194,16 +194,13 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
     this.isAfterFirstOpen = false;
   }
 
-  onChangeSelect() {
+  onChangeSelect(event) {
+    this.emitSelectedSoundtrackCategoryId.emit(event._id);
     this.isOpenedSelect = false;
   }
 
   onClearSelect() {
     this.emitSelectedSoundtrackCategoryId.emit('');
     this.isOpenedSelect = true;
-  }
-
-  clickOption(selectedIndex: string) {
-    this.emitSelectedSoundtrackCategoryId.emit(this.items[selectedIndex]._id);
   }
 }
