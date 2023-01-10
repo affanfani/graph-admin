@@ -9,7 +9,6 @@ import {
   UploadAssetsDialogComponent,
 } from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
 import { Asset, AssetStatus, AssetTab, AssetType } from 'src/app/shared/models/asset';
-import { NotableAsset } from 'src/app/shared/models/notable';
 import { PagedResponse } from 'src/app/shared/models/paged-response';
 import { TableQueryParams } from 'src/app/shared/models/table-query-params';
 import { AssetResponseDto, AssetsService } from 'src/app/shared/services/assets.service';

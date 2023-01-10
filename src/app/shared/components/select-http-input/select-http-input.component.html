@@ -17,7 +17,7 @@
   (click)="onClickSelect()"
   (focus)="onFocusSelect()"
   (blur)="onBlurSelect()"
-  (change)="onChangeSelect()"
+  (change)="onChangeSelect($event)"
   [isOpen]="isOpenedSelect"
   [typeToSearchText]="typeToSearchTextInput"
   class="custom"
@@ -91,7 +91,7 @@
     let-search="searchTerm"
     class="custom"
   >
-    <div class="grid-center-column-items justify-between soundtracks-categories w100" (click)="clickOption(index)">
+    <div class="grid-center-column-items justify-between soundtracks-categories w100">
       <p>{{ item.label }}</p>
       <p>{{ item.value }}</p>
     </div>
