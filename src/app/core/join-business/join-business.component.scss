@@ -1,5 +1,13 @@
 .join-business {
+  img {
+    width: auto;
+  }
+
   p.title {
     margin-bottom: 0px;
+
+    &.highlight {
+      width: 380px;
+    }
   }
 }
