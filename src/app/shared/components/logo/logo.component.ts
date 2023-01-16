@@ -7,11 +7,8 @@ import { Component, Input, OnInit } from '@angular/core';
 })
 export class LogoComponent implements OnInit {
   @Input() color: 'orange' | 'black' | 'white' = 'orange';
-  logoSrc = '/assets/images/logo_orange.png';
 
-  constructor() {
-    this.logoSrc = '/assets/images/logo_' + this.color + '.png';
-  }
+  constructor() {}
 
   ngOnInit(): void {}
 }
