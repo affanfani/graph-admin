@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
   selector: 'app-logo',
@@ -6,7 +6,12 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./logo.component.scss'],
 })
 export class LogoComponent implements OnInit {
-  constructor() {}
+  @Input() color: 'orange' | 'black' | 'white' = 'orange';
+  logoSrc = '/assets/images/logo_orange.png';
+
+  constructor() {
+    this.logoSrc = '/assets/images/logo_' + this.color + '.png';
+  }
 
   ngOnInit(): void {}
 }
