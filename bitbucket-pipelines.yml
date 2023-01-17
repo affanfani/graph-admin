@@ -20,7 +20,10 @@ pipelines:
           # size: 2x # If docker does not have enough memory for build, double the resources (uncomment)
           script:
             - npm install
+            - ./scripts/generate-release-id.sh production
             - npm run build:production
+            - ./scripts/release-sentry.sh
+            - rm ./dist/*.map
             - pipe: atlassian/aws-s3-deploy:1.1.0
               variables:
                 AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
@@ -46,7 +49,10 @@ pipelines:
           # size: 2x # If docker does not have enough memory for build, double the resources (uncomment)
           script:
             - npm install
+            - ./scripts/generate-release-id.sh staging
             - npm run build:staging
+            - ./scripts/release-sentry.sh
+            - rm ./dist/*.map
             - pipe: atlassian/aws-s3-deploy:1.1.0
               variables:
                 # You can find these variables in Bitbucket by going to Repository Settings > Pipelines > Deployments > Staging
@@ -74,7 +80,10 @@ pipelines:
           script:
             # - export NODE_OPTIONS=--max_old_space_size=2048 # default is 1 GB, increase memory for tsc if needed
             - npm install
+            - ./scripts/generate-release-id.sh dev
             - npm run build:dev
+            - ./scripts/release-sentry.sh
+            - rm ./dist/*.map
             - pipe: atlassian/aws-s3-deploy:1.1.0
               variables:
                 # You can find these variables in Bitbucket by going to Repository Settings > Pipelines > Deployments > Test

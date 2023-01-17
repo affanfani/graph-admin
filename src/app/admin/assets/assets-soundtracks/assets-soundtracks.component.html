@@ -121,7 +121,7 @@
           [routerLink]="['/admin/overview/notable', row.notableId]"
           [class]="this.currentTab !== assetTabs.NOTABLES ? 'hide-element-display' : 'cursor-pointer'"
         >
-          <div class="user-image">
+          <div class="user-image" *ngIf="row.notableFullName != null">
             <app-avatar
               width="24"
               height="24"
@@ -132,6 +132,7 @@
             ></app-avatar>
             <p class="name-display">{{ row.notableFullName }}</p>
           </div>
+          <p *ngIf="row.notableFullName == null" style="font-size: 12px">Deleted notable</p>
         </td>
       </ng-container>
 
