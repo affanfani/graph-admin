@@ -8,6 +8,7 @@ import { AuthService } from '../../services/auth.service';
 import { TabService } from '../../services/tab.service';
 import { ToastService } from '../../services/toast.service';
 import { UploadService } from '../../services/upload.service';
+import { CustomValidators } from '../../utils/custom-validators';
 import { ErrorUtils } from '../../utils/error.utils';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
 import { AcceptedMimeTypes, FileDetails } from '../upload/upload.component';
@@ -33,6 +34,10 @@ export class EditAdminDialogComponent {
   filename: string;
   isLoading: boolean;
   acceptedMimeTypes = AcceptedMimeTypes;
+  newEmail: string | undefined = undefined;
+  newEmailErrorMessage: string | undefined = undefined;
+  isChangingEmail = false;
+  hasSentEmailConfirmationLink = false;
 
   constructor(
     public dialogRef: MatDialogRef<EditAdminDialogComponent>,
@@ -53,29 +58,52 @@ export class EditAdminDialogComponent {
     return UploadScope.userProfilePicture;
   }
 
+  onNewEmailChange(event: any): void {
+    this.newEmail = event.target.value;
+  }
+
+  onBlurEmailChange(event: any): void {
+    if (!CustomValidators.isEmailValid(event.target.value)) {
+      this.newEmailErrorMessage = 'Email is invalid!';
+      return;
+    }
+    this.newEmailErrorMessage = undefined;
+  }
+
+  startChangeEmail() {
+    this.isChangingEmail = true;
+  }
+
   async onSaveChanges(): Promise<void> {
     this.isLoading = true;
     try {
-      const updatedAdmin = await this.adminUserService.updateOne(this.data._id, this.data);
-      if (this.fileDetails) {
-        await this.uploadService.uploadFile({
-          name: this.fileDetails.filename,
-          scope: this.getUploadScope(),
-          file: this.fileDetails.file,
-          owner: updatedAdmin._id,
-          metadata: {
-            filename: this.fileDetails.filename,
-            height: this.fileDetails.height,
-            width: this.fileDetails.width,
-            size: this.fileDetails.size,
-          },
-        });
-        this.adminUserService.markUpdate();
+      // const updatedAdmin = await this.adminUserService.updateOne(this.data._id, this.data);
+
+      if (this.isChangingEmail) {
+        this.hasSentEmailConfirmationLink = true;
       }
+
+      // if (this.fileDetails) {
+      //   await this.uploadService.uploadFile({
+      //     name: this.fileDetails.filename,
+      //     scope: this.getUploadScope(),
+      //     file: this.fileDetails.file,
+      //     owner: updatedAdmin._id,
+      //     metadata: {
+      //       filename: this.fileDetails.filename,
+      //       height: this.fileDetails.height,
+      //       width: this.fileDetails.width,
+      //       size: this.fileDetails.size,
+      //     },
+      //   });
+      //   this.adminUserService.markUpdate();
+      // }
       const closeResult: CloseEditAdminDialogComponent = {
         hasChangedRole: this.data.type !== this.data.initialType,
       };
-      this.dialogRef.close(closeResult);
+      if (!this.isChangingEmail) {
+        this.dialogRef.close(closeResult);
+      }
       this.toastService.showSuccess('Profile updated');
     } catch (error) {
       this.toastService.showError(ErrorUtils.toString(error));

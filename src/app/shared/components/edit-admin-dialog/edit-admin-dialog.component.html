@@ -58,14 +58,53 @@
             </ng-select>
             <app-input-error>Role is invalid.</app-input-error>
           </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <div class="password-box">
+              <input
+                [(ngModel)]="data.email"
+                type="text"
+                id="email"
+                name="email"
+                #email
+                readonly
+                disabled
+                [class.is-email-change]="isChangingEmail"
+              />
+              <button *ngIf="!isChangingEmail" class="change-email" (click)="startChangeEmail()">Change</button>
+              <app-input-error>{{ newEmailErrorMessage }}</app-input-error>
+            </div>
+          </div>
+          <div *ngIf="isChangingEmail" class="form-group">
+            <label for="newEmail">New email</label>
+            <input
+              type="email"
+              id="newEmail"
+              name="newEmail"
+              #newEmail
+              (change)="onNewEmailChange($event)"
+              (blur)="onBlurEmailChange($event)"
+            />
+            <app-input-error>{{ newEmailErrorMessage }}</app-input-error>
+          </div>
         </div>
+      </div>
+
+      <div *ngIf="hasSentEmailConfirmationLink" class="sent-email-confirmation-link">
+        <p>An email confirmation link has been sent to the new{{ '\n' }}email address.</p>
+        <button>Resend</button>
       </div>
 
       <div mat-dialog-actions class="action-buttons">
         <button
           mat-button
           class="save-changes-button"
-          [disabled]="(userForm.invalid || userForm.pristine) && !fileDetails?.file"
+          [disabled]="
+            ((userForm.invalid || userForm.pristine) &&
+              !fileDetails?.file &&
+              (newEmailErrorMessage || newEmail == null)) ||
+            (isChangingEmail && newEmailErrorMessage)
+          "
           (click)="onSaveChanges()"
           [appLoading]="isLoading"
         >
