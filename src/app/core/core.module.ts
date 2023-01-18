@@ -9,6 +9,7 @@ import { ResetPasswordComponent } from './reset-password/reset-password.componen
 import { ForgotPasswordComponent } from './forgot-password/forgot-password.component';
 import { SuccessScreenComponent } from './success-screen/success-screen.component';
 import { JoinBusinessComponent } from './join-business/join-business.component';
+import { ChangeEmailComponent } from './change-email/change-email.component';
 
 @NgModule({
   declarations: [
@@ -19,6 +20,7 @@ import { JoinBusinessComponent } from './join-business/join-business.component';
     ForgotPasswordComponent,
     SuccessScreenComponent,
     JoinBusinessComponent,
+    ChangeEmailComponent,
   ],
   imports: [CommonModule, SharedModule, RecaptchaV3Module],
   exports: [LoginComponent, SidenavComponent, ToolbarComponent],

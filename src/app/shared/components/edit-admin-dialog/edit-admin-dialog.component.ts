@@ -48,7 +48,11 @@ export class EditAdminDialogComponent {
     public tabService: TabService,
     @Inject(MAT_DIALOG_DATA) public data: EditConciergeDialogData,
     public dialogConfirmation: MatDialog
-  ) {}
+  ) {
+    if (this.data.emailChange && this.data.emailChange.confirmed === false) {
+      this.hasSentEmailConfirmationLink = true;
+    }
+  }
 
   getUploadScope() {
     const userType = this.authService.user.type;
@@ -74,30 +78,44 @@ export class EditAdminDialogComponent {
     this.isChangingEmail = true;
   }
 
+  async resendEmailChange() {
+    try {
+      this.isLoading = true;
+      await this.authService.changeEmail(this.data.email, this.data.emailChange.email || this.newEmail);
+      this.toastService.showSuccess('Email confirmation link resent');
+    } catch (error) {
+      this.toastService.showError(ErrorUtils.toString(error));
+    } finally {
+      this.isLoading = false;
+    }
+  }
+
   async onSaveChanges(): Promise<void> {
     this.isLoading = true;
     try {
-      // const updatedAdmin = await this.adminUserService.updateOne(this.data._id, this.data);
+      const updatedAdmin = await this.adminUserService.updateOne(this.data._id, this.data);
 
       if (this.isChangingEmail) {
         this.hasSentEmailConfirmationLink = true;
+        await this.authService.changeEmail(this.data.email, this.newEmail);
       }
 
-      // if (this.fileDetails) {
-      //   await this.uploadService.uploadFile({
-      //     name: this.fileDetails.filename,
-      //     scope: this.getUploadScope(),
-      //     file: this.fileDetails.file,
-      //     owner: updatedAdmin._id,
-      //     metadata: {
-      //       filename: this.fileDetails.filename,
-      //       height: this.fileDetails.height,
-      //       width: this.fileDetails.width,
-      //       size: this.fileDetails.size,
-      //     },
-      //   });
-      //   this.adminUserService.markUpdate();
-      // }
+      if (this.fileDetails) {
+        await this.uploadService.uploadFile({
+          name: this.fileDetails.filename,
+          scope: this.getUploadScope(),
+          file: this.fileDetails.file,
+          owner: updatedAdmin._id,
+          metadata: {
+            filename: this.fileDetails.filename,
+            height: this.fileDetails.height,
+            width: this.fileDetails.width,
+            size: this.fileDetails.size,
+          },
+        });
+        this.adminUserService.markUpdate();
+      }
+
       const closeResult: CloseEditAdminDialogComponent = {
         hasChangedRole: this.data.type !== this.data.initialType,
       };

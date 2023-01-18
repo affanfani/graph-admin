@@ -92,7 +92,7 @@
 
       <div *ngIf="hasSentEmailConfirmationLink" class="sent-email-confirmation-link">
         <p>An email confirmation link has been sent to the new{{ '\n' }}email address.</p>
-        <button>Resend</button>
+        <button (click)="resendEmailChange()" [appLoading]="isLoading">Resend</button>
       </div>
 
       <div mat-dialog-actions class="action-buttons">

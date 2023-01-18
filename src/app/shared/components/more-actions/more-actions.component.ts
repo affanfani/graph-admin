@@ -158,7 +158,7 @@ export class MoreActionsComponent implements OnInit {
       .afterClosed()
       .pipe(take(1))
       .subscribe((result: CloseEditAdminDialogComponent) => {
-        if (result.hasChangedRole || result.hasDeletedUser) {
+        if (result?.hasChangedRole || result?.hasDeletedUser) {
           this.clearSelection();
         }
       });
