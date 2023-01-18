@@ -96,8 +96,8 @@ export class EditAdminDialogComponent {
       const updatedAdmin = await this.adminUserService.updateOne(this.data._id, this.data);
 
       if (this.isChangingEmail) {
-        this.hasSentEmailConfirmationLink = true;
         await this.authService.changeEmail(this.data.email, this.newEmail);
+        this.hasSentEmailConfirmationLink = true;
       }
 
       if (this.fileDetails) {
@@ -113,6 +113,9 @@ export class EditAdminDialogComponent {
             size: this.fileDetails.size,
           },
         });
+      }
+
+      if (this.fileDetails || this.isChangingEmail) {
         this.adminUserService.markUpdate();
       }
 
