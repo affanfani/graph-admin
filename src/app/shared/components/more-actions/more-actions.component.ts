@@ -151,20 +151,14 @@ export class MoreActionsComponent implements OnInit {
       .open(EditAdminDialogComponent, {
         width: '560px',
         data: {
-          _id: this.selectedItem._id,
-          profilePictureUrl: this.selectedItem.profilePictureUrl,
-          firstName: this.selectedItem.firstName,
-          lastName: this.selectedItem.lastName,
-          status: this.selectedItem.status,
-          type: this.selectedItem.type,
-          initialType: this.selectedItem.type,
+          ...this.selectedItem,
           fullName: this.selectedItem.fullName || this.selectedItem.firstName + ' ' + this.selectedItem.lastName,
         },
       })
       .afterClosed()
       .pipe(take(1))
       .subscribe((result: CloseEditAdminDialogComponent) => {
-        if (result.hasChangedRole || result.hasDeletedUser) {
+        if (result?.hasChangedRole || result?.hasDeletedUser) {
           this.clearSelection();
         }
       });

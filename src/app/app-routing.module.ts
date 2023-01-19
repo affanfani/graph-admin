@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { ChangeEmailComponent } from './core/change-email/change-email.component';
 import { ForgotPasswordComponent } from './core/forgot-password/forgot-password.component';
 import { JoinBusinessComponent } from './core/join-business/join-business.component';
 import { LoginComponent } from './core/login/login.component';
@@ -31,6 +32,10 @@ const routes: Routes = [
   {
     path: 'join-business/:id',
     component: JoinBusinessComponent,
+  },
+  {
+    path: 'change-email/:id',
+    component: ChangeEmailComponent,
   },
 ];
 
