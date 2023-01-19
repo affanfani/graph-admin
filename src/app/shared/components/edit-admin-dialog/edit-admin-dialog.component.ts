@@ -81,7 +81,7 @@ export class EditAdminDialogComponent {
   async resendEmailChange() {
     try {
       this.isLoading = true;
-      await this.authService.changeEmail(this.data.email, this.data.emailChange.email || this.newEmail);
+      await this.authService.changeEmail(this.data.email, this.data.emailChange?.email || this.newEmail);
       this.toastService.showSuccess('Email confirmation link resent');
     } catch (error) {
       this.toastService.showError(ErrorUtils.toString(error));
