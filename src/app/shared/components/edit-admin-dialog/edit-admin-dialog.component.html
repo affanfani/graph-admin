@@ -71,7 +71,13 @@
                 disabled
                 [class.is-email-change]="isChangingEmail"
               />
-              <button *ngIf="!isChangingEmail" class="change-email" (click)="startChangeEmail()">Change</button>
+              <button
+                *ngIf="!isChangingEmail && data.status !== 'invited'"
+                class="change-email"
+                (click)="startChangeEmail()"
+              >
+                Change
+              </button>
               <app-input-error>{{ newEmailErrorMessage }}</app-input-error>
             </div>
           </div>
@@ -115,7 +121,7 @@
           class="change-status-button"
           (click)="clickUpdateStatus(adminStatus.DISABLED)"
           [appLoading]="isLoading"
-          *ngIf="this.data.status !== adminStatus.DISABLED"
+          *ngIf="this.data.status !== adminStatus.DISABLED && this.data.status !== adminStatus.INVITED"
         >
           Disable
         </button>
@@ -124,7 +130,7 @@
           class="change-status-button"
           (click)="clickUpdateStatus(adminStatus.ACTIVE)"
           [appLoading]="isLoading"
-          *ngIf="this.data.status !== adminStatus.ACTIVE"
+          *ngIf="this.data.status !== adminStatus.ACTIVE && this.data.status !== adminStatus.INVITED"
         >
           Activate
         </button>

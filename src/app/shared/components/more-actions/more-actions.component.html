@@ -4,40 +4,53 @@
   </button>
   <mat-menu #menu="matMenu" class="menu-wrapper">
     <button mat-menu-item (click)="openEditAdminDialog()">Edit</button>
-    <button mat-menu-item (click)="viewAs()" *ngIf="loggedInUser.type === adminTypesEnum.SUPERADMIN">View as...</button>
     <button
       mat-menu-item
-      *ngIf="viewAsUser.status !== adminStatuses.DISABLED"
+      (click)="viewAs()"
+      *ngIf="loggedInUser.type === adminTypesEnum.SUPERADMIN && viewAsUser.status !== adminStatuses.INVITED"
+    >
+      View as...
+    </button>
+    <button
+      mat-menu-item
+      *ngIf="viewAsUser.status !== adminStatuses.DISABLED && viewAsUser.status !== adminStatuses.INVITED"
       (click)="changeAdminStatus(viewAsUser._id, adminStatuses.DISABLED)"
     >
       Disable
     </button>
     <button
       mat-menu-item
-      *ngIf="viewAsUser.status !== adminStatuses.ACTIVE"
+      *ngIf="viewAsUser.status !== adminStatuses.ACTIVE && viewAsUser.status !== adminStatuses.INVITED"
       (click)="changeAdminStatus(viewAsUser._id, adminStatuses.ACTIVE)"
     >
       Activate
     </button>
   </mat-menu>
 </ng-container>
-<ng-container *ngIf="selection && isOnTableView">
+<ng-container *ngIf="isInvitedAdminsSelected && isOnTableView">
+  <p class="small-text">Bulk actions are not available for users with „Invited” Status.</p>
+</ng-container>
+<ng-container *ngIf="!isInvitedAdminsSelected && selection && isOnTableView">
   <section class="selection-wrapper" *ngIf="selection?.selected?.length === 1 && selectedId && selectedItem">
     <button class="edit-button" (click)="openEditAdminDialog()">
       <span>Edit</span>
     </button>
 
-    <button *ngIf="loggedInUser.type === adminTypesEnum.SUPERADMIN" (click)="viewAs()" class="view-as-button">
+    <button
+      *ngIf="loggedInUser.type === adminTypesEnum.SUPERADMIN && selectedItem.status !== adminStatuses.INVITED"
+      (click)="viewAs()"
+      class="view-as-button"
+    >
       <span>View as...</span>
     </button>
     <button
-      *ngIf="selectedItem.status !== adminStatuses.DISABLED"
+      *ngIf="selectedItem.status !== adminStatuses.DISABLED && selectedItem.status !== adminStatuses.INVITED"
       (click)="changeAdminStatus(selectedId, adminStatuses.DISABLED)"
     >
       <span>Disable</span>
     </button>
     <button
-      *ngIf="selectedItem.status !== adminStatuses.ACTIVE"
+      *ngIf="selectedItem.status !== adminStatuses.ACTIVE && selectedItem.status !== adminStatuses.INVITED"
       (click)="changeAdminStatus(selectedId, adminStatuses.ACTIVE)"
     >
       <span>Activate</span>

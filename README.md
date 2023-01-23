@@ -1,4 +1,4 @@
-# Graph Admin
+# Neon Mango Admin
 
 Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files. For running with a different configuration (dev, staging, production) use the `-c` parameter (`ng serve -c staging`).
 
