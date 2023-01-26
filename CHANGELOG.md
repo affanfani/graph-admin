@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.0.2](https://bitbucket.org/tapptitude/graph-admin/compare/v0.0.1...v0.0.2) (2023-01-26)
+
+### Features
+
+- **versionrc file:** add .versionrc file for different types of commits ([edf236f](https://bitbucket.org/tapptitude/graph-admin/commit/edf236f455d0d01fb315c2ff01786646f985508f))
+
 ## 0.0.1 (2023-01-26)
 
 ### Features
