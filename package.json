@@ -1,6 +1,6 @@
 {
   "name": "graph-admin",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "scripts": {
     "ng": "ng",
     "start": "ng serve --open",
@@ -17,7 +17,8 @@
     "prepare": "husky install",
     "sentry-cli": "sentry-cli",
     "commit": "git-cz",
-    "release": "commit-and-tag-version"
+    "release": "commit-and-tag-version",
+    "release-initial-major-version": "commit-and-tag-version -- --release-as major"
   },
   "private": true,
   "dependencies": {
