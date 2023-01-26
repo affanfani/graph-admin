@@ -17,8 +17,7 @@
     "prepare": "husky install",
     "sentry-cli": "sentry-cli",
     "commit": "git-cz",
-    "release": "commit-and-tag-version",
-    "release-initial-major-version": "commit-and-tag-version --release-as major"
+    "release": "commit-and-tag-version"
   },
   "private": true,
   "dependencies": {
