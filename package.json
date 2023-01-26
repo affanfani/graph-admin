@@ -1,6 +1,6 @@
 {
   "name": "graph-admin",
-  "version": "0.0.4",
+  "version": "1.0.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve --open",
@@ -18,7 +18,7 @@
     "sentry-cli": "sentry-cli",
     "commit": "git-cz",
     "release": "commit-and-tag-version",
-    "release-initial-major-version": "commit-and-tag-version -- --release-as major"
+    "release-initial-major-version": "commit-and-tag-version --release-as major"
   },
   "private": true,
   "dependencies": {
