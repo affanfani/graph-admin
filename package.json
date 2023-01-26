@@ -16,7 +16,8 @@
     "prettier-format-all": "prettier --write .",
     "prepare": "husky install",
     "sentry-cli": "sentry-cli",
-    "commit": "git-cz"
+    "commit": "git-cz",
+    "release": "commit-and-tag-version"
   },
   "private": true,
   "dependencies": {
@@ -54,6 +55,7 @@
     "@sentry/cli": "^2.11.0",
     "@types/node": "^16.11.1",
     "aws-sdk": "^2.1012.0",
+    "commit-and-tag-version": "^11.0.0",
     "commitizen": "^4.3.0",
     "cz-conventional-changelog": "^3.3.0",
     "husky": "^7.0.4",
