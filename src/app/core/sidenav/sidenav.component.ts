@@ -22,6 +22,7 @@ import { AdminUserService } from 'src/app/shared/services/admin-user.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { ViewAsService } from 'src/app/shared/services/view-as.service';
 import { ToastService } from '../../shared/services/toast.service';
+import packageJson from '../../../../package.json';
 
 export interface MenuItem {
   title: string;
@@ -83,6 +84,7 @@ export class SidenavComponent implements OnInit {
   tabEntity: string;
   isLoggingOut = false;
   user: Admin;
+  version: string = packageJson.version;
 
   constructor(
     private router: Router,
