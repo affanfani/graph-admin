@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.2.0](https://bitbucket.org/tapptitude/graph-admin/compare/v1.1.0...v1.2.0) (2023-02-01)
+
+
+### Features
+
+* display version number on sidenav ([6d327cc](https://bitbucket.org/tapptitude/graph-admin/commit/6d327ccda98644373043eef1aa9e12714045fd3f))
+
+
+### Others
+
+* remove console log ([6e97e0e](https://bitbucket.org/tapptitude/graph-admin/commit/6e97e0ecfb1327e82fd282d4cf8400d4b1a199af))
+
+
+### Styling
+
+* adjust version color ([a3b2a8f](https://bitbucket.org/tapptitude/graph-admin/commit/a3b2a8f378ab308ee69073d6a7d421ad6cb82854))
+
 ## [1.1.0](https://bitbucket.org/tapptitude/graph-admin/compare/v1.0.0...v1.1.0) (2023-01-31)
 
 
