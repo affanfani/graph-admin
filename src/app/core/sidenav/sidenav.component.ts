@@ -98,7 +98,6 @@ export class SidenavComponent implements OnInit {
 
   ngOnInit() {
     this.user = this.authService.user;
-    console.log('this.version', this.version);
 
     this.urlChanged(this.router.url);
 
