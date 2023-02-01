@@ -45,6 +45,8 @@ export class AddAdminDialogComponent {
   async onSaveChanges(): Promise<void> {
     this.isLoading = true;
     try {
+      this.data.firstName = this.data.firstName.trim();
+      this.data.lastName = this.data.lastName.trim();
       const newAdmin = await this.adminUserService.addOne(this.data);
       if (this.fileDetails) {
         await this.uploadService.uploadFile({

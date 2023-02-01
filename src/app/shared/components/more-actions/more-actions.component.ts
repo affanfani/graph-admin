@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { SelectionModel } from '@angular/cdk/collections';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -23,14 +23,17 @@ import { take } from 'rxjs/operators';
   templateUrl: './more-actions.component.html',
   styleUrls: ['./more-actions.component.scss'],
 })
-export class MoreActionsComponent implements OnInit {
+export class MoreActionsComponent implements OnInit, OnChanges {
   error: any;
   adminStatuses = { ...AdminStatus };
   adminTypesEnum = { ...AdminType };
   adminTypes = AdminTypeAll.map((item) => ({ label: item, value: item }));
+  isInvitedAdminsSelected = false;
 
   @Input() isLoading = false;
+  @Input() isAllFromPageSelected = false;
   @Input() selection: SelectionModel<string>;
+  @Input() admins: Admin[];
   @Input() selectedId: string;
   @Input() selectedItem: User | Admin;
   @Input() isOnTableView = false;
@@ -69,6 +72,30 @@ export class MoreActionsComponent implements OnInit {
         this.viewAsUser = await this.adminUserService.getOne(params.id);
         this.buildUserFullName();
       });
+    }
+  }
+
+  ngOnChanges(changes: SimpleChanges) {
+    if (this.selection?.selected?.length < 2 || !this.admins || this.admins.length < 2 || !this.isAllFromPageSelected) {
+      this.isInvitedAdminsSelected = false;
+      return;
+    }
+
+    let isOneInvitedAdminSelected = false;
+    this.admins.map((admin) => {
+      if (admin.status === AdminStatus.INVITED) {
+        this.selection?.selected.map((item) => {
+          if (admin._id === item) {
+            isOneInvitedAdminSelected = true;
+          }
+        });
+      }
+    });
+
+    if (isOneInvitedAdminSelected) {
+      this.isInvitedAdminsSelected = true;
+    } else {
+      this.isInvitedAdminsSelected = false;
     }
   }
 
@@ -151,20 +178,14 @@ export class MoreActionsComponent implements OnInit {
       .open(EditAdminDialogComponent, {
         width: '560px',
         data: {
-          _id: this.selectedItem._id,
-          profilePictureUrl: this.selectedItem.profilePictureUrl,
-          firstName: this.selectedItem.firstName,
-          lastName: this.selectedItem.lastName,
-          status: this.selectedItem.status,
-          type: this.selectedItem.type,
-          initialType: this.selectedItem.type,
+          ...this.selectedItem,
           fullName: this.selectedItem.fullName || this.selectedItem.firstName + ' ' + this.selectedItem.lastName,
         },
       })
       .afterClosed()
       .pipe(take(1))
       .subscribe((result: CloseEditAdminDialogComponent) => {
-        if (result.hasChangedRole || result.hasDeletedUser) {
+        if (result?.hasChangedRole || result?.hasDeletedUser) {
           this.clearSelection();
         }
       });

@@ -1,19 +1,21 @@
 <article [appLoading]="isLoading" class="entry-page join-business">
-  <app-logo></app-logo>
+  <app-logo color="black"></app-logo>
   <section *ngIf="invitedAdmin">
     <div class="form-group">
-      <div class="grid-center-row-items">
+      <div class="grid-center-row-items title-padding">
         <p class="title">Create a password for your</p>
         <div class="grid-center-column-items">
-          <p class="title highlight">Graph {{ invitedAdmin.type }} <span>account</span></p>
+          <p class="title highlight">Neon Mango {{ invitedAdmin.type }} <span class="lowercase">account</span></p>
         </div>
       </div>
 
-      <div class="email">
+      <div class="email default-padding">
         <p class="no-margin">{{ invitedAdmin.email }}</p>
       </div>
+    </div>
 
-      <div class="form-group">
+    <section class="form-padding">
+      <div class="form-group default-padding">
         <label for="password">Your password</label>
         <div class="password-box">
           <input
@@ -30,29 +32,29 @@
           }}</i>
         </div>
       </div>
-    </div>
 
-    <div class="form-group">
-      <label for="samepassword">Confirm password</label>
-      <div class="password-box">
-        <input
-          [(ngModel)]="samepassword"
-          [type]="hidePassword ? 'password' : 'text'"
-          id="samepassword"
-          name="samepassword"
-          autocomplete="current-password"
-          (keyup.enter)="setPassword()"
-          placeholder="Enter the same password"
-        />
-        <i class="icon eye-icon" (click)="hidePassword = !hidePassword">{{
-          hidePassword ? 'visibility_off' : 'visibility'
-        }}</i>
+      <div class="form-group default-padding">
+        <label for="samepassword">Confirm password</label>
+        <div class="password-box">
+          <input
+            [(ngModel)]="samepassword"
+            [type]="hidePassword ? 'password' : 'text'"
+            id="samepassword"
+            name="samepassword"
+            autocomplete="current-password"
+            (keyup.enter)="setPassword()"
+            placeholder="Enter the same password"
+          />
+          <i class="icon eye-icon" (click)="hidePassword = !hidePassword">{{
+            hidePassword ? 'visibility_off' : 'visibility'
+          }}</i>
+        </div>
       </div>
-    </div>
-    <app-password-constraints></app-password-constraints>
-    <button (click)="setPassword()" [disabled]="this.password == undefined">Create password</button>
+      <app-password-constraints></app-password-constraints>
+      <button (click)="setPassword()" [disabled]="this.password == undefined">Create password</button>
 
-    <app-error [error]="error"></app-error>
+      <app-error [error]="error"></app-error>
+    </section>
   </section>
   <section *ngIf="!invitedAdmin">
     <p class="join-business-error">

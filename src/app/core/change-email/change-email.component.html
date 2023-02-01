@@ -1,0 +1,8 @@
+<article [appLoading]="isLoading" class="entry-page">
+  <app-logo color="black"></app-logo>
+  <section *ngIf="!adminWithEmailChange">
+    <p class="join-business-error">
+      {{ error }}
+    </p>
+  </section>
+</article>

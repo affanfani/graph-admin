@@ -19,6 +19,11 @@ export interface Admin extends BaseUser {
   status: AdminStatus;
   type: AdminType;
   email: string;
+  emailChange?: {
+    confirmed?: boolean;
+    code?: string;
+    email: string;
+  };
 }
 
 export interface Concierge extends Admin {

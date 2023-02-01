@@ -21,6 +21,18 @@ nav {
   transition: var(--transition-slow);
   padding: 16px 0px;
 
+  .version {
+    display: flex;
+    justify-content: center;
+
+    .version-number {
+      margin: 0px;
+      font-size: 12px;
+      text-align: center;
+      color: hsl(0, 0%, 75%);
+    }
+  }
+
   @include media('<desktop') {
     padding: 0.5rem;
 

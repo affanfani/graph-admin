@@ -179,4 +179,12 @@ export class AuthService {
   async forgotAdminPassword(email: string) {
     return firstValueFrom(this.http.post<any>('auth/forgot-password', { email }));
   }
+
+  async changeEmail(currentEmail: string, newEmail: string) {
+    return firstValueFrom(this.http.post<any>('auth/send-change-email', { currentEmail, newEmail }));
+  }
+
+  async getAdminWithEmailChange(token: string) {
+    return firstValueFrom(this.http.get<any>(`auth/change-email/${token}`));
+  }
 }

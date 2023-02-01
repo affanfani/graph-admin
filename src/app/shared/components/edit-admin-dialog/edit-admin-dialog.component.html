@@ -58,14 +58,59 @@
             </ng-select>
             <app-input-error>Role is invalid.</app-input-error>
           </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <div class="password-box">
+              <input
+                [(ngModel)]="data.email"
+                type="text"
+                id="email"
+                name="email"
+                #email
+                readonly
+                disabled
+                [class.is-email-change]="isChangingEmail"
+              />
+              <button
+                *ngIf="!isChangingEmail && data.status !== 'invited'"
+                class="change-email"
+                (click)="startChangeEmail()"
+              >
+                Change
+              </button>
+              <app-input-error>{{ newEmailErrorMessage }}</app-input-error>
+            </div>
+          </div>
+          <div *ngIf="isChangingEmail" class="form-group">
+            <label for="newEmail">New email</label>
+            <input
+              type="email"
+              id="newEmail"
+              name="newEmail"
+              #newEmail
+              (change)="onNewEmailChange($event)"
+              (blur)="onBlurEmailChange($event)"
+            />
+            <app-input-error>{{ newEmailErrorMessage }}</app-input-error>
+          </div>
         </div>
+      </div>
+
+      <div *ngIf="hasSentEmailConfirmationLink" class="sent-email-confirmation-link">
+        <p>An email confirmation link has been sent to the new{{ '\n' }}email address.</p>
+        <button (click)="resendEmailChange()" [appLoading]="isLoading">Resend</button>
       </div>
 
       <div mat-dialog-actions class="action-buttons">
         <button
           mat-button
           class="save-changes-button"
-          [disabled]="(userForm.invalid || userForm.pristine) && !fileDetails?.file"
+          [disabled]="
+            ((userForm.invalid || userForm.pristine) &&
+              !fileDetails?.file &&
+              (newEmailErrorMessage || newEmail == null)) ||
+            (isChangingEmail && newEmailErrorMessage)
+          "
           (click)="onSaveChanges()"
           [appLoading]="isLoading"
         >
@@ -76,7 +121,7 @@
           class="change-status-button"
           (click)="clickUpdateStatus(adminStatus.DISABLED)"
           [appLoading]="isLoading"
-          *ngIf="this.data.status !== adminStatus.DISABLED"
+          *ngIf="this.data.status !== adminStatus.DISABLED && this.data.status !== adminStatus.INVITED"
         >
           Disable
         </button>
@@ -85,7 +130,7 @@
           class="change-status-button"
           (click)="clickUpdateStatus(adminStatus.ACTIVE)"
           [appLoading]="isLoading"
-          *ngIf="this.data.status !== adminStatus.ACTIVE"
+          *ngIf="this.data.status !== adminStatus.ACTIVE && this.data.status !== adminStatus.INVITED"
         >
           Activate
         </button>
