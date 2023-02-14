@@ -14,10 +14,13 @@ import { AssetResponseDto } from '../../services/assets.service';
   styleUrls: ['./upload-asset.component.scss'],
 })
 export class UploadAssetComponent implements OnInit {
-  @Input() isNotableSelected = true;
   @Input() isGeneralTab = false;
   @Input() assetType: AssetType = AssetType.audio;
   @Input() isAddingNotable = false;
+  @Input() multiple = true;
+  @Input() size: 'big' | 'small' = 'big';
+  @Input() disableRename = false;
+
   @Output() changeFiles: EventEmitter<FileDetails[]> = new EventEmitter();
 
   isLoading = false;
@@ -39,7 +42,7 @@ export class UploadAssetComponent implements OnInit {
         this.iconDisplay = 'music';
         this.acceptedFiles = AcceptedMimeTypes.audioAccepted;
         break;
-      case AssetType.video:
+      case AssetType.backgroundVideo:
         this.fileCategoryMessage = 'video files';
         this.iconDisplay = 'video';
         this.acceptedFiles = AcceptedMimeTypes.videoAccepted;
@@ -63,7 +66,7 @@ export class UploadAssetComponent implements OnInit {
         continue;
       }
       if (
-        (this.assetType === AssetType.video || this.assetType === AssetType.brush) &&
+        (this.assetType === AssetType.backgroundVideo || this.assetType === AssetType.brush) &&
         !FileUtils.isVideo(event.type)
       ) {
         continue;
@@ -74,7 +77,7 @@ export class UploadAssetComponent implements OnInit {
           this.toastService.show(`Soundtrack ${event.name} is already in the list`);
           continue;
         }
-        if (this.assetType === AssetType.video) {
+        if (this.assetType === AssetType.backgroundVideo) {
           this.toastService.show(`Video ${event.name} is already in the list`);
           continue;
         }
@@ -84,7 +87,7 @@ export class UploadAssetComponent implements OnInit {
         }
       }
 
-      if (this.assetType === AssetType.video || this.assetType === AssetType.brush) {
+      if (this.assetType === AssetType.backgroundVideo || this.assetType === AssetType.brush) {
         const isVideoResolutionValid = await this.fileService.isVideoResolutionValid(event);
         if (isVideoResolutionValid) {
           this.putFileEventDetails(event);

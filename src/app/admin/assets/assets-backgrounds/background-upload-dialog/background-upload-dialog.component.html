@@ -1,0 +1,48 @@
+<form #assetForm="ngForm" class="upload-assets-dialog">
+  <div>
+    <div class="header-row">
+      <p>Upload background video</p>
+      <button>
+        <img src="/assets/images/icons/close.svg" matTooltip="Cancel" (click)="cancel()" class="cursor-pointer" />
+      </button>
+    </div>
+
+    <div [class]="assets?.length ? 'form-group assign-wrapper adjust-spacing' : 'form-group assign-wrapper'">
+      <div class="form-group">
+        <label for="selectedNotable">Assign to</label>
+        <app-select-http-input
+          url="notables"
+          placeholder="Select a notable"
+          labelField="fullName"
+          valueField="_id"
+          imageField="profilePictureUrl"
+          additionalFields="profilePictureKey"
+          [(ngModel)]="selectedNotableId"
+          [httpResultsScopeInput]="httpResultsScope.NOTABLES"
+          [showCloseIconInput]="true"
+          name="selectedNotable"
+        >
+        </app-select-http-input>
+      </div>
+    </div>
+
+    <app-error [error]="error"></app-error>
+
+    <div [appLoading]="isLoading">
+      <app-upload-asset
+        (changeFiles)="assets = $event"
+        [assetType]="AssetType.backgroundVideo"
+        [multiple]="false"
+        size="small"
+				[disableRename]="true"
+      >
+      </app-upload-asset>
+    </div>
+  </div>
+
+  <div *ngIf="assets?.length && selectedNotableId" class="actions">
+    <button (click)="upload()" [appLoading]="isLoading">
+      <span>Upload</span>
+    </button>
+  </div>
+</form>

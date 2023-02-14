@@ -14,6 +14,7 @@ import { TableQueryParams } from 'src/app/shared/models/table-query-params';
 import { AssetsService } from 'src/app/shared/services/assets.service';
 import { TabService } from 'src/app/shared/services/tab.service';
 import { Constants } from 'src/app/shared/utils/constants';
+import { BackgroundUploadDialogComponent } from './background-upload-dialog/background-upload-dialog.component';
 
 @UntilDestroy()
 @Component({
@@ -49,22 +50,18 @@ export class AssetsBackgroundsComponent extends DataTableComponent<Asset> implem
   async fetchData(params: TableQueryParams): Promise<PagedResponse<Asset>> {
     const data = await this.assetsService.getAll({
       ...params,
-      assetType: AssetType.video,
+      assetType: AssetType.backgroundVideo,
     });
+    this.openUploadDialog()
     return data;
   }
 
-  openUploadDialog(showCloseIcon: boolean) {
-    const data: UploadAssetDialogData = {
-      assetType: AssetType.video,
-      isGeneral: false,
-      showCloseIcon,
-      isReassign: false,
-    };
-
-    this.dialog.open(UploadAssetsDialogComponent, {
+  openUploadDialog() {
+    this.dialog.open(BackgroundUploadDialogComponent, {
       width: '560px',
-      data,
+      data: {
+        isReassign: false,
+      },
       autoFocus: false,
     });
   }

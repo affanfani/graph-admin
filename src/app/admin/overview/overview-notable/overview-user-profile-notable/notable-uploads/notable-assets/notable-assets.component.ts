@@ -30,7 +30,7 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
         this.emptyAssetsText = 'There are no custom soundtracks.';
         this.assetsToDisplay = this.user?.soundtracks;
         break;
-      case AssetType.video:
+      case AssetType.backgroundVideo:
         this.headerText = 'Background videos';
         this.emptyAssetsText = 'There are no background videos';
         this.assetsToDisplay = this.user?.backgroundVideos;
@@ -51,7 +51,7 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
       case AssetType.audio:
         this.assetsToDisplay = changes.user.currentValue?.soundtracks;
         break;
-      case AssetType.video:
+      case AssetType.backgroundVideo:
         this.assetsToDisplay = changes.user.currentValue?.backgroundVideos;
         break;
       case AssetType.brush:

@@ -113,7 +113,7 @@ export class AssetPreviewComponent implements OnInit {
       case this.AssetType.audio:
         this.playPauseAudio();
         break;
-      case this.AssetType.video:
+      case this.AssetType.backgroundVideo:
         this.overlayVideoService.openVideoOverlay(this.asset);
         break;
       default:

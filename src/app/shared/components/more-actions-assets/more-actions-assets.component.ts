@@ -89,7 +89,7 @@ export class MoreActionsAssetsComponent implements OnInit {
         title += 'soundtracks';
         actionMessage += 'soundtrack';
         break;
-      case AssetType.video:
+      case AssetType.backgroundVideo:
         title += 'video files';
         actionMessage += 'video';
         break;

@@ -18,7 +18,7 @@
       <app-filters [(displayedColumns)]="displayedColumns" [searchPlaceholder]="'Search notable or background name'">
       </app-filters>
       <div class="header-tools">
-        <button mat-flat-button class="add-button" color="primary" (click)="openUploadDialog(false)">Upload</button>
+        <button mat-flat-button class="add-button" color="primary" (click)="openUploadDialog()">Upload</button>
       </div>
     </div>
   </div>
@@ -52,7 +52,7 @@
             <ng-container
               *ngIf="{
                 key: row.url,
-                type: assetType.video,
+                type: assetType.backgroundVideo,
                 name: (row.name | trimFileExtension),
                 status: row.status,
                 thumbnailUrl: row.thumbnailUrl
@@ -94,7 +94,7 @@
           <ng-container
             *ngIf="{
               key: row.url,
-              type: assetType.video,
+              type: assetType.backgroundVideo,
               name: row.name,
               status: row.status,
               thumbnailUrl: row.thumbnailUrl

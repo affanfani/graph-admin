@@ -60,14 +60,13 @@
 
     <div *ngIf="this.data.isReassign" class="to-upload-assets-dialog thin-scrollbar">
       <ng-container *ngFor="let partialAsset of data.partialAssets; index as i">
-        <app-asset [isOnModal]="true" [givenAsset]="partialAsset" [isInputDisabled]="true"></app-asset>
+        <app-asset [isOnModal]="true" [givenAsset]="partialAsset" [isInputDisabled]="true" [hideRemove]="true"></app-asset>
       </ng-container>
     </div>
     <div *ngIf="!this.data.isReassign" [appLoading]="isLoading">
       <app-upload-asset
         (changeFiles)="assets = $event"
         [assetType]="data.assetType"
-        [isNotableSelected]="!!selectedNotableId"
         [isGeneralTab]="this.data.isGeneral"
       >
       </app-upload-asset>

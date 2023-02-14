@@ -364,7 +364,7 @@ export class UploadComponent implements OnChanges {
     const asset: AssetResponseDto = {
       key: (this.fileDetails?.dataUrl || this.dataUrl) as any,
       name: this.fileDetails?.filename || '',
-      type: AssetType.video,
+      type: AssetType.backgroundVideo,
     };
     this.overlayVideoService.openVideoOverlay(asset);
   }

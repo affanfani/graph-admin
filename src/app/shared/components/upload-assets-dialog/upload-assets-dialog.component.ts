@@ -64,7 +64,7 @@ export class UploadAssetsDialogComponent implements OnInit {
         this.uploadTitle =
           this.data.isGeneral && !this.data.user ? 'Upload general soundtracks' : 'Upload custom soundtracks';
         break;
-      case AssetType.video:
+      case AssetType.backgroundVideo:
         this.uploadTitle = 'Upload background videos';
         break;
       case AssetType.brush:
@@ -90,7 +90,7 @@ export class UploadAssetsDialogComponent implements OnInit {
         case AssetType.audio:
           scope = this.data.isGeneral ? UploadScope.generalSoundtrack : UploadScope.notableCustomSoundtrack;
           break;
-        case AssetType.video:
+        case AssetType.backgroundVideo:
           scope = UploadScope.notableBackgroundVideo;
           break;
         case AssetType.brush:
@@ -114,7 +114,7 @@ export class UploadAssetsDialogComponent implements OnInit {
           });
 
           let uploadThumbnailFileKey: string;
-          if (this.data.assetType === AssetType.video || this.data.assetType === AssetType.brush) {
+          if (this.data.assetType === AssetType.backgroundVideo || this.data.assetType === AssetType.brush) {
             const thumbnailBlob = (await this.fileService.getVideoThumbnail(item.file)) as Blob;
             const thumbnailFile = new File([thumbnailBlob], `thumbnail for ${item.filename}`, { type: 'image/jpeg' });
             const uploadThumbnailFile = await this.uploadService.uploadFile({
@@ -157,7 +157,7 @@ export class UploadAssetsDialogComponent implements OnInit {
         customError.error?.includes('EntityTooLarge')
       ) {
         switch (this.data.assetType) {
-          case AssetType.video:
+          case AssetType.backgroundVideo:
             this.toastService.showError('Your upload exceeds the maximum allowed size of 300 MB');
             break;
           case AssetType.audio:
