@@ -7,16 +7,15 @@ import {
   Input,
   OnInit,
   Output,
-  ViewChild,
+  ViewChild
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { take } from 'rxjs/operators';
 import { AssetType, BackgroundTextPosition } from '../../models/asset';
-import { NotableAsset } from '../../models/notable';
+import { AssetResponseDto } from '../../services/assets.service';
+import { OverlayVideoService } from '../../services/overlay-video.service';
 import { StringUtils } from '../../utils/string.utils';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
-import { OverlayVideoService } from '../../services/overlay-video.service';
-import { take } from 'rxjs/operators';
-import { AssetResponseDto } from '../../services/assets.service';
 @Component({
   selector: 'app-asset',
   templateUrl: './asset.component.html',
@@ -137,7 +136,7 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
         title += 'soundtracks';
         actionMessage += 'soundtrack';
         break;
-      case AssetType.video:
+      case AssetType.backgroundVideo:
         title += 'video files';
         actionMessage += 'video';
         break;
@@ -239,7 +238,7 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
       case this.allAssetTypes.audio:
         this.playPauseAudio();
         break;
-      case this.allAssetTypes.video:
+      case this.allAssetTypes.backgroundVideo:
       case this.allAssetTypes.brush:
         this.overlayVideoService.openVideoOverlay(this.givenAsset);
         break;
@@ -249,6 +248,6 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
   }
 
   isVideoAsset() {
-    return this.givenAsset.type === this.allAssetTypes.video || this.givenAsset.type === this.allAssetTypes.brush;
+    return this.givenAsset.type === this.allAssetTypes.backgroundVideo || this.givenAsset.type === this.allAssetTypes.brush;
   }
 }

@@ -1,0 +1,103 @@
+.upload-assets-dialog {
+  padding: 20px 24px 32px 24px;
+  width: 560px;
+  min-height: 520px;
+  display: grid;
+  align-content: flex-start;
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: auto;
+  }
+
+  &.is-assigning {
+    min-height: 600px;
+  }
+
+  .header-row {
+    display: grid;
+    grid-auto-flow: column;
+    justify-content: space-between;
+    margin-bottom: 32px;
+
+    button {
+      padding: 0px;
+      background-color: transparent;
+      border: none;
+    }
+
+    p {
+      &:first-child {
+        font-weight: 700;
+        font-size: 20px;
+        line-height: 28px;
+        color: #373737;
+        margin: 0px;
+      }
+    }
+  }
+
+  .to-upload-assets-dialog {
+    overflow-y: auto;
+    max-height: 300px;
+    scrollbar-width: thin;
+  }
+
+  .upload-group {
+    label {
+      font-size: 18px;
+      line-height: 26px;
+      color: #636363;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+  }
+
+  mat-button-toggle-group {
+    mat-button-toggle {
+      &.mat-button-toggle-checked {
+        background: #373737;
+      }
+
+      ::ng-deep {
+        .mat-button-toggle-label-content {
+          line-height: 40px;
+          padding: 0 16px;
+        }
+      }
+    }
+  }
+
+  .actions {
+    padding-top: 42px;
+
+    button {
+      padding: 0px 16px;
+      font-weight: 600;
+      font-size: 16px;
+      height: 40px;
+      line-height: 24px;
+      background: transparent;
+      width: 100%;
+
+      &:nth-child(1) {
+        background: #bd884b;
+        border: none;
+
+        span {
+          color: #ffffff;
+        }
+
+        &:disabled {
+          background: #e6e6e6;
+
+          span {
+            color: #afafaf;
+          }
+        }
+      }
+    }
+  }
+}

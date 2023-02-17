@@ -6,13 +6,31 @@ import { firstValueFrom } from 'rxjs';
 
 export type BaseAssetResponseDto = Pick<
   Asset,
-  '_id' | 'name' | 'key' | 'thumbnailKey' | 'type' | 'soundtrackCategoryId' | 'backgroundTextPosition'
+  | '_id'
+  | 'name'
+  | 'key'
+  | 'thumbnailKey'
+  | 'type'
+  | 'soundtrackCategoryId'
+  | 'backgroundTextPosition'
+  | 'backgroundIntroKey'
+  | 'backgroundIntroThumbnailKey'
+  | 'backgroundLoopKey'
+  | 'backgroundLoopThumbnailKey'
+  | 'backgroundOutroKey'
+  | 'backgroundOutroThumbnailKey'
 >;
 
 export interface AssetResponseDto extends BaseAssetResponseDto {
   url?: string;
   thumbnailUrl?: string;
   soundtrackCategoryName?: string;
+  backgroundIntroUrl?: string;
+  backgroundIntroThumbnailUrl?: string;
+  backgroundLoopUrl?: string;
+  backgroundLoopThumbnailUrl?: string;
+  backgroundOutroUrl?: string;
+  backgroundOutroThumbnailUrl?: string;
 }
 
 export type NotableAssets = { backgrounds: AssetResponseDto[]; soundtracks: AssetResponseDto[] };

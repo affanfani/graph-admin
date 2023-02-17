@@ -13,7 +13,7 @@ import { BrushDefinition, Constants } from '../../../../../shared/utils/constant
 export class NotableSelectAssetDialogComponent implements OnInit {
   titles = {
     [AssetType.audio]: 'soundtrack',
-    [AssetType.video]: 'background',
+    [AssetType.backgroundVideo]: 'background',
     [AssetType.brush]: 'brush',
   };
 

@@ -25,7 +25,7 @@ export class NotableLatestGraphComponent implements OnInit {
       this.video = {
         name: '',
         key: this.latestGraph.graph.videoUrl,
-        type: AssetType.video,
+        type: AssetType.backgroundVideo,
         thumbnailUrl: this.latestGraph.graph?.thumbnailUrl || '',
       };
     }

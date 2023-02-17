@@ -9,7 +9,7 @@ export enum AssetStatus {
 
 export enum AssetType {
   audio = 'audio',
-  video = 'video',
+  backgroundVideo = 'backgroundVideo',
   brush = 'brush',
   brushDefinition = 'brushDefinition',
   soundtrackCategory = 'soundtrackCategory', // enforced
@@ -60,6 +60,19 @@ export interface Asset {
   backgroundTextPosition?: BackgroundTextPosition;
   thumbnailKey?: string;
   thumbnailUrl?: string;
+
+  backgroundIntroKey?: string;
+  backgroundIntroUrl?: string;
+  backgroundIntroThumbnailKey?: string;
+  backgroundIntroThumbnailUrl?: string;
+  backgroundLoopKey?: string;
+  backgroundLoopUrl?: string;
+  backgroundLoopThumbnailKey?: string;
+  backgroundLoopThumbnailUrl?: string;
+  backgroundOutroKey?: string;
+  backgroundOutroUrl?: string;
+  backgroundOutroThumbnailKey?: string;
+  backgroundOutroThumbnailUrl?: string;
 }
 
 export class GraphAssets {

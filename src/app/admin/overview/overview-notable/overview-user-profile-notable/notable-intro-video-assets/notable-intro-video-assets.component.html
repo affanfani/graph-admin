@@ -6,10 +6,10 @@
   <app-error [error]="error"></app-error>
 
   <div class="intro-assets-wrapper">
-    <section [appLoading]="isLoading && loadingAssetType === AssetType.video">
+    <section [appLoading]="isLoading && loadingAssetType === AssetType.backgroundVideo">
       <div class="title">
         <h2>Background</h2>
-        <button (click)="selectAsset(AssetType.video)">Select</button>
+        <button (click)="selectAsset(AssetType.backgroundVideo)">Select</button>
       </div>
 
       <p *ngIf="!notable.introVideoAssets?.background; else background" class="empty-asset">No background selected.</p>

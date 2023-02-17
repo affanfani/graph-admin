@@ -48,7 +48,7 @@ export class NotableIntroVideoAssetsComponent implements OnInit {
           this.isLoading = true;
           this.loadingAssetType = assetType;
           switch (result.type) {
-            case AssetType.video:
+            case AssetType.backgroundVideo:
               await this.notableService.updateOne(this.notable._id, {
                 introVideoAssets: { backgroundId: result._id },
               });
