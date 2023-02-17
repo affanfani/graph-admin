@@ -2,15 +2,19 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, Inject, OnInit } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { HttpResultsScope } from 'src/app/shared/components/select-http-input/select-http-input.component';
-import { UploadAssetsDialogComponent, UploadAssetDialogData } from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
+import {
+  UploadAssetsDialogComponent,
+  UploadAssetDialogData,
+} from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
 import { FileDetails } from 'src/app/shared/components/upload/upload.component';
-import { AssetType, CreateAssets, ReassignAssets } from 'src/app/shared/models/asset';
-import { NotableAsset } from 'src/app/shared/models/notable';
+import { AssetType, BackgroundTextPosition, CreateAssets, ReassignAssets } from 'src/app/shared/models/asset';
+import { Notable, NotableAsset } from 'src/app/shared/models/notable';
 import { UploadScope } from 'src/app/shared/models/upload';
 import { AssetsService } from 'src/app/shared/services/assets.service';
 import { FileService } from 'src/app/shared/services/file.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { UploadService } from 'src/app/shared/services/upload.service';
+import { StringUtils } from 'src/app/shared/utils/string.utils';
 
 @Component({
   selector: 'app-background-upload-dialog',
@@ -18,19 +22,19 @@ import { UploadService } from 'src/app/shared/services/upload.service';
   styleUrls: ['./background-upload-dialog.component.scss'],
 })
 export class BackgroundUploadDialogComponent implements OnInit {
-  assets: FileDetails[];
-  error: any;
-  isEditingCategories = false;
-  isLoading = false;
-  uploadTitle: string;
+  title: string;
   selectedNotableId: string;
+  introVideo: FileDetails;
+  loopingVideo: FileDetails;
+  outroVideo: FileDetails;
+  backgroundTextPosition = BackgroundTextPosition.LEFT;
+
   AssetType = AssetType;
-  selectedSoundtrackCategoryName: string;
-  httpResultsScope = HttpResultsScope;
-  queryParamsUploadSoundtracks = {
-    assetType: AssetType.audio,
-  };
-  selectedSoundtrackCategoryId: string;
+  HttpResultsScope = HttpResultsScope;
+  BackgroundTextPosition = BackgroundTextPosition;
+
+  error: any;
+  isLoading = false;
 
   constructor(
     public dialogRef: MatDialogRef<UploadAssetsDialogComponent>,
@@ -47,20 +51,20 @@ export class BackgroundUploadDialogComponent implements OnInit {
 
   ngOnInit() {
     if (this.data.isReassign) {
-      this.uploadTitle = 'Move to...';
+      this.title = 'Move to...';
       return;
     }
 
     switch (this.data.assetType) {
       case AssetType.audio:
-        this.uploadTitle =
+        this.title =
           this.data.isGeneral && !this.data.user ? 'Upload general soundtracks' : 'Upload custom soundtracks';
         break;
       case AssetType.backgroundVideo:
-        this.uploadTitle = 'Upload background videos';
+        this.title = 'Upload background videos';
         break;
       case AssetType.brush:
-        this.uploadTitle = 'Upload brush assets';
+        this.title = 'Upload brush assets';
         break;
 
       default:
@@ -69,34 +73,55 @@ export class BackgroundUploadDialogComponent implements OnInit {
   }
 
   cancel() {
-    this.assets = [];
     this.dialogRef.close();
+  }
+
+  setFile(file: FileDetails, property: 'introVideo' | 'loopingVideo' | 'outroVideo') {
+    this[property] = file;
+    if (!this.title) {
+      this.title = StringUtils.textHumanize(file.filename?.split('.')?.slice(0, -1)?.join(' ') ?? '');
+    }
   }
 
   async upload() {
     this.isLoading = true;
-    try {
-      const assetsKeys: NotableAsset[] = [];
-      let scope: UploadScope;
-      switch (this.data.assetType) {
-        case AssetType.audio:
-          scope = this.data.isGeneral ? UploadScope.generalSoundtrack : UploadScope.notableCustomSoundtrack;
-          break;
-        case AssetType.backgroundVideo:
-          scope = UploadScope.notableBackgroundVideo;
-          break;
-        case AssetType.brush:
-          scope = this.data.isGeneral ? UploadScope.generalBrush : UploadScope.notableCustomBrush;
-          break;
 
-        default:
-          break;
-      }
+    try {
+      const asset: NotableAsset = {
+        name: this.title,
+        type: AssetType.backgroundVideo,
+        backgroundTextPosition: this.backgroundTextPosition,
+      };
+
       await Promise.all(
-        this.assets.map(async (item) => {
+        (
+          [
+            [
+              this.introVideo,
+              UploadScope.assetBackgroundVideoIntro,
+              'backgroundIntroKey',
+              UploadScope.assetBackgroundVideoIntroThumbnail,
+              'backgroundIntroThumbnailKey',
+            ],
+            [
+              this.loopingVideo,
+              UploadScope.assetBackgroundVideoLoop,
+              'backgroundLoopKey',
+              UploadScope.assetBackgroundVideoLoopThumbnail,
+              'backgroundLoopThumbnailKey',
+            ],
+            [
+              this.outroVideo,
+              UploadScope.assetBackgroundVideoOutro,
+              'backgroundOutroKey',
+              UploadScope.assetBackgroundVideoOutroThumbnail,
+              'backgroundOutroThumbnailKey',
+            ],
+          ] as const
+        ).map(async ([item, videoScope, videoKey, thumbnailScope, thumbnailKey]) => {
           const uploadAssetFile = await this.uploadService.uploadFile({
             name: item.filename,
-            scope,
+            scope: videoScope,
             file: item.file,
             metadata: {
               filename: item.filename,
@@ -105,39 +130,28 @@ export class BackgroundUploadDialogComponent implements OnInit {
             },
           });
 
-          let uploadThumbnailFileKey: string;
-          if (this.data.assetType === AssetType.backgroundVideo || this.data.assetType === AssetType.brush) {
-            const thumbnailBlob = (await this.fileService.getVideoThumbnail(item.file)) as Blob;
-            const thumbnailFile = new File([thumbnailBlob], `thumbnail for ${item.filename}`, { type: 'image/jpeg' });
-            const uploadThumbnailFile = await this.uploadService.uploadFile({
-              name: thumbnailFile.name,
-              scope: UploadScope.videoThumbnail,
-              file: thumbnailFile,
-              metadata: {
-                filename: thumbnailFile.name,
-                size: thumbnailFile.size,
-              },
-            });
-            uploadThumbnailFileKey = uploadThumbnailFile.key;
-          }
-
-          assetsKeys.push({
-            key: uploadAssetFile.key,
-            name: uploadAssetFile.upload.metadata.filename,
-            type: this.data.assetType,
-            ...(uploadThumbnailFileKey && { thumbnailKey: uploadThumbnailFileKey }),
-            ...(item.backgroundTextPosition && { backgroundTextPosition: item.backgroundTextPosition }),
+          const thumbnailBlob = (await this.fileService.getVideoThumbnail(item.file)) as Blob;
+          const thumbnailFile = new File([thumbnailBlob], `thumbnail for ${item.filename}`, { type: 'image/jpeg' });
+          const uploadThumbnailFile = await this.uploadService.uploadFile({
+            name: thumbnailFile.name,
+            scope: thumbnailScope,
+            file: thumbnailFile,
+            metadata: {
+              filename: thumbnailFile.name,
+              size: thumbnailFile.size,
+            },
           });
+
+          asset[videoKey] = uploadAssetFile.key;
+          asset[thumbnailKey] = uploadThumbnailFile.key;
         })
       );
+
       const createAsset: CreateAssets = {
-        assetsKeys,
+        assetsKeys: [asset],
         ...(this.selectedNotableId && { notableId: this.selectedNotableId }),
-        ...(this.data.isGeneral &&
-          this.selectedSoundtrackCategoryId && {
-            soundtrackCategoryId: this.selectedSoundtrackCategoryId,
-          }),
       };
+
       await this.assetsService.addOne(createAsset);
       this.dialogRef.close();
       this.toastService.showSuccess('Assets updated');
@@ -148,22 +162,10 @@ export class BackgroundUploadDialogComponent implements OnInit {
         typeof customError.error === 'string' &&
         customError.error?.includes('EntityTooLarge')
       ) {
-        switch (this.data.assetType) {
-          case AssetType.backgroundVideo:
-            this.toastService.showError('Your upload exceeds the maximum allowed size of 300 MB');
-            break;
-          case AssetType.audio:
-            this.toastService.showError('Your upload exceeds the maximum allowed size of 80 MB');
-            break;
-          case AssetType.brush:
-            this.toastService.showError('Your upload exceeds the maximum allowed size of 300 MB');
-            break;
-          default:
-            this.toastService.showError('Your upload exceeds the maximum allowed size');
-            break;
-        }
+        this.toastService.showError('Your upload exceeds the maximum allowed size of 300 MB');
         return;
       }
+
       this.toastService.showError(error);
     } finally {
       this.isLoading = false;
@@ -176,9 +178,6 @@ export class BackgroundUploadDialogComponent implements OnInit {
       const reassignAssets: ReassignAssets = {
         assetsKeys: this.data.partialAssets,
         ...(this.selectedNotableId && { notableId: this.selectedNotableId }),
-        ...(this.selectedSoundtrackCategoryId && {
-          soundtrackCategoryId: this.selectedSoundtrackCategoryId,
-        }),
       };
       await this.assetsService.updateManyData(reassignAssets);
       this.dialogRef.close(true);

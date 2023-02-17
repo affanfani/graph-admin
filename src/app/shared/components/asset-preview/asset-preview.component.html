@@ -1,5 +1,5 @@
 <div *ngIf="asset.type === AssetType.backgroundVideo" class="video-details" [appLoading]="isLoading">
-  <video [id]="assetId" [poster]="this.asset.thumbnailUrl || ''" #element>
+  <video [id]="assetId" [poster]="this.asset.backgroundLoopThumbnailUrl || ''" #element>
     <source *ngIf="isAssetLoaded" type="video/mp4" [src]="asset.url || asset.key" />
     Cannot play video file
   </video>

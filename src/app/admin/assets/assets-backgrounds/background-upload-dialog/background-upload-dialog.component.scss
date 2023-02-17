@@ -3,18 +3,17 @@
   width: 560px;
   min-height: 520px;
   display: grid;
-  align-content: space-between;
+  align-content: flex-start;
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: auto;
+  }
 
   &.is-assigning {
     min-height: 600px;
-  }
-
-  .assign-wrapper {
-    margin-bottom: 24px;
-
-    &.adjust-spacing {
-      margin-bottom: 16px;
-    }
   }
 
   .header-row {
@@ -44,6 +43,31 @@
     overflow-y: auto;
     max-height: 300px;
     scrollbar-width: thin;
+  }
+
+  .upload-group {
+    label {
+      font-size: 18px;
+      line-height: 26px;
+      color: #636363;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+  }
+
+  mat-button-toggle-group {
+    mat-button-toggle {
+      &.mat-button-toggle-checked {
+        background: #373737;
+      }
+
+      ::ng-deep {
+        .mat-button-toggle-label-content {
+          line-height: 40px;
+          padding: 0 16px;
+        }
+      }
+    }
   }
 
   .actions {

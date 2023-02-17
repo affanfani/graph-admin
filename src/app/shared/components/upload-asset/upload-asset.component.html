@@ -58,6 +58,7 @@
         (removeItemChange)="onRemove($event, i)"
         (backgroundTextPositionChange)="onBackgroundPositionChange($event, i)"
         [isInputDisabled]="disableRename"
+        [class.no-padding]="size === 'small'"
       ></app-asset>
     </ng-container>
   </div>

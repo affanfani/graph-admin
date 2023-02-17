@@ -13,11 +13,22 @@
     color: #636363;
   }
 
+  &.size-big {
+    .uploaded-files {
+      height: 256px;
+    }
+  }
+
+  &.size-small {
+    .uploaded-files {
+      overflow-y: hidden;
+    }
+  }
+
   .uploaded-files {
     display: grid;
     align-content: flex-start;
     overflow: auto;
-    height: 256px;
 
     &.is-brush-asset-and-general-tab {
       height: 248px;
@@ -123,5 +134,9 @@
       font-size: 14px;
       color: var(--color-icon-input);
     }
+  }
+
+  .no-padding {
+    margin: -14px 0;
   }
 }

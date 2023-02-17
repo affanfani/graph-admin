@@ -1,47 +1,101 @@
 <form #assetForm="ngForm" class="upload-assets-dialog">
-  <div>
-    <div class="header-row">
-      <p>Upload background video</p>
-      <button>
-        <img src="/assets/images/icons/close.svg" matTooltip="Cancel" (click)="cancel()" class="cursor-pointer" />
-      </button>
+  <div class="header-row">
+    <p>Upload background video</p>
+    <button>
+      <img src="/assets/images/icons/close.svg" matTooltip="Cancel" (click)="cancel()" class="cursor-pointer" />
+    </button>
+  </div>
+
+  <div class="content">
+    <div class="form-group">
+      <label for="firstName">Title</label>
+      <input
+        [(ngModel)]="title"
+        type="text"
+        placeholder="Title"
+        id="title"
+        name="title"
+        required
+        maxlength="200"
+        autocomplete="do-not-autofill"
+      />
+      <app-input-error>Title is invalid.</app-input-error>
     </div>
 
-    <div [class]="assets?.length ? 'form-group assign-wrapper adjust-spacing' : 'form-group assign-wrapper'">
-      <div class="form-group">
-        <label for="selectedNotable">Assign to</label>
-        <app-select-http-input
-          url="notables"
-          placeholder="Select a notable"
-          labelField="fullName"
-          valueField="_id"
-          imageField="profilePictureUrl"
-          additionalFields="profilePictureKey"
-          [(ngModel)]="selectedNotableId"
-          [httpResultsScopeInput]="httpResultsScope.NOTABLES"
-          [showCloseIconInput]="true"
-          name="selectedNotable"
-        >
-        </app-select-http-input>
-      </div>
+    <div class="form-group">
+      <label for="selectedNotable">Assign to</label>
+      <app-select-http-input
+        url="notables"
+        placeholder="Select a notable"
+        labelField="fullName"
+        valueField="_id"
+        imageField="profilePictureUrl"
+        additionalFields="profilePictureKey"
+        [(ngModel)]="selectedNotableId"
+        [httpResultsScopeInput]="HttpResultsScope.NOTABLES"
+        [showCloseIconInput]="true"
+        name="selectedNotable"
+      >
+      </app-select-http-input>
     </div>
 
     <app-error [error]="error"></app-error>
 
-    <div [appLoading]="isLoading">
+    <div class="form-group upload-group">
+      <label>Intro video</label>
       <app-upload-asset
-        (changeFiles)="assets = $event"
+        (changeFiles)="setFile($event[0], 'introVideo')"
         [assetType]="AssetType.backgroundVideo"
         [multiple]="false"
         size="small"
-				[disableRename]="true"
+        [disableRename]="true"
       >
       </app-upload-asset>
     </div>
+
+    <div class="form-group upload-group">
+      <label>Looping video</label>
+      <app-upload-asset
+        (changeFiles)="setFile($event[0], 'loopingVideo')"
+        [assetType]="AssetType.backgroundVideo"
+        [multiple]="false"
+        size="small"
+        [disableRename]="true"
+      >
+      </app-upload-asset>
+    </div>
+
+    <div class="form-group upload-group">
+      <label>Outro video</label>
+      <app-upload-asset
+        (changeFiles)="setFile($event[0], 'outroVideo')"
+        [assetType]="AssetType.backgroundVideo"
+        [multiple]="false"
+        size="small"
+        [disableRename]="true"
+      >
+      </app-upload-asset>
+    </div>
+
+    <div class="form-group upload-group">
+      <label>Text position</label>
+      <mat-button-toggle-group [(ngModel)]="backgroundTextPosition" name="backgroundTextPosition">
+        <mat-button-toggle [value]="BackgroundTextPosition.LEFT">
+          {{ BackgroundTextPosition.LEFT }}
+        </mat-button-toggle>
+        <mat-button-toggle [value]="BackgroundTextPosition.RIGHT">
+          {{ BackgroundTextPosition.RIGHT }}
+        </mat-button-toggle>
+      </mat-button-toggle-group>
+    </div>
   </div>
 
-  <div *ngIf="assets?.length && selectedNotableId" class="actions">
-    <button (click)="upload()" [appLoading]="isLoading">
+  <div class="actions">
+    <button
+      (click)="upload()"
+      [appLoading]="isLoading"
+      [disabled]="!introVideo || !loopingVideo || !outroVideo || !selectedNotableId"
+    >
       <span>Upload</span>
     </button>
   </div>

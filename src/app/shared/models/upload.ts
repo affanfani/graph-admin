@@ -51,12 +51,17 @@ export enum UploadScope {
   generalBrush = 'generalBrush',
   generalSoundtrack = 'generalSoundtrack',
   videoThumbnail = 'videoThumbnail',
-  // notable scopes
+  
   notableIntroVideo = 'notableIntroVideo',
   notableIntroVideoThumbnail = 'notableIntroVideoThumbnail',
   notableSignature = 'notableSignature',
   notableProfilePicture = 'notableProfilePicture',
-  notableCustomSoundtrack = 'notableCustomSoundtrack',
-  notableBackgroundVideo = 'notableBackgroundVideo',
-  notableCustomBrush = 'notableCustomBrush',
+
+  assetSoundtrack = 'assetSoundtrack',
+  assetBackgroundVideoIntro = 'assetBackgroundVideoIntro',
+  assetBackgroundVideoIntroThumbnail = 'assetBackgroundVideoIntroThumbnail',
+  assetBackgroundVideoLoop = 'assetBackgroundVideoLoop',
+  assetBackgroundVideoLoopThumbnail = 'assetBackgroundVideoLoopThumbnail',
+  assetBackgroundVideoOutro = 'assetBackgroundVideoOutro',
+  assetBackgroundVideoOutroThumbnail = 'assetBackgroundVideoOutroThumbnail',
 }

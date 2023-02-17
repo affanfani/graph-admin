@@ -25,7 +25,17 @@ import { BackgroundUploadDialogComponent } from './background-upload-dialog/back
 export class AssetsBackgroundsComponent extends DataTableComponent<Asset> implements OnInit {
   assetStatus = AssetStatus;
   error: any;
-  displayedColumns = ['select', 'name', 'backgroundTextPosition', 'preview', 'status', 'notableInfo', 'createdAt'];
+  displayedColumns = [
+    'select',
+    'name',
+    'backgroundTextPosition',
+    'intro',
+    'loop',
+    'outro',
+    'status',
+    'notableInfo',
+    'createdAt',
+  ];
   assetType = AssetType;
   constantsAssetTab = Constants.assetsTabs;
   sortColumnType = SortColumnType;
@@ -52,13 +62,14 @@ export class AssetsBackgroundsComponent extends DataTableComponent<Asset> implem
       ...params,
       assetType: AssetType.backgroundVideo,
     });
-    this.openUploadDialog()
     return data;
   }
 
   openUploadDialog() {
     this.dialog.open(BackgroundUploadDialogComponent, {
       width: '560px',
+      maxWidth: '95vw',
+      maxHeight: '90vh',
       data: {
         isReassign: false,
       },

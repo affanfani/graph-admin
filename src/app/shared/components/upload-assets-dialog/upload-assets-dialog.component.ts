@@ -64,13 +64,6 @@ export class UploadAssetsDialogComponent implements OnInit {
         this.uploadTitle =
           this.data.isGeneral && !this.data.user ? 'Upload general soundtracks' : 'Upload custom soundtracks';
         break;
-      case AssetType.backgroundVideo:
-        this.uploadTitle = 'Upload background videos';
-        break;
-      case AssetType.brush:
-        this.uploadTitle = 'Upload brush assets';
-        break;
-
       default:
         break;
     }
@@ -88,15 +81,8 @@ export class UploadAssetsDialogComponent implements OnInit {
       let scope: UploadScope;
       switch (this.data.assetType) {
         case AssetType.audio:
-          scope = this.data.isGeneral ? UploadScope.generalSoundtrack : UploadScope.notableCustomSoundtrack;
+          scope = this.data.isGeneral ? UploadScope.generalSoundtrack : UploadScope.assetSoundtrack;
           break;
-        case AssetType.backgroundVideo:
-          scope = UploadScope.notableBackgroundVideo;
-          break;
-        case AssetType.brush:
-          scope = this.data.isGeneral ? UploadScope.generalBrush : UploadScope.notableCustomBrush;
-          break;
-
         default:
           break;
       }
@@ -113,28 +99,10 @@ export class UploadAssetsDialogComponent implements OnInit {
             },
           });
 
-          let uploadThumbnailFileKey: string;
-          if (this.data.assetType === AssetType.backgroundVideo || this.data.assetType === AssetType.brush) {
-            const thumbnailBlob = (await this.fileService.getVideoThumbnail(item.file)) as Blob;
-            const thumbnailFile = new File([thumbnailBlob], `thumbnail for ${item.filename}`, { type: 'image/jpeg' });
-            const uploadThumbnailFile = await this.uploadService.uploadFile({
-              name: thumbnailFile.name,
-              scope: UploadScope.videoThumbnail,
-              file: thumbnailFile,
-              metadata: {
-                filename: thumbnailFile.name,
-                size: thumbnailFile.size,
-              },
-            });
-            uploadThumbnailFileKey = uploadThumbnailFile.key;
-          }
-
           assetsKeys.push({
             key: uploadAssetFile.key,
             name: uploadAssetFile.upload.metadata.filename,
             type: this.data.assetType,
-            ...(uploadThumbnailFileKey && { thumbnailKey: uploadThumbnailFileKey }),
-            ...(item.backgroundTextPosition && { backgroundTextPosition: item.backgroundTextPosition }),
           });
         })
       );
@@ -157,14 +125,8 @@ export class UploadAssetsDialogComponent implements OnInit {
         customError.error?.includes('EntityTooLarge')
       ) {
         switch (this.data.assetType) {
-          case AssetType.backgroundVideo:
-            this.toastService.showError('Your upload exceeds the maximum allowed size of 300 MB');
-            break;
           case AssetType.audio:
             this.toastService.showError('Your upload exceeds the maximum allowed size of 80 MB');
-            break;
-          case AssetType.brush:
-            this.toastService.showError('Your upload exceeds the maximum allowed size of 300 MB');
             break;
           default:
             this.toastService.showError('Your upload exceeds the maximum allowed size');
