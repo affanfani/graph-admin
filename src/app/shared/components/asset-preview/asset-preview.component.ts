@@ -81,7 +81,7 @@ export class AssetPreviewComponent implements OnInit {
 
   loadAsset(shouldPlayAfterLoad = true) {
     if (this.asset.type === AssetType.backgroundVideo) {
-      this.asset.url = this.asset.backgroundLoopUrl;
+      this.asset.url = this.asset?.backgroundLoopUrl || this.asset.url;
     }
 
     if (!('url' in this.asset)) return;
