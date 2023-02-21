@@ -81,7 +81,10 @@ export class UploadAssetsDialogComponent implements OnInit {
       let scope: UploadScope;
       switch (this.data.assetType) {
         case AssetType.audio:
-          scope = this.data.isGeneral ? UploadScope.generalSoundtrack : UploadScope.assetSoundtrack;
+          scope = UploadScope.assetSoundtrack;
+          break;
+        case AssetType.backgroundVideo:
+          scope = UploadScope.assetBackgroundVideoIntro;
           break;
         default:
           break;
