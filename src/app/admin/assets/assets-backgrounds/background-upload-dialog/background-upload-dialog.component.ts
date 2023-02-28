@@ -23,6 +23,7 @@ import { StringUtils } from 'src/app/shared/utils/string.utils';
 })
 export class BackgroundUploadDialogComponent implements OnInit {
   title: string;
+  assetTitle: string;
   selectedNotableId: string;
   introVideo: FileDetails;
   loopingVideo: FileDetails;
@@ -78,8 +79,8 @@ export class BackgroundUploadDialogComponent implements OnInit {
 
   setFile(file: FileDetails, property: 'introVideo' | 'loopingVideo' | 'outroVideo') {
     this[property] = file;
-    if (!this.title) {
-      this.title = StringUtils.textHumanize(file.filename?.split('.')?.slice(0, -1)?.join(' ') ?? '');
+    if (!this.assetTitle) {
+      this.assetTitle = StringUtils.textHumanize(file.filename?.split('.')?.slice(0, -1)?.join(' ') ?? '');
     }
   }
 
@@ -88,7 +89,7 @@ export class BackgroundUploadDialogComponent implements OnInit {
 
     try {
       const asset: NotableAsset = {
-        name: this.title,
+        name: this.assetTitle,
         type: AssetType.backgroundVideo,
         backgroundTextPosition: this.backgroundTextPosition,
       };

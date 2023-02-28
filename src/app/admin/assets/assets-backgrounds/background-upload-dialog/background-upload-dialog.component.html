@@ -8,9 +8,9 @@
 
   <div class="content">
     <div class="form-group">
-      <label for="firstName">Title</label>
+      <label for="title">Title</label>
       <input
-        [(ngModel)]="title"
+        [(ngModel)]="assetTitle"
         type="text"
         placeholder="Title"
         id="title"
@@ -22,7 +22,7 @@
       <app-input-error>Title is invalid.</app-input-error>
     </div>
 
-    <div class="form-group">
+    <div class="form-group" *ngIf="!data.isNotableProfilePage">
       <label for="selectedNotable">Assign to</label>
       <app-select-http-input
         url="notables"

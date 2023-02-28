@@ -141,8 +141,15 @@
 
   <img
     *ngIf="!isDisplayedOnTable && !hideRemove && !shouldHideActions"
+    src="/assets/images/icons/edit.svg"
+    class="cursor-pointer action-icon"
+    (click)="onEdit($event)"
+  />
+
+  <img
+    *ngIf="!isDisplayedOnTable && !hideRemove && !shouldHideActions"
     src="/assets/images/icons/trash.svg"
-    class="cursor-pointer remove-icon"
+    class="cursor-pointer action-icon"
     (click)="onRemove($event)"
   />
 </div>

@@ -67,7 +67,7 @@ export class AssetsBackgroundsComponent extends DataTableComponent<Asset> implem
 
   openUploadDialog() {
     this.dialog.open(BackgroundUploadDialogComponent, {
-      width: '560px',
+      width: '580px',
       maxWidth: '95vw',
       maxHeight: '90vh',
       data: {

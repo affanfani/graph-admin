@@ -7,7 +7,7 @@ import {
   Input,
   OnInit,
   Output,
-  ViewChild
+  ViewChild,
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { take } from 'rxjs/operators';
@@ -59,9 +59,11 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
   constructor(public dialogConfirmation: MatDialog, public overlayVideoService: OverlayVideoService) {}
 
   ngOnInit(): void {
+    this.givenAsset.key = this.givenAsset?.url || this.givenAsset?.backgroundLoopUrl;
     if (this.givenAsset.key) {
       this.assetId = this.givenAsset.key.toString();
     }
+    this.givenAsset.thumbnailUrl = this.givenAsset?.thumbnailUrl || this.givenAsset?.backgroundLoopThumbnailUrl;
     this.assetName = StringUtils.trimFileNameExtension(this.givenAsset?.name);
     this.beforeBlurAssetName = this.beforeRenameAssetName = this.assetName;
   }
@@ -117,6 +119,10 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
     this.beforeBlurAssetName = this.assetName;
     this.assetName = this.beforeRenameAssetName;
     this.isInputFocusedEmit.emit(false);
+  }
+
+  onEdit(event) {
+    event.target.blur();
   }
 
   onRemove(event) {
@@ -248,6 +254,8 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
   }
 
   isVideoAsset() {
-    return this.givenAsset.type === this.allAssetTypes.backgroundVideo || this.givenAsset.type === this.allAssetTypes.brush;
+    return (
+      this.givenAsset.type === this.allAssetTypes.backgroundVideo || this.givenAsset.type === this.allAssetTypes.brush
+    );
   }
 }
