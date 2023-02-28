@@ -3,7 +3,6 @@ import { ToastService } from '../../services/toast.service';
 import { FileUtils } from '../../utils/file.utils';
 import { AcceptedMimeTypes, FileDetails } from '../upload/upload.component';
 import { DomSanitizer } from '@angular/platform-browser';
-import { NotableAsset } from '../../models/notable';
 import { AssetType, BackgroundTextPosition } from '../../models/asset';
 import { FileService } from '../../services/file.service';
 import { AssetResponseDto } from '../../services/assets.service';
@@ -20,6 +19,7 @@ export class UploadAssetComponent implements OnInit {
   @Input() multiple = true;
   @Input() size: 'big' | 'small' = 'big';
   @Input() disableRename = false;
+  @Input() givenAsset: AssetResponseDto;
 
   @Output() changeFiles: EventEmitter<FileDetails[]> = new EventEmitter();
 
@@ -36,6 +36,15 @@ export class UploadAssetComponent implements OnInit {
   constructor(private toastService: ToastService, private sanitizer: DomSanitizer, private fileService: FileService) {}
 
   ngOnInit(): void {
+    if (this.givenAsset?.url) {
+      this.pendingUploadFiles[0] = {
+        name: this.givenAsset.name,
+        type: this.givenAsset.type,
+        url: this.givenAsset.url,
+        thumbnailUrl: this.givenAsset.thumbnailUrl,
+      };
+    }
+
     switch (this.assetType) {
       case AssetType.audio:
         this.fileCategoryMessage = 'soundtracks';

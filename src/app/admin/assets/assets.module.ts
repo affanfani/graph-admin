@@ -10,7 +10,13 @@ import { AssetsBrushesComponent } from './assets-brushes/assets-brushes.componen
 import { BackgroundUploadDialogComponent } from './assets-backgrounds/background-upload-dialog/background-upload-dialog.component';
 
 @NgModule({
-  declarations: [AssetsComponent, AssetsBackgroundsComponent, AssetsSoundtracksComponent, AssetsBrushesComponent, BackgroundUploadDialogComponent],
+  declarations: [
+    AssetsComponent,
+    AssetsBackgroundsComponent,
+    AssetsSoundtracksComponent,
+    AssetsBrushesComponent,
+    BackgroundUploadDialogComponent,
+  ],
   imports: [CommonModule, AssetsRoutingModule, SharedModule],
 })
 export class AssetsModule {}

@@ -16,6 +16,8 @@ import { AssetResponseDto } from '../../services/assets.service';
 import { OverlayVideoService } from '../../services/overlay-video.service';
 import { StringUtils } from '../../utils/string.utils';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
+import { EditBackgroundUploadDialogComponent } from '../edit-background-upload-dialog/edit-background-upload-dialog.component';
+import { UploadAssetDialogData } from '../upload-assets-dialog/upload-assets-dialog.component';
 @Component({
   selector: 'app-asset',
   templateUrl: './asset.component.html',
@@ -56,7 +58,11 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
   BackgroundTextPosition = BackgroundTextPosition;
   backgroundTextPosition = BackgroundTextPosition.LEFT;
 
-  constructor(public dialogConfirmation: MatDialog, public overlayVideoService: OverlayVideoService) {}
+  constructor(
+    public dialogConfirmation: MatDialog,
+    public overlayVideoService: OverlayVideoService,
+    public dialog: MatDialog
+  ) {}
 
   ngOnInit(): void {
     this.givenAsset.key = this.givenAsset?.url || this.givenAsset?.backgroundLoopUrl;
@@ -123,6 +129,21 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
 
   onEdit(event) {
     event.target.blur();
+
+    const data: UploadAssetDialogData = {
+      isReassign: false,
+      assetType: AssetType.backgroundVideo,
+      isGeneral: false,
+      partialAssets: [this.givenAsset],
+    };
+
+    this.dialog.open(EditBackgroundUploadDialogComponent, {
+      width: '580px',
+      maxWidth: '95vw',
+      maxHeight: '90vh',
+      data,
+      autoFocus: false,
+    });
   }
 
   onRemove(event) {

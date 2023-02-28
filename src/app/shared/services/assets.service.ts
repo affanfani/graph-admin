@@ -21,7 +21,7 @@ export type BaseAssetResponseDto = Pick<
   | 'backgroundOutroThumbnailKey'
 >;
 
-export interface AssetResponseDto extends BaseAssetResponseDto {
+export interface AssetResponseDto extends Partial<BaseAssetResponseDto> {
   url?: string;
   thumbnailUrl?: string;
   soundtrackCategoryName?: string;

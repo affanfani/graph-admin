@@ -8,7 +8,7 @@ import {
 } from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
 import { FileDetails } from 'src/app/shared/components/upload/upload.component';
 import { AssetType, BackgroundTextPosition, CreateAssets, ReassignAssets } from 'src/app/shared/models/asset';
-import { Notable, NotableAsset } from 'src/app/shared/models/notable';
+import { NotableAsset } from 'src/app/shared/models/notable';
 import { UploadScope } from 'src/app/shared/models/upload';
 import { AssetsService } from 'src/app/shared/services/assets.service';
 import { FileService } from 'src/app/shared/services/file.service';
