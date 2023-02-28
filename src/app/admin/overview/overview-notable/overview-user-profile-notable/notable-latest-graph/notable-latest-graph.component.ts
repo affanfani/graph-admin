@@ -3,7 +3,7 @@ import { AssetType } from 'src/app/shared/models/asset';
 import { Notable, NotableAsset } from 'src/app/shared/models/notable';
 import { Request } from 'src/app/shared/models/request';
 import { RequestService } from 'src/app/shared/services/request.service';
-import { AssetResponseDto } from '../../../../../../shared/services/assets.service';
+import { AssetResponseDto } from '../../../../../shared/services/assets.service';
 
 @Component({
   selector: 'app-notable-latest-graph',
