@@ -18,7 +18,6 @@ export interface UploadAssetDialogData extends EditSoundtracksCategoriesDialogDa
   isGeneral: boolean;
   isReassign: boolean;
   partialAssets?: AssetResponseDto[];
-  isNotableProfilePage?: boolean;
 }
 
 @Component({

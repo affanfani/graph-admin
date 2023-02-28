@@ -71,7 +71,6 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
         assetType: this.assetType,
         isGeneral: false,
         isReassign: false,
-        isNotableProfilePage: true,
       };
 
       this.dialog.open(BackgroundUploadDialogComponent, {
