@@ -140,7 +140,9 @@
   </div>
 
   <img
-    *ngIf="!isDisplayedOnTable && !hideRemove && !shouldHideActions"
+    *ngIf="
+      !isDisplayedOnTable && !hideRemove && !shouldHideActions && givenAsset.type === allAssetTypes.backgroundVideo
+    "
     src="/assets/images/icons/edit.svg"
     class="cursor-pointer action-icon"
     (click)="onEdit($event)"

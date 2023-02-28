@@ -3,10 +3,14 @@
   <app-notable-stats [notable]="notable"></app-notable-stats> -->
   <!-- <app-track-record [inputUserType]="userType.notable"></app-track-record> -->
   <section class="assets-view-wrapper">
-    <app-notable-intro-video-assets [notable]="notable"></app-notable-intro-video-assets>
-    <app-notable-assets [user]="notable" [assetType]="assetType.audio"></app-notable-assets>
-    <app-notable-assets [user]="notable" [assetType]="assetType.backgroundVideo"></app-notable-assets>
-    <app-notable-brushes [notable]="notable"></app-notable-brushes>
-    <app-notable-latest-graph [user]="notable"></app-notable-latest-graph>
+    <section>
+      <app-notable-intro-video-assets [notable]="notable"></app-notable-intro-video-assets>
+      <app-notable-assets [user]="notable" [assetType]="assetType.backgroundVideo"></app-notable-assets>
+      <app-notable-latest-graph [user]="notable"></app-notable-latest-graph>
+    </section>
+    <section>
+      <app-notable-assets [user]="notable" [assetType]="assetType.audio"></app-notable-assets>
+      <app-notable-brushes [notable]="notable"></app-notable-brushes>
+    </section>
   </section>
 </section>
