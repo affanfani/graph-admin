@@ -64,7 +64,7 @@ export class MoreActionsAssetsComponent implements OnInit {
   async editAsset() {
     const data: EditBackgroundUploadDialogData = {
       assetType: AssetType.backgroundVideo,
-      partialAssets: [this.selectedItem],
+      partialAssets: this.selectedItem,
       notableId: this.selectedItem.notableId,
     };
 

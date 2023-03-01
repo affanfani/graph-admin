@@ -16,7 +16,7 @@ import { StringUtils } from 'src/app/shared/utils/string.utils';
 export interface EditBackgroundUploadDialogData {
   notableId: string;
   assetType: AssetType;
-  partialAssets: AssetResponseDto[];
+  partialAssets: AssetResponseDto;
 }
 
 @Component({
@@ -53,7 +53,7 @@ export class EditBackgroundUploadDialogComponent {
     private toastService: ToastService,
     @Inject(MAT_DIALOG_DATA) public data: EditBackgroundUploadDialogData
   ) {
-    this.asset = this.data.partialAssets[0];
+    this.asset = this.data.partialAssets;
     this.selectedNotableId = this.data.notableId;
 
     this.assetTitle = this.asset.name;
