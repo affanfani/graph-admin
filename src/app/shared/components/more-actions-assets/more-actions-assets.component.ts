@@ -16,6 +16,10 @@ import {
 import { NotableAsset } from '../../models/notable';
 import { SoundtrackAssetsCategory } from '../../services/soundtrack-category.service';
 import { take } from 'rxjs/operators';
+import {
+  EditBackgroundUploadDialogComponent,
+  EditBackgroundUploadDialogData,
+} from '../edit-background-upload-dialog/edit-background-upload-dialog.component';
 
 @Component({
   selector: 'app-more-actions-assets',
@@ -25,6 +29,7 @@ import { take } from 'rxjs/operators';
 export class MoreActionsAssetsComponent implements OnInit {
   error: any;
   assetStatus = AssetStatus;
+  assetType = AssetType;
 
   @Input() isLoading = false;
   @Input() selection: SelectionModel<string>;
@@ -47,11 +52,28 @@ export class MoreActionsAssetsComponent implements OnInit {
     private authService: AuthService,
     public tabService: TabService,
     private assetsService: AssetsService,
-    public dialogConfirmation: MatDialog
+    public dialogConfirmation: MatDialog,
+    public dialogEditBackground: MatDialog
   ) {}
 
   async ngOnInit() {
     this.loggedInUser = this.authService.user;
+  }
+
+  async editAsset() {
+    const data: EditBackgroundUploadDialogData = {
+      assetType: AssetType.backgroundVideo,
+      partialAssets: [this.selectedItem],
+      notableId: this.selectedItem.notableId,
+    };
+
+    this.dialogEditBackground.open(EditBackgroundUploadDialogComponent, {
+      width: '600px',
+      maxWidth: '95vw',
+      maxHeight: '90vh',
+      data,
+      autoFocus: false,
+    });
   }
 
   async changeAssetStatus(status: AssetStatus) {

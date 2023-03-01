@@ -29,7 +29,7 @@
         <th mat-header-cell *matHeaderCellDef>
           <mat-checkbox (change)="$event ? masterToggle($event) : null" #masterToggleCheckbox></mat-checkbox>
         </th>
-        <td mat-cell *matCellDef="let row" (click)="handleClickSelect($event, row._id)">
+        <td mat-cell *matCellDef="let row" (click)="handleClickSelect($event, row._id, row)">
           <mat-checkbox (change)="$event ? toggleCheckbox(row._id) : null" [checked]="selection.isSelected(row._id)">
           </mat-checkbox>
         </td>
@@ -121,7 +121,7 @@
           </ng-container>
         </td>
       </ng-container>
-      
+
       <ng-container matColumnDef="outro">
         <th mat-header-cell *matHeaderCellDef mat-sort-header>Outro</th>
         <td mat-cell *matCellDef="let row; let i = index">

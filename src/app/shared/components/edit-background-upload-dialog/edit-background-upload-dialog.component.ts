@@ -5,7 +5,7 @@ import { HttpResultsScope } from 'src/app/shared/components/select-http-input/se
 import { UploadAssetsDialogComponent } from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
 import { FileDetails } from 'src/app/shared/components/upload/upload.component';
 import { AssetType, BackgroundTextPosition, UpdateAssets } from 'src/app/shared/models/asset';
-import { Notable, NotableAsset } from 'src/app/shared/models/notable';
+import { NotableAsset } from 'src/app/shared/models/notable';
 import { UploadScope } from 'src/app/shared/models/upload';
 import { AssetResponseDto, AssetsService } from 'src/app/shared/services/assets.service';
 import { FileService } from 'src/app/shared/services/file.service';
@@ -14,7 +14,7 @@ import { UploadService } from 'src/app/shared/services/upload.service';
 import { StringUtils } from 'src/app/shared/utils/string.utils';
 
 export interface EditBackgroundUploadDialogData {
-  user: Notable;
+  notableId: string;
   assetType: AssetType;
   partialAssets: AssetResponseDto[];
 }
@@ -54,7 +54,7 @@ export class EditBackgroundUploadDialogComponent {
     @Inject(MAT_DIALOG_DATA) public data: EditBackgroundUploadDialogData
   ) {
     this.asset = this.data.partialAssets[0];
-    this.selectedNotableId = this.data.user._id;
+    this.selectedNotableId = this.data.notableId;
 
     this.assetTitle = this.asset.name;
     this.backgroundTextPosition = this.asset.backgroundTextPosition;

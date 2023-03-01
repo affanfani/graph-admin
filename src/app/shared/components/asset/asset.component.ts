@@ -138,7 +138,7 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
     const data: EditBackgroundUploadDialogData = {
       assetType: AssetType.backgroundVideo,
       partialAssets: [this.givenAsset],
-      user: this.user,
+      notableId: this.user._id,
     };
 
     this.dialog.open(EditBackgroundUploadDialogComponent, {

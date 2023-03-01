@@ -3,6 +3,9 @@
     <button *ngIf="!hideMoveTo" (click)="openMoveToDialog()">
       <span>Move to...</span>
     </button>
+    <button *ngIf="selectedItem.type === assetType.backgroundVideo" (click)="editAsset()">
+      <span>Edit</span>
+    </button>
     <button *ngIf="selectedItem.status !== assetStatus.DISABLED" (click)="changeAssetStatus(assetStatus.DISABLED)">
       <span>Disable</span>
     </button>
