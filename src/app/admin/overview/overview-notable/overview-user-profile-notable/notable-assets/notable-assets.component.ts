@@ -75,7 +75,7 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
       };
 
       this.dialog.open(BackgroundUploadDialogComponent, {
-        width: '580px',
+        width: '600px',
         maxWidth: '95vw',
         maxHeight: '90vh',
         data,

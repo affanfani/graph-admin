@@ -70,7 +70,7 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
   ) {}
 
   ngOnInit(): void {
-    this.givenAsset.key = this.givenAsset?.url || this.givenAsset?.backgroundLoopUrl;
+    this.givenAsset.key = this.givenAsset?.url || this.givenAsset?.backgroundLoopUrl || this.givenAsset?.key;
     if (this.givenAsset.key) {
       this.assetId = this.givenAsset.key.toString();
     }
@@ -142,7 +142,7 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
     };
 
     this.dialog.open(EditBackgroundUploadDialogComponent, {
-      width: '580px',
+      width: '600px',
       maxWidth: '95vw',
       maxHeight: '90vh',
       data,
