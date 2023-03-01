@@ -165,11 +165,10 @@ export class EditBackgroundUploadDialogComponent {
       const updateAsset: UpdateAssets = {
         assetsKeys: updateAssetsKeys,
         notableId: this.selectedNotableId,
-        _id: this.asset._id,
       };
 
-      await this.assetsService.updateByNotableId(updateAsset.notableId, updateAsset);
-      this.dialogRef.close();
+      await this.assetsService.updateOne(updateAsset.assetsKeys._id, updateAsset);
+      this.dialogRef.close(true);
       this.toastService.showSuccess('Assets updated');
     } catch (error) {
       const customError = error as HttpErrorResponse;

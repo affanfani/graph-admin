@@ -46,9 +46,4 @@ export class AssetsService extends CrudService<Asset> {
   getByNotableId(notableId: string) {
     return firstValueFrom(this.http.get<NotableAssets>(`${this.endpoint}/notable/${notableId}`));
   }
-
-  updateByNotableId(notableId: string, body: UpdateAssets) {
-    this.dataChangedSubject.next(true);
-    return firstValueFrom(this.http.put(`${this.endpoint}/notable/${notableId}`, body));
-  }
 }
