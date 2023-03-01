@@ -1,12 +1,12 @@
 <form class="upload-assets-dialog">
   <div class="header-row">
     <p>Edit background video</p>
-    <button>
+    <button [appLoading]="isLoading">
       <img src="/assets/images/icons/close.svg" matTooltip="Cancel" (click)="cancel()" class="cursor-pointer" />
     </button>
   </div>
 
-  <div class="content">
+  <div class="content" [appLoading]="isLoading">
     <div class="form-group">
       <label for="title">Title</label>
       <input
@@ -33,6 +33,7 @@
         size="small"
         [disableRename]="true"
         [givenAsset]="introVideoAsset"
+        [hideEdit]="true"
       >
       </app-upload-asset>
     </div>
@@ -46,6 +47,7 @@
         size="small"
         [disableRename]="true"
         [givenAsset]="loopingVideoAsset"
+        [hideEdit]="true"
       >
       </app-upload-asset>
     </div>
@@ -59,6 +61,7 @@
         size="small"
         [disableRename]="true"
         [givenAsset]="outroVideoAsset"
+        [hideEdit]="true"
       >
       </app-upload-asset>
     </div>
@@ -80,7 +83,13 @@
     <button
       (click)="saveEdits()"
       [appLoading]="isLoading"
-      [disabled]="!introVideo || !loopingVideo || !outroVideo || !selectedNotableId"
+      [disabled]="
+        assetTitle === asset.name &&
+        this.backgroundTextPosition === this.asset.backgroundTextPosition &&
+        !introVideo &&
+        !loopingVideo &&
+        !outroVideo
+      "
     >
       <span>Save edits</span>
     </button>

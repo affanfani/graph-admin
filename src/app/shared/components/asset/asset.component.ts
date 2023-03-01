@@ -12,18 +12,22 @@ import {
 import { MatDialog } from '@angular/material/dialog';
 import { take } from 'rxjs/operators';
 import { AssetType, BackgroundTextPosition } from '../../models/asset';
+import { Notable } from '../../models/notable';
 import { AssetResponseDto } from '../../services/assets.service';
 import { OverlayVideoService } from '../../services/overlay-video.service';
 import { StringUtils } from '../../utils/string.utils';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
-import { EditBackgroundUploadDialogComponent } from '../edit-background-upload-dialog/edit-background-upload-dialog.component';
-import { UploadAssetDialogData } from '../upload-assets-dialog/upload-assets-dialog.component';
+import {
+  EditBackgroundUploadDialogComponent,
+  EditBackgroundUploadDialogData,
+} from '../edit-background-upload-dialog/edit-background-upload-dialog.component';
 @Component({
   selector: 'app-asset',
   templateUrl: './asset.component.html',
   styleUrls: ['./asset.component.scss'],
 })
 export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
+  @Input() user: Notable;
   @Input() givenAsset: AssetResponseDto;
   @Input() isDisplayedOnTable = false;
   @Input() isOnModal = false;
@@ -33,6 +37,7 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
   @Input() shouldPreloadAsset = false;
   @Input() isLocalFile = false;
   @Input() hideRemove = false;
+  @Input() hideEdit = false;
   @Input() shouldShowLargeVideo = false;
   @Input() shouldHideActions = false;
   @Output() saveRenameChange: EventEmitter<string> = new EventEmitter();
@@ -130,11 +135,10 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
   onEdit(event) {
     event.target.blur();
 
-    const data: UploadAssetDialogData = {
-      isReassign: false,
+    const data: EditBackgroundUploadDialogData = {
       assetType: AssetType.backgroundVideo,
-      isGeneral: false,
       partialAssets: [this.givenAsset],
+      user: this.user,
     };
 
     this.dialog.open(EditBackgroundUploadDialogComponent, {

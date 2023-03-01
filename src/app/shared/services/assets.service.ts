@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { CrudService } from './crud.service';
-import { Asset } from '../models/asset';
+import { Asset, UpdateAssets } from '../models/asset';
 import { firstValueFrom } from 'rxjs';
 
 export type BaseAssetResponseDto = Pick<
@@ -45,5 +45,10 @@ export class AssetsService extends CrudService<Asset> {
 
   getByNotableId(notableId: string) {
     return firstValueFrom(this.http.get<NotableAssets>(`${this.endpoint}/notable/${notableId}`));
+  }
+
+  updateByNotableId(notableId: string, body: UpdateAssets) {
+    this.dataChangedSubject.next(true);
+    return firstValueFrom(this.http.put(`${this.endpoint}/notable/${notableId}`, body));
   }
 }

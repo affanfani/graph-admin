@@ -1,20 +1,23 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, Inject, Input } from '@angular/core';
+import { Component, Inject } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { HttpResultsScope } from 'src/app/shared/components/select-http-input/select-http-input.component';
-import {
-  UploadAssetsDialogComponent,
-  UploadAssetDialogData,
-} from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
+import { UploadAssetsDialogComponent } from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
 import { FileDetails } from 'src/app/shared/components/upload/upload.component';
-import { AssetType, BackgroundTextPosition, CreateAssets, ReassignAssets } from 'src/app/shared/models/asset';
-import { NotableAsset } from 'src/app/shared/models/notable';
+import { AssetType, BackgroundTextPosition, UpdateAssets } from 'src/app/shared/models/asset';
+import { Notable, NotableAsset } from 'src/app/shared/models/notable';
 import { UploadScope } from 'src/app/shared/models/upload';
 import { AssetResponseDto, AssetsService } from 'src/app/shared/services/assets.service';
 import { FileService } from 'src/app/shared/services/file.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { UploadService } from 'src/app/shared/services/upload.service';
 import { StringUtils } from 'src/app/shared/utils/string.utils';
+
+export interface EditBackgroundUploadDialogData {
+  user: Notable;
+  assetType: AssetType;
+  partialAssets: AssetResponseDto[];
+}
 
 @Component({
   selector: 'app-edit-background-upload-dialog',
@@ -37,6 +40,7 @@ export class EditBackgroundUploadDialogComponent {
   AssetType = AssetType;
   HttpResultsScope = HttpResultsScope;
   BackgroundTextPosition = BackgroundTextPosition;
+  asset: AssetResponseDto;
 
   error: any;
   isLoading = false;
@@ -47,32 +51,28 @@ export class EditBackgroundUploadDialogComponent {
     private assetsService: AssetsService,
     private fileService: FileService,
     private toastService: ToastService,
-    @Inject(MAT_DIALOG_DATA) public data: UploadAssetDialogData
+    @Inject(MAT_DIALOG_DATA) public data: EditBackgroundUploadDialogData
   ) {
-    if (this.data?.partialAssets?.length) {
-      const asset = this.data.partialAssets[0];
-      this.assetTitle = asset.name;
-      this.backgroundTextPosition = asset.backgroundTextPosition;
+    this.asset = this.data.partialAssets[0];
+    this.selectedNotableId = this.data.user._id;
 
-      this.introVideoAsset.url = asset.backgroundIntroUrl;
-      this.introVideoAsset.thumbnailUrl = asset.backgroundIntroThumbnailUrl;
-      this.introVideoAsset.name = asset.name;
-      this.introVideoAsset.type = asset.type;
+    this.assetTitle = this.asset.name;
+    this.backgroundTextPosition = this.asset.backgroundTextPosition;
 
-      this.loopingVideoAsset.url = asset.backgroundLoopUrl;
-      this.loopingVideoAsset.thumbnailUrl = asset.backgroundLoopThumbnailUrl;
-      this.loopingVideoAsset.name = asset.name;
-      this.loopingVideoAsset.type = asset.type;
+    this.introVideoAsset.url = this.asset.backgroundIntroUrl;
+    this.introVideoAsset.thumbnailUrl = this.asset.backgroundIntroThumbnailUrl;
+    this.introVideoAsset.name = this.asset.name;
+    this.introVideoAsset.type = this.asset.type;
 
-      this.outroVideoAsset.url = asset.backgroundOutroUrl;
-      this.outroVideoAsset.thumbnailUrl = asset.backgroundOutroThumbnailUrl;
-      this.outroVideoAsset.name = asset.name;
-      this.outroVideoAsset.type = asset.type;
-    }
+    this.loopingVideoAsset.url = this.asset.backgroundLoopUrl;
+    this.loopingVideoAsset.thumbnailUrl = this.asset.backgroundLoopThumbnailUrl;
+    this.loopingVideoAsset.name = this.asset.name;
+    this.loopingVideoAsset.type = this.asset.type;
 
-    if (this.data?.user?._id) {
-      this.selectedNotableId = this.data.user._id;
-    }
+    this.outroVideoAsset.url = this.asset.backgroundOutroUrl;
+    this.outroVideoAsset.thumbnailUrl = this.asset.backgroundOutroThumbnailUrl;
+    this.outroVideoAsset.name = this.asset.name;
+    this.outroVideoAsset.type = this.asset.type;
   }
 
   cancel() {
@@ -90,72 +90,85 @@ export class EditBackgroundUploadDialogComponent {
     this.isLoading = true;
 
     try {
-      //   const asset: NotableAsset = {
-      //     name: this.assetTitle,
-      //     type: AssetType.backgroundVideo,
-      //     backgroundTextPosition: this.backgroundTextPosition,
-      //   };
+      let updateAssetsKeys: NotableAsset = {
+        _id: this.asset._id,
+        name: this.assetTitle,
+        type: AssetType.backgroundVideo,
+      };
 
-      //   await Promise.all(
-      //     (
-      //       [
-      //         [
-      //           this.introVideo,
-      //           UploadScope.assetBackgroundVideoIntro,
-      //           'backgroundIntroKey',
-      //           UploadScope.assetBackgroundVideoIntroThumbnail,
-      //           'backgroundIntroThumbnailKey',
-      //         ],
-      //         [
-      //           this.loopingVideo,
-      //           UploadScope.assetBackgroundVideoLoop,
-      //           'backgroundLoopKey',
-      //           UploadScope.assetBackgroundVideoLoopThumbnail,
-      //           'backgroundLoopThumbnailKey',
-      //         ],
-      //         [
-      //           this.outroVideo,
-      //           UploadScope.assetBackgroundVideoOutro,
-      //           'backgroundOutroKey',
-      //           UploadScope.assetBackgroundVideoOutroThumbnail,
-      //           'backgroundOutroThumbnailKey',
-      //         ],
-      //       ] as const
-      //     ).map(async ([item, videoScope, videoKey, thumbnailScope, thumbnailKey]) => {
-      //       const uploadAssetFile = await this.uploadService.uploadFile({
-      //         name: item.filename,
-      //         scope: videoScope,
-      //         file: item.file,
-      //         metadata: {
-      //           filename: item.filename,
-      //           size: item.size,
-      //           duration: item.duration,
-      //         },
-      //       });
+      if (this.backgroundTextPosition !== this.asset.backgroundTextPosition) {
+        updateAssetsKeys.backgroundTextPosition = this.backgroundTextPosition;
+      }
 
-      //       const thumbnailBlob = (await this.fileService.getVideoThumbnail(item.file)) as Blob;
-      //       const thumbnailFile = new File([thumbnailBlob], `thumbnail for ${item.filename}`, { type: 'image/jpeg' });
-      //       const uploadThumbnailFile = await this.uploadService.uploadFile({
-      //         name: thumbnailFile.name,
-      //         scope: thumbnailScope,
-      //         file: thumbnailFile,
-      //         metadata: {
-      //           filename: thumbnailFile.name,
-      //           size: thumbnailFile.size,
-      //         },
-      //       });
+      // only update changes
+      const pendingUpdateAssetsKeys = [];
+      if (this.introVideo) {
+        pendingUpdateAssetsKeys.push([
+          this.introVideo,
+          UploadScope.assetBackgroundVideoIntro,
+          'backgroundIntroKey',
+          UploadScope.assetBackgroundVideoIntroThumbnail,
+          'backgroundIntroThumbnailKey',
+        ]);
+      }
 
-      //       asset[videoKey] = uploadAssetFile.key;
-      //       asset[thumbnailKey] = uploadThumbnailFile.key;
-      //     })
-      //   );
+      if (this.loopingVideo) {
+        pendingUpdateAssetsKeys.push([
+          this.loopingVideo,
+          UploadScope.assetBackgroundVideoLoop,
+          'backgroundLoopKey',
+          UploadScope.assetBackgroundVideoLoopThumbnail,
+          'backgroundLoopThumbnailKey',
+        ]);
+      }
 
-      //   const createAsset: CreateAssets = {
-      //     assetsKeys: [asset],
-      //     ...(this.selectedNotableId && { notableId: this.selectedNotableId }),
-      //   };
+      if (this.outroVideo) {
+        pendingUpdateAssetsKeys.push([
+          this.outroVideo,
+          UploadScope.assetBackgroundVideoOutro,
+          'backgroundOutroKey',
+          UploadScope.assetBackgroundVideoOutroThumbnail,
+          'backgroundOutroThumbnailKey',
+        ]);
+      }
 
-      //   await this.assetsService.addOne(createAsset);
+      await Promise.all(
+        pendingUpdateAssetsKeys.map(async ([item, videoScope, videoKey, thumbnailScope, thumbnailKey]) => {
+          const uploadAssetFile = await this.uploadService.uploadFile({
+            name: item.filename,
+            scope: videoScope,
+            file: item.file,
+            metadata: {
+              filename: item.filename,
+              size: item.size,
+              duration: item.duration,
+            },
+          });
+
+          const thumbnailBlob = (await this.fileService.getVideoThumbnail(item.file)) as Blob;
+          const thumbnailFile = new File([thumbnailBlob], `thumbnail for ${item.filename}`, { type: 'image/jpeg' });
+          const uploadThumbnailFile = await this.uploadService.uploadFile({
+            name: thumbnailFile.name,
+            scope: thumbnailScope,
+            file: thumbnailFile,
+            metadata: {
+              filename: thumbnailFile.name,
+              size: thumbnailFile.size,
+            },
+          });
+
+          updateAssetsKeys[videoKey] = uploadAssetFile.key;
+          updateAssetsKeys[thumbnailKey] = uploadThumbnailFile.key;
+        })
+      );
+
+      const updateAsset: UpdateAssets = {
+        assetsKeys: updateAssetsKeys,
+        notableId: this.selectedNotableId,
+        _id: this.asset._id,
+      };
+
+      await this.assetsService.updateByNotableId(updateAsset.notableId, updateAsset);
       this.dialogRef.close();
       this.toastService.showSuccess('Assets updated');
     } catch (error) {
@@ -165,7 +178,7 @@ export class EditBackgroundUploadDialogComponent {
         typeof customError.error === 'string' &&
         customError.error?.includes('EntityTooLarge')
       ) {
-        this.toastService.showError('Your upload exceeds the maximum allowed size of 300 MB');
+        this.toastService.showError('Your upload exceeds the maximum allowed size of 600 MB');
         return;
       }
 

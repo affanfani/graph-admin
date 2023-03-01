@@ -163,7 +163,7 @@ export class BackgroundUploadDialogComponent implements OnInit {
         typeof customError.error === 'string' &&
         customError.error?.includes('EntityTooLarge')
       ) {
-        this.toastService.showError('Your upload exceeds the maximum allowed size of 300 MB');
+        this.toastService.showError('Your upload exceeds the maximum allowed size of 600 MB');
         return;
       }
 

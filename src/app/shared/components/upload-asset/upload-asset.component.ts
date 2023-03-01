@@ -14,6 +14,7 @@ import { AssetResponseDto } from '../../services/assets.service';
 })
 export class UploadAssetComponent implements OnInit {
   @Input() isGeneralTab = false;
+  @Input() hideEdit = false;
   @Input() assetType: AssetType = AssetType.audio;
   @Input() isAddingNotable = false;
   @Input() multiple = true;
