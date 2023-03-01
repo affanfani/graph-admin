@@ -1,6 +1,6 @@
 <div class="flex-row-wrapper w100 custom-assets-wrapper">
   <div class="flex-row-wrapper w100 section-wrapper-text">
-    <p>Intro graph assets</p>
+    <p>Intro Graph Assets</p>
   </div>
 
   <app-error [error]="error"></app-error>
@@ -8,14 +8,14 @@
   <div class="intro-assets-wrapper">
     <section [appLoading]="isLoading && loadingAssetType === AssetType.backgroundVideo">
       <div class="title">
-        <h2>Background</h2>
-        <button (click)="selectAsset(AssetType.backgroundVideo)">Select</button>
+        <h2>Video</h2>
+        <button (click)="selectAsset(AssetType.backgroundVideo)">Edit</button>
       </div>
 
       <p *ngIf="!notable.introVideoAssets?.background; else background" class="empty-asset">No background selected.</p>
       <ng-template #background>
         <div class="asset-preview">
-          <app-asset-preview [asset]="notable.introVideoAssets.background"></app-asset-preview>
+          <app-asset-preview [asset]="notable.introVideoAssets.background" class="is-video"></app-asset-preview>
           <p>{{ notable.introVideoAssets.background.name }}</p>
         </div>
       </ng-template>
@@ -24,7 +24,7 @@
     <section [appLoading]="isLoading && loadingAssetType === AssetType.brushDefinition">
       <div class="title">
         <h2>Brush</h2>
-        <button (click)="selectAsset(AssetType.brush)">Select</button>
+        <button (click)="selectAsset(AssetType.brush)">Edit</button>
       </div>
 
       <p *ngIf="!notable.introVideoAssets?.brushType; else brush" class="empty-asset">No brush selected.</p>
@@ -39,7 +39,7 @@
     <section [appLoading]="isLoading && loadingAssetType === 'audio'">
       <div class="title">
         <h2>Soundtrack</h2>
-        <button (click)="selectAsset(AssetType.audio)">Select</button>
+        <button (click)="selectAsset(AssetType.audio)">Edit</button>
       </div>
 
       <p *ngIf="!notable.introVideoAssets?.soundtrack; else soundtrack" class="empty-asset">No soundtrack selected.</p>

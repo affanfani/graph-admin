@@ -43,7 +43,7 @@ export class AssetsBackgroundsComponent extends DataTableComponent<Asset> implem
   BackgroundTextPosition = BackgroundTextPosition;
 
   constructor(private assetsService: AssetsService, public tabService: TabService, public dialog: MatDialog) {
-    super(assetsService, Constants.assetsTabs.backgrounds);
+    super(assetsService, Constants.assetsTabs.backgrounds, true);
   }
 
   async ngOnInit() {
@@ -67,7 +67,7 @@ export class AssetsBackgroundsComponent extends DataTableComponent<Asset> implem
 
   openUploadDialog() {
     this.dialog.open(BackgroundUploadDialogComponent, {
-      width: '560px',
+      width: '600px',
       maxWidth: '95vw',
       maxHeight: '90vh',
       data: {

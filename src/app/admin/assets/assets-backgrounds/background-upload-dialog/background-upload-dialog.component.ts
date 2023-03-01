@@ -8,7 +8,7 @@ import {
 } from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
 import { FileDetails } from 'src/app/shared/components/upload/upload.component';
 import { AssetType, BackgroundTextPosition, CreateAssets, ReassignAssets } from 'src/app/shared/models/asset';
-import { Notable, NotableAsset } from 'src/app/shared/models/notable';
+import { NotableAsset } from 'src/app/shared/models/notable';
 import { UploadScope } from 'src/app/shared/models/upload';
 import { AssetsService } from 'src/app/shared/services/assets.service';
 import { FileService } from 'src/app/shared/services/file.service';
@@ -23,6 +23,7 @@ import { StringUtils } from 'src/app/shared/utils/string.utils';
 })
 export class BackgroundUploadDialogComponent implements OnInit {
   title: string;
+  assetTitle: string;
   selectedNotableId: string;
   introVideo: FileDetails;
   loopingVideo: FileDetails;
@@ -78,8 +79,8 @@ export class BackgroundUploadDialogComponent implements OnInit {
 
   setFile(file: FileDetails, property: 'introVideo' | 'loopingVideo' | 'outroVideo') {
     this[property] = file;
-    if (!this.title) {
-      this.title = StringUtils.textHumanize(file.filename?.split('.')?.slice(0, -1)?.join(' ') ?? '');
+    if (!this.assetTitle) {
+      this.assetTitle = StringUtils.textHumanize(file.filename?.split('.')?.slice(0, -1)?.join(' ') ?? '');
     }
   }
 
@@ -88,7 +89,7 @@ export class BackgroundUploadDialogComponent implements OnInit {
 
     try {
       const asset: NotableAsset = {
-        name: this.title,
+        name: this.assetTitle,
         type: AssetType.backgroundVideo,
         backgroundTextPosition: this.backgroundTextPosition,
       };
@@ -162,7 +163,7 @@ export class BackgroundUploadDialogComponent implements OnInit {
         typeof customError.error === 'string' &&
         customError.error?.includes('EntityTooLarge')
       ) {
-        this.toastService.showError('Your upload exceeds the maximum allowed size of 300 MB');
+        this.toastService.showError('Your upload exceeds the maximum allowed size of 600 MB');
         return;
       }
 

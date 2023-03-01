@@ -42,7 +42,11 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
   protected router: Router;
   protected route: ActivatedRoute;
 
-  constructor(private service: CrudService<T>, private fragment: string | null = null) {
+  constructor(
+    private service: CrudService<T>,
+    private fragment: string | null = null,
+    private ignoreFetchItem = false
+  ) {
     this.router = AppInjector.get(Router);
     this.route = AppInjector.get(ActivatedRoute);
   }
@@ -164,12 +168,19 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
     if (!this.fragment || !this.selectedId) {
       return;
     }
-    this.selectedItem = await this.service.getOne(this.selectedId);
+
+    if (!this.ignoreFetchItem) {
+      this.selectedItem = await this.service.getOne(this.selectedId);
+    }
   }
 
-  async handleClickSelect(event, rowId) {
+  async handleClickSelect(event, rowId, item?) {
     event.stopPropagation();
     this.selectedId = rowId;
+    if (item) {
+      // populate selectedItem when ignoreFetchItem is true on reloadSelectedItem() method
+      this.selectedItem = item;
+    }
 
     // when user unchecks a box, then move selectedId to the existent checked box
     if (this.selection.selected && this.selection.selected.length === 2) {

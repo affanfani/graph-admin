@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { AdminStatus } from 'src/app/shared/models/admin';
+import { AssetType } from 'src/app/shared/models/asset';
 import { Notable } from 'src/app/shared/models/notable';
 import { UserType, UserTypeAll } from 'src/app/shared/models/user';
 import { AssetsService } from 'src/app/shared/services/assets.service';
@@ -19,6 +20,7 @@ export class OverviewUserProfileNotableComponent implements OnInit {
 
   notable: Notable;
   userType = UserType;
+  assetType = AssetType;
 
   constructor(
     public route: ActivatedRoute,

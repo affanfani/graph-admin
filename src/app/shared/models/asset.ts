@@ -40,6 +40,12 @@ export class CreateAssets {
   soundtrackCategoryId?: string;
 }
 
+export class UpdateAssets {
+  _id: string;
+  assetsKeys: NotableAsset;
+  notableId: string;
+}
+
 export interface ReassignAssets {
   assetsKeys: NotableAsset[];
   notableId?: string;

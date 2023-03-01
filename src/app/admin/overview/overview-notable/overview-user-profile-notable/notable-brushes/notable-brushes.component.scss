@@ -1,0 +1,31 @@
+.brushes-display {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  .item {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    gap: 8px;
+    border-bottom: 1px solid #e6e6e6;
+    padding: 0px 0px 16px;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    img {
+      width: 28px;
+      height: 28px;
+    }
+
+    p {
+      margin: 0px;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 20px;
+      color: #515151;
+    }
+  }
+}

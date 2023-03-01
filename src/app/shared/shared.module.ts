@@ -81,7 +81,7 @@ import { SortBySoundtrackCategoryComponent } from './components/sort-by-soundtra
 import { SortByStatusComponent } from './components/sort-by-status/sort-by-status.component';
 import { AssetPreviewComponent } from './components/asset-preview/asset-preview.component';
 import { LogoComponent } from './components/logo/logo.component';
-
+import { EditBackgroundUploadDialogComponent } from './components/edit-background-upload-dialog/edit-background-upload-dialog.component';
 registerLocaleData(localeEnGb);
 
 export const DATE_FORMATS: MatDateFormats = {
@@ -186,6 +186,7 @@ const usedModules = [
     SortByStatusComponent,
     AssetPreviewComponent,
     LogoComponent,
+    EditBackgroundUploadDialogComponent,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -246,6 +247,7 @@ const usedModules = [
     SortByStatusComponent,
     AssetPreviewComponent,
     LogoComponent,
+    EditBackgroundUploadDialogComponent,
   ],
   providers: [
     {
