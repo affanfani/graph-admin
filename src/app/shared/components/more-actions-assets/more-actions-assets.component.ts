@@ -20,6 +20,7 @@ import {
   EditBackgroundUploadDialogComponent,
   EditBackgroundUploadDialogData,
 } from '../edit-background-upload-dialog/edit-background-upload-dialog.component';
+import { ErrorUtils } from '../../utils/error.utils';
 
 @Component({
   selector: 'app-more-actions-assets',
@@ -67,13 +68,21 @@ export class MoreActionsAssetsComponent implements OnInit {
       notableId: this.selectedItem.notableId,
     };
 
-    this.dialogEditBackground.open(EditBackgroundUploadDialogComponent, {
-      width: '600px',
-      maxWidth: '95vw',
-      maxHeight: '90vh',
-      data,
-      autoFocus: false,
-    });
+    this.dialogEditBackground
+      .open(EditBackgroundUploadDialogComponent, {
+        width: '600px',
+        maxWidth: '95vw',
+        maxHeight: '90vh',
+        data,
+        autoFocus: false,
+      })
+      .afterClosed()
+      .pipe(take(1))
+      .subscribe((closeResult) => {
+        if (!!closeResult) {
+          this.afterAssetModify();
+        }
+      });
   }
 
   async changeAssetStatus(status: AssetStatus) {
@@ -85,6 +94,7 @@ export class MoreActionsAssetsComponent implements OnInit {
       this.toastService.show('Asset updated');
     } catch (error) {
       this.error = error;
+      this.toastService.show(ErrorUtils.toString(this.error));
     } finally {
       this.isLoading = false;
     }
@@ -97,6 +107,7 @@ export class MoreActionsAssetsComponent implements OnInit {
       this.deleteAsset();
     } catch (error) {
       this.error = error;
+      this.toastService.show(ErrorUtils.toString(this.error));
     } finally {
       this.isLoading = false;
     }

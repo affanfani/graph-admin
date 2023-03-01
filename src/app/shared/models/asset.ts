@@ -41,7 +41,6 @@ export class CreateAssets {
 }
 
 export class UpdateAssets {
-  _id: string;
   assetsKeys: NotableAsset;
   notableId: string;
 }

@@ -9,7 +9,7 @@ import { NotableStatus } from '../models/notable';
 import { AssetStatus } from '../models/asset';
 
 export abstract class CrudService<T> {
-  protected dataChangedSubject: Subject<boolean> = new Subject<boolean>();
+  private dataChangedSubject: Subject<boolean> = new Subject<boolean>();
 
   public dataChanged$(): Observable<boolean> {
     return this.dataChangedSubject.asObservable();

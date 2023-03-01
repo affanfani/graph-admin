@@ -78,7 +78,8 @@ export class AssetsBackgroundsComponent extends DataTableComponent<Asset> implem
   }
 
   async saveItemRename(newName: string, id: string) {
-    this.assetsService.updateOne(id, { name: newName }, { skipTriggerChange: true });
+    // TODO: find a way to pass variable asset in table with saving and without trigger change
+    this.assetsService.updateOne(id, { name: newName });
   }
 
   async saveItemBackgroundTextPosition(item: Asset) {
