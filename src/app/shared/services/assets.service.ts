@@ -1,18 +1,36 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { CrudService } from './crud.service';
-import { Asset } from '../models/asset';
+import { Asset, UpdateAssets } from '../models/asset';
 import { firstValueFrom } from 'rxjs';
 
 export type BaseAssetResponseDto = Pick<
   Asset,
-  '_id' | 'name' | 'key' | 'thumbnailKey' | 'type' | 'soundtrackCategoryId' | 'backgroundTextPosition'
+  | '_id'
+  | 'name'
+  | 'key'
+  | 'thumbnailKey'
+  | 'type'
+  | 'soundtrackCategoryId'
+  | 'backgroundTextPosition'
+  | 'backgroundIntroKey'
+  | 'backgroundIntroThumbnailKey'
+  | 'backgroundLoopKey'
+  | 'backgroundLoopThumbnailKey'
+  | 'backgroundOutroKey'
+  | 'backgroundOutroThumbnailKey'
 >;
 
-export interface AssetResponseDto extends BaseAssetResponseDto {
+export interface AssetResponseDto extends Partial<BaseAssetResponseDto> {
   url?: string;
   thumbnailUrl?: string;
   soundtrackCategoryName?: string;
+  backgroundIntroUrl?: string;
+  backgroundIntroThumbnailUrl?: string;
+  backgroundLoopUrl?: string;
+  backgroundLoopThumbnailUrl?: string;
+  backgroundOutroUrl?: string;
+  backgroundOutroThumbnailUrl?: string;
 }
 
 export type NotableAssets = { backgrounds: AssetResponseDto[]; soundtracks: AssetResponseDto[] };

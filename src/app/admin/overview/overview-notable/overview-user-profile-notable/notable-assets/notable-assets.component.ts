@@ -1,5 +1,6 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { BackgroundUploadDialogComponent } from 'src/app/admin/assets/assets-backgrounds/background-upload-dialog/background-upload-dialog.component';
 import {
   UploadAssetDialogData,
   UploadAssetsDialogComponent,
@@ -30,10 +31,10 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
         this.emptyAssetsText = 'There are no custom soundtracks.';
         this.assetsToDisplay = this.user?.soundtracks;
         break;
-      case AssetType.video:
+      case AssetType.backgroundVideo:
         this.headerText = 'Background videos';
         this.emptyAssetsText = 'There are no background videos';
-        this.assetsToDisplay = this.user?.backgroundVideos;
+        this.assetsToDisplay = this.user?.backgrounds;
         break;
       case AssetType.brush:
         this.headerText = 'Custom brushes';
@@ -51,8 +52,8 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
       case AssetType.audio:
         this.assetsToDisplay = changes.user.currentValue?.soundtracks;
         break;
-      case AssetType.video:
-        this.assetsToDisplay = changes.user.currentValue?.backgroundVideos;
+      case AssetType.backgroundVideo:
+        this.assetsToDisplay = changes.user.currentValue?.backgrounds;
         break;
       case AssetType.brush:
         this.assetsToDisplay = changes.user.currentValue?.brushes;
@@ -64,18 +65,36 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
   }
 
   openUploadDialog() {
-    const data: UploadAssetDialogData = {
-      user: this.user,
-      assetType: this.assetType,
-      isGeneral: true,
-      isReassign: false,
-    };
+    if (this.assetType === AssetType.backgroundVideo) {
+      const data: UploadAssetDialogData = {
+        user: this.user,
+        assetType: this.assetType,
+        isGeneral: false,
+        isReassign: false,
+        isAlreadyAssignedNotable: true,
+      };
 
-    this.dialog.open(UploadAssetsDialogComponent, {
-      width: '560px',
-      data,
-      autoFocus: false,
-    });
+      this.dialog.open(BackgroundUploadDialogComponent, {
+        width: '600px',
+        maxWidth: '95vw',
+        maxHeight: '90vh',
+        data,
+        autoFocus: false,
+      });
+    } else {
+      const data: UploadAssetDialogData = {
+        user: this.user,
+        assetType: this.assetType,
+        isGeneral: true,
+        isReassign: false,
+      };
+
+      this.dialog.open(UploadAssetsDialogComponent, {
+        width: '560px',
+        data,
+        autoFocus: false,
+      });
+    }
   }
 
   async saveRenameChangeAsset(newName: string, index: number) {

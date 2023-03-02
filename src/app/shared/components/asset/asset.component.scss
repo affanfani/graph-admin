@@ -71,18 +71,6 @@
           justify-content: space-between;
         }
 
-        .background-text-position {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          align-self: flex-start;
-
-          label {
-            font-size: 13px;
-            font-weight: 600;
-          }
-        }
-
         input {
           height: 32px;
           border: none;
@@ -359,7 +347,7 @@
     }
 
     img.is-soundtrack-category,
-    img.remove-icon {
+    img.action-icon {
       visibility: hidden !important;
     }
   }

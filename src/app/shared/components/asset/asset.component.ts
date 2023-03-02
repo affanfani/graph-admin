@@ -10,19 +10,24 @@ import {
   ViewChild,
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { take } from 'rxjs/operators';
 import { AssetType, BackgroundTextPosition } from '../../models/asset';
-import { NotableAsset } from '../../models/notable';
+import { Notable } from '../../models/notable';
+import { AssetResponseDto } from '../../services/assets.service';
+import { OverlayVideoService } from '../../services/overlay-video.service';
 import { StringUtils } from '../../utils/string.utils';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
-import { OverlayVideoService } from '../../services/overlay-video.service';
-import { take } from 'rxjs/operators';
-import { AssetResponseDto } from '../../services/assets.service';
+import {
+  EditBackgroundUploadDialogComponent,
+  EditBackgroundUploadDialogData,
+} from '../edit-background-upload-dialog/edit-background-upload-dialog.component';
 @Component({
   selector: 'app-asset',
   templateUrl: './asset.component.html',
   styleUrls: ['./asset.component.scss'],
 })
 export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
+  @Input() user: Notable;
   @Input() givenAsset: AssetResponseDto;
   @Input() isDisplayedOnTable = false;
   @Input() isOnModal = false;
@@ -32,6 +37,7 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
   @Input() shouldPreloadAsset = false;
   @Input() isLocalFile = false;
   @Input() hideRemove = false;
+  @Input() hideEdit = false;
   @Input() shouldShowLargeVideo = false;
   @Input() shouldHideActions = false;
   @Output() saveRenameChange: EventEmitter<string> = new EventEmitter();
@@ -57,12 +63,18 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
   BackgroundTextPosition = BackgroundTextPosition;
   backgroundTextPosition = BackgroundTextPosition.LEFT;
 
-  constructor(public dialogConfirmation: MatDialog, public overlayVideoService: OverlayVideoService) {}
+  constructor(
+    public dialogConfirmation: MatDialog,
+    public overlayVideoService: OverlayVideoService,
+    public dialog: MatDialog
+  ) {}
 
   ngOnInit(): void {
+    this.givenAsset.key = this.givenAsset?.url || this.givenAsset?.backgroundLoopUrl || this.givenAsset?.key;
     if (this.givenAsset.key) {
       this.assetId = this.givenAsset.key.toString();
     }
+    this.givenAsset.thumbnailUrl = this.givenAsset?.thumbnailUrl || this.givenAsset?.backgroundLoopThumbnailUrl;
     this.assetName = StringUtils.trimFileNameExtension(this.givenAsset?.name);
     this.beforeBlurAssetName = this.beforeRenameAssetName = this.assetName;
   }
@@ -120,6 +132,24 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
     this.isInputFocusedEmit.emit(false);
   }
 
+  onEdit(event) {
+    event.target.blur();
+
+    const data: EditBackgroundUploadDialogData = {
+      assetType: AssetType.backgroundVideo,
+      partialAssets: this.givenAsset,
+      notableId: this.user._id,
+    };
+
+    this.dialog.open(EditBackgroundUploadDialogComponent, {
+      width: '600px',
+      maxWidth: '95vw',
+      maxHeight: '90vh',
+      data,
+      autoFocus: false,
+    });
+  }
+
   onRemove(event) {
     event.target.blur();
 
@@ -137,7 +167,7 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
         title += 'soundtracks';
         actionMessage += 'soundtrack';
         break;
-      case AssetType.video:
+      case AssetType.backgroundVideo:
         title += 'video files';
         actionMessage += 'video';
         break;
@@ -239,7 +269,7 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
       case this.allAssetTypes.audio:
         this.playPauseAudio();
         break;
-      case this.allAssetTypes.video:
+      case this.allAssetTypes.backgroundVideo:
       case this.allAssetTypes.brush:
         this.overlayVideoService.openVideoOverlay(this.givenAsset);
         break;
@@ -249,6 +279,8 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
   }
 
   isVideoAsset() {
-    return this.givenAsset.type === this.allAssetTypes.video || this.givenAsset.type === this.allAssetTypes.brush;
+    return (
+      this.givenAsset.type === this.allAssetTypes.backgroundVideo || this.givenAsset.type === this.allAssetTypes.brush
+    );
   }
 }

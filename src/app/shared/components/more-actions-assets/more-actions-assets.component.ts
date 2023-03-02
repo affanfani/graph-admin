@@ -16,6 +16,11 @@ import {
 import { NotableAsset } from '../../models/notable';
 import { SoundtrackAssetsCategory } from '../../services/soundtrack-category.service';
 import { take } from 'rxjs/operators';
+import {
+  EditBackgroundUploadDialogComponent,
+  EditBackgroundUploadDialogData,
+} from '../edit-background-upload-dialog/edit-background-upload-dialog.component';
+import { ErrorUtils } from '../../utils/error.utils';
 
 @Component({
   selector: 'app-more-actions-assets',
@@ -25,6 +30,7 @@ import { take } from 'rxjs/operators';
 export class MoreActionsAssetsComponent implements OnInit {
   error: any;
   assetStatus = AssetStatus;
+  assetType = AssetType;
 
   @Input() isLoading = false;
   @Input() selection: SelectionModel<string>;
@@ -47,11 +53,36 @@ export class MoreActionsAssetsComponent implements OnInit {
     private authService: AuthService,
     public tabService: TabService,
     private assetsService: AssetsService,
-    public dialogConfirmation: MatDialog
+    public dialogConfirmation: MatDialog,
+    public dialogEditBackground: MatDialog
   ) {}
 
   async ngOnInit() {
     this.loggedInUser = this.authService.user;
+  }
+
+  async editAsset() {
+    const data: EditBackgroundUploadDialogData = {
+      assetType: AssetType.backgroundVideo,
+      partialAssets: this.selectedItem,
+      notableId: this.selectedItem.notableId,
+    };
+
+    this.dialogEditBackground
+      .open(EditBackgroundUploadDialogComponent, {
+        width: '600px',
+        maxWidth: '95vw',
+        maxHeight: '90vh',
+        data,
+        autoFocus: false,
+      })
+      .afterClosed()
+      .pipe(take(1))
+      .subscribe((closeResult) => {
+        if (!!closeResult) {
+          this.afterAssetModify();
+        }
+      });
   }
 
   async changeAssetStatus(status: AssetStatus) {
@@ -63,6 +94,7 @@ export class MoreActionsAssetsComponent implements OnInit {
       this.toastService.show('Asset updated');
     } catch (error) {
       this.error = error;
+      this.toastService.show(ErrorUtils.toString(this.error));
     } finally {
       this.isLoading = false;
     }
@@ -75,6 +107,7 @@ export class MoreActionsAssetsComponent implements OnInit {
       this.deleteAsset();
     } catch (error) {
       this.error = error;
+      this.toastService.show(ErrorUtils.toString(this.error));
     } finally {
       this.isLoading = false;
     }
@@ -89,7 +122,7 @@ export class MoreActionsAssetsComponent implements OnInit {
         title += 'soundtracks';
         actionMessage += 'soundtrack';
         break;
-      case AssetType.video:
+      case AssetType.backgroundVideo:
         title += 'video files';
         actionMessage += 'video';
         break;

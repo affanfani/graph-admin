@@ -1,0 +1,97 @@
+<form class="upload-assets-dialog">
+  <div class="header-row">
+    <p>Edit background video</p>
+    <button [appLoading]="isLoading">
+      <img src="/assets/images/icons/close.svg" matTooltip="Cancel" (click)="cancel()" class="cursor-pointer" />
+    </button>
+  </div>
+
+  <div class="content" [appLoading]="isLoading">
+    <div class="form-group">
+      <label for="title">Title</label>
+      <input
+        [(ngModel)]="assetTitle"
+        type="text"
+        placeholder="Title"
+        id="title"
+        name="title"
+        required
+        maxlength="200"
+        autocomplete="do-not-autofill"
+      />
+      <app-input-error>Title is invalid.</app-input-error>
+    </div>
+
+    <app-error [error]="error"></app-error>
+
+    <div class="form-group upload-group">
+      <label>Intro video</label>
+      <app-upload-asset
+        (changeFiles)="setFile($event[0], 'introVideo')"
+        [assetType]="AssetType.backgroundVideo"
+        [multiple]="false"
+        size="small"
+        [disableRename]="true"
+        [givenAsset]="introVideoAsset"
+        [hideEdit]="true"
+      >
+      </app-upload-asset>
+    </div>
+
+    <div class="form-group upload-group">
+      <label>Looping video</label>
+      <app-upload-asset
+        (changeFiles)="setFile($event[0], 'loopingVideo')"
+        [assetType]="AssetType.backgroundVideo"
+        [multiple]="false"
+        size="small"
+        [disableRename]="true"
+        [givenAsset]="loopingVideoAsset"
+        [hideEdit]="true"
+      >
+      </app-upload-asset>
+    </div>
+
+    <div class="form-group upload-group">
+      <label>Outro video</label>
+      <app-upload-asset
+        (changeFiles)="setFile($event[0], 'outroVideo')"
+        [assetType]="AssetType.backgroundVideo"
+        [multiple]="false"
+        size="small"
+        [disableRename]="true"
+        [givenAsset]="outroVideoAsset"
+        [hideEdit]="true"
+      >
+      </app-upload-asset>
+    </div>
+
+    <div class="form-group upload-group">
+      <label>Text position</label>
+      <mat-button-toggle-group [(ngModel)]="backgroundTextPosition" name="backgroundTextPosition">
+        <mat-button-toggle [value]="BackgroundTextPosition.LEFT">
+          {{ BackgroundTextPosition.LEFT }}
+        </mat-button-toggle>
+        <mat-button-toggle [value]="BackgroundTextPosition.RIGHT">
+          {{ BackgroundTextPosition.RIGHT }}
+        </mat-button-toggle>
+      </mat-button-toggle-group>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button
+      (click)="saveEdits()"
+      [appLoading]="isLoading"
+      [disabled]="
+        assetTitle === asset.name &&
+        this.backgroundTextPosition === this.asset.backgroundTextPosition &&
+        !introVideo &&
+        !loopingVideo &&
+        !outroVideo
+      "
+    >
+      <span>Save edits</span>
+    </button>
+  </div>
+</form>

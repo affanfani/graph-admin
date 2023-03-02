@@ -12,6 +12,7 @@
         (saveRenameChange)="saveRenameChangeAsset($event, i)"
         (removeItemChange)="removeItem($event, i)"
         (backgroundTextPositionChange)="saveItemBackgroundTextPosition(asset, $event)"
+        [user]="user"
       ></app-asset>
     </ng-container>
   </div>

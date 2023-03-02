@@ -1,19 +1,23 @@
-<section class="upload-asset">
-  <p *ngIf="assetType === allAssetType.video || assetType === allAssetType.brush" class="accepted-formats">
+<section class="upload-asset size-{{ size }}">
+  <p
+    *ngIf="size === 'big' && (assetType === allAssetType.backgroundVideo || assetType === allAssetType.brush)"
+    class="accepted-formats"
+  >
     Accepted formats: .mp4
   </p>
-  <p *ngIf="assetType === allAssetType.audio" class="accepted-formats">Accepted formats: .mp3</p>
+  <p *ngIf="size === 'big' && assetType === allAssetType.audio" class="accepted-formats">Accepted formats: .mp3</p>
   <div
     appDragDrop
     [appLoading]="isLoading"
     (click)="multipleAudioFilesInput.click()"
     (fileDropped)="onMultipleFilesSelected($event)"
     class="placeholder-asset cursor-pointer"
-    [class.small-box]="pendingUploadFiles.length"
-    [class.large-box]="!pendingUploadFiles.length"
+    [class.small-box]="size === 'small' || pendingUploadFiles.length"
+    [class.large-box]="size === 'big' && !pendingUploadFiles.length"
     [class.is-adding-notable]="isAddingNotable"
+    *ngIf="size === 'big' || multiple || pendingUploadFiles.length === 0"
   >
-    <div *ngIf="!isAddingNotable" class="upload-text-and-icon" [class.resize]="pendingUploadFiles.length">
+    <div *ngIf="!isAddingNotable" class="upload-text-and-icon">
       <div class="center">
         <img src="/assets/images/icons/{{ iconDisplay }}.svg" />
       </div>
@@ -35,7 +39,7 @@
     <input
       type="file"
       #multipleAudioFilesInput
-      multiple
+      [multiple]="multiple"
       style="display: none"
       [accept]="acceptedFiles"
       (change)="onMultipleFilesSelected($event.target.files)"
@@ -43,12 +47,7 @@
     />
   </div>
 
-  <div
-    *ngIf="pendingUploadFiles.length"
-    class="uploaded-files thin-scrollbar"
-    [class.is-notable-selected]="isNotableSelected"
-    [class.is-brush-asset-and-general-tab]="assetType === allAssetType.brush && isGeneralTab"
-  >
+  <div *ngIf="pendingUploadFiles.length" class="uploaded-files thin-scrollbar">
     <ng-container *ngFor="let pendingAsset of pendingUploadFiles; index as i">
       <app-asset
         [isOnModal]="true"
@@ -58,6 +57,9 @@
         (saveRenameChange)="onSaveRename($event, i)"
         (removeItemChange)="onRemove($event, i)"
         (backgroundTextPositionChange)="onBackgroundPositionChange($event, i)"
+        [isInputDisabled]="disableRename"
+        [class.no-padding]="size === 'small'"
+        [hideEdit]="hideEdit"
       ></app-asset>
     </ng-container>
   </div>

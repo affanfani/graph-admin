@@ -1,6 +1,6 @@
 import { SafeResourceUrl } from '@angular/platform-browser';
 import { AssetResponseDto } from '../services/assets.service';
-import { AssetStatus, AssetType, GraphAssets } from './asset';
+import { AssetStatus, AssetType, BackgroundTextPosition, GraphAssets } from './asset';
 import { Request } from './request';
 import { BaseUser } from './user';
 
@@ -17,12 +17,21 @@ export enum NotableStatus {
 }
 
 export interface NotableAsset {
-  key?: string | ArrayBuffer | SafeResourceUrl;
-  thumbnailKey?: string | ArrayBuffer | SafeResourceUrl;
-  thumbnailUrl?: string;
+  _id?: string;
   name?: string;
   type?: AssetType;
-  _id?: string;
+
+  key?: string | ArrayBuffer | SafeResourceUrl;
+  thumbnailKey?: string | ArrayBuffer | SafeResourceUrl;
+
+  backgroundTextPosition?: BackgroundTextPosition;
+
+  backgroundIntroKey?: string | ArrayBuffer | SafeResourceUrl;
+  backgroundIntroThumbnailKey?: string | ArrayBuffer | SafeResourceUrl;
+  backgroundLoopKey?: string | ArrayBuffer | SafeResourceUrl;
+  backgroundLoopThumbnailKey?: string | ArrayBuffer | SafeResourceUrl;
+  backgroundOutroKey?: string | ArrayBuffer | SafeResourceUrl;
+  backgroundOutroThumbnailKey?: string | ArrayBuffer | SafeResourceUrl;
 }
 
 export interface NotableAssetDisplayed extends AssetResponseDto {
@@ -61,7 +70,7 @@ export interface Notable extends BaseUser {
   soundtracksKeys?: NotableAsset[]; // only for adding
   soundtracks?: NotableAssetDisplayed[];
   backgroundVideosKeys?: NotableAsset[]; // only for adding
-  backgroundVideos?: NotableAssetDisplayed[];
+  backgrounds?: NotableAssetDisplayed[];
   brushes?: NotableAssetDisplayed[];
   asset?: NotableAsset; // only for adding and update
   assetsKeys?: NotableAsset[]; // only for adding

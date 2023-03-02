@@ -119,7 +119,7 @@
             </div>
           </div>
 
-          <div class="background-text-position" *ngIf="givenAsset.type === allAssetTypes.video && !isDisplayedOnTable">
+          <!-- <div class="background-text-position" *ngIf="givenAsset.type === allAssetTypes.backgroundVideo && !isDisplayedOnTable">
             <label>Text position:</label>
             <mat-button-toggle-group
               [(ngModel)]="backgroundTextPosition"
@@ -133,16 +133,23 @@
                 {{ BackgroundTextPosition.RIGHT }}
               </mat-button-toggle>
             </mat-button-toggle-group>
-          </div>
+          </div> -->
         </div>
       </div>
     </div>
   </div>
 
   <img
-    *ngIf="!isDisplayedOnTable && !isInputDisabled && !hideRemove && !shouldHideActions"
+    *ngIf="!isDisplayedOnTable && !hideEdit && !shouldHideActions && givenAsset.type === allAssetTypes.backgroundVideo"
+    src="/assets/images/icons/edit.svg"
+    class="cursor-pointer action-icon"
+    (click)="onEdit($event)"
+  />
+
+  <img
+    *ngIf="!isDisplayedOnTable && !hideRemove && !shouldHideActions"
     src="/assets/images/icons/trash.svg"
-    class="cursor-pointer remove-icon"
+    class="cursor-pointer action-icon"
     (click)="onRemove($event)"
   />
 </div>

@@ -10,7 +10,7 @@
     <app-error [error]="error"></app-error>
 
     <ng-container *ngIf="assets || data.assetType === AssetType.brush">
-      <section class="backgrounds" *ngIf="data.assetType === AssetType.video">
+      <section class="backgrounds" *ngIf="data.assetType === AssetType.backgroundVideo">
         <div class="background-wrapper" *ngFor="let item of assets.backgrounds">
           <p>{{ item.name }}</p>
           <app-asset-preview [asset]="item"></app-asset-preview>

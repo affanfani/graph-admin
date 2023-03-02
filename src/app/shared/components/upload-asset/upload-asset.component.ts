@@ -3,7 +3,6 @@ import { ToastService } from '../../services/toast.service';
 import { FileUtils } from '../../utils/file.utils';
 import { AcceptedMimeTypes, FileDetails } from '../upload/upload.component';
 import { DomSanitizer } from '@angular/platform-browser';
-import { NotableAsset } from '../../models/notable';
 import { AssetType, BackgroundTextPosition } from '../../models/asset';
 import { FileService } from '../../services/file.service';
 import { AssetResponseDto } from '../../services/assets.service';
@@ -14,10 +13,15 @@ import { AssetResponseDto } from '../../services/assets.service';
   styleUrls: ['./upload-asset.component.scss'],
 })
 export class UploadAssetComponent implements OnInit {
-  @Input() isNotableSelected = true;
   @Input() isGeneralTab = false;
+  @Input() hideEdit = false;
   @Input() assetType: AssetType = AssetType.audio;
   @Input() isAddingNotable = false;
+  @Input() multiple = true;
+  @Input() size: 'big' | 'small' = 'big';
+  @Input() disableRename = false;
+  @Input() givenAsset: AssetResponseDto;
+
   @Output() changeFiles: EventEmitter<FileDetails[]> = new EventEmitter();
 
   isLoading = false;
@@ -33,13 +37,22 @@ export class UploadAssetComponent implements OnInit {
   constructor(private toastService: ToastService, private sanitizer: DomSanitizer, private fileService: FileService) {}
 
   ngOnInit(): void {
+    if (this.givenAsset?.url) {
+      this.pendingUploadFiles[0] = {
+        name: this.givenAsset.name,
+        type: this.givenAsset.type,
+        url: this.givenAsset.url,
+        thumbnailUrl: this.givenAsset.thumbnailUrl,
+      };
+    }
+
     switch (this.assetType) {
       case AssetType.audio:
         this.fileCategoryMessage = 'soundtracks';
         this.iconDisplay = 'music';
         this.acceptedFiles = AcceptedMimeTypes.audioAccepted;
         break;
-      case AssetType.video:
+      case AssetType.backgroundVideo:
         this.fileCategoryMessage = 'video files';
         this.iconDisplay = 'video';
         this.acceptedFiles = AcceptedMimeTypes.videoAccepted;
@@ -63,7 +76,7 @@ export class UploadAssetComponent implements OnInit {
         continue;
       }
       if (
-        (this.assetType === AssetType.video || this.assetType === AssetType.brush) &&
+        (this.assetType === AssetType.backgroundVideo || this.assetType === AssetType.brush) &&
         !FileUtils.isVideo(event.type)
       ) {
         continue;
@@ -74,7 +87,7 @@ export class UploadAssetComponent implements OnInit {
           this.toastService.show(`Soundtrack ${event.name} is already in the list`);
           continue;
         }
-        if (this.assetType === AssetType.video) {
+        if (this.assetType === AssetType.backgroundVideo) {
           this.toastService.show(`Video ${event.name} is already in the list`);
           continue;
         }
@@ -84,7 +97,7 @@ export class UploadAssetComponent implements OnInit {
         }
       }
 
-      if (this.assetType === AssetType.video || this.assetType === AssetType.brush) {
+      if (this.assetType === AssetType.backgroundVideo || this.assetType === AssetType.brush) {
         const isVideoResolutionValid = await this.fileService.isVideoResolutionValid(event);
         if (isVideoResolutionValid) {
           this.putFileEventDetails(event);

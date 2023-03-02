@@ -14,6 +14,7 @@ import { TableQueryParams } from 'src/app/shared/models/table-query-params';
 import { AssetsService } from 'src/app/shared/services/assets.service';
 import { TabService } from 'src/app/shared/services/tab.service';
 import { Constants } from 'src/app/shared/utils/constants';
+import { BackgroundUploadDialogComponent } from './background-upload-dialog/background-upload-dialog.component';
 
 @UntilDestroy()
 @Component({
@@ -24,7 +25,17 @@ import { Constants } from 'src/app/shared/utils/constants';
 export class AssetsBackgroundsComponent extends DataTableComponent<Asset> implements OnInit {
   assetStatus = AssetStatus;
   error: any;
-  displayedColumns = ['select', 'name', 'backgroundTextPosition', 'preview', 'status', 'notableInfo', 'createdAt'];
+  displayedColumns = [
+    'select',
+    'name',
+    'backgroundTextPosition',
+    'intro',
+    'loop',
+    'outro',
+    'status',
+    'notableInfo',
+    'createdAt',
+  ];
   assetType = AssetType;
   constantsAssetTab = Constants.assetsTabs;
   sortColumnType = SortColumnType;
@@ -32,7 +43,7 @@ export class AssetsBackgroundsComponent extends DataTableComponent<Asset> implem
   BackgroundTextPosition = BackgroundTextPosition;
 
   constructor(private assetsService: AssetsService, public tabService: TabService, public dialog: MatDialog) {
-    super(assetsService, Constants.assetsTabs.backgrounds);
+    super(assetsService, Constants.assetsTabs.backgrounds, true);
   }
 
   async ngOnInit() {
@@ -49,28 +60,26 @@ export class AssetsBackgroundsComponent extends DataTableComponent<Asset> implem
   async fetchData(params: TableQueryParams): Promise<PagedResponse<Asset>> {
     const data = await this.assetsService.getAll({
       ...params,
-      assetType: AssetType.video,
+      assetType: AssetType.backgroundVideo,
     });
     return data;
   }
 
-  openUploadDialog(showCloseIcon: boolean) {
-    const data: UploadAssetDialogData = {
-      assetType: AssetType.video,
-      isGeneral: false,
-      showCloseIcon,
-      isReassign: false,
-    };
-
-    this.dialog.open(UploadAssetsDialogComponent, {
-      width: '560px',
-      data,
+  openUploadDialog() {
+    this.dialog.open(BackgroundUploadDialogComponent, {
+      width: '600px',
+      maxWidth: '95vw',
+      maxHeight: '90vh',
+      data: {
+        isReassign: false,
+      },
       autoFocus: false,
     });
   }
 
   async saveItemRename(newName: string, id: string) {
-    this.assetsService.updateOne(id, { name: newName }, { skipTriggerChange: true });
+    // TODO: find a way to pass variable asset in table with saving and without trigger change
+    this.assetsService.updateOne(id, { name: newName });
   }
 
   async saveItemBackgroundTextPosition(item: Asset) {
