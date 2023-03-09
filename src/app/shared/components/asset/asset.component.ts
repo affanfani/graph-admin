@@ -142,9 +142,9 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
     };
 
     this.dialog.open(EditBackgroundUploadDialogComponent, {
-      width: '600px',
+      width: '580px',
       maxWidth: '95vw',
-      maxHeight: '90vh',
+      maxHeight: '92vh',
       data,
       autoFocus: false,
     });
