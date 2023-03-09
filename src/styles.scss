@@ -832,14 +832,22 @@ img {
       line-height: 26px;
       color: #636363;
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 12px;
     }
   }
 
   mat-button-toggle-group {
     mat-button-toggle {
+      background-color: #f6f6f6;
+      font-size: 14px;
+      line-height: 20px;
+      color: #272727;
+      font-weight: 600;
+      padding: 8px 6px;
+
       &.mat-button-toggle-checked {
         background: #373737;
+        color: #ffffff;
       }
 
       ::ng-deep {
