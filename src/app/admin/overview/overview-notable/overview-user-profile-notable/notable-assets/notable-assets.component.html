@@ -13,6 +13,8 @@
         (removeItemChange)="removeItem($event, i)"
         (backgroundTextPositionChange)="saveItemBackgroundTextPosition(asset, $event)"
         [user]="user"
+        [isInputDisabled]="asset.type === AssetType.backgroundVideo"
+        [hideRemove]="asset.type === AssetType.backgroundVideo"
       ></app-asset>
     </ng-container>
   </div>
