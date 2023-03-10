@@ -4,6 +4,18 @@
 
   &:last-child {
     border-bottom: none;
+
+    ::ng-deep {
+      &.is-background-video {
+        &:last-child {
+          border-bottom: 1px solid #e6e6e6;
+
+          &.asset-name {
+            border-bottom: none;
+          }
+        }
+      }
+    }
   }
 }
 
@@ -13,9 +25,12 @@
   align-items: center;
   justify-content: space-between;
   padding: 14px 0;
-  border-bottom: 1px solid #e6e6e6;
   grid-template-columns: 1fr min-content;
   gap: 32px;
+
+  &.is-background-video {
+    gap: 0px;
+  }
 
   &.should-show-large-video {
     gap: 0px;
@@ -36,6 +51,10 @@
     grid-template-columns: min-content 1fr;
     align-items: center;
     gap: 20px;
+
+    &.is-background-video {
+      gap: 0px;
+    }
 
     &.is-on-table {
       grid-template-columns: 1fr min-content;
@@ -69,6 +88,10 @@
           align-items: center;
           width: 100%;
           justify-content: space-between;
+
+          &.is-background-video {
+            width: 60px;
+          }
         }
 
         input {

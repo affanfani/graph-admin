@@ -5,7 +5,11 @@
       <span>Upload</span>
     </button>
   </div>
-  <div *ngIf="assetsToDisplay?.length" class="assets-wrapper">
+  <div
+    *ngIf="assetsToDisplay?.length"
+    class="assets-wrapper"
+    [class.is-background-video]="assetType === AssetType.backgroundVideo"
+  >
     <ng-container *ngFor="let asset of assetsToDisplay; index as i">
       <app-asset
         [givenAsset]="asset"
@@ -15,6 +19,7 @@
         [user]="user"
         [isInputDisabled]="asset.type === AssetType.backgroundVideo"
         [hideRemove]="asset.type === AssetType.backgroundVideo"
+        [hideEdit]="asset.type === AssetType.backgroundVideo && i % 3 !== 2"
       ></app-asset>
     </ng-container>
   </div>

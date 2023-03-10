@@ -746,12 +746,8 @@ img {
     display: grid;
     grid-auto-flow: row;
 
-    app-asset:nth-child(3n) {
-      border-bottom: 2px solid #bd884b;
-
-      &:last-child {
-        border-bottom: none;
-      }
+    &.is-background-video {
+      grid-template-columns: repeat(3, 250px);
     }
   }
 

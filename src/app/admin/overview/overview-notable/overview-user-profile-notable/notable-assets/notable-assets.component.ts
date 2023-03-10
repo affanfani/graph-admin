@@ -35,6 +35,22 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
       case AssetType.backgroundVideo:
         this.headerText = 'Background videos';
         this.emptyAssetsText = 'There are no background videos';
+        this.user?.backgrounds.map((item: NotableAssetDisplayed) => {
+          let count = 0;
+          while (count++ < 3) {
+            this.assetsToDisplay.push({
+              ...item,
+              url:
+                count === 1 ? item.backgroundIntroUrl : count === 2 ? item.backgroundLoopUrl : item.backgroundOutroUrl,
+              thumbnailUrl:
+                count === 1
+                  ? item.backgroundIntroThumbnailUrl
+                  : count == 2
+                  ? item.backgroundLoopThumbnailUrl
+                  : item.backgroundOutroThumbnailUrl,
+            });
+          }
+        });
         break;
       case AssetType.brush:
         this.headerText = 'Custom brushes';
@@ -53,7 +69,10 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
         this.assetsToDisplay = changes.user.currentValue?.soundtracks;
         break;
       case AssetType.backgroundVideo:
-        this.assetsToDisplay = [];
+        if (changes.user.currentValue?.backgrounds.length === this.user.backgrounds.length) {
+          return;
+        }
+
         changes.user.currentValue?.backgrounds.map((item: NotableAssetDisplayed) => {
           let count = 0;
           while (count++ < 3) {
