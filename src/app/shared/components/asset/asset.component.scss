@@ -4,18 +4,6 @@
 
   &:last-child {
     border-bottom: none;
-
-    ::ng-deep {
-      &.is-background-video {
-        &:last-child {
-          border-bottom: 1px solid #e6e6e6;
-
-          &.asset-name {
-            border-bottom: none;
-          }
-        }
-      }
-    }
   }
 }
 

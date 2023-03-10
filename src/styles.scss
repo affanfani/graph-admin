@@ -748,6 +748,14 @@ img {
 
     &.is-background-video {
       grid-template-columns: repeat(3, 250px);
+
+      app-asset {
+        &:last-child,
+        &:nth-last-child(2),
+        &:nth-last-child(3) {
+          border-bottom: none;
+        }
+      }
     }
   }
 
