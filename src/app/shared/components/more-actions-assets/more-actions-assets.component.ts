@@ -66,6 +66,7 @@ export class MoreActionsAssetsComponent implements OnInit {
       assetType: AssetType.backgroundVideo,
       partialAssets: this.selectedItem,
       notableId: this.selectedItem.notableId,
+      backgroundVideosTitle: this.selectedItem.name,
     };
 
     this.dialogEditBackground

@@ -34,6 +34,7 @@ export interface AssetResponseDto extends Partial<BaseAssetResponseDto> {
   backgroundOutroUrl?: string;
   backgroundOutroThumbnailUrl?: string;
   backgroundOutroName?: string;
+  title?: string; // only for display on edit dialog from notable page
 }
 
 export type NotableAssets = { backgrounds: AssetResponseDto[]; soundtracks: AssetResponseDto[] };

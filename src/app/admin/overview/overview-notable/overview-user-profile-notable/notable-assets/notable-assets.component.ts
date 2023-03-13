@@ -65,6 +65,7 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
                   : count == 2
                   ? item.backgroundLoopName
                   : item.backgroundOutroName) || item.name,
+              title: item.name,
               url:
                 count === 1 ? item.backgroundIntroUrl : count === 2 ? item.backgroundLoopUrl : item.backgroundOutroUrl,
               thumbnailUrl:

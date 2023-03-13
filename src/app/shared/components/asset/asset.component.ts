@@ -140,6 +140,7 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
       assetType: AssetType.backgroundVideo,
       partialAssets: this.givenAsset,
       notableId: this.user._id,
+      backgroundVideosTitle: this.givenAsset?.title || this.givenAsset.name,
     };
 
     this.dialog.open(EditBackgroundUploadDialogComponent, {

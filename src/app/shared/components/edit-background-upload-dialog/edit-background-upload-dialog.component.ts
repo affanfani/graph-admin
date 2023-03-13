@@ -17,6 +17,7 @@ export interface EditBackgroundUploadDialogData {
   notableId: string;
   assetType: AssetType;
   partialAssets: AssetResponseDto;
+  backgroundVideosTitle: string;
 }
 
 @Component({
@@ -56,7 +57,7 @@ export class EditBackgroundUploadDialogComponent {
     this.asset = this.data.partialAssets;
     this.selectedNotableId = this.data.notableId;
 
-    this.assetTitle = this.asset.name;
+    this.assetTitle = this.data.backgroundVideosTitle;
     this.backgroundTextPosition = this.asset.backgroundTextPosition;
 
     this.introVideoAsset.key = this.asset.backgroundIntroKey;

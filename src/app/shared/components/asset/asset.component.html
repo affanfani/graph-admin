@@ -125,21 +125,24 @@
             </div>
           </div>
 
-          <!-- <div class="background-text-position" *ngIf="givenAsset.type === allAssetTypes.backgroundVideo && !isDisplayedOnTable">
-          <label>Text position:</label>
-          <mat-button-toggle-group
-          [(ngModel)]="backgroundTextPosition"
-          (ngModelChange)="backgroundTextPositionChange.emit($event)"
-          name="backgroundTextPosition"
+          <!-- <div
+            class="background-text-position"
+            *ngIf="givenAsset.type === allAssetTypes.backgroundVideo && !isDisplayedOnTable"
           >
-          <mat-button-toggle [value]="BackgroundTextPosition.LEFT">
-            {{ BackgroundTextPosition.LEFT }}
-          </mat-button-toggle>
-          <mat-button-toggle [value]="BackgroundTextPosition.RIGHT">
-            {{ BackgroundTextPosition.RIGHT }}
-          </mat-button-toggle>
-        </mat-button-toggle-group>
-      </div> -->
+            <label>Text position:</label>
+            <mat-button-toggle-group
+              [(ngModel)]="backgroundTextPosition"
+              (ngModelChange)="backgroundTextPositionChange.emit($event)"
+              name="backgroundTextPosition"
+            >
+              <mat-button-toggle [value]="BackgroundTextPosition.LEFT">
+                {{ BackgroundTextPosition.LEFT }}
+              </mat-button-toggle>
+              <mat-button-toggle [value]="BackgroundTextPosition.RIGHT">
+                {{ BackgroundTextPosition.RIGHT }}
+              </mat-button-toggle>
+            </mat-button-toggle-group>
+          </div> -->
         </div>
       </div>
     </div>
