@@ -44,6 +44,7 @@ export class UploadAssetComponent implements OnInit {
         url: this.givenAsset.url,
         thumbnailUrl: this.givenAsset.thumbnailUrl,
       };
+      this.multipleFilesDetails = [...this.pendingUploadFiles];
     }
 
     switch (this.assetType) {

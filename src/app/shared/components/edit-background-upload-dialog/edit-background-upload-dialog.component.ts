@@ -59,16 +59,19 @@ export class EditBackgroundUploadDialogComponent {
     this.assetTitle = this.asset.name;
     this.backgroundTextPosition = this.asset.backgroundTextPosition;
 
+    this.introVideoAsset.key = this.asset.backgroundIntroKey;
     this.introVideoAsset.url = this.asset.backgroundIntroUrl;
     this.introVideoAsset.thumbnailUrl = this.asset.backgroundIntroThumbnailUrl;
     this.introVideoAsset.name = this.asset.name;
     this.introVideoAsset.type = this.asset.type;
 
+    this.loopingVideoAsset.key = this.asset.backgroundLoopKey;
     this.loopingVideoAsset.url = this.asset.backgroundLoopUrl;
     this.loopingVideoAsset.thumbnailUrl = this.asset.backgroundLoopThumbnailUrl;
     this.loopingVideoAsset.name = this.asset.name;
     this.loopingVideoAsset.type = this.asset.type;
 
+    this.outroVideoAsset.key = this.asset.backgroundOutroKey;
     this.outroVideoAsset.url = this.asset.backgroundOutroUrl;
     this.outroVideoAsset.thumbnailUrl = this.asset.backgroundOutroThumbnailUrl;
     this.outroVideoAsset.name = this.asset.name;
@@ -80,6 +83,7 @@ export class EditBackgroundUploadDialogComponent {
   }
 
   setFile(file: FileDetails, property: 'introVideo' | 'loopingVideo' | 'outroVideo') {
+    console.log('file :>> ', file);
     this[property] = file;
     if (!this.assetTitle) {
       this.assetTitle = StringUtils.textHumanize(file.filename?.split('.')?.slice(0, -1)?.join(' ') ?? '');
@@ -94,6 +98,18 @@ export class EditBackgroundUploadDialogComponent {
         _id: this.asset._id,
         name: this.assetTitle,
         type: AssetType.backgroundVideo,
+        ...(this.introVideo &&
+          this.introVideo.key === this.introVideoAsset.url && {
+            backgroundIntroName: this.introVideo.filename,
+          }),
+        ...(this.loopingVideo &&
+          this.loopingVideo.key === this.loopingVideoAsset.url && {
+            backgroundLoopName: this.loopingVideo.filename,
+          }),
+        ...(this.outroVideo &&
+          this.outroVideo.key === this.outroVideoAsset.url && {
+            backgroundOutroName: this.outroVideo.filename,
+          }),
       };
 
       if (this.backgroundTextPosition !== this.asset.backgroundTextPosition) {
@@ -102,7 +118,7 @@ export class EditBackgroundUploadDialogComponent {
 
       // only update changes
       const pendingUpdateAssetsKeys = [];
-      if (this.introVideo) {
+      if (this.introVideo && this.introVideo.key !== this.introVideoAsset.url) {
         pendingUpdateAssetsKeys.push([
           this.introVideo,
           UploadScope.assetBackgroundVideoIntro,
@@ -113,7 +129,7 @@ export class EditBackgroundUploadDialogComponent {
         ]);
       }
 
-      if (this.loopingVideo) {
+      if (this.loopingVideo && this.loopingVideo.key !== this.loopingVideoAsset.url) {
         pendingUpdateAssetsKeys.push([
           this.loopingVideo,
           UploadScope.assetBackgroundVideoLoop,
@@ -124,7 +140,7 @@ export class EditBackgroundUploadDialogComponent {
         ]);
       }
 
-      if (this.outroVideo) {
+      if (this.outroVideo && this.outroVideo.key !== this.outroVideoAsset.url) {
         pendingUpdateAssetsKeys.push([
           this.outroVideo,
           UploadScope.assetBackgroundVideoOutro,
