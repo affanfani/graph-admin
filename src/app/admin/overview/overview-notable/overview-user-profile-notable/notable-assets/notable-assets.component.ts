@@ -59,6 +59,12 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
           while (count++ < 3) {
             this.assetsToDisplay.push({
               ...item,
+              name:
+                (count === 1
+                  ? item.backgroundIntroName
+                  : count == 2
+                  ? item.backgroundLoopName
+                  : item.backgroundOutroName) || item.name,
               url:
                 count === 1 ? item.backgroundIntroUrl : count === 2 ? item.backgroundLoopUrl : item.backgroundOutroUrl,
               thumbnailUrl:

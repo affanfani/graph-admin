@@ -51,7 +51,7 @@ export enum UploadScope {
   generalBrush = 'generalBrush',
   generalSoundtrack = 'generalSoundtrack',
   videoThumbnail = 'videoThumbnail',
-  
+
   notableIntroVideo = 'notableIntroVideo',
   notableIntroVideoThumbnail = 'notableIntroVideoThumbnail',
   notableSignature = 'notableSignature',

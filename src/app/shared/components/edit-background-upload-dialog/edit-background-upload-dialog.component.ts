@@ -109,6 +109,7 @@ export class EditBackgroundUploadDialogComponent {
           'backgroundIntroKey',
           UploadScope.assetBackgroundVideoIntroThumbnail,
           'backgroundIntroThumbnailKey',
+          'backgroundIntroName',
         ]);
       }
 
@@ -119,6 +120,7 @@ export class EditBackgroundUploadDialogComponent {
           'backgroundLoopKey',
           UploadScope.assetBackgroundVideoLoopThumbnail,
           'backgroundLoopThumbnailKey',
+          'backgroundLoopName',
         ]);
       }
 
@@ -129,11 +131,12 @@ export class EditBackgroundUploadDialogComponent {
           'backgroundOutroKey',
           UploadScope.assetBackgroundVideoOutroThumbnail,
           'backgroundOutroThumbnailKey',
+          'backgroundOutroName',
         ]);
       }
 
       await Promise.all(
-        pendingUpdateAssetsKeys.map(async ([item, videoScope, videoKey, thumbnailScope, thumbnailKey]) => {
+        pendingUpdateAssetsKeys.map(async ([item, videoScope, videoKey, thumbnailScope, thumbnailKey, nameKey]) => {
           const uploadAssetFile = await this.uploadService.uploadFile({
             name: item.filename,
             scope: videoScope,
@@ -159,6 +162,7 @@ export class EditBackgroundUploadDialogComponent {
 
           updateAssetsKeys[videoKey] = uploadAssetFile.key;
           updateAssetsKeys[thumbnailKey] = uploadThumbnailFile.key;
+          updateAssetsKeys[nameKey] = item.filename;
         })
       );
 

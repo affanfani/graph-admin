@@ -94,6 +94,7 @@ export class BackgroundUploadDialogComponent implements OnInit {
         backgroundTextPosition: this.backgroundTextPosition,
       };
 
+      console.log('this.introVideo :>> ', this.introVideo);
       await Promise.all(
         (
           [
@@ -103,6 +104,7 @@ export class BackgroundUploadDialogComponent implements OnInit {
               'backgroundIntroKey',
               UploadScope.assetBackgroundVideoIntroThumbnail,
               'backgroundIntroThumbnailKey',
+              this.introVideo?.filename || 'Intro Video',
             ],
             [
               this.loopingVideo,
@@ -110,6 +112,7 @@ export class BackgroundUploadDialogComponent implements OnInit {
               'backgroundLoopKey',
               UploadScope.assetBackgroundVideoLoopThumbnail,
               'backgroundLoopThumbnailKey',
+              this.loopingVideo?.filename || 'Looping Video',
             ],
             [
               this.outroVideo,
@@ -117,6 +120,7 @@ export class BackgroundUploadDialogComponent implements OnInit {
               'backgroundOutroKey',
               UploadScope.assetBackgroundVideoOutroThumbnail,
               'backgroundOutroThumbnailKey',
+              this.outroVideo?.filename || 'Outro Video',
             ],
           ] as const
         ).map(async ([item, videoScope, videoKey, thumbnailScope, thumbnailKey]) => {
@@ -153,6 +157,7 @@ export class BackgroundUploadDialogComponent implements OnInit {
         ...(this.selectedNotableId && { notableId: this.selectedNotableId }),
       };
 
+      console.log('asset :>> ', asset);
       await this.assetsService.addOne(createAsset);
       this.dialogRef.close();
       this.toastService.showSuccess('Assets updated');
