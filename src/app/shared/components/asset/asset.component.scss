@@ -79,6 +79,10 @@
 
           &.is-background-video {
             width: 60px;
+
+            input {
+              min-width: 86px;
+            }
           }
         }
 

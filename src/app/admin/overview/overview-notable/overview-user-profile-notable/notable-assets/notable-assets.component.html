@@ -18,7 +18,7 @@
         (backgroundTextPositionChange)="saveItemBackgroundTextPosition(asset, $event)"
         [user]="user"
         [isInputDisabled]="asset.type === AssetType.backgroundVideo"
-        [hideRemove]="asset.type === AssetType.backgroundVideo"
+        [hideRemove]="asset.type === AssetType.backgroundVideo && i % 3 !== 2"
         [hideEdit]="asset.type === AssetType.backgroundVideo && i % 3 !== 2"
       ></app-asset>
     </ng-container>

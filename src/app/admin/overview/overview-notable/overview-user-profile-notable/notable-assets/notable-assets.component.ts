@@ -53,12 +53,8 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
         this.assetsToDisplay = changes.user.currentValue?.soundtracks;
         break;
       case AssetType.backgroundVideo:
+        this.assetsToDisplay = [];
         changes.user.currentValue?.backgrounds.map((item: NotableAssetDisplayed) => {
-          if (this.assetsToDisplay.find((bgItem) => bgItem._id === item._id)) {
-            // only add new items
-            return;
-          }
-
           let count = 0;
           while (count++ < 3) {
             this.assetsToDisplay.push({
