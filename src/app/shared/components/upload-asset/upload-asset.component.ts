@@ -15,6 +15,7 @@ import { AssetResponseDto } from '../../services/assets.service';
 export class UploadAssetComponent implements OnInit {
   @Input() isGeneralTab = false;
   @Input() hideEdit = false;
+  @Input() shouldHaveWideEditArea = true;
   @Input() assetType: AssetType = AssetType.audio;
   @Input() isAddingNotable = false;
   @Input() multiple = true;
@@ -44,6 +45,7 @@ export class UploadAssetComponent implements OnInit {
         url: this.givenAsset.url,
         thumbnailUrl: this.givenAsset.thumbnailUrl,
       };
+      this.multipleFilesDetails = [...this.pendingUploadFiles];
     }
 
     switch (this.assetType) {

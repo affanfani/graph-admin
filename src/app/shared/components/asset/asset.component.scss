@@ -13,9 +13,12 @@
   align-items: center;
   justify-content: space-between;
   padding: 14px 0;
-  border-bottom: 1px solid #e6e6e6;
   grid-template-columns: 1fr min-content;
   gap: 32px;
+
+  &.is-background-video {
+    gap: 16px;
+  }
 
   &.should-show-large-video {
     gap: 0px;
@@ -36,6 +39,10 @@
     grid-template-columns: min-content 1fr;
     align-items: center;
     gap: 20px;
+
+    &.is-background-video {
+      gap: 8px;
+    }
 
     &.is-on-table {
       grid-template-columns: 1fr min-content;
@@ -69,6 +76,18 @@
           align-items: center;
           width: 100%;
           justify-content: space-between;
+
+          &.is-background-video {
+            width: 72px;
+
+            &.wide-edit-area {
+              width: 100%;
+            }
+
+            input {
+              min-width: 72px;
+            }
+          }
         }
 
         input {

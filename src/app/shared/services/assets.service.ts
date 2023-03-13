@@ -27,10 +27,14 @@ export interface AssetResponseDto extends Partial<BaseAssetResponseDto> {
   soundtrackCategoryName?: string;
   backgroundIntroUrl?: string;
   backgroundIntroThumbnailUrl?: string;
+  backgroundIntroName?: string;
   backgroundLoopUrl?: string;
   backgroundLoopThumbnailUrl?: string;
+  backgroundLoopName?: string;
   backgroundOutroUrl?: string;
   backgroundOutroThumbnailUrl?: string;
+  backgroundOutroName?: string;
+  title?: string; // only for display on edit dialog from notable page
 }
 
 export type NotableAssets = { backgrounds: AssetResponseDto[]; soundtracks: AssetResponseDto[] };

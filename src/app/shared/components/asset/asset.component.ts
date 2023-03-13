@@ -38,6 +38,7 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
   @Input() isLocalFile = false;
   @Input() hideRemove = false;
   @Input() hideEdit = false;
+  @Input() shouldHaveWideEditArea = true;
   @Input() shouldShowLargeVideo = false;
   @Input() shouldHideActions = false;
   @Output() saveRenameChange: EventEmitter<string> = new EventEmitter();
@@ -139,6 +140,7 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
       assetType: AssetType.backgroundVideo,
       partialAssets: this.givenAsset,
       notableId: this.user._id,
+      backgroundVideosTitle: this.givenAsset?.title || this.givenAsset.name,
     };
 
     this.dialog.open(EditBackgroundUploadDialogComponent, {
