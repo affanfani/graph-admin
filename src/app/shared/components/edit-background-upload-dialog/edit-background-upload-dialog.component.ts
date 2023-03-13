@@ -99,15 +99,15 @@ export class EditBackgroundUploadDialogComponent {
         name: this.assetTitle,
         type: AssetType.backgroundVideo,
         ...(this.introVideo &&
-          this.introVideo.key === this.introVideoAsset.url && {
+          (this.introVideo.key === this.introVideoAsset.url || this.introVideo.hasOwnProperty('filename')) && {
             backgroundIntroName: this.introVideo.filename,
           }),
         ...(this.loopingVideo &&
-          this.loopingVideo.key === this.loopingVideoAsset.url && {
+          (this.loopingVideo.key === this.loopingVideoAsset.url || this.loopingVideo.hasOwnProperty('filename')) && {
             backgroundLoopName: this.loopingVideo.filename,
           }),
         ...(this.outroVideo &&
-          this.outroVideo.key === this.outroVideoAsset.url && {
+          (this.outroVideo.key === this.outroVideoAsset.url || this.outroVideo.hasOwnProperty('filename')) && {
             backgroundOutroName: this.outroVideo.filename,
           }),
       };
