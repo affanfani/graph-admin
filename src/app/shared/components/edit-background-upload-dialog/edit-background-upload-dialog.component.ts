@@ -62,19 +62,19 @@ export class EditBackgroundUploadDialogComponent {
     this.introVideoAsset.key = this.asset.backgroundIntroKey;
     this.introVideoAsset.url = this.asset.backgroundIntroUrl;
     this.introVideoAsset.thumbnailUrl = this.asset.backgroundIntroThumbnailUrl;
-    this.introVideoAsset.name = this.asset.name;
+    this.introVideoAsset.name = this.asset.backgroundIntroName || this.asset.name;
     this.introVideoAsset.type = this.asset.type;
 
     this.loopingVideoAsset.key = this.asset.backgroundLoopKey;
     this.loopingVideoAsset.url = this.asset.backgroundLoopUrl;
     this.loopingVideoAsset.thumbnailUrl = this.asset.backgroundLoopThumbnailUrl;
-    this.loopingVideoAsset.name = this.asset.name;
+    this.loopingVideoAsset.name = this.asset.backgroundLoopName || this.asset.name;
     this.loopingVideoAsset.type = this.asset.type;
 
     this.outroVideoAsset.key = this.asset.backgroundOutroKey;
     this.outroVideoAsset.url = this.asset.backgroundOutroUrl;
     this.outroVideoAsset.thumbnailUrl = this.asset.backgroundOutroThumbnailUrl;
-    this.outroVideoAsset.name = this.asset.name;
+    this.outroVideoAsset.name = this.asset.backgroundOutroName || this.asset.name;
     this.outroVideoAsset.type = this.asset.type;
   }
 
@@ -83,7 +83,6 @@ export class EditBackgroundUploadDialogComponent {
   }
 
   setFile(file: FileDetails, property: 'introVideo' | 'loopingVideo' | 'outroVideo') {
-    console.log('file :>> ', file);
     this[property] = file;
     if (!this.assetTitle) {
       this.assetTitle = StringUtils.textHumanize(file.filename?.split('.')?.slice(0, -1)?.join(' ') ?? '');
@@ -125,7 +124,6 @@ export class EditBackgroundUploadDialogComponent {
           'backgroundIntroKey',
           UploadScope.assetBackgroundVideoIntroThumbnail,
           'backgroundIntroThumbnailKey',
-          'backgroundIntroName',
         ]);
       }
 
@@ -136,7 +134,6 @@ export class EditBackgroundUploadDialogComponent {
           'backgroundLoopKey',
           UploadScope.assetBackgroundVideoLoopThumbnail,
           'backgroundLoopThumbnailKey',
-          'backgroundLoopName',
         ]);
       }
 
@@ -147,12 +144,11 @@ export class EditBackgroundUploadDialogComponent {
           'backgroundOutroKey',
           UploadScope.assetBackgroundVideoOutroThumbnail,
           'backgroundOutroThumbnailKey',
-          'backgroundOutroName',
         ]);
       }
 
       await Promise.all(
-        pendingUpdateAssetsKeys.map(async ([item, videoScope, videoKey, thumbnailScope, thumbnailKey, nameKey]) => {
+        pendingUpdateAssetsKeys.map(async ([item, videoScope, videoKey, thumbnailScope, thumbnailKey]) => {
           const uploadAssetFile = await this.uploadService.uploadFile({
             name: item.filename,
             scope: videoScope,
@@ -178,7 +174,6 @@ export class EditBackgroundUploadDialogComponent {
 
           updateAssetsKeys[videoKey] = uploadAssetFile.key;
           updateAssetsKeys[thumbnailKey] = uploadThumbnailFile.key;
-          updateAssetsKeys[nameKey] = item.filename;
         })
       );
 

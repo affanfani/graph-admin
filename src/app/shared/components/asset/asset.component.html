@@ -97,7 +97,11 @@
           />
         </button>
         <div class="item-details">
-          <div class="asset-name" [class.is-background-video]="givenAsset.type === allAssetTypes.backgroundVideo">
+          <div
+            class="asset-name"
+            [class.is-background-video]="givenAsset.type === allAssetTypes.backgroundVideo"
+            [class.wide-edit-area]="shouldHaveWideEditArea"
+          >
             <input
               [(ngModel)]="assetName"
               [name]="assetName"

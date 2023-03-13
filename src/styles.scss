@@ -893,6 +893,7 @@ img {
 
         &:disabled {
           background: #e6e6e6;
+          cursor: default;
 
           span {
             color: #afafaf;

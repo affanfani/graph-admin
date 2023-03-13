@@ -20,6 +20,7 @@
         [isInputDisabled]="asset.type === AssetType.backgroundVideo"
         [hideRemove]="asset.type === AssetType.backgroundVideo && i % 3 !== 2"
         [hideEdit]="asset.type === AssetType.backgroundVideo && i % 3 !== 2"
+        [shouldHaveWideEditArea]="false"
       ></app-asset>
     </ng-container>
   </div>
