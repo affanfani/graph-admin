@@ -747,7 +747,7 @@ img {
     grid-auto-flow: row;
 
     &.is-background-video {
-      grid-template-columns: repeat(3, 250px);
+      grid-template-columns: repeat(3, 262px);
 
       app-asset {
         &:last-child,
