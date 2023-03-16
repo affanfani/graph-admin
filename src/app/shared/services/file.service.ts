@@ -2,8 +2,8 @@ import { Injectable } from '@angular/core';
 import { drawImageOnCanvasCover } from '../utils/canvas.utils';
 import { ToastService } from './toast.service';
 
-export const VIDEO_WIDTH = 1920;
-export const VIDEO_HEIGHT = 1080;
+export const VIDEO_WIDTH = 2532;
+export const VIDEO_HEIGHT = 1170;
 
 @Injectable({
   providedIn: 'root',
