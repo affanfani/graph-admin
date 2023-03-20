@@ -13,7 +13,7 @@ import { BrushDefinition, Constants } from '../../../../../shared/utils/constant
 export class NotableSelectAssetDialogComponent implements OnInit {
   titles = {
     [AssetType.audio]: 'soundtrack',
-    [AssetType.backgroundVideo]: 'background',
+    [AssetType.backgroundVideo]: 'Intro Background',
     [AssetType.brush]: 'brush',
   };
 
@@ -22,6 +22,7 @@ export class NotableSelectAssetDialogComponent implements OnInit {
   assets?: NotableAssets;
   isLoading = false;
   error: any;
+  selectedAsset: AssetResponseDto | BrushDefinition;
 
   constructor(
     public dialogRef: MatDialogRef<NotableSelectAssetDialogComponent>,
@@ -42,7 +43,11 @@ export class NotableSelectAssetDialogComponent implements OnInit {
     }
   }
 
-  select(item: AssetResponseDto | BrushDefinition) {
-    this.dialogRef.close(item);
+  prepareSelect(item: AssetResponseDto | BrushDefinition) {
+    this.selectedAsset = item;
+  }
+
+  select() {
+    this.dialogRef.close(this.selectedAsset);
   }
 }

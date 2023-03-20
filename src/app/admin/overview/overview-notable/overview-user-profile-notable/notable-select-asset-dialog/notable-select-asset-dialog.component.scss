@@ -28,6 +28,10 @@ main {
     flex-grow: 1;
     min-height: 100px;
 
+    section {
+      cursor: pointer;
+    }
+
     .backgrounds {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -48,14 +52,26 @@ main {
         align-items: center;
         justify-content: center;
 
+        & > div {
+          &.is-selected {
+            border: 2px solid var(--color-accent);
+          }
+        }
+
         p {
           margin: 0;
           width: 100%;
           text-align: center;
           padding: 8px 0;
-          color: white;
-          background-color: var(--color-accent);
           font-size: 14px;
+          color: #515151;
+          border: 1px solid #dbdbdb;
+
+          &.is-selected {
+            color: white;
+            border-color: var(--color-accent);
+            background-color: var(--color-accent);
+          }
         }
 
         button {
@@ -146,6 +162,37 @@ main {
       ::ng-deep {
         video {
           width: 100% !important;
+        }
+      }
+    }
+  }
+
+  .buttons {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    margin-top: 32px;
+    border-top: 1px solid #e6e6e6;
+
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      margin-top: 16px;
+      border: 1px solid #dbdbdb;
+      border-radius: 0px;
+
+      &:nth-child(2) {
+        color: white;
+        background-color: var(--color-accent);
+        border-color: var(--color-accent);
+
+        &:disabled {
+          color: #afafaf;
+          background-color: #e6e6e6;
+          border-color: #e6e6e6;
         }
       }
     }

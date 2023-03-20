@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { CrudService } from './crud.service';
-import { Asset, UpdateAssets } from '../models/asset';
+import { Asset } from '../models/asset';
 import { firstValueFrom } from 'rxjs';
 
 export type BaseAssetResponseDto = Pick<
