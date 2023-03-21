@@ -1,70 +1,95 @@
 :host {
   display: flex;
-  padding: 20px 24px;
   flex-direction: column;
   height: 100%;
 }
 
-.mat-dialog-content {
-  flex-grow: 1;
-  margin: 0;
-  padding: 0;
-  display: flex !important;
-  flex-direction: column;
-
-  .qr-code {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+.content-wrapper {
+  .mat-dialog-content {
     flex-grow: 1;
+    margin: 0;
+    padding: 0;
+    display: flex !important;
+    flex-direction: column;
 
-    .code {
-      font-weight: 600;
-      font-size: 14px;
-      line-height: 20px;
-      text-align: center;
-      color: #373737;
-      margin-top: 20px;
+    .qr-code {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-grow: 1;
+      padding: 20px 24px;
+
+      .code {
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 20px;
+        text-align: center;
+        color: #373737;
+        margin-top: 20px;
+      }
     }
-  }
 
-  qrcode {
-    width: 100%;
-    max-width: 335px;
-    display: block;
+    qrcode {
+      width: 100%;
+      max-width: 335px;
+      display: block;
 
-    ::ng-deep {
-      canvas {
-        width: 100% !important;
-        height: auto !important;
+      ::ng-deep {
+        canvas {
+          width: 100% !important;
+          height: auto !important;
+        }
       }
     }
   }
-}
 
-.mat-dialog-actions {
-  margin-bottom: 0;
-  margin-top: auto;
-  justify-content: center;
+  .buttons {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0px 24px;
+    margin-top: 32px;
+    border-top: 1px solid #e6e6e6;
 
-  button {
-    line-height: 40px;
-    border-radius: 0;
+    .left,
+    .right {
+      display: flex;
 
-    &.mat-stroked-button {
-      line-height: 38px;
+      button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 40px;
+        margin-top: 16px;
+        border: 1px solid #dbdbdb;
+        border-radius: 0px;
+      }
     }
 
-    &.cancel {
-      flex-grow: 1;
-      max-width: 180px;
+    .left {
+      button {
+        border: 1px solid #f8b4b4;
+        color: #f05252;
+      }
     }
 
-    &.primary {
-      flex-grow: 1;
-      background-color: #bd884b;
-      max-width: 320px;
+    .right {
+      gap: 16px;
+
+      button {
+        &:nth-child(2) {
+          color: white;
+          background-color: var(--color-accent);
+          border-color: var(--color-accent);
+
+          &:disabled {
+            color: #afafaf;
+            background-color: #e6e6e6;
+            border-color: #e6e6e6;
+          }
+        }
+      }
     }
   }
 }
