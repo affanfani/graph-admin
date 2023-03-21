@@ -8,6 +8,8 @@ interface ConfirmParams {
   onDismiss?: () => void;
   message?: string;
   title?: string;
+  actionMessage?: string;
+  cancelMessage?: string;
 }
 
 @Injectable({
@@ -16,12 +18,12 @@ interface ConfirmParams {
 export class ConfirmationService {
   constructor(private dialog: MatDialog) {}
 
-  confirm({ onSuccess, onDismiss, message, title }: ConfirmParams) {
+  confirm({ onSuccess, onDismiss, message, title, actionMessage, cancelMessage }: ConfirmParams) {
     const config: MatDialogConfig = {
       autoFocus: false,
     };
-    if (message || title) {
-      config.data = { message, title };
+    if (message || title || actionMessage || cancelMessage) {
+      config.data = { message, title, actionMessage, cancelMessage };
     }
     const dialogRef = this.dialog.open(ConfirmationDialogComponent, config);
     dialogRef
