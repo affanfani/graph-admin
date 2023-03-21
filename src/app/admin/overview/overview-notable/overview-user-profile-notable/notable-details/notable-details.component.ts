@@ -3,7 +3,6 @@ import { MatDialog } from '@angular/material/dialog';
 import { Notable, NotableStatus } from 'src/app/shared/models/notable';
 import { NotableService } from 'src/app/shared/services/notable.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
-import { ConfirmationService } from '../../../../../shared/services/confirmation.service';
 import { AddOrEditNotableComponent } from '../../add-or-edit-notable/add-or-edit-notable.component';
 import { DeviceVerificationDialogComponent } from './device-verification-dialog/device-verification-dialog.component';
 
