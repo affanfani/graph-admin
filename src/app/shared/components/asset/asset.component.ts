@@ -50,6 +50,7 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
   @ViewChild('progressCircle') progressCircle: ElementRef<SVGCircleElement>;
 
   isLoading = false;
+  isActionPending = false;
   assetId: string;
   assetDuration: number; // in seconds
   percentages: number[];
@@ -134,6 +135,9 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
   }
 
   onEdit(event) {
+    // Prevent edit modal opening while another action is pending
+    if (this.isActionPending) return;
+
     event.target.blur();
 
     const data: EditBackgroundUploadDialogData = {
@@ -190,6 +194,7 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
   }
 
   openConfirmationDialog(title: string, message: string, actionMessage: string, color: 'warn' | 'info') {
+    this.isActionPending = true;
     const dialogConfirmationRef = this.dialogConfirmation.open(ConfirmationDialogComponent, {
       data: {
         title,
@@ -205,7 +210,10 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
       .afterClosed()
       .pipe(take(1))
       .subscribe(async (result: boolean) => {
-        if (!result) return;
+        if (!result) {
+          this.isActionPending = false;
+          return;
+        }
         this.removeItemChange.emit(this.assetId);
       });
   }
