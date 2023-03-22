@@ -27,7 +27,6 @@ export class NotableIntroVideoAssetsComponent implements OnInit {
   ngOnInit(): void {}
 
   selectAsset(assetType: AssetType) {
-    console.log('this.notable.introVideoAssets :>> ', this.notable.introVideoAssets);
     this.dialog
       .open(NotableSelectAssetDialogComponent, {
         width: 'auto',
