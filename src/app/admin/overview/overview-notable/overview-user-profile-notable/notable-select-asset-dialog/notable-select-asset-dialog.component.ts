@@ -28,7 +28,7 @@ export class NotableSelectAssetDialogComponent implements OnInit {
     public dialogRef: MatDialogRef<NotableSelectAssetDialogComponent>,
     private assetsService: AssetsService,
     @Inject(MAT_DIALOG_DATA)
-    public data: { notable: Notable; assetType: AssetType; currentIntroBackground: AssetResponseDto }
+    public data: { notable: Notable; assetType: AssetType; currentIntroBackground: AssetResponseDto | undefined }
   ) {}
 
   async ngOnInit() {

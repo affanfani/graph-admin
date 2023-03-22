@@ -42,7 +42,9 @@
       (click)="select()"
       [disabled]="
         !selectedAsset ||
-        (selectedAsset.type === AssetType.backgroundVideo && selectedAsset._id === data.currentIntroBackground._id)
+        (data.currentIntroBackground != undefined &&
+          selectedAsset.type === AssetType.backgroundVideo &&
+          selectedAsset._id === data.currentIntroBackground._id)
       "
     >
       Select

@@ -38,7 +38,7 @@ export class NotableIntroVideoAssetsComponent implements OnInit {
         data: {
           notable: this.notable,
           assetType: assetType,
-          currentIntroBackground: this.notable.introVideoAssets.background,
+          currentIntroBackground: this.notable.introVideoAssets?.background,
         },
       })
       .afterClosed()
