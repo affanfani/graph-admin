@@ -24,7 +24,7 @@
     <section [appLoading]="isLoading && loadingAssetType === AssetType.brushDefinition">
       <div class="title">
         <h2>Brush</h2>
-        <button (click)="selectAsset(AssetType.brush)">Edit</button>
+        <button (click)="selectAsset(AssetType.brushDefinition)">Edit</button>
       </div>
 
       <p *ngIf="!notable.introVideoAssets?.brushType; else brush" class="empty-asset">No brush selected.</p>
