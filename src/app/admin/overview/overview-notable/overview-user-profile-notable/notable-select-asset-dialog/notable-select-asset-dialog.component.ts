@@ -28,16 +28,20 @@ export class NotableSelectAssetDialogComponent implements OnInit {
     public dialogRef: MatDialogRef<NotableSelectAssetDialogComponent>,
     private assetsService: AssetsService,
     @Inject(MAT_DIALOG_DATA)
-    public data: { notable: Notable; assetType: AssetType; currentIntroBackground: AssetResponseDto | undefined }
+    public data: {
+      notable: Notable;
+      assetType: AssetType;
+      selectedAsset: AssetResponseDto | BrushDefinition | undefined;
+    }
   ) {}
 
   async ngOnInit() {
+    this.selectedAsset = this.data.selectedAsset;
     if (this.data.assetType === AssetType.brush) return;
 
     try {
       this.isLoading = true;
       this.assets = await this.assetsService.getByNotableId(this.data.notable._id);
-      this.selectedAsset = this.data.currentIntroBackground;
     } catch (error) {
       this.error = error;
     } finally {

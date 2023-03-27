@@ -76,4 +76,11 @@ export class StringUtils {
     if (str === null || str === undefined || str === '') return true;
     return false;
   }
+
+  public static trimFileName(str: string, limit = 12) {
+    if (StringUtils.isEmpty(str)) return '';
+
+    if (str.length > limit) return str.slice(0, limit) + '...';
+    return str;
+  }
 }

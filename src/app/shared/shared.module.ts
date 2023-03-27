@@ -82,6 +82,7 @@ import { SortByStatusComponent } from './components/sort-by-status/sort-by-statu
 import { AssetPreviewComponent } from './components/asset-preview/asset-preview.component';
 import { LogoComponent } from './components/logo/logo.component';
 import { EditBackgroundUploadDialogComponent } from './components/edit-background-upload-dialog/edit-background-upload-dialog.component';
+import { TrimFileNamePipe } from './pipes/trim-file-name.pipe';
 registerLocaleData(localeEnGb);
 
 export const DATE_FORMATS: MatDateFormats = {
@@ -153,6 +154,7 @@ const usedModules = [
     MoneyTransformPipe,
     ArraySumPipe,
     TrimFileExtensionPipe,
+    TrimFileNamePipe,
     SelectFilterComponent,
     SelectHttpFilterComponent,
     SelectHttpInputComponent,
@@ -197,6 +199,7 @@ const usedModules = [
     ImagePreloaderDirective,
     TextHumanizePipe,
     TrimFileExtensionPipe,
+    TrimFileNamePipe,
     BadgeComponent,
     TooltipRendererDirective,
     LoadingDirective,
