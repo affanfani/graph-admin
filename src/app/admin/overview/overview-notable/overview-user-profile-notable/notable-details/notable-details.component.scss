@@ -74,16 +74,14 @@
     }
 
     button {
-      line-height: 28px;
-      background-color: #f6f6f6;
-      color: #373737;
       font-weight: 600;
-      font-size: 11px;
-      padding: 0 6px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      min-width: unset;
-      transition: all 150ms ease;
+      font-size: 14px;
+      line-height: 20px;
+      text-align: center;
+      color: white;
+      background-color: var(--color-accent);
+      padding: 10px 12px;
+      border-radius: 0px;
 
       &:disabled {
         background-color: #ededed;

@@ -38,6 +38,7 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
   @Input() isLocalFile = false;
   @Input() hideRemove = false;
   @Input() hideEdit = false;
+  @Input() shouldHaveWideEditArea = true;
   @Input() shouldShowLargeVideo = false;
   @Input() shouldHideActions = false;
   @Output() saveRenameChange: EventEmitter<string> = new EventEmitter();
@@ -49,6 +50,7 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
   @ViewChild('progressCircle') progressCircle: ElementRef<SVGCircleElement>;
 
   isLoading = false;
+  isActionPending = false;
   assetId: string;
   assetDuration: number; // in seconds
   percentages: number[];
@@ -133,18 +135,22 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
   }
 
   onEdit(event) {
+    // Prevent edit modal opening while another action is pending
+    if (this.isActionPending) return;
+
     event.target.blur();
 
     const data: EditBackgroundUploadDialogData = {
       assetType: AssetType.backgroundVideo,
       partialAssets: this.givenAsset,
       notableId: this.user._id,
+      backgroundVideosTitle: this.givenAsset?.title || this.givenAsset.name,
     };
 
     this.dialog.open(EditBackgroundUploadDialogComponent, {
-      width: '600px',
+      width: '580px',
       maxWidth: '95vw',
-      maxHeight: '90vh',
+      maxHeight: '92vh',
       data,
       autoFocus: false,
     });
@@ -188,6 +194,7 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
   }
 
   openConfirmationDialog(title: string, message: string, actionMessage: string, color: 'warn' | 'info') {
+    this.isActionPending = true;
     const dialogConfirmationRef = this.dialogConfirmation.open(ConfirmationDialogComponent, {
       data: {
         title,
@@ -203,7 +210,10 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
       .afterClosed()
       .pipe(take(1))
       .subscribe(async (result: boolean) => {
-        if (!result) return;
+        if (!result) {
+          this.isActionPending = false;
+          return;
+        }
         this.removeItemChange.emit(this.assetId);
       });
   }

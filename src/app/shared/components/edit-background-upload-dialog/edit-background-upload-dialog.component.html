@@ -1,6 +1,6 @@
 <form class="upload-assets-dialog">
   <div class="header-row">
-    <p>Edit background video</p>
+    <p>Edit Background Video</p>
     <button [appLoading]="isLoading">
       <img src="/assets/images/icons/close.svg" matTooltip="Cancel" (click)="cancel()" class="cursor-pointer" />
     </button>
@@ -31,9 +31,10 @@
         [assetType]="AssetType.backgroundVideo"
         [multiple]="false"
         size="small"
-        [disableRename]="true"
+        [disableRename]="false"
         [givenAsset]="introVideoAsset"
         [hideEdit]="true"
+        [shouldHaveWideEditArea]="true"
       >
       </app-upload-asset>
     </div>
@@ -45,9 +46,10 @@
         [assetType]="AssetType.backgroundVideo"
         [multiple]="false"
         size="small"
-        [disableRename]="true"
+        [disableRename]="false"
         [givenAsset]="loopingVideoAsset"
         [hideEdit]="true"
+        [shouldHaveWideEditArea]="true"
       >
       </app-upload-asset>
     </div>
@@ -59,9 +61,10 @@
         [assetType]="AssetType.backgroundVideo"
         [multiple]="false"
         size="small"
-        [disableRename]="true"
+        [disableRename]="false"
         [givenAsset]="outroVideoAsset"
         [hideEdit]="true"
+        [shouldHaveWideEditArea]="true"
       >
       </app-upload-asset>
     </div>
@@ -84,14 +87,14 @@
       (click)="saveEdits()"
       [appLoading]="isLoading"
       [disabled]="
-        assetTitle === asset.name &&
+        assetTitle === data.backgroundVideosTitle &&
         this.backgroundTextPosition === this.asset.backgroundTextPosition &&
         !introVideo &&
         !loopingVideo &&
         !outroVideo
       "
     >
-      <span>Save edits</span>
+      <span>Update</span>
     </button>
   </div>
 </form>

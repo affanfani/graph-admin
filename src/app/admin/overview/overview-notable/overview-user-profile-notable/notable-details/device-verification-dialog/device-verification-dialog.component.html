@@ -5,20 +5,39 @@
   </button>
 </div>
 
-<div mat-dialog-content>
-  <div class="qr-code">
-    <qrcode
-      [qrdata]="data.deviceVerification.verificationCode"
-      [width]="1200"
-      [margin]="0"
-      [errorCorrectionLevel]="'H'"
-      #canvas
-    ></qrcode>
-    <p class="code">{{ data.deviceVerification.verificationCode }}</p>
+<div class="content-wrapper">
+  <div mat-dialog-content>
+    <div class="qr-code">
+      <qrcode
+        [qrdata]="data.deviceVerification.verificationCode"
+        [width]="1200"
+        [margin]="0"
+        [errorCorrectionLevel]="'H'"
+        #canvas
+      ></qrcode>
+      <p class="code">{{ data.deviceVerification.verificationCode }}</p>
+    </div>
+
+    <app-error [error]="error"></app-error>
   </div>
 
-  <div mat-dialog-actions>
-    <button class="primary" mat-flat-button color="primary" (click)="downdloadQr(canvas)">Download PNG</button>
+  <div class="buttons" [appLoading]="isGenerateQrLoading || isDeleteQrLoading">
+    <div class="left">
+      <button mat-flat-button (click)="deleteQr()" [disabled]="isGenerateQrLoading || isDeleteQrLoading">Delete</button>
+    </div>
+    <div class="right">
+      <button mat-flat-button (click)="generateNewQr()" [disabled]="isGenerateQrLoading || isDeleteQrLoading">
+        Generate new QR
+      </button>
+      <button
+        class="primary"
+        mat-flat-button
+        color="primary"
+        (click)="downdloadQr(canvas)"
+        [disabled]="isGenerateQrLoading || isDeleteQrLoading"
+      >
+        Download PNG
+      </button>
+    </div>
   </div>
-  <app-error [error]="error"></app-error>
 </div>

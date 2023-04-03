@@ -38,6 +38,17 @@ export class NotableIntroVideoAssetsComponent implements OnInit {
         data: {
           notable: this.notable,
           assetType: assetType,
+          selectedAsset:
+            assetType === AssetType.backgroundVideo
+              ? this.notable.introVideoAssets?.background
+              : assetType === AssetType.brushDefinition
+              ? {
+                  ...this.notable.introVideoAssets?.brush,
+                  _id: this.notable.introVideoAssets.brush?.name,
+                }
+              : assetType === AssetType.audio
+              ? this.notable.introVideoAssets.soundtrack
+              : undefined,
         },
       })
       .afterClosed()

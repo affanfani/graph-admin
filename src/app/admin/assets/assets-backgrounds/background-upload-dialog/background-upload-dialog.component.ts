@@ -92,6 +92,9 @@ export class BackgroundUploadDialogComponent implements OnInit {
         name: this.assetTitle,
         type: AssetType.backgroundVideo,
         backgroundTextPosition: this.backgroundTextPosition,
+        backgroundIntroName: this.introVideo.filename,
+        backgroundLoopName: this.loopingVideo.filename,
+        backgroundOutroName: this.outroVideo.filename,
       };
 
       await Promise.all(

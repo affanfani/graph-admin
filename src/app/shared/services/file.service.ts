@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { drawImageOnCanvasCover } from '../utils/canvas.utils';
 import { ToastService } from './toast.service';
 
+// Video resolution
 export const VIDEO_WIDTH = 1920;
 export const VIDEO_HEIGHT = 1080;
 

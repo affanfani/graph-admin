@@ -66,13 +66,14 @@ export class MoreActionsAssetsComponent implements OnInit {
       assetType: AssetType.backgroundVideo,
       partialAssets: this.selectedItem,
       notableId: this.selectedItem.notableId,
+      backgroundVideosTitle: this.selectedItem.name,
     };
 
     this.dialogEditBackground
       .open(EditBackgroundUploadDialogComponent, {
-        width: '600px',
+        width: '580px',
         maxWidth: '95vw',
-        maxHeight: '90vh',
+        maxHeight: '92vh',
         data,
         autoFocus: false,
       })

@@ -11,6 +11,7 @@ import { FileUtils } from '../../utils/file.utils';
 export interface FileDetails {
   file?: File;
   filename?: string;
+  key?: string;
   size?: number;
   dataUrl?: string | ArrayBuffer | SafeResourceUrl;
   extension?: string;

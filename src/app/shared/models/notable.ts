@@ -28,10 +28,13 @@ export interface NotableAsset {
 
   backgroundIntroKey?: string | ArrayBuffer | SafeResourceUrl;
   backgroundIntroThumbnailKey?: string | ArrayBuffer | SafeResourceUrl;
+  backgroundIntroName?: string;
   backgroundLoopKey?: string | ArrayBuffer | SafeResourceUrl;
   backgroundLoopThumbnailKey?: string | ArrayBuffer | SafeResourceUrl;
+  backgroundLoopName?: string;
   backgroundOutroKey?: string | ArrayBuffer | SafeResourceUrl;
   backgroundOutroThumbnailKey?: string | ArrayBuffer | SafeResourceUrl;
+  backgroundOutroName?: string;
 }
 
 export interface NotableAssetDisplayed extends AssetResponseDto {
