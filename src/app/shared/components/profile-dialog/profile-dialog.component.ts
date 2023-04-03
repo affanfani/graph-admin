@@ -1,30 +1,23 @@
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import {
-  AfterViewInit,
-  Component,
-  EventEmitter,
-  Inject,
-  OnChanges,
-  OnInit,
-  Output,
-  SimpleChanges,
-} from '@angular/core';
-import { ToastService } from 'src/app/shared/services/toast.service';
-import { Admin, AdminType, AdminTypeAll } from '../../models/user';
+import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { Component, EventEmitter, Inject, Output } from '@angular/core';
+import { ToastService } from '../../services/toast.service';
 import { AuthService } from '../../services/auth.service';
 import { AdminUserService } from '../../services/admin-user.service';
-import { FileDetails } from '../upload/upload.component';
+import { AcceptedMimeTypes, FileDetails } from '../upload/upload.component';
 import { UploadService } from '../../services/upload.service';
 import { UploadScope } from '../../models/upload';
-import { UntilDestroy } from '@ngneat/until-destroy';
 import { ViewAsService } from '../../services/view-as.service';
+import { Admin, AdminTypeAll, AdminType } from '../../models/admin';
+import { SuccessDialogService } from '../../services/success-dialog.service';
 
-export interface DialogData extends Partial<Admin> {}
-export interface DialogCloseResult {
+export interface ProfileDialogData extends Partial<Admin> {
+  newPassword?: string;
+  confirmPassword?: string;
+}
+export interface ProfileDialogCloseResult {
   hasUploadedFile: boolean;
 }
 
-@UntilDestroy()
 @Component({
   selector: 'app-profile-dialog',
   templateUrl: './profile-dialog.component.html',
@@ -32,11 +25,15 @@ export interface DialogCloseResult {
 })
 export class ProfileDialogComponent {
   error: any;
+  isLoading = false;
+  hidePassword: boolean = true;
+  hideNewPassword: boolean = true;
+  hideConfirmPassword: boolean = true;
   isLoggingOut = false;
-  admineTypes = AdminTypeAll.map((item) => ({ label: item, value: item }));
-  superAdminType = AdminType.SUPERADMIN;
+  adminTypes = AdminTypeAll.map((item) => ({ label: item, value: item }));
   isChangingPassword = false;
   fileDetails: FileDetails;
+  acceptedMimeTypes = AcceptedMimeTypes;
 
   filename: string;
   hasUploadedFile = false;
@@ -45,59 +42,66 @@ export class ProfileDialogComponent {
 
   constructor(
     public dialogRef: MatDialogRef<ProfileDialogComponent>,
-    private toast: ToastService,
-    private auth: AuthService,
+    public dialogSuccess: MatDialog,
+    private toastService: ToastService,
+    private authService: AuthService,
     private adminUserService: AdminUserService,
     private uploadService: UploadService,
     private viewAsService: ViewAsService,
-    @Inject(MAT_DIALOG_DATA) public data: DialogData
+    @Inject(MAT_DIALOG_DATA) public data: ProfileDialogData,
+    private successDialogService: SuccessDialogService
   ) {}
 
   getUploadScope() {
-    const userType = this.auth.user.type;
+    const userType = this.authService.user.type;
     if (userType === AdminType.SUPERADMIN || userType === AdminType.CONCIERGE || userType === AdminType.BROKER) {
-      return UploadScope.adminProfile;
+      return UploadScope.adminProfilePicture;
     }
-    return UploadScope.userProfile;
+    return UploadScope.userProfilePicture;
   }
 
   async onSaveChanges(): Promise<void> {
-    await this.adminUserService.updateOne(this.auth.user._id, this.data);
-
-    // Upload new image only if user selected an image
-    if (this.fileDetails) {
-      this.hasUploadedFile = true;
-
-      await this.uploadService.uploadFile({
-        name: 'picture',
-        scope: this.getUploadScope(),
-        owner: this.auth.user._id,
-        file: this.fileDetails.file,
-        metadata: {
-          filename: this.fileDetails.filename,
-          height: this.fileDetails.height,
-          width: this.fileDetails.width,
-          size: this.fileDetails.size,
-        },
-      });
-    }
-
-    const closeResult: DialogCloseResult = {
+    const closeResult: ProfileDialogCloseResult = {
       hasUploadedFile: this.hasUploadedFile,
     };
-    this.dialogRef.close(closeResult);
+    this.isLoading = true;
+    try {
+      // Upload new image only if user selected an image
+      if (this.fileDetails) {
+        this.hasUploadedFile = true;
+        await this.uploadService.uploadFile({
+          name: this.fileDetails.filename,
+          scope: this.getUploadScope(),
+          owner: this.authService.user._id,
+          file: this.fileDetails.file,
+          metadata: {
+            filename: this.fileDetails.filename,
+            height: this.fileDetails.height,
+            width: this.fileDetails.width,
+            size: this.fileDetails.size,
+          },
+        });
+      }
+      await this.adminUserService.updateOne(this.authService.user._id, this.data);
+      this.dialogRef.close(closeResult);
+      this.toastService.showSuccess('Changes were saved');
+    } catch (error) {
+      this.toastService.showError(error);
+    } finally {
+      this.isLoading = false;
+    }
   }
 
   async onLogout() {
     try {
       this.isLoggingOut = true;
-      await this.auth.logout();
+      await this.authService.logout();
       this.logout.emit();
       this.viewAsService.updateVisibilityBanner(false);
     } catch (error) {
-      this.toast.showError(error);
+      this.toastService.showError(error);
     } finally {
-      const dialogCloseResult: DialogCloseResult = {
+      const dialogCloseResult: ProfileDialogCloseResult = {
         hasUploadedFile: this.hasUploadedFile,
       };
       this.dialogRef.close(dialogCloseResult);
@@ -106,7 +110,36 @@ export class ProfileDialogComponent {
   }
 
   togglePasswordField() {
-    // this.isChangingPassword = !this.isChangingPassword;
-    // TODO: implement on backend change password
+    this.isChangingPassword = !this.isChangingPassword;
+  }
+
+  onBack() {
+    this.error = '';
+    this.isChangingPassword = !this.isChangingPassword;
+    this.data.password = '';
+    this.data.newPassword = '';
+    this.data.confirmPassword = '';
+  }
+
+  async changePassword() {
+    this.isLoading = true;
+    try {
+      if (this.data.newPassword !== this.data.confirmPassword) {
+        throw Error('New password and confirm password must match.');
+      }
+
+      if (this.data.password === this.data.newPassword) {
+        throw Error('Your new password must be different than your current password.');
+      }
+
+      await this.authService.changeAdminPasswordFromModal(this.data._id, this.data.password, this.data.newPassword);
+      this.dialogRef.close();
+      await this.authService.logout();
+      this.successDialogService.openSuccessDialog();
+    } catch (error) {
+      this.error = error;
+    } finally {
+      this.isLoading = false;
+    }
   }
 }

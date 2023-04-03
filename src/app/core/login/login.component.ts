@@ -1,10 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from 'src/app/shared/services/auth.service';
-import { ToastService } from '../../shared/services/toast.service';
 import { environment } from '../../../environments/environment';
-import { ReCaptchaV3Service } from 'ng-recaptcha';
-import { take } from 'rxjs/operators';
+// import { ReCaptchaV3Service } from 'ng-recaptcha';
 
 @Component({
   selector: 'app-login',
@@ -15,10 +13,6 @@ export class LoginComponent implements OnInit {
   email: string;
   password: string;
   hidePassword: boolean = true;
-  inputId: string;
-  passwordId = 'password';
-  emailId = 'email';
-
   isLoading: boolean;
   error: any;
 
@@ -27,8 +21,8 @@ export class LoginComponent implements OnInit {
   constructor(
     private authService: AuthService,
     private router: Router,
-    private route: ActivatedRoute,
-    private recaptchaV3Service: ReCaptchaV3Service
+    // private recaptchaV3Service: ReCaptchaV3Service,
+    private route: ActivatedRoute
   ) {}
 
   public ngOnInit(): void {
@@ -41,13 +35,13 @@ export class LoginComponent implements OnInit {
     if (this.isLoading) return;
 
     try {
-      await this.validateCaptcha();
+      // await this.validateCaptcha();
 
       this.error = null;
       this.isLoading = true;
       await this.authService.login(this.email, this.password);
       const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') || '/admin';
-      this.router.navigate([returnUrl]).then();
+      this.router.navigateByUrl(returnUrl);
     } catch (error) {
       this.error = error;
     } finally {
@@ -55,17 +49,17 @@ export class LoginComponent implements OnInit {
     }
   }
 
-  private async validateCaptcha() {
-    // Skip checks if check is not enabled
-    if (!this.isCaptchaEnabled) return;
+  // private async validateCaptcha() {
+  //   // Skip checks if check is not enabled
+  //   if (!this.isCaptchaEnabled) return;
 
-    const token = await this.recaptchaV3Service.execute('login').toPromise();
+  //   const token = await this.recaptchaV3Service.execute('login').toPromise();
 
-    const isLegit = await this.authService.verifyCaptcha(token);
-    if (!isLegit) throw new Error('Captcha failed. Please try again later');
-  }
+  //   const isLegit = await this.authService.verifyCaptcha(token);
+  //   if (!isLegit) throw new Error('Captcha failed. Please try again later');
+  // }
 
-  public async setActiveInputId(id: string) {
-    this.inputId = id;
+  forgotPassword() {
+    this.router.navigate(['/forgot-password']);
   }
 }

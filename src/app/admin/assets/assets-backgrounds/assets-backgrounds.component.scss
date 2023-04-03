@@ -1,0 +1,25 @@
+.mat-column-backgroundTextPosition {
+  width: 70px;
+}
+
+.mat-column-intro,
+.mat-column-loop,
+.mat-column-outro {
+  width: 65px;
+  padding: 0 8px !important;
+}
+
+mat-button-toggle-group {
+  mat-button-toggle {
+    &.mat-button-toggle-checked {
+      background: #373737;
+    }
+
+    ::ng-deep {
+      .mat-button-toggle-label-content {
+        line-height: 40px;
+        padding: 0 16px;
+      }
+    }
+  }
+}

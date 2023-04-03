@@ -1,17 +1,5 @@
 .table-wrapper {
   background-color: #fff;
-  padding: 5px;
-}
-
-.search-and-table-selection {
-  display: flex;
-  flex-direction: row;
-  align-items: baseline;
-  padding-left: 5px;
-}
-
-.tabs-table {
-  width: 100%;
 }
 
 .table-hidden-cell {
@@ -21,11 +9,10 @@
 
 .table-tab-button-wrapper {
   display: grid;
+  justify-content: flex-end;
   grid-auto-flow: column;
-  align-items: flex-start;
-  padding: 0px;
+  padding-right: 8px;
   gap: 2px;
-  width: 100%;
 }
 
 .table-tab-button {
@@ -40,19 +27,21 @@
   border: none;
   text-transform: uppercase;
   flex-grow: 1;
+  width: 230px;
   cursor: pointer;
 
   &.active {
+    border: 1px solid #e6e6e6;
     background: #e6e6e6;
+  }
+
+  &.inactive {
+    border: 1px solid #ffffff;
   }
 }
 
 .mat-column-select {
   max-width: 40px;
-}
-
-.mat-column-profilePictureUrl {
-  max-width: 235px;
 }
 
 .mat-column-status {
@@ -63,11 +52,67 @@
   max-width: 200px;
 }
 
+// financials tab
+.mat-column-graphPrice,
+.mat-column-brokerTake,
+.mat-column-earnings,
+.mat-column-potentialEarnings {
+  width: 175.5px;
+}
+
+th.mat-header-cell {
+  &.mat-column-graphPrice,
+  &.mat-column-brokerTake,
+  &.mat-column-earnings,
+  &.mat-column-potentialEarnings,
+  &.mat-column-allRequests,
+  &.mat-column-unfulfilled,
+  &.mat-column-sold,
+  &.mat-column-declined,
+  &.mat-column-notes,
+  &.mat-column-socialLinks {
+    background-color: #e6e6e6 !important;
+  }
+}
+
 // graphs tab
 
 .mat-column-allRequests,
 .mat-column-unfulfilled,
 .mat-column-sold,
 .mat-column-declined {
-  max-width: 173.5px;
+  width: 175.5px;
+}
+
+// internal tab
+
+.mat-column-notes {
+  width: 506px;
+}
+.mat-column-socialLinks {
+  width: 196px;
+}
+
+.social-icons {
+  display: grid;
+  grid-auto-flow: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.social-links {
+  display: grid;
+  grid-auto-flow: column;
+  justify-content: space-between;
+  align-items: center;
+
+  p {
+    margin: 8px 0px;
+  }
+
+  i {
+    color: #515151;
+    font-size: 18px;
+  }
 }

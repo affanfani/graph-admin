@@ -1,13 +1,21 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { SelectionModel } from '@angular/cdk/collections';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { Admin, AdminStatus, AdminType, AdminTypeAll, Concierge } from '../../models/user';
 import { AdminUserService } from '../../services/admin-user.service';
 import { AuthService } from '../../services/auth.service';
 import { ToastService } from '../../services/toast.service';
 import { ViewAsService } from '../../services/view-as.service';
-import { OverviewService } from '../../services/overview.service';
+import { TabService } from '../../services/tab.service';
+import { AdminStatus, AdminType, AdminTypeAll, Admin } from '../../models/admin';
+import { User } from '../../models/user';
+import { MatDialog } from '@angular/material/dialog';
+import {
+  CloseEditAdminDialogComponent,
+  EditAdminDialogComponent,
+} from '../edit-admin-dialog/edit-admin-dialog.component';
+import { NotableAsset } from '../../models/notable';
+import { take } from 'rxjs/operators';
 
 @UntilDestroy()
 @Component({
@@ -15,23 +23,28 @@ import { OverviewService } from '../../services/overview.service';
   templateUrl: './more-actions.component.html',
   styleUrls: ['./more-actions.component.scss'],
 })
-export class MoreActionsComponent implements OnInit {
+export class MoreActionsComponent implements OnInit, OnChanges {
   error: any;
   adminStatuses = { ...AdminStatus };
   adminTypesEnum = { ...AdminType };
-  admineTypes = AdminTypeAll.map((item) => ({ label: item, value: item }));
-  @Input() isLoading = false;
-  @Input() viewAsUserId: string;
+  adminTypes = AdminTypeAll.map((item) => ({ label: item, value: item }));
+  isInvitedAdminsSelected = false;
 
-  @Input() selection?: SelectionModel<string>;
-  @Input() selectedId?: string;
+  @Input() isLoading = false;
+  @Input() isAllFromPageSelected = false;
+  @Input() selection: SelectionModel<string>;
+  @Input() admins: Admin[];
+  @Input() selectedId: string;
+  @Input() selectedItem: User | Admin;
   @Input() isOnTableView = false;
+  @Input() partialAssets: NotableAsset[] = [];
+  @Input('clearSelection') clearSelection: () => void;
 
   showBanner = true;
-
   viewAsUser: Admin;
   loggedInUser: Admin;
   userFullName: string;
+  isSendingInvite: boolean;
 
   constructor(
     public route: ActivatedRoute,
@@ -40,7 +53,8 @@ export class MoreActionsComponent implements OnInit {
     private toast: ToastService,
     private authService: AuthService,
     private viewAsService: ViewAsService,
-    public overviewService: OverviewService
+    public tabService: TabService,
+    public dialog: MatDialog
   ) {}
 
   async ngOnInit() {
@@ -61,13 +75,53 @@ export class MoreActionsComponent implements OnInit {
     }
   }
 
+  ngOnChanges(changes: SimpleChanges) {
+    if (this.selection?.selected?.length < 2 || !this.admins || this.admins.length < 2 || !this.isAllFromPageSelected) {
+      this.isInvitedAdminsSelected = false;
+      return;
+    }
+
+    let isOneInvitedAdminSelected = false;
+    this.admins.map((admin) => {
+      if (admin.status === AdminStatus.INVITED) {
+        this.selection?.selected.map((item) => {
+          if (admin._id === item) {
+            isOneInvitedAdminSelected = true;
+          }
+        });
+      }
+    });
+
+    if (isOneInvitedAdminSelected) {
+      this.isInvitedAdminsSelected = true;
+    } else {
+      this.isInvitedAdminsSelected = false;
+    }
+  }
+
   buildUserFullName() {
     this.userFullName = this.viewAsUser.firstName.concat(' ').concat(this.viewAsUser.lastName);
   }
 
   async refreshUser() {
+    if (this.isOnTableView) {
+      return;
+    }
     this.viewAsUser = await this.adminUserService.getOne(this.viewAsUser._id);
     this.buildUserFullName();
+  }
+
+  async resendInvite(id: string) {
+    this.isSendingInvite = true;
+    try {
+      const admin = await this.adminUserService.getOne(id);
+      await this.adminUserService.resendInvite(admin.email);
+      this.toast.showSuccess('Invitation resent');
+    } catch (error) {
+      this.toast.showError(error);
+    } finally {
+      this.isSendingInvite = false;
+    }
   }
 
   async changeAdminStatus(id: string, status: AdminStatus) {
@@ -85,14 +139,12 @@ export class MoreActionsComponent implements OnInit {
     }
   }
 
-  async changeMultipleAdminStatus(status: AdminStatus) {
+  async bulkChangeAdminStatus(status: AdminStatus) {
     try {
       this.error = null;
       this.isLoading = true;
 
-      for (const item of this.selection.selected) {
-        await this.adminUserService.updateOne(item, { status });
-      }
+      await this.adminUserService.updateManyStatus(this.selection.selected, status);
       this.toast.show('Users updated');
     } catch (error) {
       this.error = error;
@@ -105,12 +157,11 @@ export class MoreActionsComponent implements OnInit {
     // get return route
     const returnUrl = this.router.routerState.snapshot.url;
 
-    if (this.isOnTableView) {
-      this.viewAsUser = await this.adminUserService.getOne(this.selectedId);
-      this.buildUserFullName();
-    }
+    this.viewAsUser = this.selectedItem as Admin;
+    this.buildUserFullName();
+
     // log in as view user
-    await this.authService.loginViewAsUser(this.viewAsUser.email, returnUrl);
+    await this.authService.impersonate(this.viewAsUser._id, returnUrl);
 
     // show user name on banner
     this.viewAsService.updateUserFullName(this.userFullName);
@@ -120,5 +171,23 @@ export class MoreActionsComponent implements OnInit {
 
     // redirect to dashboard
     await this.router.navigate(['/']);
+  }
+
+  openEditAdminDialog() {
+    this.dialog
+      .open(EditAdminDialogComponent, {
+        width: '560px',
+        data: {
+          ...this.selectedItem,
+          fullName: this.selectedItem.fullName || this.selectedItem.firstName + ' ' + this.selectedItem.lastName,
+        },
+      })
+      .afterClosed()
+      .pipe(take(1))
+      .subscribe((result: CloseEditAdminDialogComponent) => {
+        if (result?.hasChangedRole || result?.hasDeletedUser) {
+          this.clearSelection();
+        }
+      });
   }
 }

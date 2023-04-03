@@ -46,6 +46,7 @@ import { SelectHttpFilterComponent } from './components/select-http-filter/selec
 import { SelectHttpInputComponent } from './components/select-http-input/select-http-input.component';
 import { DateRangeFilterComponent } from './components/date-range-filter/date-range-filter.component';
 import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatDateFormats, MatNativeDateModule, MAT_DATE_FORMATS, MAT_NATIVE_DATE_FORMATS } from '@angular/material/core';
 import { DateFilterComponent } from './components/date-filter/date-filter.component';
 import { DateInputComponent } from './components/date-input/date-input.component';
@@ -56,7 +57,32 @@ import { ProfileDialogComponent } from './components/profile-dialog/profile-dial
 import { NotableTableComponent } from './components/notable-table/notable-table.component';
 import { MoreActionsComponent } from './components/more-actions/more-actions.component';
 import { ViewAsBannerComponent } from './components/view-as-banner/view-as-banner.component';
-
+import { TrackRecordComponent } from './components/track-record/track-record.component';
+import { AddAdminDialogComponent } from './components/add-admin-dialog/add-admin-dialog.component';
+import { NumbersOnlyDirective } from './directives/numbers-only.directive';
+import { ValidPhoneNumberDirective } from './directives/valid-phone-number.directive';
+import { GreaterThanZeroDirective } from './directives/greater-than-zero.directive';
+import { EditAdminDialogComponent } from './components/edit-admin-dialog/edit-admin-dialog.component';
+import { TimeDisplayPipe } from './pipes/time-display.pipe';
+import { PasswordConstraintsComponent } from './components/password-constraints/password-constraints.component';
+import { UploadAssetsDialogComponent } from './components/upload-assets-dialog/upload-assets-dialog.component';
+import { UploadAssetComponent } from './components/upload-asset/upload-asset.component';
+import { AssetComponent } from './components/asset/asset.component';
+import { VideoOverlayComponent } from './components/video-overlay/video-overlay.component';
+import { TrimFileExtensionPipe } from './pipes/trim-file-extension.pipe';
+import { QRCodeModule } from 'angularx-qrcode';
+import { MoreActionsAssetsComponent } from './components/more-actions-assets/more-actions-assets.component';
+import { SelectSoundtrackCategoryHeaderComponent } from './components/select-soundtrack-category-header/select-soundtrack-category-header.component';
+import { EditSoundtracksCategoriesDialogComponent } from './components/edit-soundtracks-categories-dialog/edit-soundtracks-categories-dialog.component';
+import { ItemSelectionTextComponent } from './components/item-selection-text/item-selection-text.component';
+import { DragDropModule } from '@angular/cdk/drag-drop';
+import { SortByColumnNameComponent } from './components/sort-by-column-name/sort-by-column-name.component';
+import { SortBySoundtrackCategoryComponent } from './components/sort-by-soundtrack-category/sort-by-soundtrack-category.component';
+import { SortByStatusComponent } from './components/sort-by-status/sort-by-status.component';
+import { AssetPreviewComponent } from './components/asset-preview/asset-preview.component';
+import { LogoComponent } from './components/logo/logo.component';
+import { EditBackgroundUploadDialogComponent } from './components/edit-background-upload-dialog/edit-background-upload-dialog.component';
+import { TrimFileNamePipe } from './pipes/trim-file-name.pipe';
 registerLocaleData(localeEnGb);
 
 export const DATE_FORMATS: MatDateFormats = {
@@ -88,9 +114,19 @@ const materialModules = [
   MatNativeDateModule,
   MatSnackBarModule,
   MatTabsModule,
+  MatButtonToggleModule,
 ];
 
-const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientModule, NgSelectModule, PickerModule];
+const usedModules = [
+  FormsModule,
+  ReactiveFormsModule,
+  DragDropModule,
+  RouterModule,
+  HttpClientModule,
+  NgSelectModule,
+  PickerModule,
+  QRCodeModule,
+];
 
 @NgModule({
   declarations: [
@@ -117,6 +153,8 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     IsVideoPipe,
     MoneyTransformPipe,
     ArraySumPipe,
+    TrimFileExtensionPipe,
+    TrimFileNamePipe,
     SelectFilterComponent,
     SelectHttpFilterComponent,
     SelectHttpInputComponent,
@@ -129,6 +167,28 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     NotableTableComponent,
     MoreActionsComponent,
     ViewAsBannerComponent,
+    TrackRecordComponent,
+    AddAdminDialogComponent,
+    NumbersOnlyDirective,
+    ValidPhoneNumberDirective,
+    GreaterThanZeroDirective,
+    EditAdminDialogComponent,
+    TimeDisplayPipe,
+    PasswordConstraintsComponent,
+    UploadAssetsDialogComponent,
+    UploadAssetComponent,
+    AssetComponent,
+    MoreActionsAssetsComponent,
+    SelectSoundtrackCategoryHeaderComponent,
+    EditSoundtracksCategoriesDialogComponent,
+    ItemSelectionTextComponent,
+    VideoOverlayComponent,
+    SortByColumnNameComponent,
+    SortBySoundtrackCategoryComponent,
+    SortByStatusComponent,
+    AssetPreviewComponent,
+    LogoComponent,
+    EditBackgroundUploadDialogComponent,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -138,6 +198,8 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     AvatarComponent,
     ImagePreloaderDirective,
     TextHumanizePipe,
+    TrimFileExtensionPipe,
+    TrimFileNamePipe,
     BadgeComponent,
     TooltipRendererDirective,
     LoadingDirective,
@@ -167,6 +229,28 @@ const usedModules = [FormsModule, ReactiveFormsModule, RouterModule, HttpClientM
     NotableTableComponent,
     MoreActionsComponent,
     ViewAsBannerComponent,
+    TrackRecordComponent,
+    AddAdminDialogComponent,
+    NumbersOnlyDirective,
+    ValidPhoneNumberDirective,
+    GreaterThanZeroDirective,
+    EditAdminDialogComponent,
+    TimeDisplayPipe,
+    PasswordConstraintsComponent,
+    UploadAssetsDialogComponent,
+    UploadAssetComponent,
+    AssetComponent,
+    MoreActionsAssetsComponent,
+    SelectSoundtrackCategoryHeaderComponent,
+    EditSoundtracksCategoriesDialogComponent,
+    ItemSelectionTextComponent,
+    VideoOverlayComponent,
+    SortByColumnNameComponent,
+    SortBySoundtrackCategoryComponent,
+    SortByStatusComponent,
+    AssetPreviewComponent,
+    LogoComponent,
+    EditBackgroundUploadDialogComponent,
   ],
   providers: [
     {

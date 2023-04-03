@@ -1,9 +1,14 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable, ReplaySubject, Subject } from 'rxjs';
+import { BehaviorSubject, firstValueFrom, Observable, ReplaySubject, Subject } from 'rxjs';
 import { Router } from '@angular/router';
-import { Admin } from '../models/user';
 import { HttpClient } from '@angular/common/http';
 import { ViewAsService } from './view-as.service';
+import { Admin } from '../models/admin';
+
+interface AuthResponse {
+  admin: Admin;
+  authToken: string;
+}
 
 @Injectable({
   providedIn: 'root',
@@ -61,13 +66,11 @@ export class AuthService {
       throw new Error('Invalid email or password');
     }
 
-    const resp = await this.http
-      .post<{ admin: Admin; authToken: string }>('auth/login', { email, password })
-      .toPromise();
+    const resp = await this.http.post<AuthResponse>('auth/login', { email, password }).toPromise();
     this.handleLoginResponse(resp, rememberMe);
   }
 
-  private handleLoginResponse(resp: { admin: Admin; authToken: string }, rememberMe = true) {
+  private handleLoginResponse(resp: AuthResponse, rememberMe = true) {
     const { admin, authToken } = resp;
 
     if (rememberMe) {
@@ -81,21 +84,19 @@ export class AuthService {
     this.userSubject.next(admin);
   }
 
-  async loginViewAsUser(email: string, returnUrl: string) {
-    if (!email) {
-      throw new Error('Invalid email');
-    }
-
-    const resp = await this.http
-      .post<{ admin: Admin; authToken: string }>('auth/login-view-as-user', { email })
-      .toPromise();
-    this.handleLoginViewAsUserResponse(resp, returnUrl);
+  async updateAdmin(admin: Admin) {
+    sessionStorage.setItem('admin', JSON.stringify(admin));
+    this.userSubject.next(admin);
   }
 
-  private handleLoginViewAsUserResponse(resp: { admin: Admin; authToken: string }, returnUrl: string) {
-    const { admin, authToken } = resp;
+  async impersonate(adminId: string, returnUrl: string) {
+    if (!adminId) {
+      throw new Error('Please provide a user id to impersonate');
+    }
 
-    sessionStorage.setItem('returnUrlViewAsUser', returnUrl);
+    const { admin, authToken } = await firstValueFrom(this.http.post<AuthResponse>('auth/impersonate', { adminId }));
+
+    sessionStorage.setItem('returnUrlViewAsUser', encodeURI(returnUrl));
     sessionStorage.setItem('authTokenViewAsUser', authToken);
     sessionStorage.setItem('adminViewAsUser', JSON.stringify(admin));
     this.tokenSubject.next(authToken);
@@ -104,11 +105,11 @@ export class AuthService {
   }
 
   handleReturnFromViewAs() {
-    // get admin from session storage
-    const admin: Admin = JSON.parse(sessionStorage.getItem('admin'));
+    // get admin from session storage or local storage
+    const admin: Admin = JSON.parse(sessionStorage.getItem('admin')) || JSON.parse(localStorage.getItem('admin'));
 
-    // get authToken from session storage
-    const authToken: string = sessionStorage.getItem('authToken');
+    // get authToken from session storage or local storage
+    const authToken: string = sessionStorage.getItem('authToken') || localStorage.getItem('authToken');
 
     // update token subject
     this.tokenSubject.next(authToken);
@@ -155,5 +156,35 @@ export class AuthService {
     const { ok } = await this.http.post<{ ok: boolean }>('captcha', { token }, { params: queryParams }).toPromise();
 
     return ok;
+  }
+
+  async changeAdminPasswordByEmailToken(token: string, newPassword: string) {
+    return firstValueFrom(this.http.post<any>('auth/change-password/email', { token, newPassword }));
+  }
+
+  async changeAdminPasswordFromModal(userId: string, currentPassword: string, newPassword: string) {
+    return firstValueFrom(
+      this.http.post<any>('auth/change-password/profile', { userId, currentPassword, newPassword })
+    );
+  }
+
+  async joinBusiness(token: string, password: string) {
+    return firstValueFrom(this.http.post<any>('auth/join-business', { token, password }));
+  }
+
+  async getAdminByInvitationToken(token: string) {
+    return firstValueFrom(this.http.get<any>(`auth/join-business/${token}`));
+  }
+
+  async forgotAdminPassword(email: string) {
+    return firstValueFrom(this.http.post<any>('auth/forgot-password', { email }));
+  }
+
+  async changeEmail(currentEmail: string, newEmail: string) {
+    return firstValueFrom(this.http.post<any>('auth/send-change-email', { currentEmail, newEmail }));
+  }
+
+  async getAdminWithEmailChange(token: string) {
+    return firstValueFrom(this.http.get<any>(`auth/change-email/${token}`));
   }
 }

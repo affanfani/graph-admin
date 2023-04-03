@@ -1,8 +1,8 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { UserService } from 'src/app/shared/services/user.service';
-import { AdminTypeAll, Concierge, AdminStatus } from '../../../../shared/models/user';
+import { AdminStatus, AdminTypeAll, Concierge } from 'src/app/shared/models/admin';
+import { NotableService } from 'src/app/shared/services/notable.service';
 import { AdminUserService } from '../../../../shared/services/admin-user.service';
 
 @UntilDestroy()
@@ -11,10 +11,10 @@ import { AdminUserService } from '../../../../shared/services/admin-user.service
   templateUrl: './overview-user-profile-concierge.component.html',
   styleUrls: ['./overview-user-profile-concierge.component.scss'],
 })
-export class OverviewUserProfileConciergeComponent {
+export class OverviewUserProfileConciergeComponent implements OnInit {
   error: any;
   adminStatuses = { ...AdminStatus };
-  admineTypes = AdminTypeAll.map((item) => ({ label: item, value: item }));
+  adminTypes = AdminTypeAll.map((item) => ({ label: item, value: item }));
   @Input() isLoading = false;
 
   user: Concierge;
@@ -23,7 +23,7 @@ export class OverviewUserProfileConciergeComponent {
     public route: ActivatedRoute,
     private adminUserService: AdminUserService,
     public router: Router,
-    private userService: UserService
+    private notableService: NotableService
   ) {}
 
   ngOnInit() {
@@ -37,7 +37,7 @@ export class OverviewUserProfileConciergeComponent {
       .subscribe(async () => {
         await this.refreshUser();
       });
-    this.userService
+    this.notableService
       .dataChanged$()
       .pipe(untilDestroyed(this))
       .subscribe(async () => {

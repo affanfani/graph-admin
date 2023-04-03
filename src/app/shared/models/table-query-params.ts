@@ -1,4 +1,5 @@
-import { AdminType } from './user';
+import { AdminType } from './admin';
+import { AssetTab, AssetType } from './asset';
 
 export interface TableQueryParams {
   start?: number;
@@ -7,5 +8,7 @@ export interface TableQueryParams {
   sortOrder?: '' | 'asc' | 'desc';
   search?: string;
   adminType?: AdminType;
+  assetType?: AssetType;
+  assetTab?: AssetTab;
   [key: string]: any;
 }

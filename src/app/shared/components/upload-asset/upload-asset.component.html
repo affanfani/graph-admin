@@ -1,0 +1,67 @@
+<section class="upload-asset size-{{ size }}">
+  <p
+    *ngIf="size === 'big' && (assetType === allAssetType.backgroundVideo || assetType === allAssetType.brush)"
+    class="accepted-formats"
+  >
+    Accepted formats: .mp4
+  </p>
+  <p *ngIf="size === 'big' && assetType === allAssetType.audio" class="accepted-formats">Accepted formats: .mp3</p>
+  <div
+    appDragDrop
+    [appLoading]="isLoading"
+    (click)="multipleAudioFilesInput.click()"
+    (fileDropped)="onMultipleFilesSelected($event)"
+    class="placeholder-asset cursor-pointer"
+    [class.small-box]="size === 'small' || pendingUploadFiles.length"
+    [class.large-box]="size === 'big' && !pendingUploadFiles.length"
+    [class.is-adding-notable]="isAddingNotable"
+    *ngIf="size === 'big' || multiple || pendingUploadFiles.length === 0"
+  >
+    <div *ngIf="!isAddingNotable" class="upload-text-and-icon">
+      <div class="center">
+        <img src="/assets/images/icons/{{ iconDisplay }}.svg" />
+      </div>
+      <p class="message">Drag and drop {{ fileCategoryMessage }} here or</p>
+      <div class="browse-files-text">
+        <div class="text-wrapper">
+          <p>Browse files</p>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="isAddingNotable" class="upload-text-and-icon is-adding-notable">
+      <p class="message">Upload assets</p>
+      <div class="center">
+        <img src="/assets/images/icons/choose-video.svg" />
+      </div>
+    </div>
+
+    <input
+      type="file"
+      #multipleAudioFilesInput
+      [multiple]="multiple"
+      style="display: none"
+      [accept]="acceptedFiles"
+      (change)="onMultipleFilesSelected($event.target.files)"
+      (click)="$event.target.value = null"
+    />
+  </div>
+
+  <div *ngIf="pendingUploadFiles.length" class="uploaded-files thin-scrollbar">
+    <ng-container *ngFor="let pendingAsset of pendingUploadFiles; index as i">
+      <app-asset
+        [isOnModal]="true"
+        [shouldPreloadAsset]="true"
+        [isLocalFile]="true"
+        [givenAsset]="pendingAsset"
+        (saveRenameChange)="onSaveRename($event, i)"
+        (removeItemChange)="onRemove($event, i)"
+        (backgroundTextPositionChange)="onBackgroundPositionChange($event, i)"
+        [isInputDisabled]="disableRename"
+        [class.no-padding]="size === 'small'"
+        [hideEdit]="hideEdit"
+        [shouldHaveWideEditArea]="shouldHaveWideEditArea"
+      ></app-asset>
+    </ng-container>
+  </div>
+</section>

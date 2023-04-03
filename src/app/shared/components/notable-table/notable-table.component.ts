@@ -1,67 +1,79 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { User, UserStatus } from '../../models/user';
-import { OverviewService } from '../../services/overview.service';
+import { AddOrEditNotableComponent } from 'src/app/admin/overview/overview-notable/add-or-edit-notable/add-or-edit-notable.component';
+import { AddOrEditNotableProfileDialog } from 'src/app/admin/overview/overview-notable/overview-user-profile-notable/notable-details/notable-details.component';
+import { AdminType } from '../../models/admin';
+import { Notable, NotableStatus } from '../../models/notable';
+import { AuthService } from '../../services/auth.service';
+import { NotableService } from '../../services/notable.service';
+import { TabService } from '../../services/tab.service';
 import { ToastService } from '../../services/toast.service';
-import { UserService } from '../../services/user.service';
+import { Constants } from '../../utils/constants';
 import { DataTableComponent } from '../data-table.component';
 
 export enum NotableTabs {
   financials = 'Financials',
-  graphs = 'Graphs',
-  internal = 'Internal',
+  // requests = 'Requests',
+  // internal = 'Internal',
 }
-
-@UntilDestroy()
 @Component({
   selector: 'app-notable-table',
   templateUrl: './notable-table.component.html',
   styleUrls: ['./notable-table.component.scss'],
 })
-export class NotableTableComponent extends DataTableComponent<User> implements OnInit, OnChanges {
+export class NotableTableComponent extends DataTableComponent<Notable> implements OnInit, OnChanges {
   displayedColumns = [
     'select',
-    'profilePictureUrl',
+    'firstName',
     'status',
     'lastActivity',
     'graphPrice',
     'brokerTake',
-    'potentialEarnings',
-    'earnings',
+    // 'earnings',
+    // 'potentialEarnings',
   ];
 
-  displayedColumnsGraphs = [
-    'select',
-    'profilePictureUrl',
-    'status',
-    'lastActivity',
-    'allRequests',
-    'unfulfilled',
-    'sold',
-    'declined',
-  ];
+  // displayedColumnsGraphs = [
+  //   'select',
+  //   'firstName',
+  //   'status',
+  //   'lastActivity',
+  //   'allRequests',
+  //   'unfulfilled',
+  //   'sold',
+  //   'declined',
+  // ];
 
-  displayedColumnsInternal = ['select', 'profilePictureUrl', 'status', 'lastActivity', 'notes', 'socialLinks'];
+  // displayedColumnsInternal = ['select', 'firstName', 'status', 'lastActivity', 'notes', 'socialLinks'];
 
-  userStatuses = { ...UserStatus };
+  userStatuses = NotableStatus;
 
   @Input() isLoading = false;
-  @Input() data: User[];
+  @Input() data: Notable[];
+  @Input() dataTable: Notable[];
+  @Input() dataLengthPaginator: number;
+  @Input() activePagePaginator: number;
+  @Input() activeLengthPaginator: number;
+  @Input() pageSizeOptionsPaginator: number[];
+  @Input() showDefaultPaginator = true;
   @Input() take: number;
   @Input() shouldShowAddButton = true;
+
   tabsTypeAll = Object.values(NotableTabs);
   tabs = NotableTabs;
   activeTab: NotableTabs;
 
   constructor(
     public route: ActivatedRoute,
-    private userService: UserService,
+    private notableService: NotableService,
     public router: Router,
     private toast: ToastService,
-    public overviewService: OverviewService
+    public tabService: TabService,
+    public dialog: MatDialog,
+    public auth: AuthService
   ) {
-    super(userService);
+    super(notableService, Constants.overviewTabs.notables);
   }
 
   ngOnInit() {
@@ -69,7 +81,15 @@ export class NotableTableComponent extends DataTableComponent<User> implements O
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    this.data = changes.data.currentValue;
+    this.data = changes.data?.currentValue;
+    this.dataLength = this.data?.length ?? 0;
+    if (!this.data && this.dataTable) {
+      this.data = this.dataTable;
+    }
+  }
+
+  get isSuperadmin() {
+    return this.auth.user.type === AdminType.SUPERADMIN;
   }
 
   changeActiveTab(tab: NotableTabs) {
@@ -84,21 +104,21 @@ export class NotableTableComponent extends DataTableComponent<User> implements O
     switch (this.activeTab) {
       case this.tabs.financials:
         return this.displayedColumns;
-      case this.tabs.graphs:
-        return this.displayedColumnsGraphs;
-      case this.tabs.internal:
-        return this.displayedColumnsInternal;
+      // case this.tabs.requests:
+      //   return this.displayedColumnsGraphs;
+      // case this.tabs.internal:
+      //   return this.displayedColumnsInternal;
       default:
         return this.displayedColumns;
     }
   }
 
-  async changeNotableStatus(id: string, status: UserStatus) {
+  async changeNotableStatus(id: string, status: NotableStatus) {
     try {
       this.error = null;
       this.isLoading = true;
-
-      await this.userService.updateOne(id, { status });
+      await this.notableService.updateOne(id, { status });
+      this.clearSelection();
       this.toast.show('User updated');
     } catch (error) {
       this.error = error;
@@ -107,19 +127,38 @@ export class NotableTableComponent extends DataTableComponent<User> implements O
     }
   }
 
-  async changeMultipleNotableStatus(status: UserStatus) {
+  async bulkChangeNotableStatus(status: NotableStatus) {
     try {
       this.error = null;
       this.isLoading = true;
-
-      for (const item of this.selection.selected) {
-        await this.userService.updateOne(item, { status });
-      }
+      await this.notableService.updateManyStatus(this.selection.selected, status);
+      this.clearSelection();
       this.toast.show('Users updated');
     } catch (error) {
       this.error = error;
     } finally {
       this.isLoading = false;
     }
+  }
+
+  addOrEditNotableProfile(mode: 'add' | 'edit', selectedItem?: Notable) {
+    document.body.classList.add('hide-scrollbar');
+    const data: AddOrEditNotableProfileDialog = {
+      mode,
+      ...(mode === 'edit' && selectedItem && { notable: selectedItem }),
+    };
+    this.dialog
+      .open(AddOrEditNotableComponent, {
+        width: '100vw',
+        height: '100vh',
+        maxWidth: '100vw',
+        data,
+      })
+      .afterClosed()
+      .subscribe((result) => {
+        if (!result) return;
+        // if result is true, changes have been made
+        this.clearSelection();
+      });
   }
 }

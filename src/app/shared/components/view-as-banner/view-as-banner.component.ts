@@ -37,6 +37,6 @@ export class ViewAsBannerComponent implements OnInit {
     this.viewAsService.updateVisibilityBanner(false);
 
     // and redirect to the profile page admin was viewing
-    await this.router.navigate([returnUrl]);
+    await this.router.navigateByUrl(decodeURI(returnUrl));
   }
 }

@@ -1,10 +1,13 @@
 import { Component, ViewEncapsulation } from '@angular/core';
-import { Admin, AdminType } from 'src/app/shared/models/user';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Admin, AdminType } from 'src/app/shared/models/admin';
 import { AuthService } from 'src/app/shared/services/auth.service';
-import { OverviewService } from '../../../app/shared/services/overview.service';
+import { ViewAsService } from 'src/app/shared/services/view-as.service';
+import { Constants } from 'src/app/shared/utils/constants';
+import { StringUtils } from 'src/app/shared/utils/string.utils';
+import { TabService } from '../../../app/shared/services/tab.service';
 
-export const LINKS_OVERVIEW = ['concierge', 'brokers', 'notables'];
-
+@UntilDestroy()
 @Component({
   selector: 'app-overview',
   templateUrl: './overview.component.html',
@@ -13,13 +16,31 @@ export const LINKS_OVERVIEW = ['concierge', 'brokers', 'notables'];
 })
 export class OverviewComponent {
   displayedColumns = ['email', 'type', 'status', 'joinDate', 'actions'];
-  links = [...LINKS_OVERVIEW];
-  linksConcierge = [LINKS_OVERVIEW[2], LINKS_OVERVIEW[1]];
+  tabs = [
+    Constants.overviewTabs.concierges,
+    Constants.overviewTabs.brokers,
+    Constants.overviewTabs.notables,
+    Constants.overviewTabs.customers,
+  ];
+  tabsConcierge = [Constants.overviewTabs.notables, Constants.overviewTabs.brokers];
 
   user: Admin;
   adminType = AdminType;
 
-  constructor(public overviewService: OverviewService, private authService: AuthService) {
+  constructor(public tabService: TabService, private authService: AuthService, private viewAsService: ViewAsService) {
     this.user = this.authService.user;
+  }
+
+  ngOnInit(): void {
+    this.viewAsService
+      .dataChanged$()
+      .pipe(untilDestroyed(this))
+      .subscribe(() => {
+        this.user = this.authService.user;
+      });
+  }
+
+  changeTab(tab: string) {
+    this.tabService.tabEntity = StringUtils.removePlural(tab);
   }
 }

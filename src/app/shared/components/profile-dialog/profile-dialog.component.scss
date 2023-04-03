@@ -1,148 +1,43 @@
-.mat-dialog-content {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  max-height: 95vh;
-}
+.profile-settings-wrapper {
+  padding: 20px 24px 18px 24px;
 
-.mat-dialog-title {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 20px;
-  color: #373737;
-  flex: none;
-}
-
-.mat-dialog-actions {
-  display: flex;
-  width: 100%;
-  flex-direction: column;
-  gap: 16px;
-  margin-bottom: 0px;
-}
-
-.mat-dialog-actions .mat-button-base + .mat-button-base,
-.mat-dialog-actions .mat-mdc-button-base + .mat-mdc-button-base {
-  margin-left: 0px;
-}
-
-.mat-dialog-actions .mat-button {
-  width: 100%;
-}
-
-button.mat-button {
-  width: fit-content;
-}
-
-.dialog-header {
-  display: flex;
-  flex-direction: row;
-  align-items: baseline;
-  justify-content: space-between;
-}
-
-.mat-dialog-close {
-  font-size: 12px;
-  width: fit-content !important;
-  cursor: pointer;
-}
-
-.save-changes-button {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  padding: 10px 12px;
-  background: #e6e6e6;
-  height: 40px;
-  border: 1px solid #e6e6e6;
-}
-
-.log-out-button {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  padding: 10px 12px;
-  border: 1px solid #dbdbdb;
-  height: 40px;
-}
-
-.log-out-button,
-.save-changes-button {
-  p {
-    font-weight: 500;
-    font-size: 14px;
-    color: #b1b1b1;
+  #email {
+    color: #636363;
+    background-color: #f9f9f9;
   }
-}
 
-.disable-save {
-  p {
-    font-weight: 500;
-    font-size: 14px;
-    color: #515151;
+  .dialog-header {
+    .change-password-top {
+      display: grid;
+      grid-auto-flow: column;
+      align-items: center;
+      gap: 20px;
+
+      button {
+        margin-left: -10px;
+      }
+    }
   }
-}
 
-.close-button {
-  padding: 0;
-  margin: 0;
-  background-color: transparent;
-  border: none;
-}
+  .change-password-form {
+    .password-input {
+      &.ng-untouched {
+        & ~ img {
+          opacity: 0.3;
+        }
+      }
 
-.close-button:focus {
-  border: none;
-}
+      &.ng-touched.ng-invalid {
+        & ~ img {
+          top: 0px;
+        }
+      }
 
-.close-button:focus-visible {
-  outline: none;
-}
-
-.user-image-and-details {
-  display: flex;
-  gap: 36px;
-}
-
-.user-name-details {
-  display: flex;
-  gap: 12px;
-}
-
-.user-image-camera {
-  flex-shrink: 2;
-}
-
-.user-name-details-type {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.user-email-password {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  margin-bottom: 20px;
-}
-
-.change-password {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  padding: 10px 12px;
-  height: 40px;
-  border: 1px solid #dbdbdb;
-  width: fit-content;
-  background-color: transparent;
-
-  p {
-    padding: 0px;
-    font-size: 14px;
-    font-weight: 500;
-    color: #515151;
+      &:focus-within {
+        & ~ img {
+          opacity: 1;
+        }
+      }
+    }
   }
 }

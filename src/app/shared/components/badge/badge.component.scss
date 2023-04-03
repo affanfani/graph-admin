@@ -1,13 +1,77 @@
 span {
-  padding: 0 7px;
-  border-radius: 100px;
-  color: white;
-  font-weight: 500;
-  font-size: 0.8rem;
+  border-radius: 8px;
+  font-weight: 400;
+  font-size: 12px;
   display: inline-flex;
+  padding: 2px 8px;
+  gap: 4px;
   min-width: 24px;
   min-height: 24px;
   align-items: center;
   justify-content: center;
-  line-height: 1;
+  line-height: 0;
+  border: 1px solid;
+
+  &.bg-approve {
+    color: hsla(0, 0%, 22%, 1);
+    border: 0px;
+    background-color: #f6f6f6;
+  }
+
+  &.bg-active {
+    color: hsla(158, 50%, 34%, 1);
+    border-color: hsla(158, 50%, 34%, 0.2);
+  }
+
+  &.bg-inactive {
+    color: hsla(48, 89%, 29%, 1);
+    border-color: hsla(48, 63%, 82%, 1);
+  }
+
+  &.bg-paused {
+    color: hsla(0, 0%, 52%, 1);
+    border-color: hsla(0, 0%, 90%, 1);
+  }
+
+  &.bg-disabled {
+    color: hsla(0, 0%, 69%, 1);
+    border-color: hsla(0, 0%, 90%, 1);
+  }
+
+  &.bg-away {
+    color: hsla(29, 100%, 37%, 1);
+    border-color: hsla(29, 100%, 37%, 0.2);
+  }
+
+  &.bg-pending {
+    color: hsla(0, 0%, 52%, 1);
+    border-color: hsla(0, 0%, 86%, 1);
+  }
+
+  &.bg-blocked {
+    color: hsla(0, 43%, 47%, 1);
+    border-color: hsla(0, 80%, 29%, 0.16);
+  }
+
+  &.bg-reported,
+  &.bg-unknown,
+  &.bg-invited {
+    color: hsla(0, 0%, 39%, 1);
+    border-color: hsla(0, 0%, 90%, 1);
+  }
+
+  &.bg-showing {
+    color: hsla(158, 50%, 34%, 1);
+    border-color: hsla(158, 50%, 34%, 0.2);
+  }
+
+  &.bg-soundtrack-category {
+    background: rgba(39, 39, 39, 0.04);
+    border-radius: 4px;
+    border: none;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    color: #272727;
+  }
 }

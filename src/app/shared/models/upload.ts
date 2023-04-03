@@ -16,7 +16,7 @@ export interface Upload {
 export interface UploadRequest {
   name: string;
   scope: UploadScope;
-  owner: string;
+  owner?: string;
   file: File;
   metadata?: Upload['metadata'];
 }
@@ -46,6 +46,21 @@ export interface UploadData {
 }
 
 export enum UploadScope {
-  userProfile = 'userProfilePicture',
-  adminProfile = 'adminProfilePicture',
+  userProfilePicture = 'userProfilePicture',
+  adminProfilePicture = 'adminProfilePicture',
+  generalBrush = 'generalBrush',
+  generalSoundtrack = 'generalSoundtrack',
+  videoThumbnail = 'videoThumbnail',
+  notableIntroVideo = 'notableIntroVideo',
+  notableIntroVideoThumbnail = 'notableIntroVideoThumbnail',
+  notableSignature = 'notableSignature',
+  notableProfilePicture = 'notableProfilePicture',
+
+  assetSoundtrack = 'assetSoundtrack',
+  assetBackgroundVideoIntro = 'assetBackgroundVideoIntro',
+  assetBackgroundVideoIntroThumbnail = 'assetBackgroundVideoIntroThumbnail',
+  assetBackgroundVideoLoop = 'assetBackgroundVideoLoop',
+  assetBackgroundVideoLoopThumbnail = 'assetBackgroundVideoLoopThumbnail',
+  assetBackgroundVideoOutro = 'assetBackgroundVideoOutro',
+  assetBackgroundVideoOutroThumbnail = 'assetBackgroundVideoOutroThumbnail',
 }

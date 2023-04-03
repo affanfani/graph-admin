@@ -1,0 +1,179 @@
+# Changelog
+
+All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
+
+## [1.5.0](https://bitbucket.org/tapptitude/graph-admin/compare/v1.3.0...v1.5.0) (2023-04-03)
+
+
+### Features
+
+* add  edit title from notable profile page ([ac340b1](https://bitbucket.org/tapptitude/graph-admin/commit/ac340b19d1c2f0778d8574f65442103ef0c7c866))
+* add background name props ([ae5a918](https://bitbucket.org/tapptitude/graph-admin/commit/ae5a9183e9d84f46660c0999815c04565f16a5c9))
+* add better design spacing ([f5871f3](https://bitbucket.org/tapptitude/graph-admin/commit/f5871f3cb23ffd750de60c5514b3be5a15aadd0c))
+* add borders below assets ([d821213](https://bitbucket.org/tapptitude/graph-admin/commit/d821213f1d95216312fe60458d9ade3da9a441b6))
+* add current intro background to intro selection ([69116cb](https://bitbucket.org/tapptitude/graph-admin/commit/69116cb921e23773204917f078647340b54da418))
+* add edit background video names on update ([a64d88c](https://bitbucket.org/tapptitude/graph-admin/commit/a64d88c9a3de593833e894a5f9aa9ec31488e64e))
+* add name for uploaded background videos ([1c78925](https://bitbucket.org/tapptitude/graph-admin/commit/1c789253cdc865725fb478c7f232c0e09442b83e))
+* background video design separation and edit actions ([0cba783](https://bitbucket.org/tapptitude/graph-admin/commit/0cba783b406b680b6e96e0b67ce3250d14e8d899))
+* handle CRUD for background videos ([abff0a5](https://bitbucket.org/tapptitude/graph-admin/commit/abff0a5e3757f64c9140c17157a70a971b14f7fa))
+* improve design for select intro video ([592518a](https://bitbucket.org/tapptitude/graph-admin/commit/592518afc97600261da571b4c9929be88e0a02df))
+* improve edit assets experience ([20adf58](https://bitbucket.org/tapptitude/graph-admin/commit/20adf5857a8eb1032b1888711eb998e255d1c6c5))
+* modify intro assets selection ([badc528](https://bitbucket.org/tapptitude/graph-admin/commit/badc528b104a55fab9d1a38953209348489f8d3a))
+* redesign qr code notable generate ([0a9cfe3](https://bitbucket.org/tapptitude/graph-admin/commit/0a9cfe3bfe245dfa13ab480070b5cb9e500ed0e4))
+* rollback ([660c9f1](https://bitbucket.org/tapptitude/graph-admin/commit/660c9f1660d1582bad0c183c16ee5078b7787969))
+* rollback video resolution ([81b1952](https://bitbucket.org/tapptitude/graph-admin/commit/81b1952c3a363dcd390db138c53c27c96f429380))
+* update video resolution ([ad6bdc6](https://bitbucket.org/tapptitude/graph-admin/commit/ad6bdc6e3df9d72f95743630762bd575c3891272))
+
+
+### Bug Fixes
+
+* background videos names were not updated after new uploaded videos ([c380c21](https://bitbucket.org/tapptitude/graph-admin/commit/c380c21ac79184dc05bd51fd996c349e9859cbf2))
+* intro video select ([ab030c5](https://bitbucket.org/tapptitude/graph-admin/commit/ab030c58cad9805c824bcab04e1b36f36e498371))
+* remove border bottom from last row of background videos ([17bdb6b](https://bitbucket.org/tapptitude/graph-admin/commit/17bdb6b7d63197bee800a6522ce444dc3731e677))
+* remove console log ([d2eaae7](https://bitbucket.org/tapptitude/graph-admin/commit/d2eaae70d49385021b357f9f2f238b683b9c9210))
+* show new added background videos ([369c7b9](https://bitbucket.org/tapptitude/graph-admin/commit/369c7b9f9c2daa4ccac8f05186fe63f336797973))
+* wrong display on safari ([17b36d9](https://bitbucket.org/tapptitude/graph-admin/commit/17b36d9ead893d493c48f4c5adcebe44e79e74fa))
+
+
+### Code Refactoring
+
+* edit asset interface ([8d9f70d](https://bitbucket.org/tapptitude/graph-admin/commit/8d9f70d8aa91e45998d7b5a273cea3fd118bfc17))
+
+
+### CI
+
+* invalidate cloudfront on dev deployment ([564c90c](https://bitbucket.org/tapptitude/graph-admin/commit/564c90cfa0a4d19e377b601cc4ac5f6e7f2789fa))
+
+
+### Styling
+
+* edit background video dialog design update ([1e6e124](https://bitbucket.org/tapptitude/graph-admin/commit/1e6e124cc2fe4a12bdaf5dfce2b6155de471b880))
+
+
+### Others
+
+* **release:** 1.4.0 ([13e10de](https://bitbucket.org/tapptitude/graph-admin/commit/13e10de4fa77284cfd5a988ce0ca98fbccf0673e))
+* remove unused ([d09ed4a](https://bitbucket.org/tapptitude/graph-admin/commit/d09ed4a70b47e228825196d4884c728c79c965c2))
+
+## [1.4.0](https://bitbucket.org/tapptitude/graph-admin/compare/v1.3.0...v1.4.0) (2023-03-13)
+
+
+### Features
+
+* add background name props ([ae5a918](https://bitbucket.org/tapptitude/graph-admin/commit/ae5a9183e9d84f46660c0999815c04565f16a5c9))
+* add better design spacing ([f5871f3](https://bitbucket.org/tapptitude/graph-admin/commit/f5871f3cb23ffd750de60c5514b3be5a15aadd0c))
+* add borders below assets ([d821213](https://bitbucket.org/tapptitude/graph-admin/commit/d821213f1d95216312fe60458d9ade3da9a441b6))
+* add edit background video names on update ([a64d88c](https://bitbucket.org/tapptitude/graph-admin/commit/a64d88c9a3de593833e894a5f9aa9ec31488e64e))
+* add name for uploaded background videos ([1c78925](https://bitbucket.org/tapptitude/graph-admin/commit/1c789253cdc865725fb478c7f232c0e09442b83e))
+* background video design separation and edit actions ([0cba783](https://bitbucket.org/tapptitude/graph-admin/commit/0cba783b406b680b6e96e0b67ce3250d14e8d899))
+* handle CRUD for background videos ([abff0a5](https://bitbucket.org/tapptitude/graph-admin/commit/abff0a5e3757f64c9140c17157a70a971b14f7fa))
+* improve edit assets experience ([20adf58](https://bitbucket.org/tapptitude/graph-admin/commit/20adf5857a8eb1032b1888711eb998e255d1c6c5))
+
+
+### Bug Fixes
+
+* remove border bottom from last row of background videos ([17bdb6b](https://bitbucket.org/tapptitude/graph-admin/commit/17bdb6b7d63197bee800a6522ce444dc3731e677))
+* show new added background videos ([369c7b9](https://bitbucket.org/tapptitude/graph-admin/commit/369c7b9f9c2daa4ccac8f05186fe63f336797973))
+* wrong display on safari ([17b36d9](https://bitbucket.org/tapptitude/graph-admin/commit/17b36d9ead893d493c48f4c5adcebe44e79e74fa))
+
+
+### Code Refactoring
+
+* edit asset interface ([8d9f70d](https://bitbucket.org/tapptitude/graph-admin/commit/8d9f70d8aa91e45998d7b5a273cea3fd118bfc17))
+
+
+### CI
+
+* invalidate cloudfront on dev deployment ([564c90c](https://bitbucket.org/tapptitude/graph-admin/commit/564c90cfa0a4d19e377b601cc4ac5f6e7f2789fa))
+
+
+### Styling
+
+* edit background video dialog design update ([1e6e124](https://bitbucket.org/tapptitude/graph-admin/commit/1e6e124cc2fe4a12bdaf5dfce2b6155de471b880))
+
+## [1.3.0](https://bitbucket.org/tapptitude/graph-admin/compare/v1.2.0...v1.3.0) (2023-03-01)
+
+
+### Features
+
+* add edit button on assets backgrounds item select ([82bc26c](https://bitbucket.org/tapptitude/graph-admin/commit/82bc26c6707d4a0fdd6298785925a29b35240874))
+* fill edit background videos dialog ([ae5cca5](https://bitbucket.org/tapptitude/graph-admin/commit/ae5cca5cfbc889cc2c8b82af6f32321eb370db5c))
+* get assets response on admin notable by id ([9975493](https://bitbucket.org/tapptitude/graph-admin/commit/9975493fe2d99515059320e4558f11caffee90bc))
+* implement details of design ([d03d3c5](https://bitbucket.org/tapptitude/graph-admin/commit/d03d3c532634465a4e89745ed6d8c9cf9a5d3b40))
+* initial redesign of notable profile page ([5e58960](https://bitbucket.org/tapptitude/graph-admin/commit/5e5896082d883b825b16e52189e6cfbc6e619d98))
+* update brush previews ([e3acf8a](https://bitbucket.org/tapptitude/graph-admin/commit/e3acf8a6f59352cf4bb0af52f782602b09a378a0))
+* upload background video new structure ([9f73969](https://bitbucket.org/tapptitude/graph-admin/commit/9f73969e1cdb00c741f875f6d1280badc9c682c0))
+* wip - new background video object ([d68da26](https://bitbucket.org/tapptitude/graph-admin/commit/d68da267d7f0dd1237f0db2d52adc35cbd047cb3))
+* working edit implementation ([fc6a2a3](https://bitbucket.org/tapptitude/graph-admin/commit/fc6a2a3e1ee03d54e0f91327fe7abfd67a220165))
+
+
+### Bug Fixes
+
+* see video before upload ([f7f50eb](https://bitbucket.org/tapptitude/graph-admin/commit/f7f50eb99f2a747ed7729dcc1039921c1a0d6652))
+* upload ([e725631](https://bitbucket.org/tapptitude/graph-admin/commit/e72563128fbf7063cc5c651e51b67db7bf3d17c8))
+* upload ([28deafb](https://bitbucket.org/tapptitude/graph-admin/commit/28deafb861f0d9ff3c1284d725c97778cf61a2c8))
+* upload ([16fe5a6](https://bitbucket.org/tapptitude/graph-admin/commit/16fe5a6bc34ec80f5b4ea81d0c829b6cce6b733f))
+
+
+### CI
+
+* add cloudfront invalidate to dev ([b536e81](https://bitbucket.org/tapptitude/graph-admin/commit/b536e8177284d77f1c0f19c9235a3b9f8ca5d55d))
+
+
+### Others
+
+* tweaks ([5b77474](https://bitbucket.org/tapptitude/graph-admin/commit/5b7747424978129d53436c36681e678cd0d9120a))
+* tweaks ([2d6816a](https://bitbucket.org/tapptitude/graph-admin/commit/2d6816ac04a60d90f790b2d128ecea898bd51469))
+
+## [1.2.0](https://bitbucket.org/tapptitude/graph-admin/compare/v1.1.0...v1.2.0) (2023-02-01)
+
+
+### Features
+
+* display version number on sidenav ([6d327cc](https://bitbucket.org/tapptitude/graph-admin/commit/6d327ccda98644373043eef1aa9e12714045fd3f))
+
+
+### Others
+
+* remove console log ([6e97e0e](https://bitbucket.org/tapptitude/graph-admin/commit/6e97e0ecfb1327e82fd282d4cf8400d4b1a199af))
+
+
+### Styling
+
+* adjust version color ([a3b2a8f](https://bitbucket.org/tapptitude/graph-admin/commit/a3b2a8f378ab308ee69073d6a7d421ad6cb82854))
+
+## [1.1.0](https://bitbucket.org/tapptitude/graph-admin/compare/v1.0.0...v1.1.0) (2023-01-31)
+
+
+### Features
+
+* add commitlint and husky ([2a15cc9](https://bitbucket.org/tapptitude/graph-admin/commit/2a15cc920bdb13adec10176013b79eece14ad4b5))
+
+
+### Others
+
+* **remove unused npm command:** remove unused npm command from package.json ([e3a2511](https://bitbucket.org/tapptitude/graph-admin/commit/e3a2511ca507b5f1778d4e5c57a3064c53b0c67c))
+
+
+### Code Refactoring
+
+* **add email address admin:** increase max length of email address admin to 100 ([5b2ec99](https://bitbucket.org/tapptitude/graph-admin/commit/5b2ec998a74dd0e479a34de357b94313727d675d))
+
+## [1.0.0](https://bitbucket.org/tapptitude/graph-admin/compare/v0.0.4...v1.0.0) (2023-01-26)
+
+## [0.0.4](https://bitbucket.org/tapptitude/graph-admin/compare/v0.0.3...v0.0.4) (2023-01-26)
+
+## [0.0.3](https://bitbucket.org/tapptitude/graph-admin/compare/v0.0.2...v0.0.3) (2023-01-26)
+
+## [0.0.2](https://bitbucket.org/tapptitude/graph-admin/compare/v0.0.1...v0.0.2) (2023-01-26)
+
+### Features
+
+- **versionrc file:** add .versionrc file for different types of commits ([edf236f](https://bitbucket.org/tapptitude/graph-admin/commit/edf236f455d0d01fb315c2ff01786646f985508f))
+
+## 0.0.1 (2023-01-26)
+
+### Features
+
+- **add package commit-and-tag-version:** install npm package commit-and-tag-version for release tag ([0e22f78](https://bitbucket.org/tapptitude/graph-admin/commit/0e22f781b7c40fb7e69601d614145164644e54b6))
+- **versioning:** this feature adds versioning to the app ([d0e7a30](https://bitbucket.org/tapptitude/graph-admin/commit/d0e7a301cdd02dd88f9625e7b2b56d8f2670aa52))

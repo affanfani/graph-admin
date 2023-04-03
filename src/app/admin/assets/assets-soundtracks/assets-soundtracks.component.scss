@@ -1,0 +1,13 @@
+app-asset {
+  width: 100%;
+
+  ::ng-deep {
+    .asset-wrapper {
+      padding: 0;
+    }
+
+    input {
+      font-size: 12px !important;
+    }
+  }
+}

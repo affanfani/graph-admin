@@ -1,0 +1,28 @@
+<div class="flex-row-wrapper w100 custom-assets-wrapper">
+  <div class="flex-row-wrapper w100 section-wrapper-text">
+    <p>{{ headerText }}</p>
+    <button (click)="openUploadDialog()">
+      <span>Upload</span>
+    </button>
+  </div>
+  <div
+    *ngIf="assetsToDisplay?.length"
+    class="assets-wrapper"
+    [class.is-background-video]="assetType === AssetType.backgroundVideo"
+  >
+    <ng-container *ngFor="let asset of assetsToDisplay; index as i">
+      <app-asset
+        [givenAsset]="asset"
+        (saveRenameChange)="saveRenameChangeAsset($event, i)"
+        (removeItemChange)="removeItem($event, i)"
+        (backgroundTextPositionChange)="saveItemBackgroundTextPosition(asset, $event)"
+        [user]="user"
+        [isInputDisabled]="asset.type === AssetType.backgroundVideo"
+        [hideRemove]="asset.type === AssetType.backgroundVideo && i % 3 !== 2"
+        [hideEdit]="asset.type === AssetType.backgroundVideo && i % 3 !== 2"
+        [shouldHaveWideEditArea]="false"
+      ></app-asset>
+    </ng-container>
+  </div>
+  <p class="no-assets" *ngIf="!assetsToDisplay?.length">{{ emptyAssetsText }}</p>
+</div>

@@ -31,7 +31,7 @@ h2 {
 input {
   line-height: 1;
   height: var(--height-input);
-  padding: 0 1rem;
+  padding: 14px 16px;
 }
 
 textarea {
@@ -41,7 +41,7 @@ textarea {
 }
 
 select {
-  padding: 0 1rem;
+  padding: 14px 16px;
   height: var(--height-input);
 }
 
@@ -65,7 +65,7 @@ select {
 
   // border: 1px solid transparent;
   // background: #ffffff;
-  border: 1px solid #dbdbdb;
+  border: var(--border-login-form) solid #515151;
   // border: 1px solid hsla(0, 0%, 0%, 0.1);
   // border-top-color: transparent;
   // border-left-color: transparent;
@@ -101,4 +101,8 @@ select {
 .ng-valid + app-input-error,
 .ng-untouched + app-input-error {
   display: none;
+}
+
+button {
+  cursor: pointer;
 }

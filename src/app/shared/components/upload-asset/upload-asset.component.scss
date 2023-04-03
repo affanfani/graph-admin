@@ -1,0 +1,142 @@
+:host {
+  display: grid;
+  align-items: center;
+  height: 60px;
+}
+
+.upload-asset {
+  .accepted-formats {
+    margin: 0px 0px 4px;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 12px;
+    color: #636363;
+  }
+
+  &.size-big {
+    .uploaded-files {
+      height: 256px;
+    }
+  }
+
+  &.size-small {
+    .uploaded-files {
+      overflow-y: hidden;
+    }
+  }
+
+  .uploaded-files {
+    display: grid;
+    align-content: flex-start;
+    overflow: auto;
+
+    &.is-brush-asset-and-general-tab {
+      height: 248px;
+    }
+  }
+
+  .placeholder-asset {
+    display: grid;
+    align-items: center;
+    height: 100%;
+    text-align: center;
+    background: #fbfbfb !important;
+    border: 1px dashed #dbdbdb;
+    border-radius: 8px;
+
+    &.large-box {
+      height: 400px;
+      grid-auto-flow: row;
+
+      &.is-adding-notable {
+        height: 200px;
+      }
+    }
+
+    &.small-box {
+      height: 60px;
+      grid-auto-flow: column;
+
+      .upload-text-and-icon {
+        display: grid;
+        grid-auto-flow: column;
+        gap: 16px;
+
+        img {
+          width: 20px;
+          height: 20px;
+        }
+
+        .browse-files-text {
+          .text-wrapper {
+            margin-left: -8px;
+          }
+        }
+
+        .center {
+          line-height: 0px;
+        }
+      }
+    }
+
+    .upload-text-and-icon {
+      display: grid;
+      grid-auto-flow: row;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+
+      &.is-adding-notable {
+        gap: 16px;
+      }
+
+      img {
+        width: 32px;
+        height: 32px;
+      }
+
+      .browse-files-text {
+        display: grid;
+        grid-auto-flow: column;
+        justify-content: center;
+
+        .text-wrapper {
+          padding: 4px 8px;
+          border: 1px solid #fbfbfb;
+          border-radius: 4px;
+
+          p {
+            padding: 0;
+            font-weight: 600;
+            font-size: 14px;
+            line-height: 20px;
+            text-align: center;
+            color: #272727;
+          }
+
+          &:hover {
+            border: 1px solid #dbdbdb;
+          }
+        }
+      }
+    }
+
+    p {
+      color: var(--color-icon-input);
+      margin: 0px;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    .message {
+      font-weight: 400;
+      font-size: 14px;
+      color: var(--color-icon-input);
+    }
+  }
+
+  .no-padding {
+    margin: -14px 0;
+  }
+}

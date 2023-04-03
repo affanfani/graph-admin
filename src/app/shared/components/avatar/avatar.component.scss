@@ -1,6 +1,5 @@
 :host {
-  font-size: 0;
-  line-height: 0;
+  line-height: 0px;
 }
 
 img {
@@ -13,4 +12,25 @@ img {
   }
 
   object-fit: cover;
+}
+
+.profile-initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #bd884b;
+
+  &.circle {
+    border-radius: 1000px;
+  }
+
+  &.square {
+    border-radius: var(--border-radius);
+  }
+
+  span {
+    font-weight: 700;
+    color: #fff;
+    font-style: normal;
+  }
 }

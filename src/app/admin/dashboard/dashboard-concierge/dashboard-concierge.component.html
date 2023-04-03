@@ -1,4 +1,87 @@
-<p>Clients: {{ this.clientsNr }}</p>
-<p>Avg. take/client: 8% (hardcoded)</p>
-<p>455 (hardcoded) Total graphs sold</p>
-<p>$16k (hardcoded) Client earnings</p>
+<ng-container *ngIf="this.stats">
+  <div class="dashboard-wrapper">
+    <!-- <div class="dashboard-first-column">
+      <div class="column-style-only-box-shadow">
+        <div class="top-earners column-style-no-box-shadow">
+          <p>Top earners</p>
+          <div class="actions">
+            <button mat-flat-button [matMenuTriggerFor]="menuEarners">
+              <span>Last week</span>
+              <i class="icon">arrow_drop_down</i>
+            </button>
+            <mat-menu #menuEarners="matMenu" class="menu-wrapper">
+              <button mat-menu-item>
+                <span> Revenue </span>
+                <i class="icon">check</i>
+              </button>
+              <button mat-menu-item>Last month</button>
+              <button mat-menu-item>Last year</button>
+            </mat-menu>
+          </div>
+        </div>
+        <div class="users column-style-no-box-shadow">
+          <div class="user">
+            <div class="details">
+              <img width="40" height="40" />
+              <p>Matt Damon</p>
+            </div>
+            <span> $ 2,300.00 </span>
+          </div>
+          <div class="user">
+            <div class="details">
+              <img width="40" height="40" />
+              <p>Dwayne 'The Rock' Johnson</p>
+            </div>
+            <span> $ 1,820.00 </span>
+          </div>
+          <div class="user">
+            <div class="details">
+              <img width="40" height="40" />
+              <p>Matt Damon</p>
+            </div>
+            <span> $ 1,300.00 </span>
+          </div>
+          <div class="user">
+            <div class="details">
+              <img width="40" height="40" />
+              <p>Dwayne 'The Rock' Johnson</p>
+            </div>
+            <span> $ 1,220.00 </span>
+          </div>
+          <div class="user">
+            <div class="details">
+              <img width="40" height="40" />
+              <p>Dwayne 'The Rock' Johnson</p>
+            </div>
+            <span> $ 1,120.00 </span>
+          </div>
+        </div>
+      </div>
+    </div> -->
+
+    <!-- <div class="dashboard-second-column">
+      <div class="second-column-stats">
+        <div class="item column-style">
+          <p>
+            {{ this.stats.clientsCount }}
+          </p>
+          <span>Notables</span>
+        </div>
+        <div class="item column-style">
+          <p>
+            {{ this.stats.averageTake }}
+          </p>
+          <span>Avg. take/client</span>
+        </div>
+        <div class="item column-style">
+          <p>{{ this.stats.graphsSoldCount }} (hardcoded)</p>
+          <span> Total graphs sold</span>
+        </div>
+        <div class="item column-style">
+          <p>{{ this.stats.clientsEarnings }} (hardcoded)</p>
+          <span> Client earnings</span>
+        </div>
+      </div>
+    </div> -->
+  </div>
+</ng-container>

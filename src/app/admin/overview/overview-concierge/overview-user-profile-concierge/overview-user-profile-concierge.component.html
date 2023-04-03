@@ -1,35 +1,40 @@
 <section *ngIf="user" class="section-wrapper">
-  <div class="user-details-wrapper">
+  <div class="user-details-wrapper column-style-only-box-shadow">
     <div class="flex-row-wrapper w100 user-photo-and-divided-details">
-      <img [src]="user.profilePictureUrl" width="180px" height="180px" />
+      <app-avatar
+        width="180"
+        [src]="user.profilePictureUrl"
+        [type]="'square'"
+        [userFullName]="user.fullName || user.firstName.concat(' ').concat(user.lastName)"
+        [initialsFontSize]="'60px'"
+      ></app-avatar>
       <div class="flex-row-wrapper w100 user-divided-details">
         <div class="flex-row-wrapper w100 status-and-last-activity">
-          <app-badge [color]="user.status === this.adminStatuses.DISABLED ? 'warn' : 'primary'">{{
-            user.status
-          }}</app-badge>
-          <p class="user-last-activity">{{ user.lastActivity | date: 'medium' }}</p>
+          <app-badge [color]="user.status">{{ user.status | textHumanize }}</app-badge>
+          <p class="user-last-activity">{{ user.lastActivity | timeDisplay }}</p>
         </div>
         <p class="user-name">{{ user.firstName }} {{ user.lastName }}</p>
-        <p class="user-type">{{ user.type }}</p>
+        <p class="user-occupation">{{ user.type | textHumanize }}</p>
       </div>
     </div>
-    <app-more-actions [viewAsUserId]="user._id"></app-more-actions>
+    <app-more-actions [selectedItem]="user"></app-more-actions>
   </div>
 
   <div class="flex-row-wrapper w100 flex-row-container">
-    <div class="flex-row-item">
-      <p>{{ user?.clients }} clients</p>
+    <div class="flex-row-item column-style">
+      <p>{{ user?.clients }}</p>
+      <p>Notables</p>
     </div>
-    <div class="flex-row-item">
-      <p>{{ user?.brokers }} brokers</p>
+    <div class="flex-row-item column-style">
+      <p>{{ user?.brokers }}</p>
+      <p>Brokers</p>
     </div>
-    <div class="flex-row-item">
-      <p>24 clients graph (hardcoded, right now...)</p>
+    <div class="flex-row-item column-style">
+      <p>24 (hardcoded)</p>
+      <p>Notables graph</p>
     </div>
   </div>
-  <div>
-    <p>Track record graphic here...</p>
-  </div>
+  <app-track-record [inputUserType]="user.type"></app-track-record>
   <app-notable-table
     [data]="user.conciergeClients"
     [take]="user.averageTake"

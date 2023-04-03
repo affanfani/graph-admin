@@ -1,5 +1,5 @@
 import { SelectionModel } from '@angular/cdk/collections';
-import { AfterViewInit, Directive, Injector, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Directive, OnInit, ViewChild } from '@angular/core';
 import { MatCheckbox } from '@angular/material/checkbox';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
@@ -11,7 +11,6 @@ import { AppInjector } from 'src/app/app.module';
 import { PagedResponse } from '../models/paged-response';
 import { TableQueryParams } from '../models/table-query-params';
 import { CrudService } from '../services/crud.service';
-
 import { TableUtils } from '../utils/table.utils';
 
 @UntilDestroy()
@@ -37,12 +36,17 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
 
   selection = new SelectionModel<string>(true, []);
   selectedId: string;
+  selectedItem: T;
   isAllFromPageSelected = false;
 
   protected router: Router;
   protected route: ActivatedRoute;
 
-  constructor(private service: CrudService<T>) {
+  constructor(
+    private service: CrudService<T>,
+    private fragment: string | null = null,
+    private ignoreFetchItem = false
+  ) {
     this.router = AppInjector.get(Router);
     this.route = AppInjector.get(ActivatedRoute);
   }
@@ -66,9 +70,13 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
       .subscribe();
   }
 
-  masterToggle(event) {
+  async masterToggle(event) {
     this.isAllFromPageSelected ? this.selection.clear() : this.data.forEach((row) => this.selection.select(row._id));
     this.isAllFromPageSelected = !this.isAllFromPageSelected;
+    if (this.selection.selected.length === 1) {
+      this.selectedId = this.selection.selected[0];
+      await this.reloadSelectedItem();
+    }
   }
 
   toggleCheckbox(id) {
@@ -78,14 +86,16 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
 
   clearSelection() {
     this.selection.clear();
-    this.masterToggleCheckbox.checked = false;
-    this.masterToggleCheckbox.indeterminate = false;
+    if (this.masterToggleCheckbox) {
+      this.masterToggleCheckbox.checked = false;
+      this.masterToggleCheckbox.indeterminate = false;
+    }
     this.isAllFromPageSelected = false;
   }
 
   async setMasterToggleState() {
     if (!this.masterToggleCheckbox) return;
-    const pageIds = this.data.map((user) => user._id);
+    const pageIds = this.data?.map((user) => user._id) || [];
     let intersect = false;
     let containsAllFromPage = true;
     for (const id of pageIds) {
@@ -95,7 +105,8 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
         containsAllFromPage = false;
       }
     }
-    this.masterToggleCheckbox.checked = containsAllFromPage;
+    // if no data is available in table, this condition prevents master checkbox to be checked
+    this.masterToggleCheckbox.checked = pageIds.length ? containsAllFromPage : false;
     this.masterToggleCheckbox.indeterminate = intersect && !containsAllFromPage;
     this.isAllFromPageSelected = containsAllFromPage;
   }
@@ -116,6 +127,7 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
       relativeTo: this.route,
       queryParams,
       queryParamsHandling: 'merge',
+      ...(this.fragment && { fragment: this.fragment }),
     });
   }
 
@@ -135,6 +147,7 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
 
     try {
       this.isLoading = true;
+      await this.reloadSelectedItem();
       const data = await this.fetchData(queryParams);
       this.data = data.data;
       this.dataLength = data.total;
@@ -150,9 +163,24 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
     return this.service.getAll(params);
   }
 
-  handleClickSelect(event, rowId) {
+  async reloadSelectedItem() {
+    // reload item to proper display change status buttons on single selection
+    if (!this.fragment || !this.selectedId) {
+      return;
+    }
+
+    if (!this.ignoreFetchItem) {
+      this.selectedItem = await this.service.getOne(this.selectedId);
+    }
+  }
+
+  async handleClickSelect(event, rowId, item?) {
     event.stopPropagation();
     this.selectedId = rowId;
+    if (item) {
+      // populate selectedItem when ignoreFetchItem is true on reloadSelectedItem() method
+      this.selectedItem = item;
+    }
 
     // when user unchecks a box, then move selectedId to the existent checked box
     if (this.selection.selected && this.selection.selected.length === 2) {
@@ -161,5 +189,7 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
         this.selectedId = this.selection.selected[index];
       }
     }
+
+    await this.reloadSelectedItem();
   }
 }

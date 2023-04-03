@@ -1,0 +1,99 @@
+<div class="flex-row-wrapper w100 user-details-wrapper">
+  <div class="flex-row-wrapper user-image-arrows">
+    <!-- <i class="icon">keyboard_arrow_left</i> -->
+    <app-avatar
+      width="380"
+      height="480"
+      [src]="notable?.profilePictureUrl"
+      [type]="'square'"
+      [userFullName]="notable.fullName || notable.firstName.concat(' ').concat(notable.lastName)"
+      [initialsFontSize]="'100px'"
+    ></app-avatar>
+    <!-- <i class="icon">keyboard_arrow_right</i> -->
+  </div>
+  <div class="flex-column-wrapper w100 user-image-details-right-side">
+    <div class="user-bio">
+      <div class="flex-row-wrapper w100 status-and-more-actions">
+        <div class="flex-row-wrapper status-and-last-activity">
+          <app-badge [color]="notable?.status">{{ notable?.status | textHumanize }}</app-badge>
+          <p *ngIf="notable?.lastActivity" class="user-last-activity">{{ notable.lastActivity | timeDisplay }}.</p>
+        </div>
+        <div>
+          <button mat-icon-button [matMenuTriggerFor]="menu" matTooltip="More actions">
+            <i class="icon">more_vert</i>
+          </button>
+          <mat-menu #menu="matMenu" class="menu-wrapper">
+            <button mat-menu-item (click)="editProfile()">Edit</button>
+            <button
+              mat-menu-item
+              *ngIf="notable?.status !== notableStatus.paused"
+              (click)="changeUserStatus(notable?._id, notableStatus.paused)"
+            >
+              Pause
+            </button>
+            <button
+              mat-menu-item
+              *ngIf="notable?.status !== notableStatus.disabled"
+              (click)="changeUserStatus(notable?._id, notableStatus.disabled)"
+            >
+              Disable
+            </button>
+            <button
+              mat-menu-item
+              *ngIf="notable?.status !== notableStatus.active"
+              (click)="changeUserStatus(notable?._id, notableStatus.active)"
+            >
+              Activate
+            </button>
+          </mat-menu>
+        </div>
+      </div>
+      <p class="user-name">{{ notable?.firstName }} {{ notable?.lastName }}</p>
+      <p class="user-occupation">{{ notable?.profession | textHumanize }}</p>
+    </div>
+
+    <p class="user-description">
+      {{ notable.bio ?? 'Bio is missing.' }}
+    </p>
+
+    <div class="flex-row-wrapper notable-earnings">
+      <div class="flex-row-wrapper money-details">
+        <div class="flex-row-wrapper w100">
+          <div class="flex-column-wrapper item item-variant-1">
+            <p>Graph price</p>
+            <p>{{ notable.graphPrice | moneyTransform }}</p>
+          </div>
+          <div class="flex-column-wrapper item item-variant-1">
+            <p>With Voiceover</p>
+            <p>{{ notable.graphWithVoiceOverPrice | moneyTransform }}</p>
+          </div>
+          <!-- <div class="flex-column-wrapper item item-variant-1">
+            <p>Neon Mango's Take</p>
+            <p>{{ notable?.platformTake ?? '?' }}%</p>
+          </div> -->
+          <div class="flex-column-wrapper item item-variant-2">
+            <p>Broker's Take</p>
+            <p>{{ notable?.brokerTake ?? '?' }}%</p>
+          </div>
+        </div>
+        <!-- <div class="flex-column-wrapper item item-variant-3">
+          <p>Notable earns</p>
+          <p>$ 315 (hardcoded)</p>
+        </div> -->
+      </div>
+    </div>
+
+    <div class="flex-row-wrapper serial-number">
+      <button
+        *ngIf="!notable.deviceVerification"
+        mat-button
+        class="loading-dark"
+        (click)="generateQr()"
+        [appLoading]="isGenerateQrLoading"
+      >
+        Generate QR
+      </button>
+      <button mat-button *ngIf="notable.deviceVerification" (click)="viewQr()">View/Edit QR</button>
+    </div>
+  </div>
+</div>

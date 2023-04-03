@@ -1,0 +1,18 @@
+<div class="flex-row-wrapper w100 custom-assets-wrapper">
+  <div class="flex-row-wrapper w100 section-wrapper-text">
+    <p>Latest graph</p>
+    <!-- <button>
+      <span>View all</span>
+    </button> -->
+  </div>
+  <div *ngIf="latestGraph" class="assets-wrapper">
+    <app-asset [givenAsset]="video" [shouldShowLargeVideo]="true" [shouldHideActions]="true"></app-asset>
+    <p>Sent {{ latestGraph.graph.createdAt | timeDisplay }}.</p>
+    <div [hidden]="true">
+      <video #videoElement>
+        <source [src]="latestGraph.graph.videoUrl" />
+      </video>
+    </div>
+  </div>
+  <p class="no-assets" *ngIf="!latestGraph">Notable hasn't signed any graphs yet.</p>
+</div>

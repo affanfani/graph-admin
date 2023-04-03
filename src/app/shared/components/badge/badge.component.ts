@@ -1,4 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { AdminStatus } from '../../models/admin';
+import { NotableStatus } from '../../models/notable';
+import { UserStatus } from '../../models/user';
 
 @Component({
   selector: 'app-badge',
@@ -6,7 +9,7 @@ import { Component, Input, OnInit } from '@angular/core';
   styleUrls: ['./badge.component.scss'],
 })
 export class BadgeComponent implements OnInit {
-  @Input() color: 'primary' | 'success' | 'warn' | 'accent' = 'primary';
+  @Input() color: AdminStatus | UserStatus | NotableStatus | string;
 
   constructor() {}
 
