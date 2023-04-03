@@ -2,6 +2,59 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.5.0](https://bitbucket.org/tapptitude/graph-admin/compare/v1.3.0...v1.5.0) (2023-04-03)
+
+
+### Features
+
+* add  edit title from notable profile page ([ac340b1](https://bitbucket.org/tapptitude/graph-admin/commit/ac340b19d1c2f0778d8574f65442103ef0c7c866))
+* add background name props ([ae5a918](https://bitbucket.org/tapptitude/graph-admin/commit/ae5a9183e9d84f46660c0999815c04565f16a5c9))
+* add better design spacing ([f5871f3](https://bitbucket.org/tapptitude/graph-admin/commit/f5871f3cb23ffd750de60c5514b3be5a15aadd0c))
+* add borders below assets ([d821213](https://bitbucket.org/tapptitude/graph-admin/commit/d821213f1d95216312fe60458d9ade3da9a441b6))
+* add current intro background to intro selection ([69116cb](https://bitbucket.org/tapptitude/graph-admin/commit/69116cb921e23773204917f078647340b54da418))
+* add edit background video names on update ([a64d88c](https://bitbucket.org/tapptitude/graph-admin/commit/a64d88c9a3de593833e894a5f9aa9ec31488e64e))
+* add name for uploaded background videos ([1c78925](https://bitbucket.org/tapptitude/graph-admin/commit/1c789253cdc865725fb478c7f232c0e09442b83e))
+* background video design separation and edit actions ([0cba783](https://bitbucket.org/tapptitude/graph-admin/commit/0cba783b406b680b6e96e0b67ce3250d14e8d899))
+* handle CRUD for background videos ([abff0a5](https://bitbucket.org/tapptitude/graph-admin/commit/abff0a5e3757f64c9140c17157a70a971b14f7fa))
+* improve design for select intro video ([592518a](https://bitbucket.org/tapptitude/graph-admin/commit/592518afc97600261da571b4c9929be88e0a02df))
+* improve edit assets experience ([20adf58](https://bitbucket.org/tapptitude/graph-admin/commit/20adf5857a8eb1032b1888711eb998e255d1c6c5))
+* modify intro assets selection ([badc528](https://bitbucket.org/tapptitude/graph-admin/commit/badc528b104a55fab9d1a38953209348489f8d3a))
+* redesign qr code notable generate ([0a9cfe3](https://bitbucket.org/tapptitude/graph-admin/commit/0a9cfe3bfe245dfa13ab480070b5cb9e500ed0e4))
+* rollback ([660c9f1](https://bitbucket.org/tapptitude/graph-admin/commit/660c9f1660d1582bad0c183c16ee5078b7787969))
+* rollback video resolution ([81b1952](https://bitbucket.org/tapptitude/graph-admin/commit/81b1952c3a363dcd390db138c53c27c96f429380))
+* update video resolution ([ad6bdc6](https://bitbucket.org/tapptitude/graph-admin/commit/ad6bdc6e3df9d72f95743630762bd575c3891272))
+
+
+### Bug Fixes
+
+* background videos names were not updated after new uploaded videos ([c380c21](https://bitbucket.org/tapptitude/graph-admin/commit/c380c21ac79184dc05bd51fd996c349e9859cbf2))
+* intro video select ([ab030c5](https://bitbucket.org/tapptitude/graph-admin/commit/ab030c58cad9805c824bcab04e1b36f36e498371))
+* remove border bottom from last row of background videos ([17bdb6b](https://bitbucket.org/tapptitude/graph-admin/commit/17bdb6b7d63197bee800a6522ce444dc3731e677))
+* remove console log ([d2eaae7](https://bitbucket.org/tapptitude/graph-admin/commit/d2eaae70d49385021b357f9f2f238b683b9c9210))
+* show new added background videos ([369c7b9](https://bitbucket.org/tapptitude/graph-admin/commit/369c7b9f9c2daa4ccac8f05186fe63f336797973))
+* wrong display on safari ([17b36d9](https://bitbucket.org/tapptitude/graph-admin/commit/17b36d9ead893d493c48f4c5adcebe44e79e74fa))
+
+
+### Code Refactoring
+
+* edit asset interface ([8d9f70d](https://bitbucket.org/tapptitude/graph-admin/commit/8d9f70d8aa91e45998d7b5a273cea3fd118bfc17))
+
+
+### CI
+
+* invalidate cloudfront on dev deployment ([564c90c](https://bitbucket.org/tapptitude/graph-admin/commit/564c90cfa0a4d19e377b601cc4ac5f6e7f2789fa))
+
+
+### Styling
+
+* edit background video dialog design update ([1e6e124](https://bitbucket.org/tapptitude/graph-admin/commit/1e6e124cc2fe4a12bdaf5dfce2b6155de471b880))
+
+
+### Others
+
+* **release:** 1.4.0 ([13e10de](https://bitbucket.org/tapptitude/graph-admin/commit/13e10de4fa77284cfd5a988ce0ca98fbccf0673e))
+* remove unused ([d09ed4a](https://bitbucket.org/tapptitude/graph-admin/commit/d09ed4a70b47e228825196d4884c728c79c965c2))
+
 ## [1.4.0](https://bitbucket.org/tapptitude/graph-admin/compare/v1.3.0...v1.4.0) (2023-03-13)
 
 
