@@ -1,7 +1,7 @@
 export const environment = {
   name: 'Production',
   production: true,
-  apiBaseUrl: '',
+  apiBaseUrl: 'https://api.neonmango.com',
   sentryUrl: 'https://90fe768c6fda40dcb3156b096fe04428@o4504445942759424.ingest.sentry.io/4504445952851968',
   googleRecaptcha: {
     enabled: false,
