@@ -1,16 +1,18 @@
+export interface FileMetadata {
+  filename?: string; // original file name
+  size?: number; // size in bytes
+  width?: number; // pixels - only on images or videos
+  height?: number; // pixels - only on images or videos
+  duration?: number; // seconds - only on audios or videos
+}
+
 export interface Upload {
   _id: string;
   key: string;
   url: string;
   mimetype: string;
   scope: string;
-  metadata?: {
-    filename?: string; // original file name
-    size?: number; // size in bytes
-    width?: number; // pixels - only on images or videos
-    height?: number; // pixels - only on images or videos
-    duration?: number; // seconds - only on audios or videos
-  };
+  metadata?: FileMetadata;
 }
 
 export interface UploadRequest {

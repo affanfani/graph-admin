@@ -1,23 +1,18 @@
 import { Component, ElementRef, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { AssetType, BackgroundTextPosition } from '../../models/asset';
-import { NotableAsset } from '../../models/notable';
 import { AssetResponseDto } from '../../services/assets.service';
 import { OverlayVideoService } from '../../services/overlay-video.service';
 // import getBlobDuration from 'get-blob-duration';
+import { FileMetadata } from '../../models/upload';
 import { UploadService } from '../../services/upload.service';
 import { FileUtils } from '../../utils/file.utils';
 
-export interface FileDetails {
+export interface FileDetails extends FileMetadata {
   file?: File;
-  filename?: string;
   key?: string;
-  size?: number;
   dataUrl?: string | ArrayBuffer | SafeResourceUrl;
   extension?: string;
-  width?: number;
-  height?: number;
-  duration?: number;
   type?: string;
   backgroundTextPosition?: BackgroundTextPosition;
 }
