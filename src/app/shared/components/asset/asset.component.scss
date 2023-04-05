@@ -189,7 +189,7 @@
 
           video {
             width: 120px;
-            height: 72px;
+            // height: 56px;
             background-color: rgb(170, 170, 170);
             background-position: center;
             background-size: cover;
@@ -202,8 +202,9 @@
 
           .control-icon {
             position: absolute;
-            top: 18px;
-            left: 42px;
+            top: 50%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-50%);
             width: 40px;
             height: 40px;
           }
@@ -212,7 +213,8 @@
             gap: 0px;
 
             .control-icon {
-              top: 8px;
+              top: 50%;
+              transform: translateY(-50%);
               left: 30px;
             }
           }
@@ -224,8 +226,9 @@
         border-radius: 0px;
 
         .control-icon {
-          top: 40%;
-          left: 46%;
+          top: 50%;
+          left: 50%;
+          transform: translateX(-50%) translateY(-50%);
         }
       }
 
@@ -240,8 +243,9 @@
 
           .control-icon {
             position: absolute;
-            top: 40%;
-            left: 45%;
+            top: 50%;
+            left: 50%;
+            transform: translateY(-50%) translateX(-50%);
             width: 64px;
             height: 64px;
           }
@@ -380,7 +384,7 @@
 
     video {
       width: 100px !important;
-      height: 56px !important;
+      // height: 47px !important;
     }
 
     img {
