@@ -6,6 +6,12 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { AssetType, BackgroundTextPosition } from '../../models/asset';
 import { FileService } from '../../services/file.service';
 import { AssetResponseDto } from '../../services/assets.service';
+import { FileMetadata } from '../../models/upload';
+
+const VALID_VIDEO_BG_RESOLUTIONS = [
+  [1920, 1080],
+  [2532, 1170],
+];
 
 @Component({
   selector: 'app-upload-asset',
@@ -100,12 +106,24 @@ export class UploadAssetComponent implements OnInit {
       }
 
       if (this.assetType === AssetType.backgroundVideo || this.assetType === AssetType.brush) {
-        const isVideoResolutionValid = await this.fileService.isVideoResolutionValid(event);
-        if (isVideoResolutionValid) {
-          this.putFileEventDetails(event);
+        const metadata = await this.fileService.getVideoMetadata(event);
+        if (
+          VALID_VIDEO_BG_RESOLUTIONS.some(
+            ([width, height]) => metadata.width === width && metadata.height === height
+          )
+        ) {
+          // Valid resolution
+          this.putFileEventDetails(event, metadata);
+        } else {
+          // Invalid resolution
+          this.toastService.show(
+            `Video ${event.name} resolution is not supported. Valid resolutions are: ${VALID_VIDEO_BG_RESOLUTIONS.map(
+              ([width, height]) => `${width}x${height}px`
+            ).join(', ')}`
+          );
         }
       } else {
-        this.putFileEventDetails(event);
+        this.putFileEventDetails(event, {});
       }
     }
     this.emitChanges();
@@ -119,7 +137,7 @@ export class UploadAssetComponent implements OnInit {
     this.isLoading = false;
   }
 
-  putFileEventDetails(file: File) {
+  putFileEventDetails(file: File, metadata: FileMetadata) {
     this.fileDetails = {
       file: file,
       filename: file.name,
@@ -128,6 +146,7 @@ export class UploadAssetComponent implements OnInit {
       type: file.type,
       dataUrl: this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(file)),
       backgroundTextPosition: BackgroundTextPosition.LEFT,
+      ...metadata,
     };
     this.multipleFilesDetails.push({
       ...this.fileDetails,

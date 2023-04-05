@@ -73,11 +73,27 @@ export class BackgroundUploadDialogComponent implements OnInit {
     }
   }
 
+  get areVideosSameSize() {
+    const sizes = [this.introVideo, this.loopingVideo, this.outroVideo]
+      .filter((file) => !!file)
+      .map((file) => [file.width, file.height]);
+    for (let i = 0; i < sizes.length - 1; i++) {
+      if (sizes[i][0] !== sizes[i + 1][0] || sizes[i][1] !== sizes[i + 1][1]) {
+        return false;
+      }
+    }
+    return true;
+  }
+
   cancel() {
     this.dialogRef.close();
   }
 
   setFile(file: FileDetails, property: 'introVideo' | 'loopingVideo' | 'outroVideo') {
+    if (!file) {
+      this[property] = null;
+      return;
+    }
     this[property] = file;
     if (!this.assetTitle) {
       this.assetTitle = StringUtils.textHumanize(file.filename?.split('.')?.slice(0, -1)?.join(' ') ?? '');
@@ -131,10 +147,16 @@ export class BackgroundUploadDialogComponent implements OnInit {
               filename: item.filename,
               size: item.size,
               duration: item.duration,
+              height: item.height,
+              width: item.width,
             },
           });
 
-          const thumbnailBlob = (await this.fileService.getVideoThumbnail(item.file)) as Blob;
+          const {
+            blob: thumbnailBlob,
+            width: thumbnailWidth,
+            height: thumbnailHeight,
+          } = await this.fileService.getVideoThumbnail(item.file);
           const thumbnailFile = new File([thumbnailBlob], `thumbnail for ${item.filename}`, { type: 'image/jpeg' });
           const uploadThumbnailFile = await this.uploadService.uploadFile({
             name: thumbnailFile.name,
@@ -143,11 +165,15 @@ export class BackgroundUploadDialogComponent implements OnInit {
             metadata: {
               filename: thumbnailFile.name,
               size: thumbnailFile.size,
+              width: thumbnailWidth,
+              height: thumbnailHeight,
             },
           });
 
           asset[videoKey] = uploadAssetFile.key;
           asset[thumbnailKey] = uploadThumbnailFile.key;
+          asset.width = item.width;
+          asset.height = item.height;
         })
       );
 

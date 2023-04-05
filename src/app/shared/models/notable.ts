@@ -35,6 +35,9 @@ export interface NotableAsset {
   backgroundOutroKey?: string | ArrayBuffer | SafeResourceUrl;
   backgroundOutroThumbnailKey?: string | ArrayBuffer | SafeResourceUrl;
   backgroundOutroName?: string;
+
+  width?: number;
+  height?: number;
 }
 
 export interface NotableAssetDisplayed extends AssetResponseDto {
