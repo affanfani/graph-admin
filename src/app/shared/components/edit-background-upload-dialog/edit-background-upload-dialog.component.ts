@@ -161,7 +161,11 @@ export class EditBackgroundUploadDialogComponent {
             },
           });
 
-          const thumbnailBlob = (await this.fileService.getVideoThumbnail(item.file)) as Blob;
+          const {
+            blob: thumbnailBlob,
+            width: thumbnailWidth,
+            height: thumbnailHeight,
+          } = await this.fileService.getVideoThumbnail(item.file);
           const thumbnailFile = new File([thumbnailBlob], `thumbnail for ${item.filename}`, { type: 'image/jpeg' });
           const uploadThumbnailFile = await this.uploadService.uploadFile({
             name: thumbnailFile.name,
@@ -170,6 +174,8 @@ export class EditBackgroundUploadDialogComponent {
             metadata: {
               filename: thumbnailFile.name,
               size: thumbnailFile.size,
+              width: thumbnailWidth,
+              height: thumbnailHeight,
             },
           });
 

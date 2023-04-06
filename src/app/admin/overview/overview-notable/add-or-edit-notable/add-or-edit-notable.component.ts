@@ -346,7 +346,11 @@ export class AddOrEditNotableComponent {
   }
 
   async uploadIntroVideoThumbnailFile(notableId: string) {
-    const thumbnailBlob = (await this.fileService.getVideoThumbnail(this.introVideoFile.file)) as Blob;
+    const {
+      blob: thumbnailBlob,
+      width: thumbnailWidth,
+      height: thumbnailHeight,
+    } = await this.fileService.getVideoThumbnail(this.introVideoFile.file);
     const thumbnailFile = new File([thumbnailBlob], `thumbnail for ${this.introVideoFile.filename}`, {
       type: 'image/jpeg',
     });
@@ -358,6 +362,8 @@ export class AddOrEditNotableComponent {
       metadata: {
         filename: thumbnailFile.name,
         size: thumbnailFile.size,
+        width: thumbnailWidth,
+        height: thumbnailHeight,
       },
     });
   }

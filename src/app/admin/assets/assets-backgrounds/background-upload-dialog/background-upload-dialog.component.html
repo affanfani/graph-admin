@@ -93,11 +93,13 @@
     </div>
   </div>
 
+  <app-error *ngIf="!areVideosSameSize" error="All videos must have the same resolution"></app-error>
+
   <div class="actions">
     <button
       (click)="upload()"
       [appLoading]="isLoading"
-      [disabled]="!introVideo || !loopingVideo || !outroVideo || !selectedNotableId"
+      [disabled]="!introVideo || !loopingVideo || !outroVideo || !selectedNotableId || !areVideosSameSize"
     >
       <span>Upload</span>
     </button>
