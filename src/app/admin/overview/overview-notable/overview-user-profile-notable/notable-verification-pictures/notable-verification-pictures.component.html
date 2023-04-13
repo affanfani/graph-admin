@@ -1,0 +1,9 @@
+<div class="flex-row-wrapper w100 custom-assets-wrapper">
+  <div class="flex-row-wrapper w100 section-wrapper-text">
+    <p>Onboarding verification pictures</p>
+  </div>
+
+  <section>
+    <img *ngFor="let image of notable.verificationPictureUrls" [src]="image" (click)="open(image)" />
+  </section>
+</div>
