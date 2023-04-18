@@ -1,0 +1,11 @@
+section {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+
+  img {
+    max-height: 250px;
+    max-width: 200px;
+    cursor: pointer;
+  }
+}
