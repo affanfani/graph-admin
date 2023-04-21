@@ -86,6 +86,7 @@ export interface Notable extends BaseUser {
   graphs?: Request[];
   introVideoAssets?: GraphAssets;
   stats: { activeRequests: number; fulfilledRequests: number; declinedRequests: number };
+  verificationPictureUrls?: string[]
 }
 
 export enum NotableProfession {
