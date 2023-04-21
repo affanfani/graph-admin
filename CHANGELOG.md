@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.6.0](https://bitbucket.org/tapptitude/graph-admin/compare/v1.5.0...v1.6.0) (2023-04-21)
+
+
+### Features
+
+* **GRAP-576:** add empty state ([0c2b6b4](https://bitbucket.org/tapptitude/graph-admin/commit/0c2b6b4b2b6ba72229c9d5224fcd51dce06ba8c5))
+* **GRAP-576:** add onboarding verification pictures ([0a9c6ff](https://bitbucket.org/tapptitude/graph-admin/commit/0a9c6ff3545d9b0dda7e4a768909a14f8ee12262))
+* upload assets in new resolution ([55feb33](https://bitbucket.org/tapptitude/graph-admin/commit/55feb3364500ddc51e1abd7aa8d267e9ad35cf8d))
+
+
+### Bug Fixes
+
+* prod api base url ([1561fb0](https://bitbucket.org/tapptitude/graph-admin/commit/1561fb0405b5d7c7e6b8d608a29e8c6592f6ff37))
+* prod api base url ([c9b5a6e](https://bitbucket.org/tapptitude/graph-admin/commit/c9b5a6e3338e1738fdafda4fc2d699e955bc236d))
+
+
+### Styling
+
+* fix issues in video asset component ([ae2dac1](https://bitbucket.org/tapptitude/graph-admin/commit/ae2dac1a69c0b1ce941bbe128c1c3165954afeb3))
+
 ## [1.5.0](https://bitbucket.org/tapptitude/graph-admin/compare/v1.3.0...v1.5.0) (2023-04-03)
 
 
