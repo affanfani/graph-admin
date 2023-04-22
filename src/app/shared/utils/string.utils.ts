@@ -1,5 +1,14 @@
 import * as dayjs from 'dayjs';
 import { DatePipe } from '@angular/common';
+import 'dayjs/locale/en-gb';
+import * as timezone from 'dayjs/plugin/timezone';
+import * as updateLocale from 'dayjs/plugin/updateLocale';
+import * as utc from 'dayjs/plugin/utc';
+
+dayjs.extend(utc);
+dayjs.extend(timezone);
+dayjs.extend(updateLocale);
+dayjs.locale('en-gb');
 
 export class StringUtils {
   public static textHumanize(value: string) {
@@ -29,19 +38,19 @@ export class StringUtils {
     return new Date(date.getTime() - date.getTimezoneOffset() * 60 * 1000);
   }
 
-  public static convertLocalDateToUTCDate(date: Date) {
+  public static convertLocalDateToUTCDate(date: string | Date) {
     if (!date) return null;
 
     date = new Date(date);
     return new Date(date.getTime() + date.getTimezoneOffset() * 60 * 1000);
   }
 
-  public static parseCreatedAtDate(value: Date) {
-    const daysSinceGivenDate = (date: Date) => {
+  public static parseCreatedAtDate(value: string | Date) {
+    const daysSinceGivenDate = (date: string | Date) => {
       return dayjs().diff(dayjs(date), 'days');
     };
 
-    const hoursSinceGivenDate = (date: Date) => {
+    const hoursSinceGivenDate = (date: string | Date) => {
       return dayjs().diff(dayjs(date), 'hours');
     };
 
@@ -82,5 +91,9 @@ export class StringUtils {
 
     if (str.length > limit) return str.slice(0, limit) + '...';
     return str;
+  }
+
+  public static formatFullDate(date: Date | string) {
+    return dayjs(date).utc().format('YYYY-MM-DD hh:mm:ssA [GMT]Z');
   }
 }
