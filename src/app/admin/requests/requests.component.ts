@@ -77,10 +77,10 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
         'notable.fullName',
         'status',
         'price',
-        'notable.brokerTake',
-        'notable.brokerTake',
-        'notable.brokerTake',
-        'notable.brokerTake',
+        'brokerTake',
+        'stripeTake',
+        'platformTake',
+        'notableTake',
         'createdAt',
       ];
       const headers = [
@@ -89,10 +89,10 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
         'Notable Name',
         'Status',
         'Total Cost',
-        'Broker / Concierge Take',
-        "Stripe's Cut (not real)",
-        "Neon Mango's cut (not real)",
-        "Notable's Cut (not real)",
+        "Broker's Cut",
+        "Stripe's Cut",
+        "Neon Mango's Cut",
+        "Notable's Cut",
         'Order date',
       ];
       await this.exportService.exportCsv<Request, RequestService>(

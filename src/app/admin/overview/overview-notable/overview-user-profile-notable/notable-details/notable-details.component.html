@@ -67,13 +67,13 @@
             <p>With Voiceover</p>
             <p>{{ notable.graphWithVoiceOverPrice | moneyTransform }}</p>
           </div>
-          <!-- <div class="flex-column-wrapper item item-variant-1">
-            <p>Neon Mango's Take</p>
-            <p>{{ notable?.platformTake ?? '?' }}%</p>
-          </div> -->
-          <div class="flex-column-wrapper item item-variant-2">
+          <div *ngIf="notable?.noteTakePercent" class="flex-column-wrapper item item-variant-2">
+            <p>Notable's Take</p>
+            <p>{{ notable?.noteTakePercent }}%</p>
+          </div>
+          <div *ngIf="notable?.brokerTakePercent" class="flex-column-wrapper item item-variant-2">
             <p>Broker's Take</p>
-            <p>{{ notable?.brokerTake ?? '?' }}%</p>
+            <p>{{ notable?.brokerTakePercent }}%</p>
           </div>
         </div>
         <!-- <div class="flex-column-wrapper item item-variant-3">
