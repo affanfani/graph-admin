@@ -57,7 +57,12 @@ export class ExportService {
     const lineDelimiter = options.lineDelimiter || '\n';
     const columns = options.columns;
     const headers = options.headers;
-    const getDeepProperty = (item: any, prop: string) => prop.split('.').reduce((a, b) => a[b], item);
+    const getDeepProperty = (item: any, prop: string) => {
+      return prop.split('.').reduce((a, b) => {
+        if (!a[b]) return '';
+        return a[b];
+      }, item);
+    };
 
     let result = headers.join(columnDelimiter) + lineDelimiter;
     try {
