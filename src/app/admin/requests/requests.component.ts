@@ -38,6 +38,8 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
     [RequestPaymentStatus.PENDING]: 'basic',
     [RequestPaymentStatus.PAID]: 'success',
     [RequestPaymentStatus.PARTIALLY_REFUNDED]: 'info',
+    [RequestPaymentStatus.ON_HOLD]: 'paused',
+    [RequestPaymentStatus.WAITING_FOR_QUEUE]: 'invited',
   };
 
   constructor(private requestService: RequestService, private exportService: ExportService) {
