@@ -10,20 +10,23 @@ export enum Pronoun {
 
 export enum RequestStatus {
   PENDING = 'pending',
+  STARTED_SIGNING = 'startedSigning',
   DELIVERED = 'delivered',
   DECLINED = 'declined',
+}
+
+export enum RequestPaymentStatus {
+  PENDING = 'pending',
+  WAITING_FOR_QUEUE = 'waiting for queue',
+  ON_HOLD = 'on hold',
+  PAID = 'paid',
+  REFUNDED = 'refunded',
+  PARTIALLY_REFUNDED = 'partially refunded',
 }
 
 export enum RequestForType {
   SOMEONE_ELSE = 'Someone else',
   MYSELF = 'Myself',
-}
-
-export enum RequestPaymentStatus {
-  PENDING = 'pending',
-  PAID = 'paid',
-  REFUNDED = 'refunded',
-  PARTIALLY_REFUNDED = 'partially refunded',
 }
 
 export class RequestFor {
