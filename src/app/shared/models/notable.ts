@@ -26,6 +26,7 @@ export interface NotableAsset {
 
   backgroundTextPosition?: BackgroundTextPosition;
 
+  backgroundIntroDurationSeconds?: number;
   backgroundIntroKey?: string | ArrayBuffer | SafeResourceUrl;
   backgroundIntroThumbnailKey?: string | ArrayBuffer | SafeResourceUrl;
   backgroundIntroName?: string;

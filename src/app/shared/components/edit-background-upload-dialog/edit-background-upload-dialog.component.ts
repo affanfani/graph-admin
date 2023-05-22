@@ -33,6 +33,7 @@ export class EditBackgroundUploadDialogComponent {
   loopingVideo: FileDetails;
   outroVideo: FileDetails;
   backgroundTextPosition = BackgroundTextPosition.LEFT;
+  backgroundIntroDurationSeconds: number;
 
   introVideoAsset: AssetResponseDto = {};
   loopingVideoAsset: AssetResponseDto = {};
@@ -59,6 +60,7 @@ export class EditBackgroundUploadDialogComponent {
 
     this.assetTitle = this.data.backgroundVideosTitle;
     this.backgroundTextPosition = this.asset.backgroundTextPosition;
+    this.backgroundIntroDurationSeconds = this.asset.backgroundIntroDurationSeconds;
 
     this.introVideoAsset.key = this.asset.backgroundIntroKey;
     this.introVideoAsset.url = this.asset.backgroundIntroUrl;
@@ -98,6 +100,7 @@ export class EditBackgroundUploadDialogComponent {
         _id: this.asset._id,
         name: this.assetTitle,
         type: AssetType.backgroundVideo,
+        backgroundIntroDurationSeconds: this.backgroundIntroDurationSeconds,
         ...(this.introVideo &&
           (this.introVideo.key === this.introVideoAsset.url || this.introVideo.hasOwnProperty('filename')) && {
             backgroundIntroName: this.introVideo.filename,
