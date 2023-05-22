@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.7.0](https://bitbucket.org/tapptitude/graph-admin/compare/v1.6.0...v1.7.0) (2023-05-22)
+
+
+### Features
+
+* **GRAP-603:** add note and broker takes ([eab07a1](https://bitbucket.org/tapptitude/graph-admin/commit/eab07a16f0f91ccff6252eb97f4e3f3b4ff592d8))
+* **GRAP-603:** update csv request report ([1423191](https://bitbucket.org/tapptitude/graph-admin/commit/1423191b0739af3df5dc7e8521f34112db0ad15f))
+* **GRAP-676:** add intro video delay to asset ([52f9f41](https://bitbucket.org/tapptitude/graph-admin/commit/52f9f4191a826903a7c63053c84f9a68d49a6cc6))
+
+
+### Bug Fixes
+
+* **GRAP-666:** escape undefined item in orders export with empty string ([2af27b5](https://bitbucket.org/tapptitude/graph-admin/commit/2af27b59fb5dab5be3e3d1848a684107669ac14b))
+
+
+### Others
+
+* **GRAP-666:** refactor ([4108393](https://bitbucket.org/tapptitude/graph-admin/commit/41083932d8698824d9ef390a6e1f1afb63dae65e))
+
 ## [1.6.0](https://bitbucket.org/tapptitude/graph-admin/compare/v1.5.0...v1.6.0) (2023-04-21)
 
 
