@@ -54,6 +54,21 @@
       </app-upload-asset>
     </div>
 
+    <div class="form-group intro-video-delay">
+      <label for="title">Intro signature animation delay</label>
+      <input
+        [(ngModel)]="backgroundIntroDurationSeconds"
+        type="number"
+        id="backgroundIntroDurationSeconds"
+        name="backgroundIntroDurationSeconds"
+        required
+        min="0"
+        autocomplete="do-not-autofill"
+      />
+      <span class="suffix">seconds</span>
+      <app-input-error>Intro signature animation delay is invalid.</app-input-error>
+    </div>
+
     <div class="form-group upload-group">
       <label>Looping video</label>
       <app-upload-asset
@@ -93,11 +108,13 @@
     </div>
   </div>
 
+  <app-error *ngIf="!areVideosSameSize" error="All videos must have the same resolution"></app-error>
+
   <div class="actions">
     <button
       (click)="upload()"
       [appLoading]="isLoading"
-      [disabled]="!introVideo || !loopingVideo || !outroVideo || !selectedNotableId"
+      [disabled]="!introVideo || !loopingVideo || !outroVideo || !selectedNotableId || !areVideosSameSize"
     >
       <span>Upload</span>
     </button>

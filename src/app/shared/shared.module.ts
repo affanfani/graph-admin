@@ -83,6 +83,7 @@ import { AssetPreviewComponent } from './components/asset-preview/asset-preview.
 import { LogoComponent } from './components/logo/logo.component';
 import { EditBackgroundUploadDialogComponent } from './components/edit-background-upload-dialog/edit-background-upload-dialog.component';
 import { TrimFileNamePipe } from './pipes/trim-file-name.pipe';
+import { LightboxModule } from 'ngx-lightbox';
 registerLocaleData(localeEnGb);
 
 export const DATE_FORMATS: MatDateFormats = {
@@ -126,6 +127,7 @@ const usedModules = [
   NgSelectModule,
   PickerModule,
   QRCodeModule,
+  LightboxModule,
 ];
 
 @NgModule({

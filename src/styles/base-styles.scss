@@ -98,8 +98,8 @@ select {
   }
 }
 
-.ng-valid + app-input-error,
-.ng-untouched + app-input-error {
+.ng-valid ~ app-input-error,
+.ng-untouched ~ app-input-error {
   display: none;
 }
 

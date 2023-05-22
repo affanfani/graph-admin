@@ -45,7 +45,7 @@ export class RequestAssets {
 }
 export interface Request {
   _id?: string;
-  createdAt?: Date;
+  createdAt?: string | Date;
   updatedAt?: Date;
   userId: string;
   notableId: string;
@@ -59,5 +59,10 @@ export interface Request {
   paymentStatus: RequestPaymentStatus;
   status: RequestStatus;
   price: number | string;
+  notableTake: number | string;
+  stripeTake: number | string;
+  platformTake: number | string;
+  brokerTake: number | string;
   graph?: Graph;
+  orderDate?: string;
 }

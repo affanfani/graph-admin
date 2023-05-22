@@ -52,7 +52,8 @@ export class AddOrEditNotableComponent {
     bio: '',
     graphPrice: undefined,
     graphWithVoiceOverPrice: undefined,
-    brokerTake: undefined,
+    brokerTakePercent: undefined,
+    noteTakePercent: undefined,
   };
 
   error: any;
@@ -158,8 +159,11 @@ export class AddOrEditNotableComponent {
           ) {
             editedUser.graphWithVoiceOverPrice = TableUtils.convertDollarsToCents(this.notable.graphWithVoiceOverPrice);
           }
-          if (this.notable.brokerTake !== this.editNotableData.notable.brokerTake) {
-            editedUser.brokerTake = parseInt(this.notable.brokerTake.toString());
+          if (this.notable.brokerTakePercent !== this.editNotableData.notable.brokerTakePercent) {
+            editedUser.brokerTakePercent = parseInt(this.notable.brokerTakePercent.toString());
+          }
+          if (this.notable.noteTakePercent !== this.editNotableData.notable.noteTakePercent) {
+            editedUser.noteTakePercent = parseInt(this.notable.noteTakePercent.toString());
           }
           if (this.notable.maxGraphRequestsCount !== this.editNotableData.notable.maxGraphRequestsCount) {
             editedUser.maxGraphRequestsCount = parseInt(this.notable.maxGraphRequestsCount.toString());
@@ -199,7 +203,8 @@ export class AddOrEditNotableComponent {
 
           const newNotable = await this.notableService.addOne({
             ...this.notable,
-            brokerTake: parseInt(this.notable.brokerTake.toString()),
+            brokerTakePercent: parseInt(this.notable.brokerTakePercent.toString()),
+            noteTakePercent: parseInt(this.notable.noteTakePercent.toString()),
             graphPrice: parseInt(TableUtils.convertDollarsToCents(this.notable.graphPrice).toString()),
             ...(this.notable.graphWithVoiceOverPrice && {
               graphWithVoiceOverPrice: parseInt(
@@ -346,7 +351,11 @@ export class AddOrEditNotableComponent {
   }
 
   async uploadIntroVideoThumbnailFile(notableId: string) {
-    const thumbnailBlob = (await this.fileService.getVideoThumbnail(this.introVideoFile.file)) as Blob;
+    const {
+      blob: thumbnailBlob,
+      width: thumbnailWidth,
+      height: thumbnailHeight,
+    } = await this.fileService.getVideoThumbnail(this.introVideoFile.file);
     const thumbnailFile = new File([thumbnailBlob], `thumbnail for ${this.introVideoFile.filename}`, {
       type: 'image/jpeg',
     });
@@ -358,6 +367,8 @@ export class AddOrEditNotableComponent {
       metadata: {
         filename: thumbnailFile.name,
         size: thumbnailFile.size,
+        width: thumbnailWidth,
+        height: thumbnailHeight,
       },
     });
   }

@@ -65,11 +65,12 @@ export interface Asset {
   backgroundTextPosition?: BackgroundTextPosition;
   thumbnailKey?: string;
   thumbnailUrl?: string;
-
+  
   backgroundIntroKey?: string;
   backgroundIntroUrl?: string;
   backgroundIntroThumbnailKey?: string;
   backgroundIntroThumbnailUrl?: string;
+  backgroundIntroDurationSeconds?: number;
   backgroundLoopKey?: string;
   backgroundLoopUrl?: string;
   backgroundLoopThumbnailKey?: string;

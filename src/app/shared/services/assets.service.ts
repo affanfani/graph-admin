@@ -12,6 +12,7 @@ export type BaseAssetResponseDto = Pick<
   | 'thumbnailKey'
   | 'type'
   | 'soundtrackCategoryId'
+  | 'backgroundIntroDurationSeconds'
   | 'backgroundTextPosition'
   | 'backgroundIntroKey'
   | 'backgroundIntroThumbnailKey'

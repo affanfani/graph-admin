@@ -26,6 +26,7 @@ export interface NotableAsset {
 
   backgroundTextPosition?: BackgroundTextPosition;
 
+  backgroundIntroDurationSeconds?: number;
   backgroundIntroKey?: string | ArrayBuffer | SafeResourceUrl;
   backgroundIntroThumbnailKey?: string | ArrayBuffer | SafeResourceUrl;
   backgroundIntroName?: string;
@@ -35,6 +36,9 @@ export interface NotableAsset {
   backgroundOutroKey?: string | ArrayBuffer | SafeResourceUrl;
   backgroundOutroThumbnailKey?: string | ArrayBuffer | SafeResourceUrl;
   backgroundOutroName?: string;
+
+  width?: number;
+  height?: number;
 }
 
 export interface NotableAssetDisplayed extends AssetResponseDto {
@@ -64,7 +68,8 @@ export interface Notable extends BaseUser {
   phone: string;
   graphPrice: number; // in cents
   graphWithVoiceOverPrice?: number; // in cents
-  brokerTake: number; // percentage
+  noteTakePercent: number;
+  brokerTakePercent: number;
   email: string;
   emails?: string[]; // deprecated - it was in initial implementation
   bio: string;
@@ -83,6 +88,7 @@ export interface Notable extends BaseUser {
   graphs?: Request[];
   introVideoAssets?: GraphAssets;
   stats: { activeRequests: number; fulfilledRequests: number; declinedRequests: number };
+  verificationPictureUrls?: string[]
 }
 
 export enum NotableProfession {

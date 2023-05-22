@@ -181,16 +181,38 @@
         <label *ngIf="mode === 'edit'">To remove graph price with voice over, set the input value to 0.</label>
       </div>
 
+      <div *ngIf="isSuperadmin" class="form-box">
+        <p>Notable take</p>
+        <div class="item">
+          <div class="input-with-icon profit-take-box">
+            <span>%</span>
+            <input
+              [(ngModel)]="notable.noteTakePercent"
+              type="noteTakePercent"
+              id="noteTakePercent"
+              name="noteTakePercent"
+              required
+              numbersOnly
+              placeholder="0"
+              maxlength="2"
+              autocomplete="do-not-autofill"
+            />
+            <app-input-error>Notable take is invalid.</app-input-error>
+          </div>
+          <label>The percentage the notable takes from the sale of each graph.</label>
+        </div>
+      </div>
+
       <div class="form-box">
         <p>{{ isSuperadmin ? "Broker's take" : 'Profit take' }}</p>
         <div class="item">
           <div class="input-with-icon profit-take-box">
             <span>%</span>
             <input
-              [(ngModel)]="notable.brokerTake"
-              type="brokerTake"
-              id="brokerTake"
-              name="brokerTake"
+              [(ngModel)]="notable.brokerTakePercent"
+              type="brokerTakePercent"
+              id="brokerTakePercent"
+              name="brokerTakePercent"
               required
               numbersOnly
               placeholder="0"
@@ -199,9 +221,9 @@
             />
             <app-input-error>Broker take is invalid.</app-input-error>
           </div>
-          <label
-            >The percentage {{ isSuperadmin ? 'the broker takes' : 'you take' }} from the sale of each graph.</label
-          >
+          <label>
+            The percentage {{ isSuperadmin ? 'the broker takes' : 'you take' }} from the note's take on each graph sale.
+          </label>
         </div>
       </div>
 
