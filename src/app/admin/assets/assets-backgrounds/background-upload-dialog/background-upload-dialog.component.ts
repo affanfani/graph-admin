@@ -29,6 +29,7 @@ export class BackgroundUploadDialogComponent implements OnInit {
   loopingVideo: FileDetails;
   outroVideo: FileDetails;
   backgroundTextPosition = BackgroundTextPosition.LEFT;
+  backgroundIntroDurationSeconds = 6;
 
   AssetType = AssetType;
   HttpResultsScope = HttpResultsScope;
@@ -107,6 +108,7 @@ export class BackgroundUploadDialogComponent implements OnInit {
       const asset: NotableAsset = {
         name: this.assetTitle,
         type: AssetType.backgroundVideo,
+        backgroundIntroDurationSeconds: this.backgroundIntroDurationSeconds,
         backgroundTextPosition: this.backgroundTextPosition,
         backgroundIntroName: this.introVideo.filename,
         backgroundLoopName: this.loopingVideo.filename,
