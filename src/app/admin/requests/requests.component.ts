@@ -8,6 +8,7 @@ import { ExportService } from 'src/app/shared/services/export.service';
 import { RequestService } from 'src/app/shared/services/request.service';
 import { TableUtils } from 'src/app/shared/utils/table.utils';
 import { AssetType } from '../../shared/models/asset';
+import { ConfirmationService } from 'src/app/shared/services/confirmation.service';
 
 @UntilDestroy()
 @Component({
@@ -40,7 +41,11 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
     [RequestPaymentStatus.PARTIALLY_REFUNDED]: 'info',
   };
 
-  constructor(private requestService: RequestService, private exportService: ExportService) {
+  constructor(
+    private requestService: RequestService,
+    private exportService: ExportService,
+    private confirmationService: ConfirmationService
+  ) {
     super(requestService);
   }
 
@@ -110,5 +115,24 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
     } finally {
       this.exportLoading = false;
     }
+  }
+
+  async refund() {
+    const requestToRefund = this.selectedItems[0];
+    this.confirmationService.confirm({
+      message: `Are you sure you want to refund ${requestToRefund.for.name} for ${requestToRefund.price}?`,
+      actionMessage: 'Refund',
+      onSuccess: async () => {
+        try {
+          this.isLoading = true;
+          this.error = null;
+          await this.requestService.refund(requestToRefund._id);
+          this.reloadData();
+        } catch (error) {
+          this.isLoading = false;
+          this.error = error;
+        }
+      },
+    });
   }
 }

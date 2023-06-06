@@ -34,6 +34,10 @@ export class RequestService extends CrudService<Request> {
   }
 
   async getNotableRequests(notableId: string) {
-    return firstValueFrom(this.http.get<PagedResponse<Request>>(`${this.endpoint}/${notableId}`));
+    return firstValueFrom(this.http.get<PagedResponse<Request>>(`${this.endpoint}/notable/${notableId}`));
+  }
+
+  async refund(requestId: string) {
+    return firstValueFrom(this.http.put<PagedResponse<Request>>(`${this.endpoint}/${requestId}/refund`, {}));
   }
 }
