@@ -6,6 +6,7 @@
 
 .container {
   height: 100%;
+  border: 2px dashed #a8a8a8;
 
   .video-wrapper {
     video {
@@ -32,11 +33,11 @@
   .no-file {
     display: grid;
     align-items: center;
-    border: 1px dashed #dbdbdb;
     height: 100%;
 
     &.image {
       height: 400px;
+      max-height: 100%;
     }
 
     &.video {
@@ -142,10 +143,12 @@
   .page-photo-upload {
     cursor: pointer;
     position: relative;
+    height: 100%;
 
     img.picture {
       width: 100%;
-      object-fit: cover;
+      height: 100%;
+      object-fit: contain;
     }
 
     .actions {

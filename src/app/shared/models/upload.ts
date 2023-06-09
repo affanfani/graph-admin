@@ -49,10 +49,14 @@ export interface UploadData {
 
 export enum UploadScope {
   userProfilePicture = 'userProfilePicture',
+
   adminProfilePicture = 'adminProfilePicture',
+
   generalBrush = 'generalBrush',
   generalSoundtrack = 'generalSoundtrack',
+
   videoThumbnail = 'videoThumbnail',
+
   notableIntroVideo = 'notableIntroVideo',
   notableIntroVideoThumbnail = 'notableIntroVideoThumbnail',
   notableSignature = 'notableSignature',
@@ -65,4 +69,7 @@ export enum UploadScope {
   assetBackgroundVideoLoopThumbnail = 'assetBackgroundVideoLoopThumbnail',
   assetBackgroundVideoOutro = 'assetBackgroundVideoOutro',
   assetBackgroundVideoOutroThumbnail = 'assetBackgroundVideoOutroThumbnail',
+
+  homepageHeroPicture = 'homepageHeroPicture',
+  homepageAuthenticPicture = 'homepageAuthenticPicture'
 }
