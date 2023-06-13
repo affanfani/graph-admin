@@ -1,4 +1,4 @@
-import { Component, EventEmitter, forwardRef, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, forwardRef, HostListener, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { NgSelectComponent } from '@ng-select/ng-select';
 import { Subject, Observable, concat, of, merge, firstValueFrom } from 'rxjs';
@@ -66,11 +66,16 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
     super();
   }
 
+  @HostListener('document:click')
+  onDocumentClick() {
+    this.isOpenedSelect = false;
+  }
+
   ngOnInit() {}
 
   async onSearchValueInputChange(searchValueInput: string) {
     this.searchValueFromInput = searchValueInput;
-    await this.valueChanged();
+    this.input$.next(searchValueInput);
   }
 
   async valueChanged() {
@@ -90,21 +95,22 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
           )
         )
       ).pipe(tap((items: any) => (this.items = items)));
-      // return this.getValueById();
-    }
-    this.items$ = concat(
-      of([]),
-      merge(
-        this.itemsSubject.asObservable(),
-        this.input$.pipe(
-          startWith(''),
-          distinctUntilChanged(),
-          debounceTime(400),
-          tap((input: string) => this.onInput(input)),
-          switchMap(() => this.search())
+      await this.getValueById();
+    } else {
+      this.items$ = concat(
+        of([]),
+        merge(
+          this.itemsSubject.asObservable(),
+          this.input$.pipe(
+            startWith(''),
+            distinctUntilChanged(),
+            debounceTime(400),
+            tap((input: string) => this.onInput(input)),
+            switchMap(() => this.search())
+          )
         )
-      )
-    ).pipe(tap((items: any) => (this.items = items)));
+      ).pipe(tap((items: any) => (this.items = items)));
+    }
   }
 
   onInput(input: string) {
@@ -124,6 +130,7 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
         ...(this.imageField && { image: value[this.imageField] }),
       },
     ]);
+    this.input = value[this.labelField] || this.labelFieldFunction(value);
     return value;
   }
 
@@ -195,12 +202,14 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
   }
 
   onChangeSelect(event) {
-    this.emitSelectedSoundtrackCategoryId.emit(event._id);
+    this.emitSelectedSoundtrackCategoryId.emit(event?._id ?? null);
     this.isOpenedSelect = false;
   }
 
   onClearSelect() {
     this.emitSelectedSoundtrackCategoryId.emit('');
     this.isOpenedSelect = true;
+    this.input = '';
+    this.input$.next('');
   }
 }

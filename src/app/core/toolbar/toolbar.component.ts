@@ -15,7 +15,14 @@ export class ToolbarComponent implements OnInit {
 
   isMobile: boolean;
   pageName = 'Dashboard';
-  allAvailablePages = 'overview dashboard assets orders';
+  allAvailablePages = ['overview', 'dashboard', 'assets', 'orders', 'homepage'];
+  pageTitlesBySegment = {
+    'consumer-homepage': 'homepage',
+    overview: 'overview',
+    dashboard: 'dashboard',
+    assets: 'assets',
+    orders: 'orders',
+  };
 
   constructor(
     private breakpointObserver: BreakpointObserver,
@@ -41,7 +48,8 @@ export class ToolbarComponent implements OnInit {
   }
 
   updatePageNameInHeader() {
-    this.pageName = RouterUtils.getLastSegmentNameOfUrl(this.router);
+    const segment = RouterUtils.getLastSegmentNameOfUrl(this.router);
+    this.pageName = this.pageTitlesBySegment[segment?.toLowerCase()] || segment;
   }
 
   shouldDisplayPageName() {
