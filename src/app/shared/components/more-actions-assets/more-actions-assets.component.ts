@@ -155,7 +155,7 @@ export class MoreActionsAssetsComponent implements OnInit {
       .pipe(take(1))
       .subscribe(async (result: boolean) => {
         if (!result) return;
-        await this.assetsService.deleteOne(this.selectedId);
+        await this.assetsService.deleteMany([this.selectedId]);
         this.afterAssetModify();
         this.toastService.show('Asset deleted');
       });
