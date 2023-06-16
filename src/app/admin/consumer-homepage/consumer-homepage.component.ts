@@ -79,7 +79,7 @@ export class ConsumerHomepageComponent implements OnInit {
       this.isLoading = true;
 
       const changes: Partial<ConsumerHomepage> = {
-        featuredNotableIds: [...this.data.featuredNotableIds],
+        featuredNotableIds: [...this.data.featuredNotableIds].filter((v) => !!v),
         heroNotableId: this.data.heroNotableId,
       };
 
