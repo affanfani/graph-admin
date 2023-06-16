@@ -1,6 +1,4 @@
 <main [appLoading]="isLoading">
-  <app-error [error]="error"></app-error>
-
   <section>
     <h3>Hero</h3>
 
@@ -68,6 +66,8 @@
       [imageMaxDimension]="1920"
     ></app-upload>
   </section>
+
+  <app-error [error]="error"></app-error>
 
   <button mat-flat-button color="primary" (click)="saveChanges()">Save changes</button>
 </main>
