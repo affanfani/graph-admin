@@ -6,8 +6,16 @@
     >
       <app-item-selection-text [count]="selection?.selected?.length"></app-item-selection-text>
 
-      <section class="selection-wrapper" *ngIf="selection?.selected?.length === 1">
-        <button (click)="refund()">
+      <section
+        class="selection-wrapper"
+        *ngIf="selection?.selected?.length === 1"
+        [matTooltip]="
+          selectedItems?.[0]?.status === RequestStatus.STARTED_SIGNING
+            ? 'You cannot refund a request in \'Started Signing\' status'
+            : ''
+        "
+      >
+        <button (click)="refund()" [disabled]="selectedItems[0].status === RequestStatus.STARTED_SIGNING">
           <span>Refund</span>
         </button>
       </section>
