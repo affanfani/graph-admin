@@ -7,6 +7,7 @@ import { AssetType, BackgroundTextPosition } from '../../models/asset';
 import { FileService } from '../../services/file.service';
 import { AssetResponseDto } from '../../services/assets.service';
 import { FileMetadata } from '../../models/upload';
+import { StringUtils } from '../../utils/string.utils';
 
 const VALID_VIDEO_BG_RESOLUTIONS = [
   [1920, 1080],
@@ -108,9 +109,7 @@ export class UploadAssetComponent implements OnInit {
       if (this.assetType === AssetType.backgroundVideo || this.assetType === AssetType.brush) {
         const metadata = await this.fileService.getVideoMetadata(event);
         if (
-          VALID_VIDEO_BG_RESOLUTIONS.some(
-            ([width, height]) => metadata.width === width && metadata.height === height
-          )
+          VALID_VIDEO_BG_RESOLUTIONS.some(([width, height]) => metadata.width === width && metadata.height === height)
         ) {
           // Valid resolution
           this.putFileEventDetails(event, metadata);
@@ -140,7 +139,7 @@ export class UploadAssetComponent implements OnInit {
   putFileEventDetails(file: File, metadata: FileMetadata) {
     this.fileDetails = {
       file: file,
-      filename: file.name,
+      filename: StringUtils.trimFileNameExtension(file.name ?? ''),
       size: file.size,
       extension: /(?:\.([^.]+))?$/.exec(file.name)[0],
       type: file.type,

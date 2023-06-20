@@ -77,7 +77,7 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
       this.assetId = this.givenAsset.key.toString();
     }
     this.givenAsset.thumbnailUrl = this.givenAsset?.thumbnailUrl || this.givenAsset?.backgroundLoopThumbnailUrl;
-    this.assetName = StringUtils.trimFileNameExtension(this.givenAsset?.name);
+    this.assetName = this.givenAsset?.name ?? '';
     this.beforeBlurAssetName = this.beforeRenameAssetName = this.assetName;
   }
 

@@ -39,7 +39,7 @@ export class AssetPreviewComponent implements OnInit {
       this.assetId = this.asset.key.toString();
     }
 
-    this.assetName = StringUtils.trimFileNameExtension(this.asset?.name);
+    this.assetName = this.asset?.name ?? '';
     this.beforeBlurAssetName = this.beforeRenameAssetName = this.assetName;
   }
 
