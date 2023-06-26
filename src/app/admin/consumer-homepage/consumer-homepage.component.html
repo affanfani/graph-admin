@@ -1,0 +1,73 @@
+<main [appLoading]="isLoading">
+  <section>
+    <h3>Hero</h3>
+
+    <app-select-http-input
+      *ngIf="data"
+      url="notables"
+      placeholder="Select a notable"
+      labelField="fullName"
+      valueField="_id"
+      imageField="profilePictureUrl"
+      additionalFields="profilePictureKey"
+      [(ngModel)]="data.heroNotableId"
+      [httpResultsScopeInput]="HttpResultsScope.NOTABLES"
+      [showCloseIconInput]="true"
+      name="heroNotable"
+    >
+    </app-select-http-input>
+
+    <app-upload
+      [showSmallUploadArea]="false"
+      [showInfo]="false"
+      [showActions]="true"
+      [accept]="imageMimetypes"
+      message="Upload hero image"
+      dataType="image"
+      (change)="handleChangeHeroPicture($event)"
+      [fileDetails]="heroPictureFile"
+      [imageMaxDimension]="1920"
+    ></app-upload>
+  </section>
+
+  <section>
+    <h3>Featured notables</h3>
+
+    <ng-container *ngFor="let i of [0, 1, 2, 3, 4]">
+      <app-select-http-input
+        *ngIf="data"
+        url="notables"
+        placeholder="Select a notable"
+        labelField="fullName"
+        valueField="_id"
+        imageField="profilePictureUrl"
+        additionalFields="profilePictureKey"
+        [(ngModel)]="data.featuredNotableIds[i]"
+        [httpResultsScopeInput]="HttpResultsScope.NOTABLES"
+        [showCloseIconInput]="true"
+        [name]="'featuredNotable' + i"
+      >
+      </app-select-http-input>
+    </ng-container>
+  </section>
+
+  <section>
+    <h3>Authenticity</h3>
+
+    <app-upload
+      [showSmallUploadArea]="false"
+      [showInfo]="false"
+      [showActions]="true"
+      [accept]="imageMimetypes"
+      message="Upload authenticity image"
+      dataType="image"
+      (change)="handleChangeAuthenticPicture($event)"
+      [fileDetails]="authenticPictureFile"
+      [imageMaxDimension]="1920"
+    ></app-upload>
+  </section>
+
+  <app-error [error]="error"></app-error>
+
+  <button mat-flat-button color="primary" (click)="saveChanges()">Save changes</button>
+</main>

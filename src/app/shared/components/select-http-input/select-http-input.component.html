@@ -21,6 +21,7 @@
   [isOpen]="isOpenedSelect"
   [typeToSearchText]="typeToSearchTextInput"
   class="custom"
+  (click)="$event.stopPropagation()"
 >
   <ng-template ng-header-tmp>
     <app-search-bar
@@ -28,7 +29,9 @@
       [searchPlaceholder]="'Search'"
       [isForTableSearch]="false"
       [showClear]="false"
+      [searchVal]="input"
       (searchValue)="onSearchValueInputChange($event)"
+      (click)="$event.stopPropagation()"
     ></app-search-bar>
     <app-select-soundtrack-category-header
       *ngIf="httpResultsScopeInput === httpResultsScope.SOUNDTRACKS"

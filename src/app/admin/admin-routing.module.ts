@@ -32,6 +32,13 @@ const routes: Routes = [
         data: { allowedTypes: [AdminType.SUPERADMIN] },
         loadChildren: () => import('./requests/requests.module').then((m) => m.RequestsModule),
       },
+      {
+        path: 'consumer-homepage',
+        canActivate: [RoleGuard],
+        data: { allowedTypes: [AdminType.SUPERADMIN] },
+        loadChildren: () =>
+          import('./consumer-homepage/consumer-homepage.module').then((m) => m.ConsumerHomepageModule),
+      },
       // {
       //   path: 'users',
       //   loadChildren: () => import('./user/user.module').then((m) => m.UserModule),

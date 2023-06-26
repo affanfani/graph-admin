@@ -20,7 +20,7 @@ export interface FileDetails extends FileMetadata {
 export enum AcceptedMimeTypes {
   all = '*',
   imageAll = 'image/*',
-  imageAccepted = 'image/jpeg,image/png',
+  imageAccepted = 'image/jpeg,image/png,image/jpg',
   imagePng = 'image/png',
   imageJpeg = 'image/jpeg',
   // videoAccepted = 'video/mp4, .mkv, .mov',
