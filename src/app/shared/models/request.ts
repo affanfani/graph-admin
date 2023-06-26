@@ -10,6 +10,7 @@ export enum Pronoun {
 
 export enum RequestStatus {
   PENDING = 'pending',
+  STARTED_SIGNING = 'startedSigning',
   DELIVERED = 'delivered',
   DECLINED = 'declined',
 }
