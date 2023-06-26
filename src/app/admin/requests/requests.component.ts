@@ -3,11 +3,12 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DataTableComponent } from 'src/app/shared/components/data-table.component';
 import { SortColumnType } from 'src/app/shared/components/sort-by-column-name/sort-by-column-name.component';
 import { StatusEntity } from 'src/app/shared/components/sort-by-status/sort-by-status.component';
-import { Request, RequestPaymentStatus } from 'src/app/shared/models/request';
+import { Request, RequestPaymentStatus, RequestStatus } from 'src/app/shared/models/request';
 import { ExportService } from 'src/app/shared/services/export.service';
 import { RequestService } from 'src/app/shared/services/request.service';
 import { TableUtils } from 'src/app/shared/utils/table.utils';
 import { AssetType } from '../../shared/models/asset';
+import { ConfirmationService } from 'src/app/shared/services/confirmation.service';
 
 @UntilDestroy()
 @Component({
@@ -40,7 +41,13 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
     [RequestPaymentStatus.PARTIALLY_REFUNDED]: 'info',
   };
 
-  constructor(private requestService: RequestService, private exportService: ExportService) {
+  RequestStatus = RequestStatus;
+
+  constructor(
+    private requestService: RequestService,
+    private exportService: ExportService,
+    private confirmationService: ConfirmationService
+  ) {
     super(requestService);
   }
 
@@ -110,5 +117,24 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
     } finally {
       this.exportLoading = false;
     }
+  }
+
+  async refund() {
+    const requestToRefund = this.selectedItems[0];
+    this.confirmationService.confirm({
+      message: `Are you sure you want to refund ${requestToRefund.for.name} for ${requestToRefund.price}?`,
+      actionMessage: 'Refund',
+      onSuccess: async () => {
+        try {
+          this.isLoading = true;
+          this.error = null;
+          await this.requestService.refund(requestToRefund._id);
+          this.reloadData();
+        } catch (error) {
+          this.isLoading = false;
+          this.error = error;
+        }
+      },
+    });
   }
 }

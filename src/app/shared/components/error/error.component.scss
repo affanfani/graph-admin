@@ -13,3 +13,12 @@
   border-radius: var(--border-radius);
   border: 1px solid var(--color-warn);
 }
+
+p {
+  margin: 0;
+}
+
+.debug {
+  margin-top: 8px;
+  white-space: pre-wrap;
+}
