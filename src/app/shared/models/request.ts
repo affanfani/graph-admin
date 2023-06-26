@@ -13,7 +13,6 @@ export enum RequestStatus {
   STARTED_SIGNING = 'startedSigning',
   DELIVERED = 'delivered',
   DECLINED = 'declined',
-  STARTED_SIGNING = 'startedSigning',
 }
 
 export enum RequestForType {
