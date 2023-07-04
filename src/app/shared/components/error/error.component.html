@@ -1,1 +1,4 @@
-<div class="alert" *ngIf="error && errorMessage">{{ errorMessage }}</div>
+<div class="alert" *ngIf="error && errorMessage">
+	<p>{{ errorMessage }}</p>
+	<p *ngIf="debugMessage" class="debug">{{ debugMessage }}</p>
+</div>

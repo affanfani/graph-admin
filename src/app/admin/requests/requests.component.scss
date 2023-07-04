@@ -10,3 +10,16 @@
     color: white;
   }
 }
+
+app-badge {
+  white-space: nowrap;
+}
+
+app-error {
+  margin: 0 16px 16px;
+}
+
+button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}

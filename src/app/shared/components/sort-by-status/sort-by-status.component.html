@@ -43,6 +43,10 @@
         <span class="text-capitalize">{{ requestStatus.PENDING }}</span>
         <i *ngIf="activeStatus === requestStatus.PENDING" class="icon">check</i>
       </button>
+      <button mat-menu-item (click)="sortByStatusOnly(requestStatus.STARTED_SIGNING)">
+        <span class="text-capitalize">Started Signing</span>
+        <i *ngIf="activeStatus === requestStatus.STARTED_SIGNING" class="icon">check</i>
+      </button>
       <button mat-menu-item (click)="sortByStatusOnly(requestStatus.DELIVERED)">
         <span class="text-capitalize">{{ requestStatus.DELIVERED }}</span>
         <i *ngIf="activeStatus === requestStatus.DELIVERED" class="icon">check</i>

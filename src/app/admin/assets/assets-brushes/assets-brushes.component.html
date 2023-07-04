@@ -71,7 +71,7 @@
               *ngIf="{
                 key: row.url,
                 type: assetType.backgroundVideo,
-                name: (row.name | trimFileExtension),
+                name: row.name,
                 status: row.status,
                 thumbnailUrl: row.thumbnailUrl
               } as variableAsset"

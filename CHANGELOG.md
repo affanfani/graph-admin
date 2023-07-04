@@ -2,6 +2,29 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.8.0](https://bitbucket.org/tapptitude/graph-admin/compare/v1.7.0...v1.8.0) (2023-06-26)
+
+
+### Features
+
+* **GRAP-595:** disable refund if started signing ([cc74dec](https://bitbucket.org/tapptitude/graph-admin/commit/cc74deca6cd050246b0691c397f1c273477b5178))
+* **GRAP-595:** refund requests ([06d5d3b](https://bitbucket.org/tapptitude/graph-admin/commit/06d5d3ba5635450e156ebf9fd94363d23d9c395e))
+* **GRAP-595:** refund requests ([3f0745a](https://bitbucket.org/tapptitude/graph-admin/commit/3f0745a7396f46d438e5586b48b0fe0a1d452326))
+* **GRAP-716:** add consumer homepage section ([20ec06d](https://bitbucket.org/tapptitude/graph-admin/commit/20ec06d07689b7086282f6f160a16d2f94314842))
+* **GRAP-771:** add startedSigning status on requests ([1c4441c](https://bitbucket.org/tapptitude/graph-admin/commit/1c4441cfdf71b7d87ff25d75746804cc41647da7))
+
+
+### Bug Fixes
+
+* build error ([809d631](https://bitbucket.org/tapptitude/graph-admin/commit/809d631a7bfd5c786d7ead4343b480154d8170d1))
+* **GRAP-716:** allow partial featured notables ([14857ac](https://bitbucket.org/tapptitude/graph-admin/commit/14857ac4af397995b78f6a9ab9bd81bd5c564b15))
+* **GRAP-740:** trim file extension on upload ([6440bb4](https://bitbucket.org/tapptitude/graph-admin/commit/6440bb4f850ad868edc1b75eaa96f74adc1fbdfb))
+
+
+### Code Refactoring
+
+* reuse delete many for delete one asset ([cb35ddf](https://bitbucket.org/tapptitude/graph-admin/commit/cb35ddfdbda2a1fe920d2e55d854c1985f4caadb))
+
 ## [1.7.0](https://bitbucket.org/tapptitude/graph-admin/compare/v1.6.0...v1.7.0) (2023-05-22)
 
 

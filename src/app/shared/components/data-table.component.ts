@@ -37,6 +37,7 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
   selection = new SelectionModel<string>(true, []);
   selectedId: string;
   selectedItem: T;
+  selectedItems: (T & { __rowId: string })[] = [];
   isAllFromPageSelected = false;
 
   protected router: Router;
@@ -174,12 +175,13 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
     }
   }
 
-  async handleClickSelect(event, rowId, item?) {
+  async handleClickSelect(event, rowId: string, item?: T) {
     event.stopPropagation();
     this.selectedId = rowId;
     if (item) {
       // populate selectedItem when ignoreFetchItem is true on reloadSelectedItem() method
       this.selectedItem = item;
+      this.selectedItems.push({ __rowId: rowId, ...item });
     }
 
     // when user unchecks a box, then move selectedId to the existent checked box
@@ -188,6 +190,10 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
       if (index !== -1) {
         this.selectedId = this.selection.selected[index];
       }
+    }
+
+    if (this.selection.isSelected(rowId)) {
+      this.selectedItems = this.selectedItems.filter((item) => item.__rowId !== rowId);
     }
 
     await this.reloadSelectedItem();

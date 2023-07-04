@@ -67,7 +67,7 @@
             *ngIf="{
               key: row.url,
               type: assetType.audio,
-              name: (row.name | trimFileExtension),
+              name: row.name,
               status: row.status
             } as variableAsset"
           >
