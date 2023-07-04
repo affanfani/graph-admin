@@ -66,6 +66,7 @@ export interface Notable extends BaseUser {
   status: NotableStatus;
   profession: string;
   phone: string;
+  handle: string;
   graphPrice: number; // in cents
   graphWithVoiceOverPrice?: number; // in cents
   noteTakePercent: number;
@@ -88,7 +89,7 @@ export interface Notable extends BaseUser {
   graphs?: Request[];
   introVideoAssets?: GraphAssets;
   stats: { activeRequests: number; fulfilledRequests: number; declinedRequests: number };
-  verificationPictureUrls?: string[]
+  verificationPictureUrls?: string[];
 }
 
 export enum NotableProfession {
