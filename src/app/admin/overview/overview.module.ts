@@ -21,6 +21,7 @@ import { DeviceVerificationDialogComponent } from './overview-notable/overview-u
 import { NotableIntroVideoAssetsComponent } from './overview-notable/overview-user-profile-notable/notable-intro-video-assets/notable-intro-video-assets.component';
 import { NotableSelectAssetDialogComponent } from './overview-notable/overview-user-profile-notable/notable-select-asset-dialog/notable-select-asset-dialog.component';
 import { NotableVerificationPicturesComponent } from './overview-notable/overview-user-profile-notable/notable-verification-pictures/notable-verification-pictures.component';
+import { OverviewApplicantsComponent } from './overview-applicants/overview-applicants.component';
 @NgModule({
   declarations: [
     OverviewComponent,
@@ -41,6 +42,7 @@ import { NotableVerificationPicturesComponent } from './overview-notable/overvie
     NotableIntroVideoAssetsComponent,
     NotableSelectAssetDialogComponent,
     NotableVerificationPicturesComponent,
+    OverviewApplicantsComponent,
   ],
   imports: [CommonModule, OverviewRoutingModule, SharedModule],
 })

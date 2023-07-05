@@ -1,13 +1,10 @@
 import { Component, Inject, Input, ViewEncapsulation } from '@angular/core';
-import { FormControl } from '@angular/forms';
 import { COMMA, ENTER } from '@angular/cdk/keycodes';
-import { MatChipInputEvent } from '@angular/material/chips';
 import { formatNumber, parseNumber, ParsedNumber } from 'libphonenumber-js';
 
 import { AcceptedMimeTypes, FileDetails } from 'src/app/shared/components/upload/upload.component';
 import {
   Notable,
-  NotableAsset,
   NotableAvailableForSigningStatus,
   NotableProfession,
   NotableStatus,
@@ -15,7 +12,6 @@ import {
 import { NotableService } from 'src/app/shared/services/notable.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { StringUtils } from 'src/app/shared/utils/string.utils';
-import { CustomValidators } from 'src/app/shared/utils/custom-validators';
 import { UploadService } from 'src/app/shared/services/upload.service';
 import { UploadScope } from 'src/app/shared/models/upload';
 import { TableUtils } from 'src/app/shared/utils/table.utils';
@@ -68,7 +64,7 @@ export class AddOrEditNotableComponent {
   }));
   acceptedMimeTypes = AcceptedMimeTypes;
   assetType = AssetType;
-  mode: 'add' | 'edit' = 'edit';
+  mode: 'add' | 'edit' | 'add-application' = 'edit';
   separatorKeysCodes: number[] = [ENTER, COMMA];
   isEmailFieldTouched = false;
   profilePictureFile: FileDetails;
@@ -97,6 +93,18 @@ export class AddOrEditNotableComponent {
   ) {
     if (this.editNotableData.mode === 'add') {
       this.mode = 'add';
+      return;
+    }
+
+    if (this.editNotableData.mode === 'add-application') {
+      this.mode = 'add-application';
+      this.notable = {
+        fullName: this.editNotableData.applicant.fullName,
+        firstName: this.editNotableData.applicant.fullName.split(' ')[0],
+        lastName: this.editNotableData.applicant.fullName.split(' ').slice(1).join(' '),
+        phone: this.editNotableData.applicant.phone,
+        email: this.editNotableData.applicant.email,
+      };
       return;
     }
 
@@ -192,6 +200,7 @@ export class AddOrEditNotableComponent {
           this.closeAddOrEditNotable(true);
           break;
         case 'add':
+        case 'add-application':
           const oneMBInBytes = 1048576;
           if (this.profilePictureFile.file && this.profilePictureFile.file.size >= oneMBInBytes) {
             throw Error(this.entityTooLargeMessage);
@@ -212,7 +221,9 @@ export class AddOrEditNotableComponent {
               ),
             }),
             ...(this.notable.phone && {
-              phone: formatNumber(parseNumber(this.notable.phone, 'US') as ParsedNumber, 'E.164'),
+              phone: !this.editNotableData.country
+                ? formatNumber(parseNumber(this.notable.phone, 'US') as ParsedNumber, 'E.164')
+                : formatNumber(parseNumber(this.notable.phone) as ParsedNumber, 'E.164'),
             }),
           });
           const newNotableId = newNotable._id;

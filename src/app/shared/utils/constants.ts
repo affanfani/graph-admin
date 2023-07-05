@@ -21,6 +21,7 @@ export class Constants {
     brokers: 'brokers',
     notables: 'notables',
     customers: 'customers',
+    applicants: 'applicants',
   };
 
   static assetsTabs = {

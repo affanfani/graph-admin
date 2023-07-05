@@ -57,4 +57,23 @@
       </button>
     </mat-menu>
   </ng-container>
+  <ng-container *ngIf="statusEntityInput === statusEntity.APPLICANT">
+    <button class="filter-table-row-arrow" [matMenuTriggerFor]="applicants">
+      <i></i>
+    </button>
+    <mat-menu #applicants="matMenu" xPosition="before" class="menu-wrapper">
+      <button mat-menu-item (click)="sortByStatusOnly(applicantStatus.PENDING)">
+        <span class="text-capitalize">{{ applicantStatus.PENDING }}</span>
+        <i *ngIf="activeStatus === applicantStatus.PENDING" class="icon">check</i>
+      </button>
+      <button mat-menu-item (click)="sortByStatusOnly(applicantStatus.APPROVED)">
+        <span class="text-capitalize">{{ applicantStatus.APPROVED }}</span>
+        <i *ngIf="activeStatus === applicantStatus.APPROVED" class="icon">check</i>
+      </button>
+      <button mat-menu-item (click)="sortByStatusOnly(applicantStatus.REJECTED)">
+        <span class="text-capitalize">{{ applicantStatus.REJECTED }}</span>
+        <i *ngIf="activeStatus === applicantStatus.REJECTED" class="icon">check</i>
+      </button>
+    </mat-menu>
+  </ng-container>
 </div>

@@ -1,0 +1,260 @@
+<section class="table-wrapper" [appLoading]="isLoading">
+  <div [class]="selection?.selected?.length ? 'search-and-table-selection' : 'search-and-table-selection'">
+    <div
+      [class.visible]="selection?.selected?.length"
+      [class]="selection?.selected?.length ? 'table-selection' : 'table-selection hide-element-display'"
+    >
+      <app-item-selection-text [count]="selection?.selected?.length"></app-item-selection-text>
+      <app-more-actions-applicants
+        [selection]="selection"
+        [selectedId]="selectedId"
+        [selectedItem]="selectedItem"
+        (change)="clearSelection()"
+      ></app-more-actions-applicants>
+      <!-- <div class="actions">
+        <button mat-icon-button matTooltip="Clear selection" (click)="clearSelection()">
+          <i class="icon">close</i>
+        </button>
+      </div> -->
+    </div>
+    <div class="flex-row-wrapper w100 search-bar-add-user-wrapper">
+      <app-filters [(displayedColumns)]="displayedColumns"> </app-filters>
+    </div>
+  </div>
+
+  <app-filter-by-applicant-type
+    [queryParams]="queryParams"
+    [setQueryParams]="setQueryParams"
+    [fragment]="tabFragment"
+    columnName="type"
+  ></app-filter-by-applicant-type>
+  <div class="table-container">
+    <table mat-table matSort [dataSource]="data" [matSortActive]="activeSort" [matSortDirection]="activeSortDirection">
+      <ng-container matColumnDef="select">
+        <th mat-header-cell *matHeaderCellDef></th>
+        <td mat-cell *matCellDef="let row" (click)="handleClickSelect($event, row._id)">
+          <mat-checkbox (change)="$event ? toggleCheckbox(row._id) : null" [checked]="selection.isSelected(row._id)">
+          </mat-checkbox>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="fullName">
+        <th mat-header-cell *matHeaderCellDef>
+          <app-sort-by-column-name
+            [queryParams]="queryParams"
+            [setQueryParams]="setQueryParams"
+            [fragment]="tabFragment"
+            columnName="fullName"
+            columnDisplayName="Name"
+            [sortColumnTypeInput]="sortColumnType.ALPHABETICAL"
+          ></app-sort-by-column-name>
+        </th>
+        <td mat-cell *matCellDef="let row; let i = index">
+          <p class="name-display">{{ row.fullName }}</p>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="type">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Type</th>
+        <td mat-cell *matCellDef="let row; let i = index">
+          <app-badge [color]="row.type">{{ row.type | textHumanize }}</app-badge>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="role">
+        <th mat-header-cell *matHeaderCellDef>
+          <app-filter-by-applicant-role
+            [queryParams]="queryParams"
+            [setQueryParams]="setQueryParams"
+            [fragment]="tabFragment"
+            [columnName]="'role'"
+            [columnDisplayName]="'Desired Role'"
+          ></app-filter-by-applicant-role>
+        </th>
+        <td mat-cell *matCellDef="let row; let i = index" class="text-636363">
+          {{ row?.role | textHumanize }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>
+          <app-sort-by-status
+            [queryParams]="queryParams"
+            [setQueryParams]="setQueryParams"
+            [fragment]="tabFragment"
+            [columnName]="'status'"
+            [columnDisplayName]="'Status'"
+            [statusEntityInput]="statusEntity.APPLICANT"
+          ></app-sort-by-status>
+        </th>
+        <td mat-cell *matCellDef="let row; let i = index">
+          <app-badge [color]="row.status">{{ row.status | textHumanize }}</app-badge>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="companyName">
+        <th mat-header-cell *matHeaderCellDef>
+          <app-sort-by-column-name
+            [queryParams]="queryParams"
+            [setQueryParams]="setQueryParams"
+            [fragment]="tabFragment"
+            columnName="companyName"
+            columnDisplayName="Company Name"
+            [sortColumnTypeInput]="sortColumnType.ALPHABETICAL"
+          ></app-sort-by-column-name>
+        </th>
+        <td mat-cell *matCellDef="let row; let i = index">
+          <p class="name-display">{{ row.companyName }}</p>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="website">
+        <th mat-header-cell *matHeaderCellDef>
+          <app-sort-by-column-name
+            [queryParams]="queryParams"
+            [setQueryParams]="setQueryParams"
+            [fragment]="tabFragment"
+            columnName="website"
+            columnDisplayName="Website"
+            [sortColumnTypeInput]="sortColumnType.ALPHABETICAL"
+          ></app-sort-by-column-name>
+        </th>
+        <td mat-cell *matCellDef="let row; let i = index">
+          <p class="name-display">{{ row.website }}</p>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="industry">
+        <th mat-header-cell *matHeaderCellDef>
+          <app-sort-by-column-name
+            [queryParams]="queryParams"
+            [setQueryParams]="setQueryParams"
+            [fragment]="tabFragment"
+            columnName="industry"
+            columnDisplayName="Industry"
+            [sortColumnTypeInput]="sortColumnType.ALPHABETICAL"
+          ></app-sort-by-column-name>
+        </th>
+        <td mat-cell *matCellDef="let row; let i = index">
+          <p class="name-display">{{ row.industry }}</p>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="email">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Email</th>
+        <td mat-cell *matCellDef="let row">{{ row.email }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="phone">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Phone</th>
+        <td mat-cell *matCellDef="let row">{{ row.phone }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="country">
+        <th mat-header-cell *matHeaderCellDef>
+          <app-sort-by-column-name
+            [queryParams]="queryParams"
+            [setQueryParams]="setQueryParams"
+            columnName="country"
+            columnDisplayName="Country"
+            [fragment]="tabFragment"
+            [sortColumnTypeInput]="sortColumnType.ALPHABETICAL"
+          ></app-sort-by-column-name>
+        </th>
+        <td mat-cell *matCellDef="let row">{{ row.country }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="dateOfBirth">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Date of Birth (MM/DD/YYYY)</th>
+        <td mat-cell *matCellDef="let row">
+          <p *ngIf="row?.dateOfBirth">
+            {{ row.dateOfBirth.month }}/{{ row.dateOfBirth.day }}/{{ row.dateOfBirth.year }}
+          </p>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="followersPlatform">
+        <th mat-header-cell *matHeaderCellDef>
+          <app-filter-by-platform
+            [queryParams]="queryParams"
+            [setQueryParams]="setQueryParams"
+            [fragment]="tabFragment"
+            [columnName]="'followersPlatform'"
+            [columnDisplayName]="'Platform'"
+          ></app-filter-by-platform>
+        </th>
+        <td mat-cell *matCellDef="let row" class="break-lines">
+          <p *ngIf="row?.followersPlatform">
+            {{ row?.followersPlatform }} {{ '\n' }} @{{ row?.handle }} {{ '\n' }} {{ row?.followersNumber }} followers
+          </p>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="hasWorkedHereBefore">
+        <th mat-header-cell *matHeaderCellDef>
+          <app-filter-by-applicant-work-before
+            [queryParams]="queryParams"
+            [setQueryParams]="setQueryParams"
+            [fragment]="tabFragment"
+            [columnName]="'hasWorkedHereBefore'"
+            [columnDisplayName]="'Has Worked Here Before'"
+          ></app-filter-by-applicant-work-before>
+        </th>
+        <td mat-cell *matCellDef="let row">{{ row.hasWorkedHereBefore === true ? 'Yes' : 'No' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="instructions">
+        <th mat-header-cell *matHeaderCellDef>Instructions</th>
+        <td mat-cell *matCellDef="let row">{{ row.instructions }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="createdAt">
+        <th mat-header-cell *matHeaderCellDef>
+          <app-sort-by-column-name
+            [queryParams]="queryParams"
+            [setQueryParams]="setQueryParams"
+            columnName="createdAt"
+            columnDisplayName="Apply date"
+            [fragment]="tabFragment"
+            [sortColumnTypeInput]="sortColumnType.DATE"
+          ></app-sort-by-column-name>
+        </th>
+        <td mat-cell *matCellDef="let row">{{ (row.createdAt | timeDisplay) || 'Unknown' }}</td>
+      </ng-container>
+
+      <tr
+        mat-header-row
+        *matHeaderRowDef="
+          queryParams.get('type') === EnrollType.NOTABLE
+            ? displayedColumnsNotable
+            : queryParams.get('type') === EnrollType.BROKER
+            ? displayedColumnsBroker
+            : displayedColumns
+        "
+      ></tr>
+      <tr
+        mat-row
+        *matRowDef="
+          let row;
+          columns: queryParams.get('type') === EnrollType.NOTABLE
+            ? displayedColumnsNotable
+            : queryParams.get('type') === EnrollType.BROKER
+            ? displayedColumnsBroker
+            : displayedColumns;
+          let i = index
+        "
+      ></tr>
+      <tr class="mat-row empty-table-row" *matNoDataRow>
+        <td class="mat-cell" [attr.colspan]="displayedColumns.length">No data available in table</td>
+      </tr>
+    </table>
+  </div>
+
+  <mat-paginator
+    [length]="dataLength"
+    [pageIndex]="activePage"
+    [pageSize]="activeLength"
+    [pageSizeOptions]="pageSizeOptions"
+  >
+  </mat-paginator>
+</section>
