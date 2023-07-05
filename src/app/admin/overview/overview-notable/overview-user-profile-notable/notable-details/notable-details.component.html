@@ -50,6 +50,9 @@
       </div>
       <p class="user-name">{{ notable?.firstName }} {{ notable?.lastName }}</p>
       <p class="user-occupation">{{ notable?.profession | textHumanize }}</p>
+      <a class="url" href="{{ consumerUrl }}/{{ notable.handle }}" target="_blank">
+        {{ consumerUrl }}/{{ notable.handle }}
+      </a>
     </div>
 
     <p class="user-description">
