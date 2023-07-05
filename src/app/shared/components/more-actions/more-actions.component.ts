@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { SelectionModel } from '@angular/cdk/collections';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -38,7 +38,7 @@ export class MoreActionsComponent implements OnInit, OnChanges {
   @Input() selectedItem: User | Admin;
   @Input() isOnTableView = false;
   @Input() partialAssets: NotableAsset[] = [];
-  @Input('clearSelection') clearSelection: () => void;
+  @Output() change: EventEmitter<void> = new EventEmitter();
 
   showBanner = true;
   viewAsUser: Admin;
@@ -186,7 +186,7 @@ export class MoreActionsComponent implements OnInit, OnChanges {
       .pipe(take(1))
       .subscribe((result: CloseEditAdminDialogComponent) => {
         if (result?.hasChangedRole || result?.hasDeletedUser) {
-          this.clearSelection();
+          this.change.emit();
         }
       });
   }

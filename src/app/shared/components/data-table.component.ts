@@ -46,7 +46,8 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
   constructor(
     private service: CrudService<T>,
     private fragment: string | null = null,
-    private ignoreFetchItem = false
+    private ignoreFetchItem = false,
+    private singleCheckboxSelection = false
   ) {
     this.router = AppInjector.get(Router);
     this.route = AppInjector.get(ActivatedRoute);
@@ -81,7 +82,18 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
   }
 
   toggleCheckbox(id) {
-    this.selection.toggle(id);
+    // If we only admit single checkbox selection,
+    // if same checkbox is selected, clear selection
+    // otherwise toggle checkbox
+
+    if (this.singleCheckboxSelection && this.selection.selected.length === 1 && id === this.selection.selected[0]) {
+      this.selection.clear();
+    } else {
+      if (this.singleCheckboxSelection) {
+        this.selection.clear();
+      }
+      this.selection.toggle(id);
+    }
     this.setMasterToggleState();
   }
 
@@ -177,6 +189,7 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
 
   async handleClickSelect(event, rowId: string, item?: T) {
     event.stopPropagation();
+
     this.selectedId = rowId;
     if (item) {
       // populate selectedItem when ignoreFetchItem is true on reloadSelectedItem() method

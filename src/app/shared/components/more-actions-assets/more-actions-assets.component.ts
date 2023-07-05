@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { SelectionModel } from '@angular/cdk/collections';
 import { AuthService } from '../../services/auth.service';
@@ -41,8 +41,7 @@ export class MoreActionsAssetsComponent implements OnInit {
   @Input() partialAssets: AssetResponseDto[] = [];
   @Input() hideMoveTo = false;
   @Input() soundtrackCategories: SoundtrackAssetsCategory[] = [];
-  @Input('clearSelection')
-  clearSelection: () => void;
+  @Output() change: EventEmitter<void> = new EventEmitter();
 
   loggedInUser: Admin;
 
@@ -213,7 +212,7 @@ export class MoreActionsAssetsComponent implements OnInit {
   }
 
   private afterAssetModify() {
-    this.clearSelection();
+    this.change.emit();
   }
 
   openMoveToDialog() {

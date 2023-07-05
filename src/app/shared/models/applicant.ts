@@ -1,0 +1,51 @@
+import { Pronoun } from './request';
+
+export interface DateOfBirth {
+  year: string;
+  month: string;
+  day: string;
+}
+
+export enum BrokerRole {
+  AGENT = 'Agent',
+  MANAGER = 'Manager',
+  PUBLICIST = 'Publicist',
+  OTHER = 'Other',
+}
+
+export enum EnrollType {
+  NOTABLE = 'Notable',
+  BROKER = 'Broker',
+}
+
+export enum ApplicantStatus {
+  APPROVED = 'approved',
+  PENDING = 'pending',
+  REJECTED = 'rejected',
+}
+
+export enum FollowersPlatform {
+  FACEBOOK = 'Facebook',
+  INSTAGRAM = 'Instagram',
+  TIKTOK = 'TikTok',
+  TWITTER = 'Twitter',
+  YOUTUBE = 'YouTube',
+}
+
+export class Applicant {
+  _id?: string;
+  updatedAt?: Date;
+  createdAt?: Date;
+  fullName: string;
+  pronoun: Pronoun;
+  email: string;
+  dateOfBirth: DateOfBirth;
+  phone: string;
+  country: string;
+  followersPlatform: FollowersPlatform;
+  followersNumber: string;
+  handle: string;
+  instructions?: string;
+  status: ApplicantStatus;
+  type: EnrollType;
+}

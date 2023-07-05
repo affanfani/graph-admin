@@ -63,7 +63,7 @@ export class AddAdminDialogComponent {
         });
         this.adminUserService.markUpdate();
       }
-      this.dialogRef.close();
+      this.dialogRef.close({ hasAdded: true, brokerId: newAdmin._id });
       this.toastService.showSuccess('User added');
     } catch (error) {
       this.toastService.showError(error);

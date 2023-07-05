@@ -43,7 +43,6 @@ export class OverviewCustomersComponent extends DataTableComponent<Report> imple
       adminType: AdminType.CONCIERGE,
     });
 
-    await this.reportService.getAll(params);
     return data;
   }
 

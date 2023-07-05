@@ -1,0 +1,11 @@
+<section
+  class="selection-wrapper"
+  *ngIf="selection?.selected?.length === 1 && selectedItem.status === ApplicantStatus.PENDING"
+>
+  <button (click)="createProfile()">
+    <span>Create profile</span>
+  </button>
+  <button (click)="prepareReject()">
+    <span>Reject</span>
+  </button>
+</section>
