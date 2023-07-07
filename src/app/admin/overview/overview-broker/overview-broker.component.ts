@@ -6,7 +6,7 @@ import { TabService } from '../../../shared/services/tab.service';
 import { DataTableComponent } from '../../../shared/components/data-table.component';
 import { PagedResponse } from '../../../shared/models/paged-response';
 import { TableQueryParams } from '../../../shared/models/table-query-params';
-import { AdminUserService } from '../../../shared/services/admin-user.service';
+import { AdminService } from '../../../shared/services/admin-user.service';
 import { AddAdminDialogComponent } from '../../../shared/components/add-admin-dialog/add-admin-dialog.component';
 import { AdminStatus, AdminType, Broker } from '../../../shared/models/admin';
 import { Constants } from 'src/app/shared/utils/constants';
@@ -24,7 +24,7 @@ export class OverviewBrokerComponent extends DataTableComponent<Broker> implemen
   displayedColumns = ['select', 'firstName', 'status', 'lastActivity', 'clients', 'averageTake', 'ourTake', 'earnings'];
 
   constructor(
-    private adminUserService: AdminUserService,
+    private adminUserService: AdminService,
     public tabService: TabService,
     public dialog: MatDialog,
     private viewAsService: ViewAsService

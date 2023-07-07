@@ -18,7 +18,7 @@ import {
   ProfileDialogCloseResult,
 } from 'src/app/shared/components/profile-dialog/profile-dialog.component';
 import { Admin, AdminType } from 'src/app/shared/models/admin';
-import { AdminUserService } from 'src/app/shared/services/admin-user.service';
+import { AdminService } from 'src/app/shared/services/admin-user.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { ViewAsService } from 'src/app/shared/services/view-as.service';
 import { ToastService } from '../../shared/services/toast.service';
@@ -64,12 +64,12 @@ const allMenuItems: MenuItem[] = [
     roles: [AdminType.SUPERADMIN],
     icon: 'home',
   },
-  // {
-  //   title: 'Users',
-  //   link: '/admin/users',
-  //   icon: 'face',
-  //   roles: [AdminType.CONCIERGE, AdminType.SUPERADMIN],
-  // },
+  {
+    title: 'Customers',
+    link: '/admin/users',
+    roles: [AdminType.SUPERADMIN],
+    icon: 'user',
+  },
 ];
 
 @UntilDestroy()
@@ -98,7 +98,7 @@ export class SidenavComponent implements OnInit {
     private authService: AuthService,
     private toast: ToastService,
     public dialog: MatDialog,
-    protected adminUserService: AdminUserService,
+    protected adminUserService: AdminService,
     private viewAsService: ViewAsService
   ) {}
 

@@ -104,12 +104,12 @@ tr.mat-header-row {
   height: 31px !important;
 }
 
-thead {
-  tr {
-    th {
-      background-color: #f6f6f6 !important;
-    }
-  }
+thead tr th {
+  background-color: #f6f6f6 !important;
+}
+
+thead.mat-calendar-table-header tr th {
+  background-color: white !important;
 }
 
 .mat-menu-item {

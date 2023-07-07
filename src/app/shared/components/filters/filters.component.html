@@ -1,6 +1,7 @@
 <header [class.has-filters]="filters.children.length !== 0">
   <app-search-bar *ngIf="includeSearch" [searchPlaceholder]="searchPlaceholder"></app-search-bar>
-  <section *ngIf="filters.children.length !== 0 || tableColumns">
+  <!-- <section *ngIf="filters.children.length !== 0 || tableColumns"> -->
+  <section *ngIf="filters.children.length !== 0">
     <button
       *ngIf="filters.children.length !== 0"
       mat-flat-button
