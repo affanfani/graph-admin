@@ -79,7 +79,7 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
       };
 
       const columns = [
-        'for.name',
+        'user.fullName',
         '_id',
         'notable.fullName',
         'status',
