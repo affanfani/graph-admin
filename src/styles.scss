@@ -261,7 +261,7 @@
   color: white;
 }
 
-/* 
+/*
   Needed for displaying asterisk icon on password
 */
 @font-face {
@@ -904,6 +904,39 @@ img {
           }
         }
       }
+    }
+  }
+}
+
+.break-lines {
+  white-space: pre-line;
+}
+
+.text-636363 {
+  color: #636363;
+}
+
+.sort-by-applicant-type {
+  display: flex;
+  margin-bottom: 16px;
+  margin-left: 8px;
+
+  button {
+    background-color: transparent;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    border: none;
+
+    span {
+      border: 1px solid #e6e6e6;
+      border-radius: 40px;
+      padding: 8px 12px;
+    }
+
+    span.active {
+      background-color: #e9e9e9;
+      border-color: #636363;
     }
   }
 }

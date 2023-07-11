@@ -5,12 +5,14 @@ import { NotableStatus } from '../../models/notable';
 import { RequestStatus } from '../../models/request';
 import { TableUtils } from '../../utils/table.utils';
 import { UserStatus } from '../../models/user';
+import { ApplicantStatus } from '../../models/applicant';
 
 export enum StatusEntity {
   NOTABLE = 'notable',
   ASSET = 'asset',
   REQUEST = 'request',
   USER = 'user',
+  APPLICANT = 'applicant',
 }
 
 @Component({
@@ -30,14 +32,14 @@ export class SortByStatusComponent implements OnChanges {
   assetStatus = AssetStatus;
   userStatus = UserStatus;
 
+  applicantStatus = ApplicantStatus;
   statusEntity = StatusEntity;
 
   activeSortOrder = '';
   activeSortColumn = '';
   activeStatus = '';
 
-  constructor(private router: Router, private route: ActivatedRoute) {
-  }
+  constructor(private router: Router, private route: ActivatedRoute) {}
 
   ngOnChanges(changes: SimpleChanges): void {
     this.activeSortOrder = changes.queryParams?.currentValue.get('sortOrder');
@@ -53,7 +55,7 @@ export class SortByStatusComponent implements OnChanges {
     await this.setQueryParams({ ...tableQueryParams, column: this.columnName, status: null, sortOrder });
   }
 
-  async sortByStatusOnly(status: AssetStatus | NotableStatus | RequestStatus | UserStatus | null) {
+  async sortByStatusOnly(status: AssetStatus | NotableStatus | RequestStatus | UserStatus | ApplicantStatus | null) {
     if (this.activeStatus === status) {
       status = null;
     }

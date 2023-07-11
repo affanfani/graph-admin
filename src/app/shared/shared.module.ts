@@ -84,6 +84,11 @@ import { LogoComponent } from './components/logo/logo.component';
 import { EditBackgroundUploadDialogComponent } from './components/edit-background-upload-dialog/edit-background-upload-dialog.component';
 import { TrimFileNamePipe } from './pipes/trim-file-name.pipe';
 import { LightboxModule } from 'ngx-lightbox';
+import { FilterByPlatformComponent } from './components/filter-by-platform/filter-by-platform.component';
+import { FilterByApplicantTypeComponent } from './components/filter-by-applicant-type/filter-by-applicant-type.component';
+import { FilterByApplicantRoleComponent } from './components/filter-by-applicant-role/filter-by-applicant-role.component';
+import { FilterByApplicantWorkedBeforeComponent } from './components/filter-by-applicant-work-before/filter-by-applicant-work-before.component';
+import { MoreActionsApplicantsComponent } from './components/more-actions-applicants/more-actions-applicants.component';
 registerLocaleData(localeEnGb);
 
 export const DATE_FORMATS: MatDateFormats = {
@@ -191,6 +196,11 @@ const usedModules = [
     AssetPreviewComponent,
     LogoComponent,
     EditBackgroundUploadDialogComponent,
+    FilterByPlatformComponent,
+    FilterByApplicantTypeComponent,
+    FilterByApplicantRoleComponent,
+    FilterByApplicantWorkedBeforeComponent,
+    MoreActionsApplicantsComponent,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -253,6 +263,11 @@ const usedModules = [
     AssetPreviewComponent,
     LogoComponent,
     EditBackgroundUploadDialogComponent,
+    FilterByPlatformComponent,
+    FilterByApplicantTypeComponent,
+    FilterByApplicantRoleComponent,
+    FilterByApplicantWorkedBeforeComponent,
+    MoreActionsApplicantsComponent,
   ],
   providers: [
     {

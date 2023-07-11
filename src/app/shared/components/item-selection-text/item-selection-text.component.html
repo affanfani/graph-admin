@@ -1,4 +1,4 @@
-<div class="grid-center-column-items justify-start item-selection-text">
-  <span *ngIf="count < 2"> {{ count }} Item selected </span>
+<div class="justify-start grid-center-column-items item-selection-text">
+  <span *ngIf="count < 2 && count > 0"> {{ count }} Item selected </span>
   <span *ngIf="count >= 2"> {{ count }} Items selected </span>
 </div>
