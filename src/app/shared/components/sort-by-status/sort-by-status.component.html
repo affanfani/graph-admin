@@ -57,6 +57,25 @@
       </button>
     </mat-menu>
   </ng-container>
+  <ng-container *ngIf="statusEntityInput === statusEntity.USER">
+    <button class="filter-table-row-arrow" [matMenuTriggerFor]="users">
+      <i></i>
+    </button>
+    <mat-menu #users="matMenu" xPosition="before" class="menu-wrapper">
+      <button mat-menu-item (click)="sortByStatusOnly(null)">
+        <span class="text-capitalize">All</span>
+        <i *ngIf="activeStatus === null" class="icon">check</i>
+      </button>
+      <button mat-menu-item (click)="sortByStatusOnly(userStatus.active)">
+        <span class="text-capitalize">{{ userStatus.active }}</span>
+        <i *ngIf="activeStatus === userStatus.active" class="icon">check</i>
+      </button>
+      <button mat-menu-item (click)="sortByStatusOnly(userStatus.suspended)">
+        <span class="text-capitalize">{{ userStatus.suspended }}</span>
+        <i *ngIf="activeStatus === userStatus.suspended" class="icon">check</i>
+      </button>
+    </mat-menu>
+  </ng-container>
   <ng-container *ngIf="statusEntityInput === statusEntity.APPLICANT">
     <button class="filter-table-row-arrow" [matMenuTriggerFor]="applicants">
       <i></i>

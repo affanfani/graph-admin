@@ -3,7 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { AdminStatus, AdminTypeAll, Concierge } from 'src/app/shared/models/admin';
 import { NotableService } from 'src/app/shared/services/notable.service';
-import { AdminUserService } from '../../../../shared/services/admin-user.service';
+import { AdminService } from '../../../../shared/services/admin-user.service';
 
 @UntilDestroy()
 @Component({
@@ -21,7 +21,7 @@ export class OverviewUserProfileConciergeComponent implements OnInit {
 
   constructor(
     public route: ActivatedRoute,
-    private adminUserService: AdminUserService,
+    private adminUserService: AdminService,
     public router: Router,
     private notableService: NotableService
   ) {}

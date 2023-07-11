@@ -58,7 +58,8 @@ span {
     border-color: hsla(0, 0%, 86%, 1);
   }
 
-  &.bg-blocked {
+  &.bg-blocked,
+  &.bg-suspended {
     color: hsla(0, 43%, 47%, 1);
     border-color: hsla(0, 80%, 29%, 0.16);
   }

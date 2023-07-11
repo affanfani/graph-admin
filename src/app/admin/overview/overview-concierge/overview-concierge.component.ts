@@ -7,7 +7,7 @@ import { Admin, AdminStatus, AdminType } from '../../../shared/models/admin';
 import { DataTableComponent } from '../../../shared/components/data-table.component';
 import { PagedResponse } from '../../../shared/models/paged-response';
 import { TableQueryParams } from '../../../shared/models/table-query-params';
-import { AdminUserService } from '../../../shared/services/admin-user.service';
+import { AdminService } from '../../../shared/services/admin-user.service';
 import { TabService } from '../../../shared/services/tab.service';
 
 @UntilDestroy()
@@ -21,7 +21,7 @@ export class OverviewConciergeComponent extends DataTableComponent<Admin> implem
   error: any;
   displayedColumns = ['select', 'firstName', 'status', 'lastActivity', 'clients', 'averageTake', 'brokers', 'earnings'];
 
-  constructor(private adminUserService: AdminUserService, public tabService: TabService, public dialog: MatDialog) {
+  constructor(private adminUserService: AdminService, public tabService: TabService, public dialog: MatDialog) {
     super(adminUserService, Constants.overviewTabs.concierges);
   }
 

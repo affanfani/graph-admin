@@ -6,7 +6,7 @@ import { NotableService } from '../../../shared/services/notable.service';
 import { TabService } from '../../../shared/services/tab.service';
 import { Constants } from 'src/app/shared/utils/constants';
 import { AuthService } from 'src/app/shared/services/auth.service';
-import { AdminUserService } from 'src/app/shared/services/admin-user.service';
+import { AdminService } from 'src/app/shared/services/admin-user.service';
 
 @UntilDestroy()
 @Component({
@@ -18,7 +18,7 @@ export class OverviewNotableComponent extends DataTableComponent<Notable> implem
   constructor(
     private notableService: NotableService,
     public tabService: TabService,
-    protected adminUserService: AdminUserService
+    protected adminUserService: AdminService
   ) {
     super(notableService, Constants.overviewTabs.notables);
   }

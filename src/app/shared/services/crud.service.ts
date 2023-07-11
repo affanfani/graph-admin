@@ -19,46 +19,57 @@ export abstract class CrudService<T> {
 
   getAll(params: TableQueryParams): Promise<PagedResponse<T>> {
     const queryParams = TableUtils.prepareForApiParams(params);
-    return this.http.get<PagedResponse<T>>(this.endpoint, { params: queryParams }).toPromise();
+    return firstValueFrom(this.http.get<PagedResponse<T>>(this.endpoint, { params: queryParams }));
   }
 
   getOne(id: string): Promise<T> {
-    return this.http.get<T>(`${this.endpoint}/${id}`).toPromise();
+    return firstValueFrom(this.http.get<T>(`${this.endpoint}/${id}`));
   }
 
   async deleteOne(id: string) {
-    const result = await this.http.delete(`${this.endpoint}/${id}`).toPromise();
+    const result = await firstValueFrom(this.http.delete(`${this.endpoint}/${id}`));
     this.dataChangedSubject.next(true);
     return result;
   }
 
   async deleteMany(ids: string[]) {
-    const result = await this.http.delete(`${this.endpoint}`, { body: { ids } }).toPromise();
+    const result = await firstValueFrom(this.http.delete(`${this.endpoint}`, { body: { ids } }));
     this.dataChangedSubject.next(true);
     return result;
   }
 
   async updateOne(id: string, data: Partial<T>, { skipTriggerChange = false }: { skipTriggerChange?: boolean } = {}) {
-    const result = await this.http.put<T>(`${this.endpoint}/${id}`, data).toPromise();
+    const result = await firstValueFrom(this.http.put<T>(`${this.endpoint}/${id}`, data));
     if (!skipTriggerChange) {
       this.dataChangedSubject.next(true);
     }
     return result;
   }
 
+  async updateMany(ids: string[], updates: Partial<T>) {
+    const result = await firstValueFrom(
+      this.http.put<T>(`${this.endpoint}`, {
+        ids,
+        ...updates,
+      })
+    );
+    this.dataChangedSubject.next(true);
+    return result;
+  }
+
   async addOne(data: Partial<T>) {
-    const result = await this.http.post<T>(this.endpoint, data).toPromise();
+    const result = await firstValueFrom(this.http.post<T>(this.endpoint, data));
     this.dataChangedSubject.next(true);
     return result;
   }
 
   async updateManyStatus(ids: string[], status: UserStatus | AdminStatus | NotableStatus | AssetStatus) {
-    const result = await this.http
-      .put<T>(`${this.endpoint}/status`, {
+    const result = await firstValueFrom(
+      this.http.put<T>(`${this.endpoint}/status`, {
         ids,
         status,
       })
-      .toPromise();
+    );
     this.dataChangedSubject.next(true);
     return result;
   }
