@@ -52,7 +52,7 @@ export class SortByStatusComponent implements OnChanges {
       sortOrder = '';
     }
     const tableQueryParams = TableUtils.parseParams(this.queryParams);
-    await this.setQueryParams({ ...tableQueryParams, column: this.columnName, status: null, sortOrder });
+    await this.setQueryParams({ ...tableQueryParams, column: this.columnName, status: null, sortOrder, start: 0 });
   }
 
   async sortByStatusOnly(status: AssetStatus | NotableStatus | RequestStatus | UserStatus | ApplicantStatus | null) {
@@ -65,6 +65,7 @@ export class SortByStatusComponent implements OnChanges {
       column: status === null ? null : this.columnName,
       sortOrder: null,
       status,
+      start: 0,
     });
   }
 }
