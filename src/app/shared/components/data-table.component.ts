@@ -61,14 +61,20 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
 
   ngAfterViewInit() {
     if (!this.paginator?.page || !this.sort?.sortChange) return;
-    merge(this.paginator?.page, this.sort?.sortChange)
-      .pipe(
-        tap(async () => {
-          this.setPagingParams();
-        }),
-        untilDestroyed(this)
-      )
-      .subscribe();
+    // merge(this.paginator?.page, this.sort?.sortChange)
+    //   .pipe(
+    //     tap(async () => {
+    //       this.setPagingParams();
+    //     }),
+    //     untilDestroyed(this)
+    //   )
+    //   .subscribe();
+    this.paginator?.page.pipe(untilDestroyed(this)).subscribe(async () => {
+      await this.setPagingParams();
+    });
+    this.sort?.sortChange.pipe(untilDestroyed(this)).subscribe(async () => {
+      await this.setSortParams();
+    });
   }
 
   async masterToggle(event) {
@@ -116,6 +122,16 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
     const queryParams = {
       start: this.paginator.pageIndex,
       length: this.paginator.pageSize,
+      // sortOrder: this.sort.direction,
+      // column: this.sort.active,
+    };
+    // if (!queryParams.sortOrder) queryParams.column = '';
+    await this.setQueryParams(queryParams);
+  }
+
+  async setSortParams() {
+    const queryParams = {
+      start: 0,
       sortOrder: this.sort.direction,
       column: this.sort.active,
     };

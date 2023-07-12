@@ -36,8 +36,7 @@ export class SortByStatusComponent implements OnChanges {
   activeSortColumn = '';
   activeStatus = '';
 
-  constructor(private router: Router, private route: ActivatedRoute) {
-  }
+  constructor(private router: Router, private route: ActivatedRoute) {}
 
   ngOnChanges(changes: SimpleChanges): void {
     this.activeSortOrder = changes.queryParams?.currentValue.get('sortOrder');
@@ -50,7 +49,7 @@ export class SortByStatusComponent implements OnChanges {
       sortOrder = '';
     }
     const tableQueryParams = TableUtils.parseParams(this.queryParams);
-    await this.setQueryParams({ ...tableQueryParams, column: this.columnName, status: null, sortOrder });
+    await this.setQueryParams({ ...tableQueryParams, column: this.columnName, status: null, sortOrder, start: 0 });
   }
 
   async sortByStatusOnly(status: AssetStatus | NotableStatus | RequestStatus | UserStatus | null) {
@@ -63,6 +62,7 @@ export class SortByStatusComponent implements OnChanges {
       column: status === null ? null : this.columnName,
       sortOrder: null,
       status,
+      start: 0,
     });
   }
 }
