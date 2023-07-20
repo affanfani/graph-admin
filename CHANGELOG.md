@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.9.0](https://bitbucket.org/tapptitude/graph-admin/compare/v1.8.0...v1.9.0) (2023-07-20)
+
+
+### Features
+
+* **GRAP-719:** add customers page ([4ecd84a](https://bitbucket.org/tapptitude/graph-admin/commit/4ecd84af4d8a1a0225cabefae0287cadf3106015))
+* **GRAP-720:** edit notable handle ([afa750c](https://bitbucket.org/tapptitude/graph-admin/commit/afa750cd1cc3d65da80b2b4ad9b1303cba283dda))
+* **GRAP-734:** implement talent enroll ([736bfbc](https://bitbucket.org/tapptitude/graph-admin/commit/736bfbc204326af1d76c31881b747185c462d07d))
+* **GRAP-747:** add user name in export requests csv ([f6c55ef](https://bitbucket.org/tapptitude/graph-admin/commit/f6c55ef32b67c05f8cdbf80a3bfa0fa431be065b))
+* **GRAP-747:** add user name instead of for in requests view ([d3da011](https://bitbucket.org/tapptitude/graph-admin/commit/d3da011dd96cba796d1cc8f3201bad2ceb2c0423))
+
+
+### Bug Fixes
+
+* **GRAP-719:** pagination on custom sort, year on date format ([1fcd235](https://bitbucket.org/tapptitude/graph-admin/commit/1fcd235ba8758e57edc18607823961df377f938b))
+
 ## [1.8.0](https://bitbucket.org/tapptitude/graph-admin/compare/v1.7.0...v1.8.0) (2023-06-26)
 
 
