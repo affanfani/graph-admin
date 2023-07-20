@@ -67,7 +67,7 @@
           ></app-sort-by-column-name>
         </th>
         <td mat-cell *matCellDef="let row; let i = index">
-          <p class="name-display">{{ row.for.name }}</p>
+          <p class="name-display">{{ row.user?.fullName }}</p>
         </td>
       </ng-container>
 
