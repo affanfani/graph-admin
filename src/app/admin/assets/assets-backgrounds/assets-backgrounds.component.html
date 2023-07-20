@@ -10,7 +10,7 @@
         [selectedId]="selectedId"
         [isOnTableView]="true"
         [selectedItem]="selectedItem"
-        [clearSelection]="clearSelection"
+        (change)="clearSelection()"
         [hideMoveTo]="true"
       ></app-more-actions-assets>
     </div>
