@@ -14,7 +14,7 @@
 </div>
 
 <section class="table-wrapper" [appLoading]="isLoading">
-  <div [class]="selection?.selected?.length ? 'search-and-table-selection' : 'search-and-table-selection'">
+  <div class="search-and-table-selection">
     <div
       [class.visible]="selection?.selected?.length"
       [class]="selection?.selected?.length ? 'table-selection' : 'table-selection hide-element-display'"

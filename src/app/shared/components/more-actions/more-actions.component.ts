@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChange
 import { ActivatedRoute, Router } from '@angular/router';
 import { SelectionModel } from '@angular/cdk/collections';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { AdminUserService } from '../../services/admin-user.service';
+import { AdminService } from '../../services/admin-user.service';
 import { AuthService } from '../../services/auth.service';
 import { ToastService } from '../../services/toast.service';
 import { ViewAsService } from '../../services/view-as.service';
@@ -48,7 +48,7 @@ export class MoreActionsComponent implements OnInit, OnChanges {
 
   constructor(
     public route: ActivatedRoute,
-    private adminUserService: AdminUserService,
+    private adminService: AdminService,
     public router: Router,
     private toast: ToastService,
     private authService: AuthService,
@@ -60,7 +60,7 @@ export class MoreActionsComponent implements OnInit, OnChanges {
   async ngOnInit() {
     this.loggedInUser = this.authService.user;
 
-    this.adminUserService
+    this.adminService
       .dataChanged$()
       .pipe(untilDestroyed(this))
       .subscribe(async () => {
@@ -69,7 +69,7 @@ export class MoreActionsComponent implements OnInit, OnChanges {
 
     if (!this.isOnTableView) {
       this.route.params.pipe(untilDestroyed(this)).subscribe(async (params) => {
-        this.viewAsUser = await this.adminUserService.getOne(params.id);
+        this.viewAsUser = await this.adminService.getOne(params.id);
         this.buildUserFullName();
       });
     }
@@ -107,15 +107,15 @@ export class MoreActionsComponent implements OnInit, OnChanges {
     if (this.isOnTableView) {
       return;
     }
-    this.viewAsUser = await this.adminUserService.getOne(this.viewAsUser._id);
+    this.viewAsUser = await this.adminService.getOne(this.viewAsUser._id);
     this.buildUserFullName();
   }
 
   async resendInvite(id: string) {
     this.isSendingInvite = true;
     try {
-      const admin = await this.adminUserService.getOne(id);
-      await this.adminUserService.resendInvite(admin.email);
+      const admin = await this.adminService.getOne(id);
+      await this.adminService.resendInvite(admin.email);
       this.toast.showSuccess('Invitation resent');
     } catch (error) {
       this.toast.showError(error);
@@ -129,7 +129,7 @@ export class MoreActionsComponent implements OnInit, OnChanges {
       this.error = null;
       this.isLoading = true;
 
-      await this.adminUserService.updateOne(id, { status });
+      await this.adminService.updateOne(id, { status });
 
       this.toast.show('User updated');
     } catch (error) {
@@ -144,7 +144,7 @@ export class MoreActionsComponent implements OnInit, OnChanges {
       this.error = null;
       this.isLoading = true;
 
-      await this.adminUserService.updateManyStatus(this.selection.selected, status);
+      await this.adminService.updateManyStatus(this.selection.selected, status);
       this.toast.show('Users updated');
     } catch (error) {
       this.error = error;

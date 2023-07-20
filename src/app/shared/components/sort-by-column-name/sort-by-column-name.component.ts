@@ -39,6 +39,6 @@ export class SortByColumnNameComponent implements OnChanges {
       sortOrder = '';
     }
     const tableQueryParams = TableUtils.parseParams(this.queryParams);
-    await this.setQueryParams({ ...tableQueryParams, column: this.columnName, sortOrder });
+    await this.setQueryParams({ ...tableQueryParams, column: this.columnName, sortOrder, start: 0 });
   }
 }

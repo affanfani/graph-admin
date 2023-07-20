@@ -1,5 +1,5 @@
 <section class="table-wrapper" [appLoading]="isLoading">
-  <div [class]="selection?.selected?.length ? 'search-and-table-selection' : 'search-and-table-selection'">
+  <div class="search-and-table-selection">
     <div
       [class.visible]="selection?.selected?.length"
       [class]="selection?.selected?.length ? 'table-selection' : 'table-selection hide-element-display'"
@@ -67,7 +67,7 @@
           ></app-sort-by-column-name>
         </th>
         <td mat-cell *matCellDef="let row; let i = index">
-          <p class="name-display">{{ row.for.name }}</p>
+          <p class="name-display">{{ row.user?.fullName }}</p>
         </td>
       </ng-container>
 

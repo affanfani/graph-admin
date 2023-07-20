@@ -46,6 +46,25 @@
           </div>
         </div>
 
+        <div class="form-group handle">
+          <label for="handle">Handle</label>
+          <p class="prefix">https://neonmango.com/</p>
+          <input
+            [(ngModel)]="notable.handle"
+            type="text"
+            placeholder="handle"
+            id="handle"
+            name="handle"
+            required
+            maxlength="200"
+            autocomplete="do-not-autofill"
+            pattern="^[a-z0-9]+$"
+          />
+          <app-input-error>
+            {{ notable.handle ? 'Handle must have only lowercase letters and numbers.' : 'Handle is required' }}
+          </app-input-error>
+        </div>
+
         <div class="item">
           <label for="profession">Profession</label>
           <ng-select

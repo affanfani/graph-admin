@@ -3,7 +3,7 @@ import { BreakpointObserver, BreakpointState } from '@angular/cdk/layout';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { RouterUtils } from '../../shared/utils/router.utils';
-import { AdminUserService } from 'src/app/shared/services/admin-user.service';
+import { AdminService } from 'src/app/shared/services/admin-user.service';
 
 @Component({
   selector: 'app-toolbar',
@@ -15,20 +15,21 @@ export class ToolbarComponent implements OnInit {
 
   isMobile: boolean;
   pageName = 'Dashboard';
-  allAvailablePages = ['overview', 'dashboard', 'assets', 'orders', 'homepage'];
+  allAvailablePages = ['overview', 'dashboard', 'assets', 'orders', 'homepage', 'customers'];
   pageTitlesBySegment = {
     'consumer-homepage': 'homepage',
     overview: 'overview',
     dashboard: 'dashboard',
     assets: 'assets',
     orders: 'orders',
+    users: 'customers',
   };
 
   constructor(
     private breakpointObserver: BreakpointObserver,
     private router: Router,
     public dialog: MatDialog,
-    protected adminUserService: AdminUserService
+    protected adminUserService: AdminService
   ) {}
 
   ngOnInit() {

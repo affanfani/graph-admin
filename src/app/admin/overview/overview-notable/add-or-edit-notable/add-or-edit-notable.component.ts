@@ -42,6 +42,7 @@ export class AddOrEditNotableComponent {
   @Input() notable: Partial<Notable> = {
     firstName: '',
     lastName: '',
+    handle: '',
     profession: undefined,
     phone: undefined,
     email: undefined,
@@ -151,6 +152,9 @@ export class AddOrEditNotableComponent {
           }
           if (this.notable.lastName !== this.editNotableData.notable.lastName) {
             editedUser.lastName = this.notable.lastName;
+          }
+          if (this.notable.handle !== this.editNotableData.notable.handle) {
+            editedUser.handle = this.notable.handle;
           }
           if (this.notable.profession !== this.editNotableData.notable.profession) {
             editedUser.profession = this.notable.profession;
