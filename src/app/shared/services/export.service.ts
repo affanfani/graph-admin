@@ -59,7 +59,7 @@ export class ExportService {
     const headers = options.headers;
     const getDeepProperty = (item: any, prop: string) =>
       prop.split('.').reduce((a, b) => {
-        if (!a[b]) return '';
+        if (a[b] == null) return '';
         return a[b];
       }, item);
 

@@ -4,11 +4,13 @@ import { AssetStatus } from '../../models/asset';
 import { NotableStatus } from '../../models/notable';
 import { RequestStatus } from '../../models/request';
 import { TableUtils } from '../../utils/table.utils';
+import { UserStatus } from '../../models/user';
 
 export enum StatusEntity {
   NOTABLE = 'notable',
   ASSET = 'asset',
   REQUEST = 'request',
+  USER = 'user',
 }
 
 @Component({
@@ -26,15 +28,15 @@ export class SortByStatusComponent implements OnChanges {
 
   requestStatus = RequestStatus;
   assetStatus = AssetStatus;
+  userStatus = UserStatus;
+
   statusEntity = StatusEntity;
 
   activeSortOrder = '';
   activeSortColumn = '';
   activeStatus = '';
 
-  constructor(private router: Router, private route: ActivatedRoute) {
-    // router and route are needed in setQueryParams method on DataTableComponent
-  }
+  constructor(private router: Router, private route: ActivatedRoute) {}
 
   ngOnChanges(changes: SimpleChanges): void {
     this.activeSortOrder = changes.queryParams?.currentValue.get('sortOrder');
@@ -47,19 +49,20 @@ export class SortByStatusComponent implements OnChanges {
       sortOrder = '';
     }
     const tableQueryParams = TableUtils.parseParams(this.queryParams);
-    await this.setQueryParams({ ...tableQueryParams, column: this.columnName, status: '', sortOrder });
+    await this.setQueryParams({ ...tableQueryParams, column: this.columnName, status: null, sortOrder, start: 0 });
   }
 
-  async sortByStatusOnly(status: AssetStatus | NotableStatus | RequestStatus | '') {
+  async sortByStatusOnly(status: AssetStatus | NotableStatus | RequestStatus | UserStatus | null) {
     if (this.activeStatus === status) {
-      status = '';
+      status = null;
     }
     const tableQueryParams = TableUtils.parseParams(this.queryParams);
     await this.setQueryParams({
       ...tableQueryParams,
-      column: this.columnName,
-      sortOrder: '',
+      column: status === null ? null : this.columnName,
+      sortOrder: null,
       status,
+      start: 0,
     });
   }
 }

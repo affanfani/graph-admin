@@ -2,7 +2,7 @@ import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dial
 import { Component, EventEmitter, Inject, Output } from '@angular/core';
 import { ToastService } from '../../services/toast.service';
 import { AuthService } from '../../services/auth.service';
-import { AdminUserService } from '../../services/admin-user.service';
+import { AdminService } from '../../services/admin-user.service';
 import { AcceptedMimeTypes, FileDetails } from '../upload/upload.component';
 import { UploadService } from '../../services/upload.service';
 import { UploadScope } from '../../models/upload';
@@ -45,7 +45,7 @@ export class ProfileDialogComponent {
     public dialogSuccess: MatDialog,
     private toastService: ToastService,
     private authService: AuthService,
-    private adminUserService: AdminUserService,
+    private adminUserService: AdminService,
     private uploadService: UploadService,
     private viewAsService: ViewAsService,
     @Inject(MAT_DIALOG_DATA) public data: ProfileDialogData,
