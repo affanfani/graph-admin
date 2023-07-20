@@ -4,15 +4,15 @@ import { AssetStatus } from '../../models/asset';
 import { NotableStatus } from '../../models/notable';
 import { RequestStatus } from '../../models/request';
 import { TableUtils } from '../../utils/table.utils';
-import { UserStatus } from '../../models/user';
 import { ApplicantStatus } from '../../models/applicant';
+import { UserStatus } from '../../models/user';
 
 export enum StatusEntity {
   NOTABLE = 'notable',
   ASSET = 'asset',
   REQUEST = 'request',
-  USER = 'user',
   APPLICANT = 'applicant',
+  USER = 'user',
 }
 
 @Component({
@@ -30,9 +30,9 @@ export class SortByStatusComponent implements OnChanges {
 
   requestStatus = RequestStatus;
   assetStatus = AssetStatus;
+  applicantStatus = ApplicantStatus;
   userStatus = UserStatus;
 
-  applicantStatus = ApplicantStatus;
   statusEntity = StatusEntity;
 
   activeSortOrder = '';
@@ -55,7 +55,7 @@ export class SortByStatusComponent implements OnChanges {
     await this.setQueryParams({ ...tableQueryParams, column: this.columnName, status: null, sortOrder, start: 0 });
   }
 
-  async sortByStatusOnly(status: AssetStatus | NotableStatus | RequestStatus | UserStatus | ApplicantStatus | null) {
+  async sortByStatusOnly(status: AssetStatus | NotableStatus | RequestStatus | ApplicantStatus | UserStatus | '') {
     if (this.activeStatus === status) {
       status = null;
     }
