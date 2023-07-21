@@ -49,7 +49,7 @@ export class MoreActionsApplicantsComponent implements OnInit {
   }
 
   createProfile() {
-    if (this.selectedItem.type === EnrollType.NOTABLE) {
+    if (this.selectedItem.type === EnrollType.NOTABLE || this.selectedItem.type === EnrollType.TALENT_PORTAL) {
       this.openCreateNotableDialog();
     } else if (this.selectedItem.type === EnrollType.BROKER) {
       this.openCreateBrokerDialog();
