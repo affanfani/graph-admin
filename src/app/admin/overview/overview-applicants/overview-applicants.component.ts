@@ -60,6 +60,21 @@ export class OverviewApplicantsComponent extends DataTableComponent<Applicant> i
     'createdAt',
   ];
 
+  displayedColumnsTalentPortal = [
+    'select',
+    'fullName',
+    'type',
+    'status',
+    'email',
+    'phone',
+    'managerFullName',
+    'managerEmail',
+    'managerPhoneNumber',
+    'referrerName',
+    'instructions',
+    'createdAt',
+  ];
+
   constructor(
     private applicantService: ApplicantService,
     public tabService: TabService,

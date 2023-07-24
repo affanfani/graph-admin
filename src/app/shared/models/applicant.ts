@@ -16,6 +16,7 @@ export enum BrokerRole {
 export enum EnrollType {
   NOTABLE = 'Notable',
   BROKER = 'Broker',
+  TALENT_PORTAL = 'Talent Portal',
 }
 
 export enum ApplicantStatus {
@@ -48,4 +49,8 @@ export class Applicant {
   instructions?: string;
   status: ApplicantStatus;
   type: EnrollType;
+  managerFullName?: string;
+  managerEmail?: string;
+  managerPhoneNumber?: string;
+  referrerName?: string;
 }
