@@ -69,7 +69,7 @@ export class OverviewApplicantsComponent extends DataTableComponent<Applicant> i
     'phone',
     'managerFullName',
     'managerEmail',
-    'managerPhoneNumber',
+    'managerPhone',
     'referrerName',
     'instructions',
     'createdAt',
