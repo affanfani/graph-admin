@@ -128,7 +128,7 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
   }
 
   async removeItem(assetKey: string, index: number) {
-    await this.assetsService.deleteOne(this.assetsToDisplay[index]._id);
+    await this.assetsService.deleteMany([this.assetsToDisplay[index]._id]);
   }
 
   async saveItemBackgroundTextPosition(item: NotableAssetDisplayed, backgroundTextPosition: BackgroundTextPosition) {
