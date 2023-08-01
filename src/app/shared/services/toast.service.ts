@@ -3,8 +3,8 @@ import { MatSnackBar, MatSnackBarConfig } from '@angular/material/snack-bar';
 import { ErrorUtils } from '../utils/error.utils';
 
 const SNACKBAR_OPTIONS: MatSnackBarConfig = {
-  horizontalPosition: 'start',
-  verticalPosition: 'bottom',
+  horizontalPosition: 'center',
+  verticalPosition: 'top',
   duration: 4000,
 };
 
