@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.10.0](https://bitbucket.org/tapptitude/graph-admin/compare/v1.9.0...v1.10.0) (2023-08-01)
+
+
+### Features
+
+* **GRAP-757:** add talent portal applicants ([0adb70a](https://bitbucket.org/tapptitude/graph-admin/commit/0adb70a94e617b48c7c7ae8b6f24d4df9493bffe))
+* **GRAP-757:** display applicants phone number on single line ([e80ad52](https://bitbucket.org/tapptitude/graph-admin/commit/e80ad520de6261d4743d32f76e34e5773eda9bef))
+* **GRAP-767:** limit to 13 characters the title of a background video ([82b7f91](https://bitbucket.org/tapptitude/graph-admin/commit/82b7f9148784d7b6cd431d96262ced39db947a65))
+* **GRAP-767:** limit to 30 characters the title of a background video ([e0f67ef](https://bitbucket.org/tapptitude/graph-admin/commit/e0f67ef5b5e8d585fea120b1701523f4de3470c3))
+* **GRAP-795:** add success message after homepage changes ([c852503](https://bitbucket.org/tapptitude/graph-admin/commit/c852503c92bae80a8ccc07eda80ea21d951938f2))
+
+
+### Bug Fixes
+
+* **GRAP-786:** fix implementation of asset deletion ([280d49a](https://bitbucket.org/tapptitude/graph-admin/commit/280d49ab7499e4f6f715994a0d67c311c528f9c0))
+* **GRAP-788:** display missing broker take on notables table ([b364327](https://bitbucket.org/tapptitude/graph-admin/commit/b3643279ab0aff3351f096efa8ac3f7c821a0046))
+* **GRAP-827:** fix missing manager phone number ([dedc9fc](https://bitbucket.org/tapptitude/graph-admin/commit/dedc9fc1ab3350cd43de9f1c7a66e6ca26592892))
+* **GRAP-831:** fix missing edit button when notable bio was too long ([add02bf](https://bitbucket.org/tapptitude/graph-admin/commit/add02bf7762f745dc2724d2286268173fafefa05))
+
 ## [1.9.0](https://bitbucket.org/tapptitude/graph-admin/compare/v1.8.0...v1.9.0) (2023-07-20)
 
 
