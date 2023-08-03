@@ -1,3 +1,8 @@
+:host {
+  width: max-content;
+  display: block;
+}
+
 span {
   border-radius: 8px;
   font-weight: 400;
@@ -43,12 +48,23 @@ span {
     border-color: hsla(29, 100%, 37%, 0.2);
   }
 
+  &.bg-Notable {
+    color: #c08936;
+    border-color: #efd8b4;
+  }
+
+  &.bg-Broker {
+    color: #515151;
+    border-color: #dbdbdb;
+  }
+
   &.bg-pending {
     color: hsla(0, 0%, 52%, 1);
     border-color: hsla(0, 0%, 86%, 1);
   }
 
-  &.bg-blocked {
+  &.bg-blocked,
+  &.bg-suspended {
     color: hsla(0, 43%, 47%, 1);
     border-color: hsla(0, 80%, 29%, 0.16);
   }

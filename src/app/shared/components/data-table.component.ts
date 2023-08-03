@@ -46,7 +46,8 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
   constructor(
     private service: CrudService<T>,
     private fragment: string | null = null,
-    private ignoreFetchItem = false
+    private ignoreFetchItem = false,
+    private singleCheckboxSelection = false
   ) {
     this.router = AppInjector.get(Router);
     this.route = AppInjector.get(ActivatedRoute);
@@ -61,14 +62,20 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
 
   ngAfterViewInit() {
     if (!this.paginator?.page || !this.sort?.sortChange) return;
-    merge(this.paginator?.page, this.sort?.sortChange)
-      .pipe(
-        tap(async () => {
-          this.setPagingParams();
-        }),
-        untilDestroyed(this)
-      )
-      .subscribe();
+    // merge(this.paginator?.page, this.sort?.sortChange)
+    //   .pipe(
+    //     tap(async () => {
+    //       this.setPagingParams();
+    //     }),
+    //     untilDestroyed(this)
+    //   )
+    //   .subscribe();
+    this.paginator?.page.pipe(untilDestroyed(this)).subscribe(async () => {
+      await this.setPagingParams();
+    });
+    this.sort?.sortChange.pipe(untilDestroyed(this)).subscribe(async () => {
+      await this.setSortParams();
+    });
   }
 
   async masterToggle(event) {
@@ -81,7 +88,18 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
   }
 
   toggleCheckbox(id) {
-    this.selection.toggle(id);
+    // If we only admit single checkbox selection,
+    // if same checkbox is selected, clear selection
+    // otherwise toggle checkbox
+
+    if (this.singleCheckboxSelection && this.selection.selected.length === 1 && id === this.selection.selected[0]) {
+      this.selection.clear();
+    } else {
+      if (this.singleCheckboxSelection) {
+        this.selection.clear();
+      }
+      this.selection.toggle(id);
+    }
     this.setMasterToggleState();
   }
 
@@ -116,6 +134,16 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
     const queryParams = {
       start: this.paginator.pageIndex,
       length: this.paginator.pageSize,
+      // sortOrder: this.sort.direction,
+      // column: this.sort.active,
+    };
+    // if (!queryParams.sortOrder) queryParams.column = '';
+    await this.setQueryParams(queryParams);
+  }
+
+  async setSortParams() {
+    const queryParams = {
+      start: 0,
       sortOrder: this.sort.direction,
       column: this.sort.active,
     };
@@ -177,6 +205,7 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
 
   async handleClickSelect(event, rowId: string, item?: T) {
     event.stopPropagation();
+
     this.selectedId = rowId;
     if (item) {
       // populate selectedItem when ignoreFetchItem is true on reloadSelectedItem() method

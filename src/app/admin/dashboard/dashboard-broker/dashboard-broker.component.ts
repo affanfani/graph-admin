@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Admin } from 'src/app/shared/models/admin';
-import { AdminUserService } from 'src/app/shared/services/admin-user.service';
+import { AdminService } from 'src/app/shared/services/admin-user.service';
 
 export interface BrokerDashboardStats {
   clientsCount: number;
@@ -17,7 +17,7 @@ export class DashboardBrokerComponent implements OnInit {
   stats: BrokerDashboardStats;
   @Input() user: Admin;
 
-  constructor(private adminUserService: AdminUserService) {}
+  constructor(private adminUserService: AdminService) {}
 
   ngOnInit() {
     const getStats = async () => {

@@ -3,7 +3,7 @@ import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dial
 import { take } from 'rxjs/operators';
 import { AdminTypeAll, AdminType, Concierge, AdminStatus } from '../../models/admin';
 import { UploadScope } from '../../models/upload';
-import { AdminUserService } from '../../services/admin-user.service';
+import { AdminService } from '../../services/admin-user.service';
 import { AuthService } from '../../services/auth.service';
 import { TabService } from '../../services/tab.service';
 import { ToastService } from '../../services/toast.service';
@@ -43,7 +43,7 @@ export class EditAdminDialogComponent {
     public dialogRef: MatDialogRef<EditAdminDialogComponent>,
     private toastService: ToastService,
     private authService: AuthService,
-    private adminUserService: AdminUserService,
+    private adminUserService: AdminService,
     private uploadService: UploadService,
     public tabService: TabService,
     @Inject(MAT_DIALOG_DATA) public data: EditConciergeDialogData,

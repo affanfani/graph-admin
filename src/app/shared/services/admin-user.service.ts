@@ -7,7 +7,7 @@ import { Admin } from '../models/admin';
 @Injectable({
   providedIn: 'root',
 })
-export class AdminUserService extends CrudService<Admin> {
+export class AdminService extends CrudService<Admin> {
   constructor(http: HttpClient) {
     super(http, 'admins');
   }

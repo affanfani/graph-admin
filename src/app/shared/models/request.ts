@@ -1,6 +1,7 @@
 import { BrushType } from './asset';
 import { Graph } from './graph';
 import { Notable } from './notable';
+import { User } from './user';
 
 export enum Pronoun {
   HE_HIM = 'He/Him',
@@ -44,13 +45,15 @@ export class RequestAssets {
   // textureId: string;
   brushType: BrushType;
 }
+
 export interface Request {
   _id?: string;
   createdAt?: string | Date;
   updatedAt?: Date;
   userId: string;
   notableId: string;
-  notable: Partial<Notable>;
+  notable: Pick<Notable, '_id' | 'fullName' | 'profilePictureKey' | 'profilePictureUrl'>;
+  user: Pick<User, '_id' | 'fullName'>;
   graphId?: string;
   instructions: string;
   isPrivate: boolean;

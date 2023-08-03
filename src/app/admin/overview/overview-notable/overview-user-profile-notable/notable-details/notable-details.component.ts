@@ -5,10 +5,14 @@ import { NotableService } from 'src/app/shared/services/notable.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { AddOrEditNotableComponent } from '../../add-or-edit-notable/add-or-edit-notable.component';
 import { DeviceVerificationDialogComponent } from './device-verification-dialog/device-verification-dialog.component';
+import { Applicant } from 'src/app/shared/models/applicant';
+import { environment } from 'src/environments/environment';
 
 export interface AddOrEditNotableProfileDialog {
   notable?: Notable;
-  mode: 'add' | 'edit';
+  mode: 'add' | 'edit' | 'add-application';
+  country?: string;
+  applicant?: Applicant;
 }
 
 @Component({
@@ -21,6 +25,7 @@ export class NotableDetailsComponent implements OnChanges {
 
   error: any;
   notableStatus = NotableStatus;
+  consumerUrl = environment.consumerUrl;
 
   isGenerateQrLoading = false;
 

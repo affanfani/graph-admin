@@ -8,8 +8,8 @@
   />
 
   <mat-date-range-input [rangePicker]="picker" [min]="min" [max]="max">
-    <input matStartDate [(ngModel)]="start" (ngModelChange)="dateChanged()" #startInput />
-    <input matEndDate [(ngModel)]="end" (ngModelChange)="dateChanged()" #endInput />
+    <input matStartDate [(ngModel)]="start" (ngModelChange)="dateChange.next()" #startInput />
+    <input matEndDate [(ngModel)]="end" (ngModelChange)="dateChange.next()" #endInput />
   </mat-date-range-input>
   <i class="icon suffix clear-icon" *ngIf="start || end" (click)="$event.stopPropagation(); clear()">clear</i>
   <i class="icon suffix" (click)="picker.open()">date_range</i>

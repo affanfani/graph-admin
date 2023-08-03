@@ -1,6 +1,6 @@
 <section class="table-wrapper" [appLoading]="isLoading">
   <div
-    [class]="selection?.selected?.length ? 'search-and-table-selection' : 'search-and-table-selection'"
+    class="search-and-table-selection"
     *ngIf="selection"
   >
     <div
@@ -46,7 +46,7 @@
         </div> -->
     </div>
     <div class="flex-row-wrapper w100 search-bar-add-user-wrapper">
-      <app-filters queryParams="status" [(displayedColumns)]="displayedColumns"> </app-filters>
+      <app-filters [(displayedColumns)]="displayedColumns"> </app-filters>
     </div>
   </div>
 

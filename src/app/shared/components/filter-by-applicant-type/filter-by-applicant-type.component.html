@@ -1,0 +1,13 @@
+<div class="sort-by-applicant-type">
+  <button (click)="filterBy(EnrollType.NOTABLE)">
+    <span class="text-capitalize" [class]="type === EnrollType.NOTABLE ? 'active' : ''">{{ EnrollType.NOTABLE }}</span>
+  </button>
+  <button (click)="filterBy(EnrollType.BROKER)">
+    <span class="text-capitalize" [class]="type === EnrollType.BROKER ? 'active' : ''">{{ EnrollType.BROKER }}</span>
+  </button>
+  <button (click)="filterBy(EnrollType.TALENT_PORTAL)">
+    <span class="text-capitalize" [class]="type === EnrollType.TALENT_PORTAL ? 'active' : ''">{{
+      EnrollType.TALENT_PORTAL
+    }}</span>
+  </button>
+</div>

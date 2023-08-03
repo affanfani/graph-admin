@@ -4,6 +4,7 @@ import { AcceptedMimeTypes, FileDetails } from 'src/app/shared/components/upload
 import { ConsumerHomepage } from 'src/app/shared/models/consumer-homepage';
 import { UploadScope } from 'src/app/shared/models/upload';
 import { ConsumerHomepageService } from 'src/app/shared/services/consumer-homepage.service';
+import { ToastService } from 'src/app/shared/services/toast.service';
 import { UploadService } from 'src/app/shared/services/upload.service';
 
 @Component({
@@ -21,7 +22,11 @@ export class ConsumerHomepageComponent implements OnInit {
   error: any;
   isLoading = false;
 
-  constructor(private service: ConsumerHomepageService, private uploadService: UploadService) {}
+  constructor(
+    private service: ConsumerHomepageService,
+    private uploadService: UploadService,
+    private toastService: ToastService
+  ) {}
 
   ngOnInit(): void {
     this.loadData();
@@ -115,6 +120,7 @@ export class ConsumerHomepageComponent implements OnInit {
 
       await this.service.updateHomepage(changes);
       await this.loadData();
+      this.toastService.showSuccess('Your changes have been saved!');
     } catch (error) {
       this.error = error;
     } finally {

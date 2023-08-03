@@ -1,15 +1,9 @@
 <section class="table-wrapper column-style-only-box-shadow" [appLoading]="isLoading">
-  <div
-    [class]="selection?.selected?.length ? 'search-and-table-selection' : 'search-and-table-selection'"
-    *ngIf="selection"
-  >
+  <div class="search-and-table-selection" *ngIf="selection">
     <div
       [class.visible]="selection?.selected?.length"
-      [class]="
-        selection?.selected?.length
-          ? 'table-selection selection-wrapper'
-          : 'table-selection selection-wrapper hide-element-display'
-      "
+      [class.hide-element-display]="!selection?.selected?.length"
+      class="table-selection selection-wrapper"
     >
       <app-item-selection-text [count]="selection?.selected?.length"></app-item-selection-text>
       <section class="selection-wrapper" *ngIf="selection?.selected?.length === 1 && selectedId && selectedItem">
@@ -55,7 +49,7 @@
       </div> -->
     </div>
     <div class="flex-row-wrapper w100 search-bar-add-user-wrapper">
-      <app-filters queryParams="status" [(displayedColumns)]="displayedColumns"> </app-filters>
+      <app-filters [(displayedColumns)]="displayedColumns"> </app-filters>
       <div class="header-tools" *ngIf="shouldShowAddButton">
         <button mat-flat-button class="add-button" color="primary" (click)="addOrEditNotableProfile('add')">
           Add notable
@@ -137,11 +131,11 @@
       <ng-container matColumnDef="brokerTake">
         <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ isSuperadmin ? "Broker's take" : 'Profit take' }}</th>
         <ng-container *matCellDef="let row">
-          <ng-container *ngIf="row.brokerTake">
-            <td mat-cell class="cell-right">{{ row.brokerTake }} %</td>
+          <ng-container *ngIf="row.brokerTakePercent != null">
+            <td mat-cell class="cell-right">{{ row.brokerTakePercent }}%</td>
           </ng-container>
-          <ng-container *ngIf="!row.brokerTake">
-            <td mat-cell class="cell-right">{{ take }} %</td>
+          <ng-container *ngIf="row.brokerTakePercent == null">
+            <td mat-cell class="cell-right">{{ take }}%</td>
           </ng-container>
         </ng-container>
       </ng-container>
