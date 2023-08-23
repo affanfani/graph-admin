@@ -2,6 +2,82 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.10.1](https://bitbucket.org/tapptitude/graph-admin/compare/v1.4.0...v1.10.1) (2023-08-23)
+
+
+### Features
+
+* add  edit title from notable profile page ([ac340b1](https://bitbucket.org/tapptitude/graph-admin/commit/ac340b19d1c2f0778d8574f65442103ef0c7c866))
+* add current intro background to intro selection ([69116cb](https://bitbucket.org/tapptitude/graph-admin/commit/69116cb921e23773204917f078647340b54da418))
+* **GRAP-576:** add empty state ([0c2b6b4](https://bitbucket.org/tapptitude/graph-admin/commit/0c2b6b4b2b6ba72229c9d5224fcd51dce06ba8c5))
+* **GRAP-576:** add onboarding verification pictures ([0a9c6ff](https://bitbucket.org/tapptitude/graph-admin/commit/0a9c6ff3545d9b0dda7e4a768909a14f8ee12262))
+* **GRAP-595:** disable refund if started signing ([cc74dec](https://bitbucket.org/tapptitude/graph-admin/commit/cc74deca6cd050246b0691c397f1c273477b5178))
+* **GRAP-595:** refund requests ([06d5d3b](https://bitbucket.org/tapptitude/graph-admin/commit/06d5d3ba5635450e156ebf9fd94363d23d9c395e))
+* **GRAP-595:** refund requests ([3f0745a](https://bitbucket.org/tapptitude/graph-admin/commit/3f0745a7396f46d438e5586b48b0fe0a1d452326))
+* **GRAP-603:** add note and broker takes ([eab07a1](https://bitbucket.org/tapptitude/graph-admin/commit/eab07a16f0f91ccff6252eb97f4e3f3b4ff592d8))
+* **GRAP-603:** update csv request report ([1423191](https://bitbucket.org/tapptitude/graph-admin/commit/1423191b0739af3df5dc7e8521f34112db0ad15f))
+* **GRAP-676:** add intro video delay to asset ([52f9f41](https://bitbucket.org/tapptitude/graph-admin/commit/52f9f4191a826903a7c63053c84f9a68d49a6cc6))
+* **GRAP-716:** add consumer homepage section ([20ec06d](https://bitbucket.org/tapptitude/graph-admin/commit/20ec06d07689b7086282f6f160a16d2f94314842))
+* **GRAP-719:** add customers page ([4ecd84a](https://bitbucket.org/tapptitude/graph-admin/commit/4ecd84af4d8a1a0225cabefae0287cadf3106015))
+* **GRAP-720:** edit notable handle ([afa750c](https://bitbucket.org/tapptitude/graph-admin/commit/afa750cd1cc3d65da80b2b4ad9b1303cba283dda))
+* **GRAP-734:** implement talent enroll ([736bfbc](https://bitbucket.org/tapptitude/graph-admin/commit/736bfbc204326af1d76c31881b747185c462d07d))
+* **GRAP-747:** add user name in export requests csv ([f6c55ef](https://bitbucket.org/tapptitude/graph-admin/commit/f6c55ef32b67c05f8cdbf80a3bfa0fa431be065b))
+* **GRAP-747:** add user name instead of for in requests view ([d3da011](https://bitbucket.org/tapptitude/graph-admin/commit/d3da011dd96cba796d1cc8f3201bad2ceb2c0423))
+* **GRAP-757:** add talent portal applicants ([0adb70a](https://bitbucket.org/tapptitude/graph-admin/commit/0adb70a94e617b48c7c7ae8b6f24d4df9493bffe))
+* **GRAP-757:** display applicants phone number on single line ([e80ad52](https://bitbucket.org/tapptitude/graph-admin/commit/e80ad520de6261d4743d32f76e34e5773eda9bef))
+* **GRAP-767:** limit to 13 characters the title of a background video ([82b7f91](https://bitbucket.org/tapptitude/graph-admin/commit/82b7f9148784d7b6cd431d96262ced39db947a65))
+* **GRAP-767:** limit to 30 characters the title of a background video ([e0f67ef](https://bitbucket.org/tapptitude/graph-admin/commit/e0f67ef5b5e8d585fea120b1701523f4de3470c3))
+* **GRAP-771:** add startedSigning status on requests ([1c4441c](https://bitbucket.org/tapptitude/graph-admin/commit/1c4441cfdf71b7d87ff25d75746804cc41647da7))
+* **GRAP-795:** add success message after homepage changes ([c852503](https://bitbucket.org/tapptitude/graph-admin/commit/c852503c92bae80a8ccc07eda80ea21d951938f2))
+* **GRAP-910:** replace order mongo _id with numeric id ([b84ab16](https://bitbucket.org/tapptitude/graph-admin/commit/b84ab163cc69ee9bd394f529cf084f7f1b7b7d65))
+* improve design for select intro video ([592518a](https://bitbucket.org/tapptitude/graph-admin/commit/592518afc97600261da571b4c9929be88e0a02df))
+* modify intro assets selection ([badc528](https://bitbucket.org/tapptitude/graph-admin/commit/badc528b104a55fab9d1a38953209348489f8d3a))
+* redesign qr code notable generate ([0a9cfe3](https://bitbucket.org/tapptitude/graph-admin/commit/0a9cfe3bfe245dfa13ab480070b5cb9e500ed0e4))
+* rollback ([660c9f1](https://bitbucket.org/tapptitude/graph-admin/commit/660c9f1660d1582bad0c183c16ee5078b7787969))
+* rollback video resolution ([81b1952](https://bitbucket.org/tapptitude/graph-admin/commit/81b1952c3a363dcd390db138c53c27c96f429380))
+* update video resolution ([ad6bdc6](https://bitbucket.org/tapptitude/graph-admin/commit/ad6bdc6e3df9d72f95743630762bd575c3891272))
+* upload assets in new resolution ([55feb33](https://bitbucket.org/tapptitude/graph-admin/commit/55feb3364500ddc51e1abd7aa8d267e9ad35cf8d))
+
+
+### Bug Fixes
+
+* background videos names were not updated after new uploaded videos ([c380c21](https://bitbucket.org/tapptitude/graph-admin/commit/c380c21ac79184dc05bd51fd996c349e9859cbf2))
+* build error ([809d631](https://bitbucket.org/tapptitude/graph-admin/commit/809d631a7bfd5c786d7ead4343b480154d8170d1))
+* **GRAP-666:** escape undefined item in orders export with empty string ([2af27b5](https://bitbucket.org/tapptitude/graph-admin/commit/2af27b59fb5dab5be3e3d1848a684107669ac14b))
+* **GRAP-716:** allow partial featured notables ([14857ac](https://bitbucket.org/tapptitude/graph-admin/commit/14857ac4af397995b78f6a9ab9bd81bd5c564b15))
+* **GRAP-719:** pagination on custom sort, year on date format ([1fcd235](https://bitbucket.org/tapptitude/graph-admin/commit/1fcd235ba8758e57edc18607823961df377f938b))
+* **GRAP-740:** trim file extension on upload ([6440bb4](https://bitbucket.org/tapptitude/graph-admin/commit/6440bb4f850ad868edc1b75eaa96f74adc1fbdfb))
+* **GRAP-786:** fix implementation of asset deletion ([280d49a](https://bitbucket.org/tapptitude/graph-admin/commit/280d49ab7499e4f6f715994a0d67c311c528f9c0))
+* **GRAP-788:** display missing broker take on notables table ([b364327](https://bitbucket.org/tapptitude/graph-admin/commit/b3643279ab0aff3351f096efa8ac3f7c821a0046))
+* **GRAP-827:** fix missing manager phone number ([dedc9fc](https://bitbucket.org/tapptitude/graph-admin/commit/dedc9fc1ab3350cd43de9f1c7a66e6ca26592892))
+* **GRAP-831:** fix missing edit button when notable bio was too long ([add02bf](https://bitbucket.org/tapptitude/graph-admin/commit/add02bf7762f745dc2724d2286268173fafefa05))
+* intro video select ([ab030c5](https://bitbucket.org/tapptitude/graph-admin/commit/ab030c58cad9805c824bcab04e1b36f36e498371))
+* prod api base url ([1561fb0](https://bitbucket.org/tapptitude/graph-admin/commit/1561fb0405b5d7c7e6b8d608a29e8c6592f6ff37))
+* prod api base url ([c9b5a6e](https://bitbucket.org/tapptitude/graph-admin/commit/c9b5a6e3338e1738fdafda4fc2d699e955bc236d))
+* remove console log ([d2eaae7](https://bitbucket.org/tapptitude/graph-admin/commit/d2eaae70d49385021b357f9f2f238b683b9c9210))
+
+
+### Styling
+
+* fix issues in video asset component ([ae2dac1](https://bitbucket.org/tapptitude/graph-admin/commit/ae2dac1a69c0b1ce941bbe128c1c3165954afeb3))
+
+
+### Code Refactoring
+
+* reuse delete many for delete one asset ([cb35ddf](https://bitbucket.org/tapptitude/graph-admin/commit/cb35ddfdbda2a1fe920d2e55d854c1985f4caadb))
+
+
+### Others
+
+* **GRAP-666:** refactor ([4108393](https://bitbucket.org/tapptitude/graph-admin/commit/41083932d8698824d9ef390a6e1f1afb63dae65e))
+* **release:** 1.10.0 ([e96f405](https://bitbucket.org/tapptitude/graph-admin/commit/e96f405bef79d7826c1ccc31b520fafaf1ad73ae))
+* **release:** 1.5.0 ([d397f35](https://bitbucket.org/tapptitude/graph-admin/commit/d397f35153fa3ce55a0f607a92074213586e1f34))
+* **release:** 1.6.0 ([365c812](https://bitbucket.org/tapptitude/graph-admin/commit/365c812384f14241c9667afd0ea6fdc715d41e76))
+* **release:** 1.7.0 ([7555bb1](https://bitbucket.org/tapptitude/graph-admin/commit/7555bb152843ace6d24e76d6b1f7fbd1869deec5))
+* **release:** 1.8.0 ([977c2f5](https://bitbucket.org/tapptitude/graph-admin/commit/977c2f59c5ba6ae76be3f3b999b00e306a29dc96))
+* **release:** 1.9.0 ([8db66aa](https://bitbucket.org/tapptitude/graph-admin/commit/8db66aae88101be2ce4688f6b21994b244ff976b))
+* remove unused ([d09ed4a](https://bitbucket.org/tapptitude/graph-admin/commit/d09ed4a70b47e228825196d4884c728c79c965c2))
+
 ## [1.10.0](https://bitbucket.org/tapptitude/graph-admin/compare/v1.9.0...v1.10.0) (2023-08-01)
 
 
