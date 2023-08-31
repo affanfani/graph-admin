@@ -21,12 +21,11 @@
       [showSmallUploadArea]="false"
       [showInfo]="false"
       [showActions]="true"
-      [accept]="imageMimetypes"
-      message="Upload hero image"
-      dataType="image"
-      (change)="handleChangeHeroPicture($event)"
-      [fileDetails]="heroPictureFile"
-      [imageMaxDimension]="1920"
+      [accept]="videoMimetypes"
+      message="Upload hero video"
+      dataType="video"
+      (change)="handleChangeHeroVideo($event)"
+      [fileDetails]="heroVideoFile"
     ></app-upload>
   </section>
 
