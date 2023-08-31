@@ -71,5 +71,7 @@ export enum UploadScope {
   assetBackgroundVideoOutroThumbnail = 'assetBackgroundVideoOutroThumbnail',
 
   homepageHeroPicture = 'homepageHeroPicture',
-  homepageAuthenticPicture = 'homepageAuthenticPicture'
+  homepageHeroVideo = 'homepageHeroVideo',
+  homepageHeroVideoThumbnail = 'homepageHeroVideoThumbnail',
+  homepageAuthenticPicture = 'homepageAuthenticPicture',
 }
