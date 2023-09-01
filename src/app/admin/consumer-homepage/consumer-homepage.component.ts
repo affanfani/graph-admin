@@ -4,6 +4,7 @@ import { AcceptedMimeTypes, FileDetails } from 'src/app/shared/components/upload
 import { ConsumerHomepage } from 'src/app/shared/models/consumer-homepage';
 import { UploadScope } from 'src/app/shared/models/upload';
 import { ConsumerHomepageService } from 'src/app/shared/services/consumer-homepage.service';
+import { FileService } from 'src/app/shared/services/file.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { UploadService } from 'src/app/shared/services/upload.service';
 
@@ -14,18 +15,20 @@ import { UploadService } from 'src/app/shared/services/upload.service';
 })
 export class ConsumerHomepageComponent implements OnInit {
   data: ConsumerHomepage;
-  heroPictureFile: FileDetails;
+  heroVideoFile: FileDetails;
   authenticPictureFile: FileDetails;
   HttpResultsScope = HttpResultsScope;
 
   imageMimetypes = AcceptedMimeTypes.imageAccepted;
+  videoMimetypes = AcceptedMimeTypes.videoAccepted;
   error: any;
   isLoading = false;
 
   constructor(
     private service: ConsumerHomepageService,
     private uploadService: UploadService,
-    private toastService: ToastService
+    private toastService: ToastService,
+    private fileService: FileService
   ) {}
 
   ngOnInit(): void {
@@ -36,12 +39,12 @@ export class ConsumerHomepageComponent implements OnInit {
     try {
       this.error = null;
       this.isLoading = true;
-      this.heroPictureFile = null;
+      this.heroVideoFile = null;
       this.authenticPictureFile = null;
       this.data = await this.service.getHomepage();
-      if (this.data?.heroUrl) {
-        this.heroPictureFile = {
-          dataUrl: this.data.heroUrl,
+      if (this.data?.heroVideoUrl) {
+        this.heroVideoFile = {
+          dataUrl: this.data.heroVideoUrl,
         };
       }
       if (this.data?.authenticUrl) {
@@ -50,7 +53,6 @@ export class ConsumerHomepageComponent implements OnInit {
         };
       }
       this.data.featuredNotableIds = new Array(5).fill(undefined).map((_, i) => this.data.featuredNotableIds[i]);
-      console.log(this.data);
     } catch (error) {
       this.error = error;
     } finally {
@@ -58,13 +60,13 @@ export class ConsumerHomepageComponent implements OnInit {
     }
   }
 
-  handleChangeHeroPicture(event) {
+  handleChangeHeroVideo(event) {
     if (event && event.file != null) {
-      this.heroPictureFile = event;
+      this.heroVideoFile = event;
       return;
     }
     if (event && event.hasOwnProperty('filename') && event.filename == undefined) {
-      this.heroPictureFile = null;
+      this.heroVideoFile = null;
     }
   }
 
@@ -88,19 +90,40 @@ export class ConsumerHomepageComponent implements OnInit {
         heroNotableId: this.data.heroNotableId,
       };
 
-      if (this.heroPictureFile.dataUrl !== this.data.heroUrl) {
-        const upload = await this.uploadService.uploadFile({
-          scope: UploadScope.homepageHeroPicture,
-          file: this.heroPictureFile.file,
-          name: 'picture',
+      if (this.heroVideoFile.dataUrl !== this.data.heroVideoUrl) {
+        const videoUpload = await this.uploadService.uploadFile({
+          scope: UploadScope.homepageHeroVideo,
+          file: this.heroVideoFile.file,
+          name: 'video',
           metadata: {
-            filename: this.heroPictureFile.filename,
-            height: this.heroPictureFile.height,
-            width: this.heroPictureFile.width,
-            size: this.heroPictureFile.size,
+            filename: this.heroVideoFile.filename,
+            height: this.heroVideoFile.height,
+            width: this.heroVideoFile.width,
+            size: this.heroVideoFile.size,
           },
         });
-        changes.heroKey = upload.key;
+        changes.heroVideoKey = videoUpload.key;
+
+        const {
+          blob: thumbnailBlob,
+          width: videoThumbnailWidth,
+          height: videoThumbnailHeight,
+        } = await this.fileService.getVideoThumbnail(this.heroVideoFile.file);
+        const videoThumbnailFile = new File([thumbnailBlob], `thumbnail for ${this.heroVideoFile.filename}`, {
+          type: 'image/jpeg',
+        });
+        const videoThumbnailUpload = await this.uploadService.uploadFile({
+          scope: UploadScope.homepageHeroVideoThumbnail,
+          file: videoThumbnailFile,
+          name: videoThumbnailFile.name,
+          metadata: {
+            filename: videoThumbnailFile.name,
+            height: videoThumbnailHeight,
+            width: videoThumbnailWidth,
+            size: videoThumbnailFile.size,
+          },
+        });
+        changes.heroVideoThumbnailKey = videoThumbnailUpload.key;
       }
 
       if (this.authenticPictureFile.dataUrl !== this.data.authenticUrl) {
