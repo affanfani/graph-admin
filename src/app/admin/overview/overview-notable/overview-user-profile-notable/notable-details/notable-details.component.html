@@ -16,6 +16,9 @@
       <div class="flex-row-wrapper w100 status-and-more-actions">
         <div class="flex-row-wrapper status-and-last-activity">
           <app-badge [color]="notable?.status">{{ notable?.status | textHumanize }}</app-badge>
+          <app-badge *ngIf="notable?.isHidden" color="warn" matTooltip="Not visible on supporter app homepage.">
+            Private
+          </app-badge>
           <p *ngIf="notable?.lastActivity" class="user-last-activity">{{ notable.lastActivity | timeDisplay }}.</p>
         </div>
         <div>
@@ -24,24 +27,19 @@
           </button>
           <mat-menu #menu="matMenu" class="menu-wrapper">
             <button mat-menu-item (click)="editProfile()">Edit</button>
-            <button
-              mat-menu-item
-              *ngIf="notable?.status !== notableStatus.paused"
-              (click)="changeUserStatus(notable?._id, notableStatus.paused)"
-            >
-              Pause
-            </button>
+            <button mat-menu-item *ngIf="!notable.isHidden" (click)="changeIsHidden(true)">Make private</button>
+            <button mat-menu-item *ngIf="notable.isHidden" (click)="changeIsHidden(false)">Make public</button>
             <button
               mat-menu-item
               *ngIf="notable?.status !== notableStatus.disabled"
-              (click)="changeUserStatus(notable?._id, notableStatus.disabled)"
+              (click)="changeStatus(notable?._id, notableStatus.disabled)"
             >
               Disable
             </button>
             <button
               mat-menu-item
               *ngIf="notable?.status !== notableStatus.active"
-              (click)="changeUserStatus(notable?._id, notableStatus.active)"
+              (click)="changeStatus(notable?._id, notableStatus.active)"
             >
               Activate
             </button>

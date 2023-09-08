@@ -33,11 +33,21 @@ export class NotableDetailsComponent implements OnChanges {
 
   ngOnChanges(changes: SimpleChanges): void {}
 
-  async changeUserStatus(id: string, status: NotableStatus) {
+  async changeStatus(id: string, status: NotableStatus) {
     try {
       this.error = null;
       await this.notableService.updateOne(id, { status });
-      this.toast.show('User updated');
+      this.toast.show('Notable updated');
+    } catch (error) {
+      this.error = error;
+    }
+  }
+
+  async changeIsHidden(isHidden: boolean) {
+    try {
+      this.error = null;
+      await this.notableService.updateOne(this.notable._id, { isHidden });
+      this.toast.show('Notable updated');
     } catch (error) {
       this.error = error;
     }

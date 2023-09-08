@@ -90,6 +90,7 @@ export interface Notable extends BaseUser {
   introVideoAssets?: GraphAssets;
   stats: { activeRequests: number; fulfilledRequests: number; declinedRequests: number };
   verificationPictureUrls?: string[];
+  isHidden?: boolean;
 }
 
 export enum NotableProfession {
