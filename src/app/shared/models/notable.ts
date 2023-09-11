@@ -8,7 +8,6 @@ export enum NotableStatus {
   approve = 'approve',
   active = 'active',
   inactive = 'inactive',
-  paused = 'paused',
   disabled = 'disabled',
   away = 'away',
   pending = 'pending',

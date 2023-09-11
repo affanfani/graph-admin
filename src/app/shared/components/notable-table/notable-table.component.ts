@@ -113,27 +113,13 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
     }
   }
 
-  async changeNotableStatus(id: string, status: NotableStatus) {
+  async bulkUpdate(updates: Partial<Notable>) {
     try {
       this.error = null;
       this.isLoading = true;
-      await this.notableService.updateOne(id, { status });
+      await this.notableService.updateMany(this.selection.selected, updates);
       this.clearSelection();
-      this.toast.show('User updated');
-    } catch (error) {
-      this.error = error;
-    } finally {
-      this.isLoading = false;
-    }
-  }
-
-  async bulkChangeNotableStatus(status: NotableStatus) {
-    try {
-      this.error = null;
-      this.isLoading = true;
-      await this.notableService.updateManyStatus(this.selection.selected, status);
-      this.clearSelection();
-      this.toast.show('Users updated');
+      this.toast.show(`Notable${this.selection.selected.length > 1 ? 's' : ''} updated`);
     } catch (error) {
       this.error = error;
     } finally {
