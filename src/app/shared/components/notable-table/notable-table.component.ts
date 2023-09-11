@@ -11,6 +11,7 @@ import { TabService } from '../../services/tab.service';
 import { ToastService } from '../../services/toast.service';
 import { Constants } from '../../utils/constants';
 import { DataTableComponent } from '../data-table.component';
+import { ConfirmationService } from '../../services/confirmation.service';
 
 export enum NotableTabs {
   financials = 'Financials',
@@ -71,7 +72,8 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
     private toast: ToastService,
     public tabService: TabService,
     public dialog: MatDialog,
-    public auth: AuthService
+    public auth: AuthService,
+    private confirmService: ConfirmationService
   ) {
     super(notableService, Constants.overviewTabs.notables);
   }
@@ -113,18 +115,40 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
     }
   }
 
-  async bulkUpdate(updates: Partial<Notable>) {
-    try {
-      this.error = null;
-      this.isLoading = true;
-      await this.notableService.updateMany(this.selection.selected, updates);
-      this.clearSelection();
-      this.toast.show(`Notable${this.selection.selected.length > 1 ? 's' : ''} updated`);
-    } catch (error) {
-      this.error = error;
-    } finally {
-      this.isLoading = false;
+  bulkUpdate(updates: Partial<Notable>) {
+    const selectedLength = this.selection.selected.length;
+    const notableNoun = `${selectedLength === 1 ? 'this notable' : 'these notables'}`;
+
+    let message = '';
+    if (updates.isHidden != null) {
+      message = `Are you sure you want to ${updates.isHidden ? 'hide' : 'show'} ${notableNoun} ${
+        updates.isHidden ? 'from' : 'on'
+      } the supporter app homepage?`;
+    } else if (updates.status != null) {
+      message = `Are you sure you want to ${
+        updates.status === NotableStatus.active ? 'activate' : 'deactivate'
+      } ${notableNoun}?`;
+    } else {
+      message = `Are you sure you want to update ${notableNoun}?`;
     }
+
+    this.confirmService.confirm({
+      title: 'Attention',
+      message,
+      onSuccess: async () => {
+        try {
+          this.error = null;
+          this.isLoading = true;
+          await this.notableService.updateMany(this.selection.selected, updates);
+          this.clearSelection();
+          this.toast.show(`Notable${this.selection.selected.length > 1 ? 's' : ''} updated`);
+        } catch (error) {
+          this.error = error;
+        } finally {
+          this.isLoading = false;
+        }
+      },
+    });
   }
 
   addOrEditNotableProfile(mode: 'add' | 'edit', selectedItem?: Notable) {
