@@ -43,6 +43,9 @@ export class AddOrEditNotableComponent {
     firstName: '',
     lastName: '',
     handle: '',
+    protectedUsername: '',
+    protectedPassword: '',
+    isPasswordProtected: false,
     profession: undefined,
     phone: undefined,
     email: undefined,
@@ -54,6 +57,7 @@ export class AddOrEditNotableComponent {
   };
 
   error: any;
+  hidePassword: boolean = true;
   notableStatuses = Object.values(NotableStatus).map((item) => ({ label: item, value: item }));
   notableProfession = Object.values(NotableProfession).map((item) => ({
     label: StringUtils.capitalizeFirstLetter(item),
@@ -199,6 +203,18 @@ export class AddOrEditNotableComponent {
               editedUser.introVideoKey = null;
             }
           }
+          if (this.notable.isPasswordProtected !== this.editNotableData.notable.isPasswordProtected) {
+            editedUser.isPasswordProtected = this.notable.isPasswordProtected;
+          }
+          if (this.notable.isPasswordProtected) {
+            if (this.notable.protectedUsername !== this.editNotableData.notable.protectedUsername) {
+              editedUser.protectedUsername = this.notable.protectedUsername;
+            }
+            if (this.notable.protectedPassword !== this.editNotableData.notable.protectedPassword) {
+              editedUser.protectedPassword = this.notable.protectedPassword;
+            }
+          }
+
           await this.notableService.updateOne(editedUserId, editedUser);
           await this.toast.show('Notable updated');
           this.closeAddOrEditNotable(true);
