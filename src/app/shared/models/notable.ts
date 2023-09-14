@@ -90,6 +90,9 @@ export interface Notable extends BaseUser {
   stats: { activeRequests: number; fulfilledRequests: number; declinedRequests: number };
   verificationPictureUrls?: string[];
   isHidden?: boolean;
+  protectedUsername?: string;
+  protectedPassword?: string;
+  isPasswordProtected?: boolean;
 }
 
 export enum NotableProfession {
