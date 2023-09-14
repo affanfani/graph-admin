@@ -287,7 +287,11 @@
       <div class="form-box">
         <div class="password-protection">
           <p>Password protection</p>
-          <mat-slide-toggle [(ngModel)]="notable.isPasswordProtected" name="isPasswordProtected">
+          <mat-slide-toggle
+            name="isPasswordProtected"
+            (ngModelChange)="onTogglePasswordProtectChange()"
+            [(ngModel)]="notable.isPasswordProtected"
+          >
             Password protected: {{ notable.isPasswordProtected ? 'true' : 'false' }}
           </mat-slide-toggle>
         </div>

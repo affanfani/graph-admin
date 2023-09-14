@@ -25,6 +25,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { ErrorUtils } from 'src/app/shared/utils/error.utils';
 import { AuthService } from '../../../../shared/services/auth.service';
 import { AdminType } from '../../../../shared/models/admin';
+import { ConfirmationService } from 'src/app/shared/services/confirmation.service';
 
 export interface CreateUserProfileDialog {
   notableId?: string;
@@ -94,7 +95,8 @@ export class AddOrEditNotableComponent {
     public dialogRef: MatDialogRef<AddOrEditNotableComponent>,
     public dialog: MatDialog,
     public auth: AuthService,
-    @Inject(MAT_DIALOG_DATA) public editNotableData: AddOrEditNotableProfileDialog
+    @Inject(MAT_DIALOG_DATA) public editNotableData: AddOrEditNotableProfileDialog,
+    private confirmationService: ConfirmationService
   ) {
     if (this.editNotableData.mode === 'add') {
       this.mode = 'add';
@@ -415,6 +417,26 @@ export class AddOrEditNotableComponent {
         height: this.profilePictureFile.height,
         width: this.profilePictureFile.width,
         size: this.profilePictureFile.size,
+      },
+    });
+  }
+
+  onTogglePasswordProtectChange() {
+    if (!this.notable.isPasswordProtected) {
+      this.notable.isPasswordProtected = true;
+      return;
+    }
+
+    this.confirmationService.confirm({
+      title: 'Are you sure you want to disable password protection for this notable?',
+      actionMessage: 'Disable protection',
+      message:
+        'Disabling password protection for this notable will make him notable publicly accessible on the supporter app.',
+      onSuccess: () => {
+        this.notable.isPasswordProtected = false;
+      },
+      onDismiss: () => {
+        this.notable.isPasswordProtected = true;
       },
     });
   }
