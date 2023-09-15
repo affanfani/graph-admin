@@ -45,7 +45,7 @@
 }
 
 .mat-column-status {
-  max-width: 140px;
+  width: 100px;
 }
 
 .mat-column-lastActivity {
@@ -115,4 +115,9 @@ th.mat-header-cell {
     color: #515151;
     font-size: 18px;
   }
+}
+
+.badges {
+  display: flex;
+  gap: 4px;
 }

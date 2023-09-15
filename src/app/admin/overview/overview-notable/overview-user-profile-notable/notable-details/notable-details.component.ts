@@ -7,6 +7,7 @@ import { AddOrEditNotableComponent } from '../../add-or-edit-notable/add-or-edit
 import { DeviceVerificationDialogComponent } from './device-verification-dialog/device-verification-dialog.component';
 import { Applicant } from 'src/app/shared/models/applicant';
 import { environment } from 'src/environments/environment';
+import { ConfirmationService } from 'src/app/shared/services/confirmation.service';
 
 export interface AddOrEditNotableProfileDialog {
   notable?: Notable;
@@ -29,18 +30,47 @@ export class NotableDetailsComponent implements OnChanges {
 
   isGenerateQrLoading = false;
 
-  constructor(private notableService: NotableService, private toast: ToastService, private dialog: MatDialog) {}
+  constructor(
+    private notableService: NotableService,
+    private toast: ToastService,
+    private dialog: MatDialog,
+    private confirmService: ConfirmationService
+  ) {}
 
   ngOnChanges(changes: SimpleChanges): void {}
 
-  async changeUserStatus(id: string, status: NotableStatus) {
-    try {
-      this.error = null;
-      await this.notableService.updateOne(id, { status });
-      this.toast.show('User updated');
-    } catch (error) {
-      this.error = error;
-    }
+  async changeStatus(id: string, status: NotableStatus) {
+    this.confirmService.confirm({
+      title: 'Attention',
+      message: `Are you sure you want to ${status === NotableStatus.active ? 'activate' : 'deactivate'} this notable?`,
+      onSuccess: async () => {
+        try {
+          this.error = null;
+          await this.notableService.updateOne(id, { status });
+          this.toast.show('Notable updated');
+        } catch (error) {
+          this.error = error;
+        }
+      },
+    });
+  }
+
+  async changeIsHidden(isHidden: boolean) {
+    this.confirmService.confirm({
+      title: 'Attention',
+      message: `Are you sure you want to ${isHidden ? 'hide' : 'unhide'} this notable ${
+        isHidden ? 'from' : 'on'
+      } the supporter app homepage?`,
+      onSuccess: async () => {
+        try {
+          this.error = null;
+          await this.notableService.updateOne(this.notable._id, { isHidden });
+          this.toast.show('Notable updated');
+        } catch (error) {
+          this.error = error;
+        }
+      },
+    });
   }
 
   viewQr() {
