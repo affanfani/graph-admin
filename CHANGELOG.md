@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.11.0](https://bitbucket.org/tapptitude/graph-admin/compare/v1.10.2...v1.11.0) (2023-09-15)
+
+
+### Features
+
+* **GRAP-957:** add confirmation dialog to update notable ([24f1064](https://bitbucket.org/tapptitude/graph-admin/commit/24f10643433f7b1f35ce8b650887d64bd45f7e88))
+* **GRAP-957:** make notable private or public ([f96d4e6](https://bitbucket.org/tapptitude/graph-admin/commit/f96d4e6751e6f595b5fc9a63e3385f1a0a88e129))
+* **GRAP-957:** remove paused status, bulk change isHidden notable ([6d618cf](https://bitbucket.org/tapptitude/graph-admin/commit/6d618cf79b5e5bbcd2d294f18e7a6a25d3e2f1d1))
+* **GRAP-958:** add password protected notable ([e7d1589](https://bitbucket.org/tapptitude/graph-admin/commit/e7d1589e21b6c6e58a6102b298b087dbb0ea3647))
+* **GRAP-958:** add password protected notables ([7addab3](https://bitbucket.org/tapptitude/graph-admin/commit/7addab39afc86790b5c7d47a8c433ba6844d22b2))
+* **GRAP-958:** change copy for disabling notable password protection ([df0c21c](https://bitbucket.org/tapptitude/graph-admin/commit/df0c21c9da51a5ef1f9fa038af62140818ac5df0))
+
 ## [1.10.2](https://bitbucket.org/tapptitude/graph-admin/compare/v1.4.0...v1.10.2) (2023-09-01)
 
 
