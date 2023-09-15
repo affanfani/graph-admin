@@ -430,8 +430,7 @@ export class AddOrEditNotableComponent {
     this.confirmationService.confirm({
       title: 'Are you sure you want to disable password protection for this notable?',
       actionMessage: 'Disable protection',
-      message:
-        'Disabling password protection for this notable will make him notable publicly accessible on the supporter app.',
+      message: 'Disabling password protection will make the notable publicly accessible on the supporter app.',
       onSuccess: () => {
         this.notable.isPasswordProtected = false;
       },
