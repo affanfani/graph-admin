@@ -8,7 +8,6 @@ export enum NotableStatus {
   approve = 'approve',
   active = 'active',
   inactive = 'inactive',
-  paused = 'paused',
   disabled = 'disabled',
   away = 'away',
   pending = 'pending',
@@ -90,6 +89,10 @@ export interface Notable extends BaseUser {
   introVideoAssets?: GraphAssets;
   stats: { activeRequests: number; fulfilledRequests: number; declinedRequests: number };
   verificationPictureUrls?: string[];
+  isHidden?: boolean;
+  protectedUsername?: string;
+  protectedPassword?: string;
+  isPasswordProtected?: boolean;
 }
 
 export enum NotableProfession {

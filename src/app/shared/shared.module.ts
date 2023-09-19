@@ -16,6 +16,7 @@ import { MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { RouterModule } from '@angular/router';
 import { ErrorComponent } from './components/error/error.component';
 import { AvatarComponent } from './components/avatar/avatar.component';
@@ -121,6 +122,7 @@ const materialModules = [
   MatSnackBarModule,
   MatTabsModule,
   MatButtonToggleModule,
+  MatSlideToggleModule,
 ];
 
 const usedModules = [
