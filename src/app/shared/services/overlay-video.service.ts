@@ -2,7 +2,6 @@ import { Overlay } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
 import { Injectable } from '@angular/core';
 import { VideoOverlayComponent } from '../components/video-overlay/video-overlay.component';
-import { NotableAsset } from '../models/notable';
 import { AssetResponseDto } from './assets.service';
 
 @Injectable({

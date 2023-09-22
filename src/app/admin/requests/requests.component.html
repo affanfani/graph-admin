@@ -18,9 +18,12 @@
         <button (click)="refund()" [disabled]="selectedItems[0].status === RequestStatus.STARTED_SIGNING">
           <span>Refund</span>
         </button>
+        <button (click)="declineReport()" *ngIf="selectedItems?.[0]?.status === RequestStatus.IN_REVIEW">
+          <span>Decline</span>
+        </button>
       </section>
     </div>
-    <div class="flex-row-wrapper w100 search-bar-add-user-wrapper">
+    <div class="w-full flex-row-wrapper search-bar-add-user-wrapper">
       <div class="notable-filter">
         <app-select-http-filter
           field="notableId"
@@ -45,7 +48,14 @@
   </div>
   <app-error [error]="error"></app-error>
   <div class="table-container">
-    <table mat-table matSort [dataSource]="data" [matSortActive]="activeSort" [matSortDirection]="activeSortDirection">
+    <table
+      mat-table
+      matSort
+      [dataSource]="data"
+      [matSortActive]="activeSort"
+      [matSortDirection]="activeSortDirection"
+      multiTemplateDataRows
+    >
       <ng-container matColumnDef="select">
         <th mat-header-cell *matHeaderCellDef>
           <mat-checkbox (change)="$event ? masterToggle($event) : null" #masterToggleCheckbox></mat-checkbox>
@@ -88,13 +98,13 @@
             [sortColumnTypeInput]="sortColumnType.ALPHABETICAL"
           ></app-sort-by-column-name>
         </th>
-        <td
-          mat-cell
-          *matCellDef="let row; let i = index"
-          [routerLink]="row.notable ? ['/admin/overview/notable', row.notable?._id] : null"
-          [class.cursor-pointer]="!!row.notable"
-        >
-          <div class="user-image" *ngIf="row.notable">
+        <td mat-cell *matCellDef="let row; let i = index">
+          <div
+            class="user-image fit-content"
+            *ngIf="row.notable"
+            [routerLink]="row.notable ? ['/admin/overview/notable', row.notable?._id] : null"
+            [class.cursor-pointer]="!!row.notable"
+          >
             <app-avatar
               width="24"
               height="24"
@@ -161,7 +171,7 @@
 
       <ng-container matColumnDef="preview">
         <th mat-header-cell *matHeaderCellDef>Preview</th>
-        <td mat-cell *matCellDef="let row">
+        <td mat-cell *matCellDef="let row" class="background-icon-preview-expand">
           <ng-container
             *ngIf="
               row.graph && {
@@ -175,14 +185,138 @@
           >
             <app-asset [givenAsset]="variableAsset" [isDisplayedOnTable]="true"> </app-asset>
           </ng-container>
+          <img
+            class="icon"
+            src="/assets/images/icons/arrow-head-down.svg"
+            class="cursor-pointer"
+            (click)="setExpandedRow(row)"
+          />
+        </td>
+      </ng-container>
+
+      <!-- Expanded Content Column - The detail row is made up of this one column that spans across all columns -->
+      <ng-container matColumnDef="expandedDetail">
+        <td mat-cell *matCellDef="let element" [attr.colspan]="displayedColumns.length">
+          <div
+            class="expanded-element-wrapper"
+            [class.active-expand]="element == expandedElement"
+            [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'"
+          >
+            <div class="expanded-item">
+              <p>Notable verification pictures</p>
+              <div class="verification-pictures">
+                <img
+                  [src]="element?.verificationPictureUrls?.[0]"
+                  (click)="openPictureOverlay(element?.verificationPictureUrls?.[0])"
+                  class="cursor-pointer"
+                />
+                <img
+                  [src]="element?.verificationPictureUrls?.[1]"
+                  (click)="openPictureOverlay(element?.verificationPictureUrls?.[1])"
+                  class="cursor-pointer"
+                />
+                <img
+                  [src]="element?.verificationPictureUrls?.[2]"
+                  (click)="openPictureOverlay(element?.verificationPictureUrls?.[2])"
+                  class="cursor-pointer"
+                />
+              </div>
+            </div>
+            <div class="expanded-item">
+              <p>Reported by</p>
+              <p>{{ element.reportedBy | textHumanize }}</p>
+            </div>
+            <div class="expanded-item">
+              <p>Report reason</p>
+              <p>{{ element.reportDescription }}</p>
+            </div>
+            <div class="expanded-item">
+              <p>Background</p>
+              <div class="items-start w-full gap-1 flex-column-wrapper">
+                <ng-container
+                  *ngIf="{
+                    key: element.background.backgroundLoopUrl,
+                    url: element.background.backgroundLoopUrl,
+                    type: AssetType.backgroundVideo,
+                    name: element.background.name,
+                    thumbnailUrl: element.background.backgroundLoopThumbnailUrl
+                  } as variableAsset"
+                >
+                  <app-asset-preview [asset]="variableAsset" class="is-video"></app-asset-preview>
+                  <p>{{ element.background.name }}</p>
+                </ng-container>
+              </div>
+            </div>
+            <div class="expanded-item">
+              <p>Brush color</p>
+              <div class="asset-preview">
+                <div class="brush-definition-details">
+                  <img
+                    [src]="
+                      '/assets/images/brushes/' + element.assets.brushType.replace(' ', '_').toLowerCase() + '.png'
+                    "
+                  />
+                  <p>{{ element.assets.brushType }}</p>
+                </div>
+              </div>
+            </div>
+            <div class="expanded-item">
+              <p>Soundtrack</p>
+              <div class="flex-row-wrapper">
+                <ng-container
+                  *ngIf="{
+                    key: element.soundtrack.key,
+                    url: element.soundtrack.url,
+                    type: AssetType.audio,
+                    name: element.soundtrack.name
+                  } as variableAsset"
+                >
+                  <app-asset-preview [asset]="variableAsset" class="is-video"></app-asset-preview>
+                  <p>{{ element.soundtrack.name | trimFileExtension | trimFileName }}</p>
+                </ng-container>
+              </div>
+            </div>
+            <div class="expanded-item">
+              <p>Instructions</p>
+              <div class="flex-column-wrapper">
+                <p>To: {{ element.for.name }}</p>
+                <p>{{ element.instructions }}</p>
+              </div>
+            </div>
+            <div
+              class="expanded-item"
+              [matTooltip]="
+                element?.status === RequestStatus.STARTED_SIGNING
+                  ? 'You cannot refund a request in \'Started Signing\' status'
+                  : ''
+              "
+            >
+              <p>Actions</p>
+              <div mat-dialog-actions>
+                <button
+                  mat-flat-button
+                  color="info"
+                  (click)="refund()"
+                  [disabled]="element?.status === RequestStatus.STARTED_SIGNING"
+                >
+                  Refund
+                </button>
+                <button mat-flat-button (click)="declineReport()">Decline</button>
+              </div>
+            </div>
+          </div>
         </td>
       </ng-container>
 
       <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-      <tr mat-row *matRowDef="let row; columns: displayedColumns; let i = index"></tr>
-      <tr class="mat-row empty-table-row" *matNoDataRow>
-        <td class="mat-cell" [attr.colspan]="displayedColumns.length">No data available in table</td>
-      </tr>
+      <tr
+        mat-row
+        *matRowDef="let element; columns: displayedColumns"
+        class="cursor-pointer for-expand-element-row"
+        [class.expandeded-row]="expandedElement === element"
+        (click)="expandedElement = expandedElement === element ? null : element"
+      ></tr>
+      <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="detail-row"></tr>
     </table>
   </div>
 

@@ -1,4 +1,4 @@
-import { BrushType } from './asset';
+import { Asset, BrushType } from './asset';
 import { Graph } from './graph';
 import { Notable } from './notable';
 import { User } from './user';
@@ -13,7 +13,8 @@ export enum RequestStatus {
   PENDING = 'pending',
   STARTED_SIGNING = 'startedSigning',
   DELIVERED = 'delivered',
-  DECLINED = 'declined',
+  IN_REVIEW = 'inReview',
+  CANCELED = 'canceled',
 }
 
 export enum RequestForType {
@@ -69,4 +70,8 @@ export interface Request {
   brokerTake: number | string;
   graph?: Graph;
   orderDate?: string;
+  verificationPictureKeys?: string[];
+  verificationPictureUrls?: string[];
+  background?: Asset;
+  soundtrack?: Asset;
 }

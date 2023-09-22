@@ -105,6 +105,7 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
 
   clearSelection() {
     this.selection.clear();
+    this.selectedItems = [];
     if (this.masterToggleCheckbox) {
       this.masterToggleCheckbox.checked = false;
       this.masterToggleCheckbox.indeterminate = false;

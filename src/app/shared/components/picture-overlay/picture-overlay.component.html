@@ -1,0 +1,8 @@
+<div class="outer-element-wrapper" (click)="closeOverlay()">
+  <div class="overlay-wrapper">
+    <button class="close-video-overlay opacity-zero-with-transition" (click)="closeOverlay()">
+      <img src="/assets/images/icons/close-video-overlay.svg" />
+    </button>
+    <img #assetElement [src]="imageUrl" alt="picture" />
+  </div>
+</div>

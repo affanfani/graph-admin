@@ -9,12 +9,21 @@ import { RequestService } from 'src/app/shared/services/request.service';
 import { TableUtils } from 'src/app/shared/utils/table.utils';
 import { AssetType } from '../../shared/models/asset';
 import { ConfirmationService } from 'src/app/shared/services/confirmation.service';
+import { animate, state, style, transition, trigger } from '@angular/animations';
+import { OverlayPictureService } from 'src/app/shared/services/overlay-picture.service';
 
 @UntilDestroy()
 @Component({
   selector: 'app-requests',
   templateUrl: './requests.component.html',
   styleUrls: ['./requests.component.scss'],
+  animations: [
+    trigger('detailExpand', [
+      state('collapsed', style({ height: '0px', minHeight: '0' })),
+      state('expanded', style({ height: '*' })),
+      transition('expanded <=> collapsed', animate('225ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
+    ]),
+  ],
 })
 export class RequestsComponent extends DataTableComponent<Request> implements OnInit {
   exportLoading = false;
@@ -33,6 +42,8 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
     'preview',
   ];
   AssetType = AssetType;
+  expandedRow: Request | undefined = undefined;
+  expandedElement: Request | undefined = undefined;
 
   paymentStatusColors = {
     [RequestPaymentStatus.REFUNDED]: 'warn',
@@ -46,7 +57,8 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
   constructor(
     private requestService: RequestService,
     private exportService: ExportService,
-    private confirmationService: ConfirmationService
+    private confirmationService: ConfirmationService,
+    private overlayPictureService: OverlayPictureService
   ) {
     super(requestService);
   }
@@ -120,7 +132,7 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
   }
 
   async refund() {
-    const requestToRefund = this.selectedItems[0];
+    const requestToRefund = this.selectedItems[0] || this.expandedElement;
     this.confirmationService.confirm({
       message: `Are you sure you want to refund ${requestToRefund.for.name} for ${requestToRefund.price}?`,
       actionMessage: 'Refund',
@@ -129,12 +141,46 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
           this.isLoading = true;
           this.error = null;
           await this.requestService.refund(requestToRefund._id);
-          this.reloadData();
+          await this.reloadData();
+          this.clearSelection();
         } catch (error) {
           this.isLoading = false;
           this.error = error;
         }
       },
     });
+  }
+
+  async declineReport() {
+    const requestToDecline = this.selectedItems[0] || this.expandedElement;
+    this.confirmationService.confirm({
+      message: `Are you sure you want to decline this report?`,
+      actionMessage: 'Decline',
+      onSuccess: async () => {
+        try {
+          this.isLoading = true;
+          this.error = null;
+          await this.requestService.updateOne(requestToDecline._id, { status: RequestStatus.PENDING });
+          await this.reloadData();
+          this.clearSelection();
+        } catch (error) {
+          this.isLoading = false;
+          this.error = error;
+        }
+      },
+    });
+  }
+
+  setExpandedRow(row) {
+    if (row._id === this.expandedRow._id) {
+      this.expandedRow = undefined;
+      return;
+    }
+
+    this.expandedRow = row;
+  }
+
+  openPictureOverlay(imageUrl: string) {
+    this.overlayPictureService.openPictureOverlay(imageUrl);
   }
 }

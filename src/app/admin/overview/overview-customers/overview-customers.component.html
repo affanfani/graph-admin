@@ -1,8 +1,5 @@
 <section class="table-wrapper" [appLoading]="isLoading">
-  <div
-    class="search-and-table-selection"
-    *ngIf="selection"
-  >
+  <div class="search-and-table-selection" *ngIf="selection">
     <div
       [class.visible]="selection?.selected?.length"
       [class]="selection?.selected?.length ? 'table-selection' : 'table-selection hide-element-display'"
@@ -45,7 +42,7 @@
           </button>
         </div> -->
     </div>
-    <div class="flex-row-wrapper w100 search-bar-add-user-wrapper">
+    <div class="flex-row-wrapper w-full search-bar-add-user-wrapper">
       <app-filters [(displayedColumns)]="displayedColumns"> </app-filters>
     </div>
   </div>
