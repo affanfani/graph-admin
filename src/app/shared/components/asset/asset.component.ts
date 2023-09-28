@@ -15,7 +15,6 @@ import { AssetType, BackgroundTextPosition } from '../../models/asset';
 import { Notable } from '../../models/notable';
 import { AssetResponseDto } from '../../services/assets.service';
 import { OverlayVideoService } from '../../services/overlay-video.service';
-import { StringUtils } from '../../utils/string.utils';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
 import {
   EditBackgroundUploadDialogComponent,
