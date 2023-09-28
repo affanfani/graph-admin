@@ -12,10 +12,16 @@
         [matTooltip]="
           selectedItems?.[0]?.status === RequestStatus.STARTED_SIGNING
             ? 'You cannot refund a request in \'Started Signing\' status'
-            : ''
+            :  selectedItems[0].paymentStatus === RequestPaymentStatus.PENDING ? 'You cannot refund an unpaid request' : ''
         "
       >
-        <button (click)="refund()" [disabled]="selectedItems[0].status === RequestStatus.STARTED_SIGNING">
+        <button
+          (click)="refund()"
+          [disabled]="
+            selectedItems[0].status === RequestStatus.STARTED_SIGNING ||
+            selectedItems[0].paymentStatus === RequestPaymentStatus.PENDING
+          "
+        >
           <span>Refund</span>
         </button>
         <button (click)="declineReport()" *ngIf="selectedItems?.[0]?.status === RequestStatus.IN_REVIEW">
@@ -37,7 +43,10 @@
         </app-select-http-filter>
       </div>
       <app-date-range-filter startField="startDate" endField="endDate"></app-date-range-filter>
-      <app-filters searchPlaceholder="Search order by client name" [(displayedColumns)]="displayedColumns">
+      <app-filters
+        searchPlaceholder="Search order by ID, client name or client email"
+        [(displayedColumns)]="displayedColumns"
+      >
       </app-filters>
       <div class="header-tools">
         <button [appLoading]="exportLoading" mat-flat-button color="accent" class="export-button" (click)="exportCsv()">
@@ -72,12 +81,13 @@
             [queryParams]="queryParams"
             [setQueryParams]="setQueryParams"
             columnName="clientName"
-            columnDisplayName="Client Name"
+            columnDisplayName="Client"
             [sortColumnTypeInput]="sortColumnType.ALPHABETICAL"
           ></app-sort-by-column-name>
         </th>
-        <td mat-cell *matCellDef="let row; let i = index">
-          <p class="name-display">{{ row.user?.fullName }}</p>
+        <td mat-cell *matCellDef="let row; let i = index" class="user-name-and-email">
+          <p>{{ row.user?.fullName }}</p>
+          <p>{{ row.user?.email }}</p>
         </td>
       </ng-container>
 
@@ -135,11 +145,19 @@
       </ng-container>
 
       <ng-container matColumnDef="paymentStatus">
-        <th mat-header-cell *matHeaderCellDef>Payment status</th>
+        <th mat-header-cell *matHeaderCellDef>
+          <app-sort-by-status
+            [queryParams]="queryParams"
+            [setQueryParams]="setQueryParams"
+            columnName="paymentStatus"
+            columnDisplayName="Payment status"
+            [statusEntityInput]="statusEntity.REQUEST_PAYMENT"
+          ></app-sort-by-status>
+        </th>
         <td mat-cell *matCellDef="let row; let i = index">
-          <app-badge [color]="paymentStatusColors[row.paymentStatus]">
-            {{ row.paymentStatus | textHumanize }}
-          </app-badge>
+          <app-badge [color]="paymentStatusColors[row.paymentStatus] || 'unknown'">{{
+            (row.paymentStatus | textHumanize) || 'Unknown'
+          }}</app-badge>
         </td>
       </ng-container>
 

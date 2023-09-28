@@ -53,6 +53,7 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
   };
 
   RequestStatus = RequestStatus;
+  RequestPaymentStatus = RequestPaymentStatus;
 
   constructor(
     private requestService: RequestService,
