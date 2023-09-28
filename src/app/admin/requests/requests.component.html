@@ -185,12 +185,6 @@
           >
             <app-asset [givenAsset]="variableAsset" [isDisplayedOnTable]="true"> </app-asset>
           </ng-container>
-          <img
-            class="icon"
-            src="/assets/images/icons/arrow-head-down.svg"
-            class="cursor-pointer"
-            (click)="setExpandedRow(row)"
-          />
         </td>
       </ng-container>
 
@@ -204,9 +198,12 @@
           >
             <div class="expanded-item">
               <p>Notable verification pictures</p>
-              <div class="verification-pictures">
+              <div
+                class="verification-pictures"
+                *ngIf="element.verificationPictureUrls?.[0] && element.verificationPictureUrls?.[1] && element.verificationPictureUrls?.[2]; else missingPictures"
+              >
                 <img
-                  [src]="element?.verificationPictureUrls?.[0]"
+                  [src]="element.verificationPictureUrls?.[0]"
                   (click)="openPictureOverlay(element?.verificationPictureUrls?.[0])"
                   class="cursor-pointer"
                 />
@@ -221,6 +218,7 @@
                   class="cursor-pointer"
                 />
               </div>
+              <ng-template #missingPictures><p>Missing verification pictures</p></ng-template>
             </div>
             <div class="expanded-item">
               <p>Reported by</p>

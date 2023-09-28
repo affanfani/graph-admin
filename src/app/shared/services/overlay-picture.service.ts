@@ -1,8 +1,8 @@
 import { Overlay } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
 import { Injectable } from '@angular/core';
-import { AssetResponseDto } from './assets.service';
 import { PictureOverlayComponent } from '../components/picture-overlay/picture-overlay.component';
+import { take } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -20,6 +20,6 @@ export class OverlayPictureService {
     });
     const componentPortal = new ComponentPortal(PictureOverlayComponent);
     const openedRef = overlayRef.attach(componentPortal);
-    openedRef.instance.closePanel.subscribe(() => overlayRef.detach());
+    openedRef.instance.closePanel.pipe(take(1)).subscribe(() => overlayRef.detach());
   }
 }
