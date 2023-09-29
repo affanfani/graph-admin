@@ -12,14 +12,16 @@
         [matTooltip]="
           selectedItems?.[0]?.status === RequestStatus.STARTED_SIGNING
             ? 'You cannot refund a request in \'Started Signing\' status'
-            :  selectedItems[0].paymentStatus === RequestPaymentStatus.PENDING ? 'You cannot refund an unpaid request' : ''
+            :  selectedItems[0].paymentStatus === RequestPaymentStatus.PENDING ? 'You cannot refund an unpaid request' : (selectedItems[0].paymentStatus === RequestPaymentStatus.REFUNDED || selectedItems[0].paymentStatus === RequestPaymentStatus.PARTIALLY_REFUNDED) ? 'This order was already refunded' : ''
         "
       >
         <button
           (click)="refund()"
           [disabled]="
             selectedItems[0].status === RequestStatus.STARTED_SIGNING ||
-            selectedItems[0].paymentStatus === RequestPaymentStatus.PENDING
+            selectedItems[0].paymentStatus === RequestPaymentStatus.PENDING ||
+            selectedItems[0].paymentStatus === RequestPaymentStatus.REFUNDED ||
+            selectedItems[0].paymentStatus === RequestPaymentStatus.PARTIALLY_REFUNDED
           "
         >
           <span>Refund</span>
@@ -189,7 +191,7 @@
 
       <ng-container matColumnDef="preview">
         <th mat-header-cell *matHeaderCellDef>Preview</th>
-        <td mat-cell *matCellDef="let row" class="background-icon-preview-expand">
+        <td mat-cell *matCellDef="let row">
           <ng-container
             *ngIf="
               row.graph && {
@@ -203,12 +205,6 @@
           >
             <app-asset [givenAsset]="variableAsset" [isDisplayedOnTable]="true"> </app-asset>
           </ng-container>
-          <img
-            class="icon"
-            src="/assets/images/icons/arrow-head-down.svg"
-            class="cursor-pointer"
-            (click)="setExpandedRow(row)"
-          />
         </td>
       </ng-container>
 
