@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 @import './styles/theme-overrides';
 @import './styles/base-styles';
 @import './styles/helpers';
@@ -16,7 +20,7 @@
   --color-primary-hover: #4b4b4b;
   --color-primary-active: #515151;
   --color-primary-focus: var(--color-primary-active);
-  --color-accent: hsla(32, 46%, 52%, 1);
+  --color-accent: hsl(32, 46%, 52%);
   --color-warn: #cd5252;
   --color-info: #bd884b;
   --color-success: #54b676;
@@ -218,7 +222,7 @@
 
   .table-container {
     width: 100%;
-    overflow: auto;
+    overflow-y: hidden;
     min-height: 100px;
   }
 }

@@ -49,10 +49,6 @@
   }
 
   tr.for-expand-element-row:not(.expandeded-row):hover {
-    background: whitesmoke;
-  }
-
-  tr.for-expand-element-row:not(.expandeded-row):active {
     background: #efefef;
   }
 
@@ -63,6 +59,10 @@
   tr.detail-row {
     height: 0;
     background-color: rgba(0, 0, 0, 0.025);
+  }
+
+  .expandeded-row {
+    background-color: #00000006;
   }
 
   .expanded-element-wrapper {
@@ -146,16 +146,6 @@
 
       & > div {
         padding: 0px 16px;
-      }
-
-      .verification-pictures {
-        display: flex;
-        gap: 8px;
-
-        img {
-          width: 64px;
-          height: 36px;
-        }
       }
     }
   }

@@ -16,10 +16,10 @@
         "
       >
         <button (click)="refund()" [disabled]="selectedItems[0].status === RequestStatus.STARTED_SIGNING">
-          <span>Refund</span>
+          <span>Refund order</span>
         </button>
-        <button (click)="declineReport()" *ngIf="selectedItems?.[0]?.status === RequestStatus.IN_REVIEW">
-          <span>Decline</span>
+        <button (click)="declineReport()" *ngIf="selectedItems?.[0]?.status === RequestStatus.REPORTED">
+          <span>Decline report</span>
         </button>
       </section>
     </div>
@@ -76,16 +76,20 @@
             [sortColumnTypeInput]="sortColumnType.ALPHABETICAL"
           ></app-sort-by-column-name>
         </th>
-        <td mat-cell *matCellDef="let row; let i = index">
-          <p class="name-display">{{ row.user?.fullName }}</p>
-        </td>
+        <ng-container *matCellDef="let row; let i = index">
+          <td mat-cell [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''">
+            <p class="name-display">{{ row.user?.fullName }}</p>
+          </td>
+        </ng-container>
       </ng-container>
 
       <ng-container matColumnDef="orderId">
         <th mat-header-cell *matHeaderCellDef>Order ID</th>
-        <td mat-cell *matCellDef="let row; let i = index">
-          <p>{{ row.numericId }}</p>
-        </td>
+        <ng-container *matCellDef="let row; let i = index">
+          <td mat-cell [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''">
+            <p>{{ row.numericId }}</p>
+          </td>
+        </ng-container>
       </ng-container>
 
       <ng-container matColumnDef="notableName">
@@ -98,25 +102,27 @@
             [sortColumnTypeInput]="sortColumnType.ALPHABETICAL"
           ></app-sort-by-column-name>
         </th>
-        <td mat-cell *matCellDef="let row; let i = index">
-          <div
-            class="user-image fit-content"
-            *ngIf="row.notable"
-            [routerLink]="row.notable ? ['/admin/overview/notable', row.notable?._id] : null"
-            [class.cursor-pointer]="!!row.notable"
-          >
-            <app-avatar
-              width="24"
-              height="24"
-              [type]="'circle'"
-              [initialsFontSize]="'12px'"
-              [src]="row.notable.profilePictureUrl"
-              [userFullName]="row.notable.fullName || ''"
-            ></app-avatar>
-            <p class="name-display">{{ row.notable?.fullName }}</p>
-          </div>
-          <p *ngIf="!row.notable" style="font-size: 12px">Deleted notable</p>
-        </td>
+        <ng-container *matCellDef="let row; let i = index">
+          <td mat-cell [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''">
+            <div
+              class="user-image fit-content"
+              *ngIf="row.notable"
+              [routerLink]="row.notable ? ['/admin/overview/notable', row.notable?._id] : null"
+              [class.cursor-pointer]="!!row.notable"
+            >
+              <app-avatar
+                width="24"
+                height="24"
+                [type]="'circle'"
+                [initialsFontSize]="'12px'"
+                [src]="row.notable.profilePictureUrl"
+                [userFullName]="row.notable.fullName || ''"
+              ></app-avatar>
+              <p class="name-display">{{ row.notable?.fullName }}</p>
+            </div>
+            <p *ngIf="!row.notable" style="font-size: 12px">Deleted notable</p>
+          </td>
+        </ng-container>
       </ng-container>
 
       <ng-container matColumnDef="status">
@@ -129,18 +135,22 @@
             [statusEntityInput]="statusEntity.REQUEST"
           ></app-sort-by-status>
         </th>
-        <td mat-cell *matCellDef="let row; let i = index">
-          <app-badge [color]="row.status || 'unknown'">{{ (row.status | textHumanize) || 'Unknown' }}</app-badge>
-        </td>
+        <ng-container *matCellDef="let row; let i = index">
+          <td mat-cell [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''">
+            <app-badge [color]="row.status || 'unknown'">{{ (row.status | textHumanize) || 'Unknown' }}</app-badge>
+          </td>
+        </ng-container>
       </ng-container>
 
       <ng-container matColumnDef="paymentStatus">
         <th mat-header-cell *matHeaderCellDef>Payment status</th>
-        <td mat-cell *matCellDef="let row; let i = index">
-          <app-badge [color]="paymentStatusColors[row.paymentStatus]">
-            {{ row.paymentStatus | textHumanize }}
-          </app-badge>
-        </td>
+        <ng-container *matCellDef="let row; let i = index">
+          <td mat-cell [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''">
+            <app-badge [color]="paymentStatusColors[row.paymentStatus]">
+              {{ row.paymentStatus | textHumanize }}
+            </app-badge>
+          </td>
+        </ng-container>
       </ng-container>
 
       <ng-container matColumnDef="totalCost">
@@ -153,7 +163,15 @@
             [sortColumnTypeInput]="sortColumnType.NUMERICAL"
           ></app-sort-by-column-name>
         </th>
-        <td mat-cell *matCellDef="let row" class="cell-right">{{ row.price }}</td>
+        <ng-container *matCellDef="let row; let i = index">
+          <td
+            mat-cell
+            [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''"
+            class="cell-right"
+          >
+            {{ row.price }}
+          </td>
+        </ng-container>
       </ng-container>
 
       <ng-container matColumnDef="orderDate">
@@ -166,140 +184,225 @@
             [sortColumnTypeInput]="sortColumnType.DATE"
           ></app-sort-by-column-name>
         </th>
-        <td mat-cell *matCellDef="let row">{{ row.orderDate || 'Unknown' }}</td>
+        <ng-container *matCellDef="let row; let i = index">
+          <td mat-cell [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''">
+            {{ row.orderDate || 'Unknown' }}
+          </td>
+        </ng-container>
       </ng-container>
 
       <ng-container matColumnDef="preview">
         <th mat-header-cell *matHeaderCellDef>Preview</th>
-        <td mat-cell *matCellDef="let row" class="background-icon-preview-expand">
-          <ng-container
-            *ngIf="
-              row.graph && {
-                key: row.graph.videoUrl,
-                type: AssetType.backgroundVideo,
-                name: row.name,
-                status: row.status,
-                thumbnailUrl: row.graph.thumbnailUrl
-              } as variableAsset
-            "
+        <ng-container *matCellDef="let row; let i = index">
+          <td
+            mat-cell
+            [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''"
+            class="background-icon-preview-expand"
           >
-            <app-asset [givenAsset]="variableAsset" [isDisplayedOnTable]="true"> </app-asset>
-          </ng-container>
-        </td>
+            <ng-container
+              *ngIf="
+                row.graph && {
+                  key: row.graph.videoUrl,
+                  type: AssetType.backgroundVideo,
+                  name: row.name,
+                  status: row.status,
+                  thumbnailUrl: row.graph.thumbnailUrl
+                } as variableAsset
+              "
+            >
+              <app-asset [givenAsset]="variableAsset" [isDisplayedOnTable]="true"> </app-asset>
+            </ng-container>
+          </td>
+        </ng-container>
       </ng-container>
 
       <!-- Expanded Content Column - The detail row is made up of this one column that spans across all columns -->
       <ng-container matColumnDef="expandedDetail">
         <td mat-cell *matCellDef="let element" [attr.colspan]="displayedColumns.length">
           <div
-            class="expanded-element-wrapper"
+            class="gap-4 py-4 px-7 w-fit xl:grid-flow-col"
+            [class]="expandedElement == element ? 'grid' : 'hidden'"
             [class.active-expand]="element == expandedElement"
             [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'"
           >
-            <div class="expanded-item">
-              <p>Notable verification pictures</p>
-              <div
-                class="verification-pictures"
-                *ngIf="element.verificationPictureUrls?.[0] && element.verificationPictureUrls?.[1] && element.verificationPictureUrls?.[2]; else missingPictures"
-              >
-                <img
-                  [src]="element.verificationPictureUrls?.[0]"
-                  (click)="openPictureOverlay(element?.verificationPictureUrls?.[0])"
-                  class="cursor-pointer"
-                />
-                <img
-                  [src]="element?.verificationPictureUrls?.[1]"
-                  (click)="openPictureOverlay(element?.verificationPictureUrls?.[1])"
-                  class="cursor-pointer"
-                />
-                <img
-                  [src]="element?.verificationPictureUrls?.[2]"
-                  (click)="openPictureOverlay(element?.verificationPictureUrls?.[2])"
-                  class="cursor-pointer"
-                />
-              </div>
-              <ng-template #missingPictures><p>Missing verification pictures</p></ng-template>
-            </div>
-            <div class="expanded-item">
-              <p>Reported by</p>
-              <p>{{ element.reportedBy | textHumanize }}</p>
-            </div>
-            <div class="expanded-item">
-              <p>Report reason</p>
-              <p>{{ element.reportDescription }}</p>
-            </div>
-            <div class="expanded-item">
-              <p>Background</p>
-              <div class="items-start w-full gap-1 flex-column-wrapper">
-                <ng-container
-                  *ngIf="{
-                    key: element.background.backgroundLoopUrl,
-                    url: element.background.backgroundLoopUrl,
-                    type: AssetType.backgroundVideo,
-                    name: element.background.name,
-                    thumbnailUrl: element.background.backgroundLoopThumbnailUrl
-                  } as variableAsset"
-                >
-                  <app-asset-preview [asset]="variableAsset" class="is-video"></app-asset-preview>
-                  <p>{{ element.background.name }}</p>
-                </ng-container>
-              </div>
-            </div>
-            <div class="expanded-item">
-              <p>Brush color</p>
-              <div class="asset-preview">
-                <div class="brush-definition-details">
-                  <img
-                    [src]="
-                      '/assets/images/brushes/' + element.assets.brushType.replace(' ', '_').toLowerCase() + '.png'
+            <div class="flex flex-col gap-4 p-4 bg-white border border-gray-300">
+              <p class="text-sm font-bold text-left uppercase">Order details</p>
+              <div class="flex gap-2">
+                <div class="flex flex-col w-full gap-4">
+                  <div class="flex items-center gap-2">
+                    <p class="font-medium text-[12px] leading-3 min-w-[120px]">Recipient</p>
+                    <p class="text-xs gap-[14px] text-secondary">{{ element.for.name }} [{{ element.for.pronoun }}]</p>
+                  </div>
+                  <div class="flex items-center gap-2" *ngIf="element.for.type === RequestForType.SOMEONE_ELSE">
+                    <p class="font-medium text-[12px] leading-3 min-w-[120px]">From</p>
+                    <p class="text-xs gap-[14px] text-secondary">
+                      {{ element.from.name }} [{{ element.from.pronoun }}]
+                    </p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <p class="font-medium text-[12px] leading-3 min-w-[120px]">Graph type</p>
+                    <p class="text-xs gap-[14px] text-secondary">
+                      {{ element.graphType === GraphType.WITH_VOICE_OVER ? 'With voice over' : 'Standard' }}
+                    </p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <p class="font-medium text-[12px] leading-3 min-w-[120px]">Is it a gift</p>
+                    <p class="text-xs gap-[14px] text-secondary">
+                      {{ element.isGift ? 'Yes' : 'No' }}
+                    </p>
+                  </div>
+                  <div class="flex items-center gap-2" *ngIf="element.isGift">
+                    <p class="font-medium text-[12px] leading-3 min-w-[120px]">Gift recipient email</p>
+                    <p class="text-xs gap-[14px] text-secondary">
+                      {{ element.giftEmail }}
+                    </p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <p class="font-medium text-[12px] leading-3 min-w-[120px]">Is it a public graph</p>
+                    <p class="text-xs gap-[14px] text-secondary">
+                      {{ !element.isPrivate ? 'Yes' : 'No' }}
+                    </p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <p class="font-medium text-[12px] leading-3 min-w-[120px]">Background</p>
+                    <div class="flex flex-col items-center gap-1">
+                      <ng-container
+                        *ngIf="{
+                          key: element.background.backgroundLoopUrl,
+                          url: element.background.backgroundLoopUrl,
+                          type: AssetType.backgroundVideo,
+                          name: element.background.name,
+                          thumbnailUrl: element.background.backgroundLoopThumbnailUrl
+                        } as variableAsset"
+                      >
+                        <app-asset-preview [asset]="variableAsset" class="is-video max-w-[100px]"></app-asset-preview>
+                      </ng-container>
+                      <p class="text-xs gap-[14px] text-secondary">{{ element.background.name }}</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <p class="font-medium text-[12px] leading-3 min-w-[120px]">Brush color</p>
+                    <div class="flex items-center gap-1">
+                      <p class="text-xs gap-[14px] text-secondary">{{ element.assets.brushType }}</p>
+                      <img
+                        [src]="
+                          '/assets/images/brushes/' + element.assets.brushType.replace(' ', '_').toLowerCase() + '.png'
+                        "
+                        class="w-3 h-3"
+                      />
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <p class="font-medium text-[12px] leading-3 min-w-[120px]">Soundtrack</p>
+                    <div class="flex items-center">
+                      <ng-container
+                        *ngIf="{
+                          key: element.soundtrack.key,
+                          url: element.soundtrack.url,
+                          type: AssetType.audio,
+                          name: element.soundtrack.name
+                        } as variableAsset"
+                      >
+                        <p class="text-xs gap-[14px] text-secondary">
+                          {{ element.soundtrack.name | trimFileExtension | trimFileName }}
+                        </p>
+                        <app-asset-preview [asset]="variableAsset"></app-asset-preview>
+                      </ng-container>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <p class="font-medium text-[12px] leading-3 min-w-[120px]">Instructions</p>
+                    <p class="text-xs gap-[14px] text-secondary max-w-[280px]">
+                      {{ element.instructions }}
+                    </p>
+                  </div>
+                  <section
+                    class="selection-wrapper"
+                    *ngIf="element && element.paymentStatus !== RequestPaymentStatus.PENDING"
+                    [matTooltip]="
+                      element.status === RequestStatus.STARTED_SIGNING
+                        ? 'You cannot refund a request in \'Started Signing\' status'
+                        : ''
                     "
-                  />
-                  <p>{{ element.assets.brushType }}</p>
+                  >
+                    <button (click)="refund()" [disabled]="element.status === RequestStatus.STARTED_SIGNING">
+                      <span>Refund order</span>
+                    </button>
+                  </section>
                 </div>
               </div>
             </div>
-            <div class="expanded-item">
-              <p>Soundtrack</p>
-              <div class="flex-row-wrapper">
-                <ng-container
-                  *ngIf="{
-                    key: element.soundtrack.key,
-                    url: element.soundtrack.url,
-                    type: AssetType.audio,
-                    name: element.soundtrack.name
-                  } as variableAsset"
-                >
-                  <app-asset-preview [asset]="variableAsset" class="is-video"></app-asset-preview>
-                  <p>{{ element.soundtrack.name | trimFileExtension | trimFileName }}</p>
-                </ng-container>
+
+            <div class="flex flex-col gap-4 p-4 bg-white border border-gray-300 h-fit">
+              <p class="text-sm font-bold text-left uppercase">Authenticity</p>
+              <div class="flex gap-2">
+                <div class="flex flex-row w-full gap-4">
+                  <div class="flex flex-col items-start gap-2">
+                    <p class="font-medium text-[12px] leading-3 min-w-[120px]">Notable verification pictures</p>
+                    <div
+                      class="flex flex-col gap-2"
+                      *ngIf="element.verificationPictureUrls?.[0] && element.verificationPictureUrls?.[1] && element.verificationPictureUrls?.[2]; else missingPictures"
+                    >
+                      <img
+                        [src]="element.verificationPictureUrls?.[0]"
+                        (click)="openPictureOverlay(element?.verificationPictureUrls?.[0])"
+                        class="w-24 cursor-pointer h-[68px]"
+                      />
+                      <img
+                        [src]="element?.verificationPictureUrls?.[1]"
+                        (click)="openPictureOverlay(element?.verificationPictureUrls?.[1])"
+                        class="w-24 cursor-pointer h-[68px]"
+                      />
+                      <img
+                        [src]="element?.verificationPictureUrls?.[2]"
+                        (click)="openPictureOverlay(element?.verificationPictureUrls?.[2])"
+                        class="w-24 cursor-pointer h-[68px]"
+                      />
+                    </div>
+                    <ng-template #missingPictures
+                      ><p class="text-xs gap-[14px] text-secondary">Missing verification pictures</p></ng-template
+                    >
+                  </div>
+                  <section class="selection-wrapper" *ngIf="element">
+                    <button (click)="declineReport()" *ngIf="element.status === RequestStatus.REPORTED">
+                      <span>Decline report</span>
+                    </button>
+                  </section>
+                </div>
               </div>
             </div>
-            <div class="expanded-item">
-              <p>Instructions</p>
-              <div class="flex-column-wrapper">
-                <p>To: {{ element.for.name }}</p>
-                <p>{{ element.instructions }}</p>
-              </div>
-            </div>
+
             <div
-              class="expanded-item"
-              [matTooltip]="
-                element?.status === RequestStatus.STARTED_SIGNING
-                  ? 'You cannot refund a request in \'Started Signing\' status'
-                  : ''
-              "
+              class="flex flex-col gap-4 p-4 bg-white border border-gray-300 h-fit"
+              *ngIf="element === RequestStatus.REPORTED"
             >
-              <p>Actions</p>
-              <div mat-dialog-actions>
-                <button
-                  mat-flat-button
-                  color="info"
-                  (click)="refund()"
-                  [disabled]="element?.status === RequestStatus.STARTED_SIGNING"
-                >
-                  Refund
-                </button>
-                <button mat-flat-button (click)="declineReport()">Decline</button>
+              <p class="text-sm font-bold text-left uppercase">Report</p>
+              <div class="flex gap-2">
+                <div class="flex flex-col w-full gap-4">
+                  <div class="flex items-center gap-2">
+                    <p class="font-medium text-[12px] leading-3 min-w-[120px]">Reported by</p>
+                    <p class="text-xs gap-[14px] text-secondary">
+                      {{ element.reportedBy }}
+                    </p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <p class="font-medium text-[12px] leading-3 min-w-[120px]">Report reason</p>
+                    <p class="text-xs gap-[14px] text-secondary max-w-[280px]">
+                      {{ element.reportDescription }}
+                    </p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <p class="font-medium text-[12px] leading-3 min-w-[120px]">Report date</p>
+                    <p class="text-xs gap-[14px] text-secondary">
+                      {{ element.reportedAt | timeDisplay }}
+                    </p>
+                  </div>
+                  <section class="justify-start selection-wrapper">
+                    <button (click)="declineReport()">
+                      <span>Decline report</span>
+                    </button>
+                  </section>
+                </div>
               </div>
             </div>
           </div>
