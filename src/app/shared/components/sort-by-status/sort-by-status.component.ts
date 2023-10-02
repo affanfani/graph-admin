@@ -2,7 +2,7 @@ import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { AssetStatus } from '../../models/asset';
 import { NotableStatus } from '../../models/notable';
-import { RequestStatus } from '../../models/request';
+import { RequestPaymentStatus, RequestStatus } from '../../models/request';
 import { TableUtils } from '../../utils/table.utils';
 import { ApplicantStatus } from '../../models/applicant';
 import { UserStatus } from '../../models/user';
@@ -11,6 +11,7 @@ export enum StatusEntity {
   NOTABLE = 'notable',
   ASSET = 'asset',
   REQUEST = 'request',
+  REQUEST_PAYMENT = 'request payment',
   APPLICANT = 'applicant',
   USER = 'user',
 }
@@ -23,12 +24,13 @@ export enum StatusEntity {
 export class SortByStatusComponent implements OnChanges {
   @Input() queryParams: ParamMap;
   @Input() fragment: string | null;
-  @Input() columnName: string;
+  @Input() columnName: 'status' | 'paymentStatus' = 'status';
   @Input() columnDisplayName: string;
   @Input('setQueryParams') setQueryParams: (queryParams: any) => Promise<void>;
   @Input() statusEntityInput: StatusEntity;
 
   requestStatus = RequestStatus;
+  requestPaymentStatus = RequestPaymentStatus;
   assetStatus = AssetStatus;
   applicantStatus = ApplicantStatus;
   userStatus = UserStatus;
@@ -44,7 +46,7 @@ export class SortByStatusComponent implements OnChanges {
   ngOnChanges(changes: SimpleChanges): void {
     this.activeSortOrder = changes.queryParams?.currentValue.get('sortOrder');
     this.activeSortColumn = changes.queryParams?.currentValue.get('column');
-    this.activeStatus = this.queryParams.get('status');
+    this.activeStatus = this.queryParams.get(this.columnName);
   }
 
   async sortOrderByStatus(sortOrder: 'asc' | 'desc' | '') {
@@ -52,10 +54,23 @@ export class SortByStatusComponent implements OnChanges {
       sortOrder = '';
     }
     const tableQueryParams = TableUtils.parseParams(this.queryParams);
-    await this.setQueryParams({ ...tableQueryParams, column: this.columnName, status: null, sortOrder, start: 0 });
+    await this.setQueryParams({
+      ...tableQueryParams,
+      column: this.columnName,
+      sortOrder,
+      start: 0,
+      ...(this.columnName === 'status' && {
+        status: null,
+      }),
+      ...(this.columnName === 'paymentStatus' && {
+        paymentStatus: null,
+      }),
+    });
   }
 
-  async sortByStatusOnly(status: AssetStatus | NotableStatus | RequestStatus | ApplicantStatus | UserStatus | '') {
+  async sortByStatusOnly(
+    status: AssetStatus | NotableStatus | RequestStatus | ApplicantStatus | UserStatus | RequestPaymentStatus | ''
+  ) {
     if (this.activeStatus === status) {
       status = null;
     }
@@ -64,8 +79,13 @@ export class SortByStatusComponent implements OnChanges {
       ...tableQueryParams,
       column: status === null ? null : this.columnName,
       sortOrder: null,
-      status,
       start: 0,
+      ...(this.columnName === 'status' && {
+        status,
+      }),
+      ...(this.columnName === 'paymentStatus' && {
+        paymentStatus: status,
+      }),
     });
   }
 }

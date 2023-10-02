@@ -12,10 +12,18 @@
         [matTooltip]="
           selectedItems?.[0]?.status === RequestStatus.STARTED_SIGNING
             ? 'You cannot refund a request in \'Started Signing\' status'
-            : ''
+            :  selectedItems[0].paymentStatus === RequestPaymentStatus.PENDING ? 'You cannot refund an unpaid request' : (selectedItems[0].paymentStatus === RequestPaymentStatus.REFUNDED || selectedItems[0].paymentStatus === RequestPaymentStatus.PARTIALLY_REFUNDED) ? 'This order was already refunded' : ''
         "
       >
-        <button (click)="refund()" [disabled]="selectedItems[0].status === RequestStatus.STARTED_SIGNING">
+        <button
+          (click)="refund()"
+          [disabled]="
+            selectedItems[0].status === RequestStatus.STARTED_SIGNING ||
+            selectedItems[0].paymentStatus === RequestPaymentStatus.PENDING ||
+            selectedItems[0].paymentStatus === RequestPaymentStatus.REFUNDED ||
+            selectedItems[0].paymentStatus === RequestPaymentStatus.PARTIALLY_REFUNDED
+          "
+        >
           <span>Refund order</span>
         </button>
         <button (click)="declineReport()" *ngIf="selectedItems?.[0]?.status === RequestStatus.REPORTED">
@@ -37,7 +45,10 @@
         </app-select-http-filter>
       </div>
       <app-date-range-filter startField="startDate" endField="endDate"></app-date-range-filter>
-      <app-filters searchPlaceholder="Search order by client name" [(displayedColumns)]="displayedColumns">
+      <app-filters
+        searchPlaceholder="Search order by ID, client name or client email"
+        [(displayedColumns)]="displayedColumns"
+      >
       </app-filters>
       <div class="header-tools">
         <button [appLoading]="exportLoading" mat-flat-button color="accent" class="export-button" (click)="exportCsv()">
@@ -72,13 +83,18 @@
             [queryParams]="queryParams"
             [setQueryParams]="setQueryParams"
             columnName="clientName"
-            columnDisplayName="Client Name"
+            columnDisplayName="Client"
             [sortColumnTypeInput]="sortColumnType.ALPHABETICAL"
           ></app-sort-by-column-name>
         </th>
         <ng-container *matCellDef="let row; let i = index">
-          <td mat-cell [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''">
-            <p class="name-display">{{ row.user?.fullName }}</p>
+          <td
+            mat-cell
+            [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''"
+            class="flex flex-col gap-1 min-h-[40px]"
+          >
+            <p class="text-[12px] font-semibold leading-4 m-0">{{ row.user?.fullName }}</p>
+            <p class="text-[12px] leading-4 m-0">{{ row.user?.email }}</p>
           </td>
         </ng-container>
       </ng-container>
@@ -87,13 +103,13 @@
         <th mat-header-cell *matHeaderCellDef>Order ID</th>
         <ng-container *matCellDef="let row; let i = index">
           <td mat-cell [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''">
-            <p>{{ row.numericId }}</p>
+            <p class="text-primary text-[14px] leading-5 font-medium">{{ row.numericId }}</p>
           </td>
         </ng-container>
       </ng-container>
 
       <ng-container matColumnDef="notableName">
-        <th mat-header-cell *matHeaderCellDef>
+        <th mat-header-cell *matHeaderCellDef class="min-w-[260px]">
           <app-sort-by-column-name
             [queryParams]="queryParams"
             [setQueryParams]="setQueryParams"
@@ -143,18 +159,30 @@
       </ng-container>
 
       <ng-container matColumnDef="paymentStatus">
-        <th mat-header-cell *matHeaderCellDef>Payment status</th>
+        <th mat-header-cell *matHeaderCellDef class="min-w-[160px]">
+          <app-sort-by-status
+            [queryParams]="queryParams"
+            [setQueryParams]="setQueryParams"
+            columnName="paymentStatus"
+            columnDisplayName="Payment status"
+            [statusEntityInput]="statusEntity.REQUEST_PAYMENT"
+          ></app-sort-by-status>
+        </th>
         <ng-container *matCellDef="let row; let i = index">
-          <td mat-cell [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''">
-            <app-badge [color]="paymentStatusColors[row.paymentStatus]">
-              {{ row.paymentStatus | textHumanize }}
-            </app-badge>
+          <td
+            mat-cell
+            [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''"
+            class="min-w-[100px]"
+          >
+            <app-badge [color]="paymentStatusColors[row.paymentStatus] || 'unknown'">{{
+              (row.paymentStatus | textHumanize) || 'Unknown'
+            }}</app-badge>
           </td>
         </ng-container>
       </ng-container>
 
       <ng-container matColumnDef="totalCost">
-        <th mat-header-cell *matHeaderCellDef>
+        <th mat-header-cell *matHeaderCellDef class="min-w-[130px]">
           <app-sort-by-column-name
             [queryParams]="queryParams"
             [setQueryParams]="setQueryParams"
@@ -169,13 +197,13 @@
             [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''"
             class="cell-right"
           >
-            {{ row.price }}
+            <p class="m-0 text-[12px] leading-4 text-secondary">{{ row.price }}</p>
           </td>
         </ng-container>
       </ng-container>
 
       <ng-container matColumnDef="orderDate">
-        <th mat-header-cell *matHeaderCellDef>
+        <th mat-header-cell *matHeaderCellDef class="min-w-[180px]">
           <app-sort-by-column-name
             [queryParams]="queryParams"
             [setQueryParams]="setQueryParams"
@@ -186,13 +214,13 @@
         </th>
         <ng-container *matCellDef="let row; let i = index">
           <td mat-cell [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''">
-            {{ row.orderDate || 'Unknown' }}
+            <p class="p-0 min-w-[120px text-[12px] leading-4 text-secondary">{{ row.orderDate || 'Unknown' }}</p>
           </td>
         </ng-container>
       </ng-container>
 
       <ng-container matColumnDef="preview">
-        <th mat-header-cell *matHeaderCellDef>Preview</th>
+        <th mat-header-cell *matHeaderCellDef class="min-w-[100px]">Preview</th>
         <ng-container *matCellDef="let row; let i = index">
           <td
             mat-cell

@@ -146,6 +146,7 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
           await this.requestService.refund(requestToRefund._id);
           await this.reloadData();
           this.clearSelection();
+          this.expandedElement = undefined;
         } catch (error) {
           this.isLoading = false;
           this.error = error;
@@ -166,6 +167,7 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
           await this.requestService.updateOne(requestToDecline._id, { status: RequestStatus.PENDING });
           await this.reloadData();
           this.clearSelection();
+          this.expandedElement = undefined;
         } catch (error) {
           this.isLoading = false;
           this.error = error;

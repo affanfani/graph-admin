@@ -54,8 +54,23 @@ span {
   }
 
   &.bg-pending {
-    color: hsla(0, 0%, 52%, 1);
-    border-color: hsla(0, 0%, 86%, 1);
+    color: #bd884b;
+    border-color: 1px solid #bd884b;
+    background-color: rgba(189, 136, 75, 0.08);
+  }
+
+  &.bg-paid,
+  &.bg-delivered {
+    color: #2c8363;
+    border-color: 1px solid #2c8363;
+    background-color: rgba(44, 131, 99, 0.08);
+  }
+
+  &.bg-refunded,
+  &.bg-canceled {
+    color: #f05252;
+    border-color: 1px solid #f05252;
+    background-color: rgba(240, 82, 82, 0.08);
   }
 
   &.bg-blocked,

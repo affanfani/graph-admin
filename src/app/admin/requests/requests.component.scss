@@ -3,6 +3,28 @@
     min-width: 200px;
   }
 
+  .user-name-and-email {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+
+    p {
+      &:nth-child(1) {
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 12px;
+        margin-bottom: 0px;
+      }
+
+      &:nth-child(2) {
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 10px;
+        margin-bottom: 8px;
+      }
+    }
+  }
+
   .mat-dialog-actions {
     display: grid;
     grid-auto-flow: column;
@@ -38,14 +60,6 @@
     align-content: center;
     background-color: hsla(32, 46%, 52%, 1);
     color: white;
-  }
-
-  .background-icon-preview-expand {
-    display: flex;
-    flex-direction: row;
-    gap: 24px;
-    width: 100%;
-    margin-right: 8px;
   }
 
   tr.for-expand-element-row:not(.expandeded-row):hover {
