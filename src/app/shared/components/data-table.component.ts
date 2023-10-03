@@ -57,6 +57,7 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
     this.route.queryParamMap.pipe(untilDestroyed(this)).subscribe((params) => {
       this.queryParams = params;
       this.reloadData();
+      this.clearSelection();
     });
   }
 
