@@ -37,6 +37,7 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
     'status',
     'totalCost',
     'paymentStatus',
+    'hasFeedback',
     'orderDate',
     'preview',
   ];

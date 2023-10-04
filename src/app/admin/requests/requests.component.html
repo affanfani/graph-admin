@@ -159,6 +159,22 @@
         </ng-container>
       </ng-container>
 
+      <ng-container matColumnDef="hasFeedback">
+        <th mat-header-cell *matHeaderCellDef>
+          <app-sort-by-boolean-field
+            [queryParams]="queryParams"
+            [setQueryParams]="setQueryParams"
+            columnName="hasFeedback"
+            columnDisplayName="Has Feedback"
+          ></app-sort-by-boolean-field>
+        </th>
+        <ng-container *matCellDef="let row; let i = index">
+          <td mat-cell [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''">
+            <img *ngIf="row.feedback" [src]="'/assets/images/icons/check-circle.png'" class="w-5 h-5" />
+          </td>
+        </ng-container>
+      </ng-container>
+
       <ng-container matColumnDef="orderDate">
         <th mat-header-cell *matHeaderCellDef>
           <app-sort-by-column-name

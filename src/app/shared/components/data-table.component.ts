@@ -61,7 +61,6 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
       this.expandedElement = undefined;
       this.expandedRow = undefined;
       this.reloadData();
-      this.clearSelection();
     });
   }
 

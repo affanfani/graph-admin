@@ -1,0 +1,18 @@
+<div class="mat-sort-header-container">
+  <p>{{ columnDisplayName }}</p>
+  <ng-container *ngIf="columnName === 'hasFeedback'">
+    <button class="filter-table-row-arrow" [matMenuTriggerFor]="requestPaymentStatusMenu">
+      <i></i>
+    </button>
+    <mat-menu #requestPaymentStatusMenu="matMenu" xPosition="before" class="menu-wrapper">
+      <button mat-menu-item (click)="sortByPropertyOnly('true')">
+        <span class="text-capitalize">Yes</span>
+        <i *ngIf="activeValue === 'true'" class="icon">check</i>
+      </button>
+      <button mat-menu-item (click)="sortByPropertyOnly('false')">
+        <span class="text-capitalize">No</span>
+        <i *ngIf="activeValue === 'false'" class="icon">check</i>
+      </button>
+    </mat-menu>
+  </ng-container>
+</div>
