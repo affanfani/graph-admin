@@ -42,8 +42,6 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
     'preview',
   ];
   AssetType = AssetType;
-  expandedRow: Request | undefined = undefined;
-  expandedElement: Request | undefined = undefined;
   RequestForType = RequestForType;
   RequestPaymentStatus = RequestPaymentStatus;
   GraphType = GraphType;
