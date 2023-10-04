@@ -146,6 +146,7 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
           await this.requestService.refund(requestToRefund._id);
           await this.reloadData();
           this.clearSelection();
+          this.expandedRow = undefined;
           this.expandedElement = undefined;
         } catch (error) {
           this.isLoading = false;
@@ -167,6 +168,7 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
           await this.requestService.updateOne(requestToDecline._id, { status: RequestStatus.PENDING });
           await this.reloadData();
           this.clearSelection();
+          this.expandedRow = undefined;
           this.expandedElement = undefined;
         } catch (error) {
           this.isLoading = false;
@@ -179,6 +181,7 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
   setExpandedRow(row) {
     if (row._id === this.expandedRow._id) {
       this.expandedRow = undefined;
+      this.expandedElement = undefined;
       return;
     }
 
