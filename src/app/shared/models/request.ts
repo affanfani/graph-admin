@@ -81,4 +81,13 @@ export interface Request {
   verificationPictureUrls?: string[];
   background?: Asset;
   soundtrack?: Asset;
+  reportDescription?: string;
+  reportedAt?: Date;
+  feedback?: string;
+  feedbackAt?: Date;
+  userPicture?: {
+    _id: string;
+    profilePictureKey?: string;
+    profilePictureUrl?: string;
+  };
 }
