@@ -3,7 +3,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DataTableComponent } from 'src/app/shared/components/data-table.component';
 import { SortColumnType } from 'src/app/shared/components/sort-by-column-name/sort-by-column-name.component';
 import { StatusEntity } from 'src/app/shared/components/sort-by-status/sort-by-status.component';
-import { Request, RequestPaymentStatus, RequestStatus } from 'src/app/shared/models/request';
+import { GraphType, Request, RequestForType, RequestPaymentStatus, RequestStatus } from 'src/app/shared/models/request';
 import { ExportService } from 'src/app/shared/services/export.service';
 import { RequestService } from 'src/app/shared/services/request.service';
 import { TableUtils } from 'src/app/shared/utils/table.utils';
@@ -31,9 +31,8 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
   statusEntity = StatusEntity;
   sortColumnType = SortColumnType;
   displayedColumns = [
-    'select',
-    'clientName',
     'orderId',
+    'clientName',
     'notableName',
     'status',
     'totalCost',
@@ -42,8 +41,9 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
     'preview',
   ];
   AssetType = AssetType;
-  expandedRow: Request | undefined = undefined;
-  expandedElement: Request | undefined = undefined;
+  RequestForType = RequestForType;
+  RequestPaymentStatus = RequestPaymentStatus;
+  GraphType = GraphType;
 
   paymentStatusColors = {
     [RequestPaymentStatus.REFUNDED]: 'warn',
@@ -53,7 +53,6 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
   };
 
   RequestStatus = RequestStatus;
-  RequestPaymentStatus = RequestPaymentStatus;
 
   constructor(
     private requestService: RequestService,
@@ -144,6 +143,7 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
           await this.requestService.refund(requestToRefund._id);
           await this.reloadData();
           this.clearSelection();
+          this.expandedRow = undefined;
           this.expandedElement = undefined;
         } catch (error) {
           this.isLoading = false;
@@ -165,6 +165,7 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
           await this.requestService.updateOne(requestToDecline._id, { status: RequestStatus.PENDING });
           await this.reloadData();
           this.clearSelection();
+          this.expandedRow = undefined;
           this.expandedElement = undefined;
         } catch (error) {
           this.isLoading = false;
@@ -177,6 +178,7 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
   setExpandedRow(row) {
     if (row._id === this.expandedRow._id) {
       this.expandedRow = undefined;
+      this.expandedElement = undefined;
       return;
     }
 

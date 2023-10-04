@@ -24,6 +24,8 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
   dataLength = 0;
   isLoading = false;
   error: any;
+  expandedRow: T | undefined = undefined;
+  expandedElement: T | undefined = undefined;
 
   activeSort;
   activeSortDirection;
@@ -56,6 +58,8 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
   ngOnInit() {
     this.route.queryParamMap.pipe(untilDestroyed(this)).subscribe((params) => {
       this.queryParams = params;
+      this.expandedElement = undefined;
+      this.expandedRow = undefined;
       this.reloadData();
       this.clearSelection();
     });

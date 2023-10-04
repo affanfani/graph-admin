@@ -13,7 +13,7 @@ export enum RequestStatus {
   PENDING = 'pending',
   STARTED_SIGNING = 'startedSigning',
   DELIVERED = 'delivered',
-  IN_REVIEW = 'inReview',
+  REPORTED = 'reported',
   CANCELED = 'canceled',
 }
 
@@ -47,10 +47,16 @@ export class RequestAssets {
   brushType: BrushType;
 }
 
+export enum GraphType {
+  STANDARD = 'standard',
+  WITH_VOICE_OVER = 'withVoiceOver',
+}
+
 export interface Request {
   _id?: string;
   createdAt?: string | Date;
   updatedAt?: Date;
+  numericId?: string;
   userId: string;
   notableId: string;
   notable: Pick<Notable, '_id' | 'fullName' | 'profilePictureKey' | 'profilePictureUrl'>;
@@ -63,6 +69,7 @@ export interface Request {
   assets: RequestAssets;
   paymentStatus: RequestPaymentStatus;
   status: RequestStatus;
+  graphType: GraphType;
   price: number | string;
   notableTake: number | string;
   stripeTake: number | string;
@@ -74,4 +81,13 @@ export interface Request {
   verificationPictureUrls?: string[];
   background?: Asset;
   soundtrack?: Asset;
+  reportDescription?: string;
+  reportedAt?: Date;
+  feedback?: string;
+  feedbackAt?: Date;
+  userPicture?: {
+    _id: string;
+    profilePictureKey?: string;
+    profilePictureUrl?: string;
+  };
 }

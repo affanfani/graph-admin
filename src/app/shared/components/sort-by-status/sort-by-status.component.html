@@ -51,9 +51,9 @@
         <span class="text-capitalize">{{ requestStatus.DELIVERED }}</span>
         <i *ngIf="activeStatus === requestStatus.DELIVERED" class="icon">check</i>
       </button>
-      <button mat-menu-item (click)="sortByStatusOnly(requestStatus.IN_REVIEW)">
+      <button mat-menu-item (click)="sortByStatusOnly(requestStatus.REPORTED)">
         <span class="text-capitalize">Reported</span>
-        <i *ngIf="activeStatus === requestStatus.IN_REVIEW" class="icon">check</i>
+        <i *ngIf="activeStatus === requestStatus.REPORTED" class="icon">check</i>
       </button>
       <button mat-menu-item (click)="sortByStatusOnly(requestStatus.CANCELED)">
         <span class="text-capitalize">{{ requestStatus.CANCELED }}</span>
