@@ -56,7 +56,7 @@
           <td
             mat-cell
             [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''"
-            class="flex flex-col gap-1 min-h-[40px]"
+            class="flex flex-col gap-1 min-h-[40px] !py-1"
           >
             <p class="text-[12px] font-semibold leading-4 m-0">{{ row.user?.fullName }}</p>
             <p class="text-[12px] leading-4 m-0">{{ row.user?.email }}</p>
@@ -168,7 +168,7 @@
       </ng-container>
 
       <ng-container matColumnDef="hasFeedback">
-        <th mat-header-cell *matHeaderCellDef>
+        <th mat-header-cell *matHeaderCellDef class="min-w-[150px]">
           <app-sort-by-boolean-field
             [queryParams]="queryParams"
             [setQueryParams]="setQueryParams"
