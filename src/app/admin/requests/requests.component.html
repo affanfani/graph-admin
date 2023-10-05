@@ -319,7 +319,7 @@
                   </div>
                   <section
                     class="selection-wrapper"
-                    *ngIf="element && element.paymentStatus !== RequestPaymentStatus.PENDING"
+                    *ngIf="element"
                     [matTooltip]="
                       element.status === RequestStatus.STARTED_SIGNING
                         ? 'You cannot refund a request in \'Started Signing\' status'
@@ -335,9 +335,7 @@
                       (click)="refund()"
                       [disabled]="
                         element.status === RequestStatus.STARTED_SIGNING ||
-                        element.paymentStatus === RequestPaymentStatus.PENDING ||
-                        element.paymentStatus === RequestPaymentStatus.REFUNDED ||
-                        element.paymentStatus === RequestPaymentStatus.PARTIALLY_REFUNDED
+                        element.paymentStatus !== RequestPaymentStatus.PAID
                       "
                     >
                       <span>Refund order</span>
