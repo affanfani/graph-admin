@@ -28,7 +28,6 @@ export class RequestService extends CrudService<Request> {
       item.stripeTake = TableUtils.moneyFormatter(TableUtils.convertCentsToDollars(item.stripeTake as number));
       item.platformTake = TableUtils.moneyFormatter(TableUtils.convertCentsToDollars(item.platformTake as number));
       item.orderDate = StringUtils.parseCreatedAtDate(item.createdAt);
-      item.createdAt = StringUtils.formatFullDate(item.createdAt);
     });
     return pagedData;
   }
