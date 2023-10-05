@@ -5,23 +5,6 @@
       [class]="selection?.selected?.length ? 'table-selection' : 'table-selection hide-element-display'"
     >
       <app-item-selection-text [count]="selection?.selected?.length"></app-item-selection-text>
-
-      <section
-        class="selection-wrapper"
-        *ngIf="selection?.selected?.length === 1"
-        [matTooltip]="
-          selectedItems?.[0]?.status === RequestStatus.STARTED_SIGNING
-            ? 'You cannot refund a request in \'Started Signing\' status'
-            : ''
-        "
-      >
-        <button (click)="refund()" [disabled]="selectedItems[0].status === RequestStatus.STARTED_SIGNING">
-          <span>Refund order</span>
-        </button>
-        <button (click)="declineReport()" *ngIf="selectedItems?.[0]?.status === RequestStatus.REPORTED">
-          <span>Decline report</span>
-        </button>
-      </section>
     </div>
     <div class="w-full flex-row-wrapper search-bar-add-user-wrapper">
       <div class="notable-filter">
@@ -37,7 +20,10 @@
         </app-select-http-filter>
       </div>
       <app-date-range-filter startField="startDate" endField="endDate"></app-date-range-filter>
-      <app-filters searchPlaceholder="Search order by client name" [(displayedColumns)]="displayedColumns">
+      <app-filters
+        searchPlaceholder="Search order by ID, client name or client email"
+        [(displayedColumns)]="displayedColumns"
+      >
       </app-filters>
       <div class="header-tools">
         <button [appLoading]="exportLoading" mat-flat-button color="accent" class="export-button" (click)="exportCsv()">
@@ -56,29 +42,20 @@
       [matSortDirection]="activeSortDirection"
       multiTemplateDataRows
     >
-      <ng-container matColumnDef="select">
-        <th mat-header-cell *matHeaderCellDef>
-          <mat-checkbox (change)="$event ? masterToggle($event) : null" #masterToggleCheckbox></mat-checkbox>
-        </th>
-        <td mat-cell *matCellDef="let row" (click)="handleClickSelect($event, row._id, row)">
-          <mat-checkbox (change)="$event ? toggleCheckbox(row._id) : null" [checked]="selection.isSelected(row._id)">
-          </mat-checkbox>
-        </td>
-      </ng-container>
-
       <ng-container matColumnDef="clientName">
         <th mat-header-cell *matHeaderCellDef>
           <app-sort-by-column-name
             [queryParams]="queryParams"
             [setQueryParams]="setQueryParams"
             columnName="clientName"
-            columnDisplayName="Client Name"
+            columnDisplayName="Client"
             [sortColumnTypeInput]="sortColumnType.ALPHABETICAL"
           ></app-sort-by-column-name>
         </th>
         <ng-container *matCellDef="let row; let i = index">
           <td mat-cell [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''">
             <p class="name-display">{{ row.user?.fullName }}</p>
+            <p>{{ row.user?.email }}</p>
           </td>
         </ng-container>
       </ng-container>
@@ -143,7 +120,15 @@
       </ng-container>
 
       <ng-container matColumnDef="paymentStatus">
-        <th mat-header-cell *matHeaderCellDef>Payment status</th>
+        <th mat-header-cell *matHeaderCellDef>
+          <app-sort-by-status
+            [queryParams]="queryParams"
+            [setQueryParams]="setQueryParams"
+            columnName="paymentStatus"
+            columnDisplayName="Payment status"
+            [statusEntityInput]="statusEntity.REQUEST_PAYMENT"
+          ></app-sort-by-status>
+        </th>
         <ng-container *matCellDef="let row; let i = index">
           <td mat-cell [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''">
             <app-badge [color]="paymentStatusColors[row.paymentStatus]">
@@ -170,6 +155,22 @@
             class="cell-right"
           >
             {{ row.price }}
+          </td>
+        </ng-container>
+      </ng-container>
+
+      <ng-container matColumnDef="hasFeedback">
+        <th mat-header-cell *matHeaderCellDef>
+          <app-sort-by-boolean-field
+            [queryParams]="queryParams"
+            [setQueryParams]="setQueryParams"
+            columnName="hasFeedback"
+            columnDisplayName="Has Feedback"
+          ></app-sort-by-boolean-field>
+        </th>
+        <ng-container *matCellDef="let row; let i = index">
+          <td mat-cell [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''">
+            <img *ngIf="row.feedback" [src]="'/assets/images/icons/check-circle.png'" class="w-5 h-5" />
           </td>
         </ng-container>
       </ng-container>
@@ -318,14 +319,25 @@
                   </div>
                   <section
                     class="selection-wrapper"
-                    *ngIf="element && element.paymentStatus !== RequestPaymentStatus.PENDING"
+                    *ngIf="element"
                     [matTooltip]="
                       element.status === RequestStatus.STARTED_SIGNING
                         ? 'You cannot refund a request in \'Started Signing\' status'
+                        : element.paymentStatus === RequestPaymentStatus.PENDING
+                        ? 'You cannot refund an unpaid request'
+                        : element.paymentStatus === RequestPaymentStatus.REFUNDED ||
+                          element.paymentStatus === RequestPaymentStatus.PARTIALLY_REFUNDED
+                        ? 'This order was already refunded'
                         : ''
                     "
                   >
-                    <button (click)="refund()" [disabled]="element.status === RequestStatus.STARTED_SIGNING">
+                    <button
+                      (click)="refund()"
+                      [disabled]="
+                        element.status === RequestStatus.STARTED_SIGNING ||
+                        element.paymentStatus !== RequestPaymentStatus.PAID
+                      "
+                    >
                       <span>Refund order</span>
                     </button>
                   </section>
@@ -421,7 +433,7 @@
                     </div>
                   </div>
                   <div class="flex items-center gap-2">
-                    <p class="font-medium text-[12px] leading-3 min-w-[120px]">Feedback description</p>
+                    <p class="font-medium text-[12px] leading-3 min-w-[120px]">Description</p>
                     <p class="text-xs gap-[14px] text-secondary max-w-[280px]">
                       {{ element.feedback }}
                     </p>
@@ -429,7 +441,7 @@
                   <div class="flex items-center gap-2">
                     <p class="font-medium text-[12px] leading-3 min-w-[120px]">Feedback date</p>
                     <p class="text-xs gap-[14px] text-secondary">
-                      {{ element.reportedAt | timeDisplay }}
+                      {{ element.feedbackAt | timeDisplay }}
                     </p>
                   </div>
                 </div>

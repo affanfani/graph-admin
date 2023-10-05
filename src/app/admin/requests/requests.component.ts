@@ -31,13 +31,13 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
   statusEntity = StatusEntity;
   sortColumnType = SortColumnType;
   displayedColumns = [
-    'select',
     'orderId',
     'clientName',
     'notableName',
     'status',
     'totalCost',
     'paymentStatus',
+    'hasFeedback',
     'orderDate',
     'preview',
   ];
