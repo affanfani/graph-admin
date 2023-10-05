@@ -1,4 +1,4 @@
-<div class="flex-row-wrapper w100 user-details-wrapper">
+<div class="flex-row-wrapper w-full user-details-wrapper">
   <div class="flex-row-wrapper user-image-arrows">
     <!-- <i class="icon">keyboard_arrow_left</i> -->
     <app-avatar
@@ -11,9 +11,9 @@
     ></app-avatar>
     <!-- <i class="icon">keyboard_arrow_right</i> -->
   </div>
-  <div class="flex-column-wrapper w100 user-image-details-right-side">
+  <div class="flex-column-wrapper w-full user-image-details-right-side">
     <div class="user-bio">
-      <div class="flex-row-wrapper w100 status-and-more-actions">
+      <div class="flex-row-wrapper w-full status-and-more-actions">
         <div class="flex-row-wrapper status-and-last-activity">
           <app-badge [color]="notable?.status">{{ notable?.status | textHumanize }}</app-badge>
           <app-badge *ngIf="notable?.isHidden" color="warn" matTooltip="Not visible on supporter app homepage.">
@@ -59,7 +59,7 @@
 
     <div class="flex-row-wrapper notable-earnings">
       <div class="flex-row-wrapper money-details">
-        <div class="flex-row-wrapper w100">
+        <div class="flex-row-wrapper w-full">
           <div class="flex-column-wrapper item item-variant-1">
             <p>Graph price</p>
             <p>{{ notable.graphPrice | moneyTransform }}</p>

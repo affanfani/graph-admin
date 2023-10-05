@@ -1,6 +1,6 @@
 <section *ngIf="user" class="section-wrapper">
   <div class="user-details-wrapper column-style-only-box-shadow">
-    <div class="flex-row-wrapper w100 user-photo-and-divided-details">
+    <div class="flex-row-wrapper w-full user-photo-and-divided-details">
       <app-avatar
         width="180"
         [src]="user.profilePictureUrl"
@@ -8,8 +8,8 @@
         [userFullName]="user.fullName || user.firstName.concat(' ').concat(user.lastName)"
         [initialsFontSize]="'60px'"
       ></app-avatar>
-      <div class="flex-row-wrapper w100 user-divided-details">
-        <div class="flex-row-wrapper w100 status-and-last-activity">
+      <div class="flex-row-wrapper w-full user-divided-details">
+        <div class="flex-row-wrapper w-full status-and-last-activity">
           <app-badge [color]="user.status">{{ user.status | textHumanize }}</app-badge>
           <p class="user-last-activity">{{ user.lastActivity | timeDisplay }}</p>
         </div>
@@ -20,7 +20,7 @@
     <app-more-actions [selectedItem]="user"></app-more-actions>
   </div>
 
-  <div class="flex-row-wrapper w100 flex-row-container">
+  <div class="flex-row-wrapper w-full flex-row-container">
     <div class="flex-row-item column-style">
       <p>{{ user?.clients }}</p>
       <p>Notables</p>

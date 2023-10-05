@@ -37,27 +37,5 @@
     .empty-asset {
       font-size: 14px;
     }
-
-    .asset-preview {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-
-      app-asset-preview {
-        width: 28px;
-
-        &.is-video {
-          width: 120px;
-        }
-      }
-
-      p {
-        margin: 0;
-        font-size: 14px;
-        font-weight: 600;
-        line-height: 20px;
-        color: #515151;
-      }
-    }
   }
 }
