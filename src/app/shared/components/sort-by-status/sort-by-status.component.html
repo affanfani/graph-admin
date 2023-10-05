@@ -59,6 +59,10 @@
         <span class="text-capitalize">{{ requestStatus.CANCELED }}</span>
         <i *ngIf="activeStatus === requestStatus.CANCELED" class="icon">check</i>
       </button>
+      <button mat-menu-item (click)="sortByStatusOnly(requestStatus.DECLINED)">
+        <span class="text-capitalize">{{ requestStatus.DECLINED }}</span>
+        <i *ngIf="activeStatus === requestStatus.DECLINED" class="icon">check</i>
+      </button>
     </mat-menu>
   </ng-container>
   <ng-container *ngIf="statusEntityInput === statusEntity.REQUEST_PAYMENT">

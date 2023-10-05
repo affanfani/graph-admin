@@ -5,31 +5,6 @@
       [class]="selection?.selected?.length ? 'table-selection' : 'table-selection hide-element-display'"
     >
       <app-item-selection-text [count]="selection?.selected?.length"></app-item-selection-text>
-
-      <section
-        class="selection-wrapper"
-        *ngIf="selection?.selected?.length === 1"
-        [matTooltip]="
-          selectedItems?.[0]?.status === RequestStatus.STARTED_SIGNING
-            ? 'You cannot refund a request in \'Started Signing\' status'
-            :  selectedItems[0].paymentStatus === RequestPaymentStatus.PENDING ? 'You cannot refund an unpaid request' : (selectedItems[0].paymentStatus === RequestPaymentStatus.REFUNDED || selectedItems[0].paymentStatus === RequestPaymentStatus.PARTIALLY_REFUNDED) ? 'This order was already refunded' : ''
-        "
-      >
-        <button
-          (click)="refund()"
-          [disabled]="
-            selectedItems[0].status === RequestStatus.STARTED_SIGNING ||
-            selectedItems[0].paymentStatus === RequestPaymentStatus.PENDING ||
-            selectedItems[0].paymentStatus === RequestPaymentStatus.REFUNDED ||
-            selectedItems[0].paymentStatus === RequestPaymentStatus.PARTIALLY_REFUNDED
-          "
-        >
-          <span>Refund order</span>
-        </button>
-        <button (click)="declineReport()" *ngIf="selectedItems?.[0]?.status === RequestStatus.REPORTED">
-          <span>Decline report</span>
-        </button>
-      </section>
     </div>
     <div class="w-full flex-row-wrapper search-bar-add-user-wrapper">
       <div class="notable-filter">
@@ -67,16 +42,6 @@
       [matSortDirection]="activeSortDirection"
       multiTemplateDataRows
     >
-      <ng-container matColumnDef="select">
-        <th mat-header-cell *matHeaderCellDef>
-          <mat-checkbox (change)="$event ? masterToggle($event) : null" #masterToggleCheckbox></mat-checkbox>
-        </th>
-        <td mat-cell *matCellDef="let row" (click)="handleClickSelect($event, row._id, row)">
-          <mat-checkbox (change)="$event ? toggleCheckbox(row._id) : null" [checked]="selection.isSelected(row._id)">
-          </mat-checkbox>
-        </td>
-      </ng-container>
-
       <ng-container matColumnDef="clientName">
         <th mat-header-cell *matHeaderCellDef>
           <app-sort-by-column-name
@@ -91,7 +56,7 @@
           <td
             mat-cell
             [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''"
-            class="flex flex-col gap-1 min-h-[40px]"
+            class="flex flex-col gap-1 min-h-[40px] !py-1"
           >
             <p class="text-[12px] font-semibold leading-4 m-0">{{ row.user?.fullName }}</p>
             <p class="text-[12px] leading-4 m-0">{{ row.user?.email }}</p>
@@ -202,6 +167,22 @@
         </ng-container>
       </ng-container>
 
+      <ng-container matColumnDef="hasFeedback">
+        <th mat-header-cell *matHeaderCellDef class="min-w-[150px]">
+          <app-sort-by-boolean-field
+            [queryParams]="queryParams"
+            [setQueryParams]="setQueryParams"
+            columnName="hasFeedback"
+            columnDisplayName="Has Feedback"
+          ></app-sort-by-boolean-field>
+        </th>
+        <ng-container *matCellDef="let row; let i = index">
+          <td mat-cell [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''">
+            <img *ngIf="row.feedback" [src]="'/assets/images/icons/check-circle.png'" class="w-5 h-5" />
+          </td>
+        </ng-container>
+      </ng-container>
+
       <ng-container matColumnDef="orderDate">
         <th mat-header-cell *matHeaderCellDef class="min-w-[180px]">
           <app-sort-by-column-name
@@ -220,7 +201,7 @@
       </ng-container>
 
       <ng-container matColumnDef="preview">
-        <th mat-header-cell *matHeaderCellDef class="min-w-[100px]">Preview</th>
+        <th mat-header-cell *matHeaderCellDef class="min-w-[100px] max-h-[46px]">Preview</th>
         <ng-container *matCellDef="let row; let i = index">
           <td
             mat-cell
@@ -346,14 +327,25 @@
                   </div>
                   <section
                     class="selection-wrapper"
-                    *ngIf="element && element.paymentStatus !== RequestPaymentStatus.PENDING"
+                    *ngIf="element"
                     [matTooltip]="
                       element.status === RequestStatus.STARTED_SIGNING
                         ? 'You cannot refund a request in \'Started Signing\' status'
+                        : element.paymentStatus === RequestPaymentStatus.PENDING
+                        ? 'You cannot refund an unpaid request'
+                        : element.paymentStatus === RequestPaymentStatus.REFUNDED ||
+                          element.paymentStatus === RequestPaymentStatus.PARTIALLY_REFUNDED
+                        ? 'This order was already refunded'
                         : ''
                     "
                   >
-                    <button (click)="refund()" [disabled]="element.status === RequestStatus.STARTED_SIGNING">
+                    <button
+                      (click)="refund()"
+                      [disabled]="
+                        element.status === RequestStatus.STARTED_SIGNING ||
+                        element.paymentStatus !== RequestPaymentStatus.PAID
+                      "
+                    >
                       <span>Refund order</span>
                     </button>
                   </section>

@@ -210,6 +210,8 @@
           }
 
           &.is-on-table {
+            max-height: 38px;
+            overflow: hidden;
             gap: 0px;
 
             .control-icon {
