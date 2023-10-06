@@ -178,7 +178,6 @@
         grid-auto-flow: column;
         justify-content: space-between;
         align-items: center;
-        width: 100%;
 
         .video-details {
           position: relative;
@@ -210,7 +209,10 @@
           }
 
           &.is-on-table {
+            max-height: 38px;
+            overflow: hidden;
             gap: 0px;
+            width: 100% !important;
 
             .control-icon {
               top: 50%;
@@ -234,6 +236,8 @@
 
       .video-details {
         &.should-show-large-video {
+          width: 100% !important;
+
           video {
             position: relative;
             width: 100%;

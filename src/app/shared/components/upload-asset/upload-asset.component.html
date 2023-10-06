@@ -11,14 +11,14 @@
     [appLoading]="isLoading"
     (click)="multipleAudioFilesInput.click()"
     (fileDropped)="onMultipleFilesSelected($event)"
-    class="placeholder-asset cursor-pointer"
+    class="cursor-pointer placeholder-asset"
     [class.small-box]="size === 'small' || pendingUploadFiles.length"
     [class.large-box]="size === 'big' && !pendingUploadFiles.length"
     [class.is-adding-notable]="isAddingNotable"
     *ngIf="size === 'big' || multiple || pendingUploadFiles.length === 0"
   >
     <div *ngIf="!isAddingNotable" class="upload-text-and-icon">
-      <div class="center">
+      <div class="flex justify-center w-full">
         <img src="/assets/images/icons/{{ iconDisplay }}.svg" />
       </div>
       <p class="message">Drag and drop {{ fileCategoryMessage }} here or</p>
