@@ -1002,3 +1002,10 @@ img {
 .fit-content {
   width: fit-content;
 }
+
+.small-video-icon {
+  img {
+    width: 16px !important;
+    height: 20px !important;
+  }
+}
