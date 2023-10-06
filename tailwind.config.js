@@ -4,7 +4,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        accent: '#bd884c',
+        primary: '#bd884c',
         secondary: '#636363',
       },
       letterSpacing: {

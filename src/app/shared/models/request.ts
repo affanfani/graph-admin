@@ -15,6 +15,7 @@ export enum RequestStatus {
   DELIVERED = 'delivered',
   REPORTED = 'reported',
   CANCELED = 'canceled',
+  DECLINED = 'declined',
 }
 
 export enum RequestForType {
