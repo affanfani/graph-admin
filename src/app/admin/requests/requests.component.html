@@ -68,13 +68,13 @@
         <th mat-header-cell *matHeaderCellDef>Order ID</th>
         <ng-container *matCellDef="let row; let i = index">
           <td mat-cell [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''">
-            <p class="text-primary text-[14px] leading-5 font-medium">{{ row.numericId }}</p>
+            <p class="text-primary text-[12px] leading-5 font-medium">{{ row.numericId }}</p>
           </td>
         </ng-container>
       </ng-container>
 
       <ng-container matColumnDef="notableName">
-        <th mat-header-cell *matHeaderCellDef class="min-w-[260px]">
+        <th mat-header-cell *matHeaderCellDef class="min-w-[200px]">
           <app-sort-by-column-name
             [queryParams]="queryParams"
             [setQueryParams]="setQueryParams"
@@ -124,7 +124,7 @@
       </ng-container>
 
       <ng-container matColumnDef="paymentStatus">
-        <th mat-header-cell *matHeaderCellDef class="min-w-[160px]">
+        <th mat-header-cell *matHeaderCellDef>
           <app-sort-by-status
             [queryParams]="queryParams"
             [setQueryParams]="setQueryParams"
@@ -147,7 +147,7 @@
       </ng-container>
 
       <ng-container matColumnDef="totalCost">
-        <th mat-header-cell *matHeaderCellDef class="min-w-[130px]">
+        <th mat-header-cell *matHeaderCellDef>
           <app-sort-by-column-name
             [queryParams]="queryParams"
             [setQueryParams]="setQueryParams"
@@ -168,7 +168,7 @@
       </ng-container>
 
       <ng-container matColumnDef="hasFeedback">
-        <th mat-header-cell *matHeaderCellDef class="min-w-[150px]">
+        <th mat-header-cell *matHeaderCellDef>
           <app-sort-by-boolean-field
             [queryParams]="queryParams"
             [setQueryParams]="setQueryParams"
@@ -184,7 +184,7 @@
       </ng-container>
 
       <ng-container matColumnDef="orderDate">
-        <th mat-header-cell *matHeaderCellDef class="min-w-[180px]">
+        <th mat-header-cell *matHeaderCellDef class="min-w-[130px]">
           <app-sort-by-column-name
             [queryParams]="queryParams"
             [setQueryParams]="setQueryParams"
