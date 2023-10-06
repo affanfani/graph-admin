@@ -25,7 +25,10 @@ export class AvatarComponent implements OnInit, OnChanges {
   ngOnInit() {
     if (this.userFullName) {
       this.userInitials = (
-        this.userFullName[0] + this.userFullName.split(' ')[this.userFullName.split(' ').length - 1][0]
+        this.userFullName[0] +
+        (this.userFullName.split(' ')[this.userFullName.split(' ').length - 1][0]
+          ? this.userFullName.split(' ')[this.userFullName.split(' ').length - 1][0]
+          : '')
       ).toUpperCase();
     }
   }
