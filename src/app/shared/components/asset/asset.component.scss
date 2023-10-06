@@ -236,6 +236,8 @@
 
       .video-details {
         &.should-show-large-video {
+          width: 100% !important;
+
           video {
             position: relative;
             width: 100%;
