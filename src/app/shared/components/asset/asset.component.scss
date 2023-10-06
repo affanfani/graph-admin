@@ -178,7 +178,6 @@
         grid-auto-flow: column;
         justify-content: space-between;
         align-items: center;
-        width: 100%;
 
         .video-details {
           position: relative;
@@ -213,6 +212,7 @@
             max-height: 38px;
             overflow: hidden;
             gap: 0px;
+            width: 100% !important;
 
             .control-icon {
               top: 50%;
