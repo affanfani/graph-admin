@@ -87,6 +87,7 @@ export class DateRangeFilterComponent implements OnInit {
     this.router.navigate([], {
       relativeTo: this.route,
       queryParams: {
+        start: 0,
         [this.startField]: this.start.toISOString(),
         [this.endField]: this.end.toISOString(),
       },
@@ -104,6 +105,7 @@ export class DateRangeFilterComponent implements OnInit {
     this.router.navigate([], {
       relativeTo: this.route,
       queryParams: {
+        start: 0,
         [this.startField]: null,
         [this.endField]: null,
       },

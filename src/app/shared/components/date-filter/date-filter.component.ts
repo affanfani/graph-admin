@@ -34,6 +34,7 @@ export class DateFilterComponent implements OnInit {
     this.router.navigate([], {
       relativeTo: this.route,
       queryParams: {
+        start: 0,
         [this.field]: this.date?.toISOString() ?? null,
       },
       queryParamsHandling: 'merge',

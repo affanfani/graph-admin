@@ -104,6 +104,7 @@ export class SelectHttpFilterComponent implements OnInit {
     items = items.map((item) => item.value);
     const queryParams: any = {};
     queryParams[this.field] = items.join(',') || null;
+    queryParams.start = 0;
     await this.router.navigate([], {
       relativeTo: this.route,
       queryParams,
