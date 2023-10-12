@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.11.1-1](https://bitbucket.org/tapptitude/graph-admin/compare/v1.11.1...v1.11.1-1) (2023-10-12)
+
+
+### Bug Fixes
+
+* adjust play video icon size ([2125027](https://bitbucket.org/tapptitude/graph-admin/commit/2125027498aa98678df3f126a13b6133fab85aff))
+* adjust play video icon size ([c62579d](https://bitbucket.org/tapptitude/graph-admin/commit/c62579d0d974e38950fdd60ceade71dd54afee94))
+* **GRAP-1010,GRAP-1009,GRAP-1011:** request details issues ([138d8be](https://bitbucket.org/tapptitude/graph-admin/commit/138d8be23532feae2e0dc49049b695571f055f1f))
+* improve design ([c735df7](https://bitbucket.org/tapptitude/graph-admin/commit/c735df700ed6ac48fef3a403eb69a226864b6157))
+* latest graph width and verification pictures preview ([0db0228](https://bitbucket.org/tapptitude/graph-admin/commit/0db022887cdcfc2574eebf18257c1482fc512c3d))
+* release fixes ([09d032b](https://bitbucket.org/tapptitude/graph-admin/commit/09d032bf19d2ba7946c6a3e35e1e709b210230d9))
+* release fixes ([c7844d4](https://bitbucket.org/tapptitude/graph-admin/commit/c7844d4a1d4beba7b5ef53fbba2de8b51cf4dab3))
+
 ## [1.11.1](https://bitbucket.org/tapptitude/graph-admin/compare/v1.10.2...v1.11.1) (2023-10-05)
 
 
