@@ -2,6 +2,61 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.11.1-1](https://bitbucket.org/tapptitude/graph-admin/compare/v1.11.1...v1.11.1-1) (2023-10-12)
+
+
+### Bug Fixes
+
+* adjust play video icon size ([2125027](https://bitbucket.org/tapptitude/graph-admin/commit/2125027498aa98678df3f126a13b6133fab85aff))
+* adjust play video icon size ([c62579d](https://bitbucket.org/tapptitude/graph-admin/commit/c62579d0d974e38950fdd60ceade71dd54afee94))
+* **GRAP-1010,GRAP-1009,GRAP-1011:** request details issues ([138d8be](https://bitbucket.org/tapptitude/graph-admin/commit/138d8be23532feae2e0dc49049b695571f055f1f))
+* improve design ([c735df7](https://bitbucket.org/tapptitude/graph-admin/commit/c735df700ed6ac48fef3a403eb69a226864b6157))
+* latest graph width and verification pictures preview ([0db0228](https://bitbucket.org/tapptitude/graph-admin/commit/0db022887cdcfc2574eebf18257c1482fc512c3d))
+* release fixes ([09d032b](https://bitbucket.org/tapptitude/graph-admin/commit/09d032bf19d2ba7946c6a3e35e1e709b210230d9))
+* release fixes ([c7844d4](https://bitbucket.org/tapptitude/graph-admin/commit/c7844d4a1d4beba7b5ef53fbba2de8b51cf4dab3))
+
+## [1.11.1](https://bitbucket.org/tapptitude/graph-admin/compare/v1.10.2...v1.11.1) (2023-10-05)
+
+
+### Features
+
+* **GRAP-852-GRAP-853-GRAP-966-GRAP-971-GRAP-876-GRAP-962:** add sort by feedback column ([a6381ab](https://bitbucket.org/tapptitude/graph-admin/commit/a6381abe673cb7df30be170f6a4ee235455853e9))
+* **GRAP-852-GRAP-853-GRAP-966-GRAP-971-GRAP-876-GRAP-962:** admin improvements ([1cc156f](https://bitbucket.org/tapptitude/graph-admin/commit/1cc156f7ad6a85f428c0b0a301a8fc1d3f02e7ca))
+* **GRAP-852-GRAP-853-GRAP-966-GRAP-971-GRAP-876-GRAP-962:** change copy for dashboard statistics ([e3aa94c](https://bitbucket.org/tapptitude/graph-admin/commit/e3aa94ca9acf6713344b0bb0ccd0c4ab70639321))
+* **GRAP-852-GRAP-853-GRAP-966-GRAP-971-GRAP-876-GRAP-962:** change search order placeholder text ([771fc22](https://bitbucket.org/tapptitude/graph-admin/commit/771fc22ba6f98f0a74656a7192956a095d6046dc))
+* **GRAP-852-GRAP-853-GRAP-966-GRAP-971-GRAP-876-GRAP-962:** development changes ([935d2b6](https://bitbucket.org/tapptitude/graph-admin/commit/935d2b64ceae17ac88badd3e50915e9491b0a0f6))
+* **GRAP-852-GRAP-853-GRAP-966-GRAP-971-GRAP-876-GRAP-962:** disable refund if already refunded ([48a3f1e](https://bitbucket.org/tapptitude/graph-admin/commit/48a3f1e8ff716705fc81fef1c558aa5ebc62e342))
+* **GRAP-852-GRAP-853-GRAP-966-GRAP-971-GRAP-876-GRAP-962:** display feedback date timestamp ([0bb0df5](https://bitbucket.org/tapptitude/graph-admin/commit/0bb0df5abd6ca79f97ae06b653811cdf61095a8f))
+* **GRAP-852-GRAP-853-GRAP-966-GRAP-971-GRAP-876-GRAP-962:** fix merge conflict ([3177b23](https://bitbucket.org/tapptitude/graph-admin/commit/3177b23144f9572048675a48535dee99f53983cd))
+* **GRAP-852-GRAP-853-GRAP-966-GRAP-971-GRAP-876-GRAP-962:** refactor refund order disable button ([452ae92](https://bitbucket.org/tapptitude/graph-admin/commit/452ae92574ad5d534789a5ab68d47af161eab5e6))
+* **GRAP-852-GRAP-853-GRAP-966-GRAP-971-GRAP-876-GRAP-962:** reset item selection at data reload ([1c2545d](https://bitbucket.org/tapptitude/graph-admin/commit/1c2545d5ef282ddc0b2206e3e21b42d44d0a2d69))
+* **GRAP-957:** add confirmation dialog to update notable ([24f1064](https://bitbucket.org/tapptitude/graph-admin/commit/24f10643433f7b1f35ce8b650887d64bd45f7e88))
+* **GRAP-957:** make notable private or public ([f96d4e6](https://bitbucket.org/tapptitude/graph-admin/commit/f96d4e6751e6f595b5fc9a63e3385f1a0a88e129))
+* **GRAP-957:** remove paused status, bulk change isHidden notable ([6d618cf](https://bitbucket.org/tapptitude/graph-admin/commit/6d618cf79b5e5bbcd2d294f18e7a6a25d3e2f1d1))
+* **GRAP-958:** add password protected notable ([e7d1589](https://bitbucket.org/tapptitude/graph-admin/commit/e7d1589e21b6c6e58a6102b298b087dbb0ea3647))
+* **GRAP-958:** add password protected notables ([7addab3](https://bitbucket.org/tapptitude/graph-admin/commit/7addab39afc86790b5c7d47a8c433ba6844d22b2))
+* **GRAP-958:** change copy for disabling notable password protection ([df0c21c](https://bitbucket.org/tapptitude/graph-admin/commit/df0c21c9da51a5ef1f9fa038af62140818ac5df0))
+* **GRAP-969:** add color badges order statuses ([2bd0540](https://bitbucket.org/tapptitude/graph-admin/commit/2bd05405b4b7568af1226478011f9fdda13bf9a9))
+* **GRAP-969:** add user feedback on expanded order details ([44c9f45](https://bitbucket.org/tapptitude/graph-admin/commit/44c9f45026ce5c94fa5bf2901ad794c12f448224))
+* **GRAP-969:** display empty state for orders not reported ([69abb15](https://bitbucket.org/tapptitude/graph-admin/commit/69abb15b45a0c2825c28c7e135bc3c6fd5d4a5fa))
+* **GRAP-969:** display missing verification pictures message ([1013756](https://bitbucket.org/tapptitude/graph-admin/commit/101375647ce8493984ffa3484970e94f50a41713))
+* **GRAP-969:** display order details with expanded row in orders page ([40b43be](https://bitbucket.org/tapptitude/graph-admin/commit/40b43be86e22504be53e31c11681231c3c251579))
+* **GRAP-969:** general css changes ([efe9026](https://bitbucket.org/tapptitude/graph-admin/commit/efe9026d5dcc589ad735b3da045bcd036eb22dbd))
+* **GRAP-969:** refactor display expanded order details ([d28f34b](https://bitbucket.org/tapptitude/graph-admin/commit/d28f34be6fb0f593908cb3b15ae088079dd4e40c))
+* **GRAP-969:** remove refund button from authencity card on order details ([da42b5f](https://bitbucket.org/tapptitude/graph-admin/commit/da42b5fa5eacb392ce5568ce76b182daa0243023))
+* **GRAP-969:** reset expanded row after filtering ([2e1a9a6](https://bitbucket.org/tapptitude/graph-admin/commit/2e1a9a65fb98b04df9a09c9319f370c4852b8d99))
+* **GRAP-995:** include payment status in csv export ([3b918a6](https://bitbucket.org/tapptitude/graph-admin/commit/3b918a6b76ee853221ff378d24edea20be4ee1a6))
+
+
+### Bug Fixes
+
+* requests createdAt csv format ([891b819](https://bitbucket.org/tapptitude/graph-admin/commit/891b819e806bc7f318c502d38a99746f2786f7eb))
+
+
+### Others
+
+* **release:** 1.11.0 ([c0ddb48](https://bitbucket.org/tapptitude/graph-admin/commit/c0ddb489883f69753002e6dcd42a715be49813e3))
+
 ## [1.11.0](https://bitbucket.org/tapptitude/graph-admin/compare/v1.10.2...v1.11.0) (2023-09-15)
 
 

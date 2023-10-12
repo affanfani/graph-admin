@@ -17,7 +17,7 @@
         </button>
       </div> -->
     </div>
-    <div class="flex-row-wrapper w100 search-bar-add-user-wrapper">
+    <div class="w-full flex-row-wrapper search-bar-add-user-wrapper">
       <app-filters [(displayedColumns)]="displayedColumns"> </app-filters>
     </div>
   </div>
@@ -49,7 +49,7 @@
             [sortColumnTypeInput]="sortColumnType.ALPHABETICAL"
           ></app-sort-by-column-name>
         </th>
-        <td mat-cell *matCellDef="let row; let i = index">
+        <td mat-cell *matCellDef="let row; let i = index" class="min-w-[130px]">
           <p class="name-display">{{ row.fullName }}</p>
         </td>
       </ng-container>
@@ -183,7 +183,7 @@
             [columnDisplayName]="'Platform'"
           ></app-filter-by-platform>
         </th>
-        <td mat-cell *matCellDef="let row" class="break-lines">
+        <td mat-cell *matCellDef="let row" class="break-lines min-w-[200px]">
           <p *ngIf="row?.followersPlatform">
             {{ row?.followersPlatform }} {{ '\n' }} @{{ row?.handle }} {{ '\n' }} {{ row?.followersNumber }} followers
           </p>
@@ -200,7 +200,9 @@
             [columnDisplayName]="'Has Worked Here Before'"
           ></app-filter-by-applicant-work-before>
         </th>
-        <td mat-cell *matCellDef="let row">{{ row.hasWorkedHereBefore === true ? 'Yes' : 'No' }}</td>
+        <td mat-cell *matCellDef="let row" class="min-w-[130px]">
+          {{ row.hasWorkedHereBefore === true ? 'Yes' : 'No' }}
+        </td>
       </ng-container>
 
       <ng-container matColumnDef="managerFullName">
@@ -247,7 +249,7 @@
 
       <ng-container matColumnDef="instructions">
         <th mat-header-cell *matHeaderCellDef>Instructions</th>
-        <td mat-cell *matCellDef="let row">{{ row.instructions }}</td>
+        <td mat-cell *matCellDef="let row" class="min-w-[160px]">{{ row.instructions }}</td>
       </ng-container>
 
       <ng-container matColumnDef="createdAt">

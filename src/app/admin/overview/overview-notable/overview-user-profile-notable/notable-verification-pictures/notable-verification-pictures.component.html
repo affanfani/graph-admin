@@ -1,10 +1,12 @@
-<div class="flex-row-wrapper w100 custom-assets-wrapper">
-  <div class="flex-row-wrapper w100 section-wrapper-text">
+<div class="flex-row-wrapper w-full custom-assets-wrapper">
+  <div class="flex-row-wrapper w-full section-wrapper-text">
     <p>Onboarding verification pictures</p>
   </div>
 
   <section>
     <img *ngFor="let image of notable.verificationPictureUrls" [src]="image" (click)="open(image)" />
-    <p class="no-assets" *ngIf="!notable.verificationPictureUrls || notable.verificationPictureUrls.length === 0">No pictures yet.</p>
+    <p class="no-assets" *ngIf="!notable.verificationPictureUrls || notable.verificationPictureUrls.length === 0">
+      No pictures yet.
+    </p>
   </section>
 </div>

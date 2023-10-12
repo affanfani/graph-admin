@@ -14,7 +14,7 @@
         [hideMoveTo]="true"
       ></app-more-actions-assets>
     </div>
-    <div class="flex-row-wrapper w100 search-bar-add-user-wrapper">
+    <div class="w-full flex-row-wrapper search-bar-add-user-wrapper">
       <app-filters [(displayedColumns)]="displayedColumns" [searchPlaceholder]="'Search notable or background name'">
       </app-filters>
       <div class="header-tools">
@@ -100,7 +100,7 @@
               thumbnailUrl: row.backgroundIntroThumbnailUrl
             } as variableAsset"
           >
-            <app-asset [givenAsset]="variableAsset" [isDisplayedOnTable]="true"> </app-asset>
+            <app-asset [givenAsset]="variableAsset" [isDisplayedOnTable]="true" class="block w-16 h-9 small-video-icon"> </app-asset>
           </ng-container>
         </td>
       </ng-container>
@@ -117,7 +117,7 @@
               thumbnailUrl: row.backgroundLoopThumbnailUrl
             } as variableAsset"
           >
-            <app-asset [givenAsset]="variableAsset" [isDisplayedOnTable]="true"> </app-asset>
+            <app-asset [givenAsset]="variableAsset" [isDisplayedOnTable]="true" class="block w-16 h-9 small-video-icon"> </app-asset>
           </ng-container>
         </td>
       </ng-container>
@@ -134,7 +134,7 @@
               thumbnailUrl: row.backgroundOutroThumbnailUrl
             } as variableAsset"
           >
-            <app-asset [givenAsset]="variableAsset" [isDisplayedOnTable]="true"> </app-asset>
+            <app-asset [givenAsset]="variableAsset" [isDisplayedOnTable]="true" class="block w-16 h-9 small-video-icon"> </app-asset>
           </ng-container>
         </td>
       </ng-container>

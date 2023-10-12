@@ -4,7 +4,6 @@ import { AssetType, BackgroundTextPosition } from '../../models/asset';
 import { AssetResponseDto } from '../../services/assets.service';
 import { OverlayVideoService } from '../../services/overlay-video.service';
 import { BrushDefinition } from '../../utils/constants';
-import { StringUtils } from '../../utils/string.utils';
 
 @Component({
   selector: 'app-asset-preview',

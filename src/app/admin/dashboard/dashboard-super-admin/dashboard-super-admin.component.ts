@@ -3,6 +3,7 @@ import { Admin } from 'src/app/shared/models/admin';
 import { AdminService } from 'src/app/shared/services/admin-user.service';
 
 export interface SuperAdminDashboardStats {
+  notablesCount: number;
   clientsCount: number;
   brokersCount: number;
   conciergesCount: number;
