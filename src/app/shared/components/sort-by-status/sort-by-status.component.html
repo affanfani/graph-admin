@@ -43,6 +43,10 @@
         <span class="text-capitalize">{{ requestStatus.PENDING }}</span>
         <i *ngIf="activeStatus === requestStatus.PENDING" class="icon">check</i>
       </button>
+      <button mat-menu-item (click)="sortByStatusOnly(requestStatus.EXPIRED)">
+        <span class="text-capitalize">{{ requestStatus.EXPIRED }}</span>
+        <i *ngIf="activeStatus === requestStatus.EXPIRED" class="icon">check</i>
+      </button>
       <button mat-menu-item (click)="sortByStatusOnly(requestStatus.STARTED_SIGNING)">
         <span class="text-capitalize">Started Signing</span>
         <i *ngIf="activeStatus === requestStatus.STARTED_SIGNING" class="icon">check</i>
@@ -85,6 +89,10 @@
       <button mat-menu-item (click)="sortByStatusOnly(requestPaymentStatus.PARTIALLY_REFUNDED)">
         <span class="text-capitalize">{{ requestPaymentStatus.PARTIALLY_REFUNDED }}</span>
         <i *ngIf="activeStatus === requestPaymentStatus.PARTIALLY_REFUNDED" class="icon">check</i>
+      </button>
+      <button mat-menu-item (click)="sortByStatusOnly(requestPaymentStatus.EXPIRED)">
+        <span class="text-capitalize">{{ requestPaymentStatus.EXPIRED }}</span>
+        <i *ngIf="activeStatus === requestPaymentStatus.EXPIRED" class="icon">check</i>
       </button>
     </mat-menu>
   </ng-container>
