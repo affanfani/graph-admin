@@ -52,6 +52,8 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
     [RequestPaymentStatus.PAID]: 'success',
     [RequestPaymentStatus.EXPIRED]: 'expired',
     [RequestPaymentStatus.PARTIALLY_REFUNDED]: 'info',
+    [RequestPaymentStatus.WAITING_FOR_QUEUE]: 'waiting-for-queue',
+    [RequestPaymentStatus.ON_HOLD]: 'on-hold',
   };
 
   RequestStatus = RequestStatus;
