@@ -83,6 +83,7 @@ export class AddOrEditNotableComponent {
   entityTooLargeMessage =
     'Your upload exceeds the maximum allowed size. Maximum allowed size for profile picture is 1 MB compressed and 300 MB for each video file.';
   notableBioTextLength = 500;
+  toggleMaxRequestsInput = true;
 
   AdminType = AdminType;
 
@@ -112,6 +113,7 @@ export class AddOrEditNotableComponent {
         phone: this.editNotableData.applicant.phone,
         email: this.editNotableData.applicant.email,
       };
+      this.toggleMaxRequestsInput = this.notable.maxGraphRequestsCount != null;
       return;
     }
 
@@ -183,8 +185,11 @@ export class AddOrEditNotableComponent {
           if (this.notable.noteTakePercent !== this.editNotableData.notable.noteTakePercent) {
             editedUser.noteTakePercent = parseInt(this.notable.noteTakePercent.toString());
           }
-          if (this.notable.maxGraphRequestsCount !== this.editNotableData.notable.maxGraphRequestsCount) {
-            editedUser.maxGraphRequestsCount = parseInt(this.notable.maxGraphRequestsCount.toString());
+          if (this.notable.maxGraphRequestsCount !== this.editNotableData.notable?.maxGraphRequestsCount) {
+            editedUser.maxGraphRequestsCount =
+              this.notable.maxGraphRequestsCount == undefined
+                ? null
+                : parseInt(this.notable.maxGraphRequestsCount.toString());
           }
           if (this.notable.availableForSigning !== this.editNotableData.notable.availableForSigning) {
             editedUser.availableForSigning = this.notable.availableForSigning;
@@ -438,5 +443,12 @@ export class AddOrEditNotableComponent {
         this.notable.isPasswordProtected = true;
       },
     });
+  }
+
+  onToggleMaxRequestsUntilUnavailable() {
+    this.toggleMaxRequestsInput = !this.toggleMaxRequestsInput;
+    if (!this.toggleMaxRequestsInput) {
+      this.notable.maxGraphRequestsCount = null;
+    }
   }
 }

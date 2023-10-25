@@ -11,6 +11,7 @@ export enum Pronoun {
 
 export enum RequestStatus {
   PENDING = 'pending',
+  EXPIRED = 'expired',
   STARTED_SIGNING = 'startedSigning',
   DELIVERED = 'delivered',
   REPORTED = 'reported',
@@ -25,6 +26,7 @@ export enum RequestForType {
 
 export enum RequestPaymentStatus {
   PENDING = 'pending',
+  EXPIRED = 'expired',
   PAID = 'paid',
   REFUNDED = 'refunded',
   PARTIALLY_REFUNDED = 'partially refunded',
