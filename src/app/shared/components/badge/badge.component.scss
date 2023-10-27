@@ -59,6 +59,12 @@ span {
     background-color: rgba(189, 136, 75, 0.08);
   }
 
+  &.bg-expired {
+    color: rgba(0, 0, 0, 0.4);
+    border-color: rgba(0, 0, 0, 0.1);
+    background-color: transparent;
+  }
+
   &.bg-paid,
   &.bg-delivered {
     color: #2c8363;
