@@ -78,6 +78,14 @@
         <span class="text-capitalize">{{ requestPaymentStatus.PENDING }}</span>
         <i *ngIf="activeStatus === requestPaymentStatus.PENDING" class="icon">check</i>
       </button>
+      <button mat-menu-item (click)="sortByStatusOnly(requestPaymentStatus.WAITING_FOR_QUEUE)">
+        <span class="text-capitalize">{{ requestPaymentStatus.WAITING_FOR_QUEUE }}</span>
+        <i *ngIf="activeStatus === requestPaymentStatus.WAITING_FOR_QUEUE" class="icon">check</i>
+      </button>
+      <button mat-menu-item (click)="sortByStatusOnly(requestPaymentStatus.ON_HOLD)">
+        <span class="text-capitalize">{{ requestPaymentStatus.ON_HOLD }}</span>
+        <i *ngIf="activeStatus === requestPaymentStatus.ON_HOLD" class="icon">check</i>
+      </button>
       <button mat-menu-item (click)="sortByStatusOnly(requestPaymentStatus.PAID)">
         <span class="text-capitalize">{{ requestPaymentStatus.PAID }}</span>
         <i *ngIf="activeStatus === requestPaymentStatus.PAID" class="icon">check</i>
