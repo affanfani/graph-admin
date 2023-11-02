@@ -247,24 +247,33 @@
       </div>
 
       <div class="form-box">
-        <p>Max requests until unavailable</p>
-        <div class="item">
-          <div class="profit-take-box">
-            <input
-              [(ngModel)]="notable.maxGraphRequestsCount"
-              type="maxGraphRequestsCount"
-              id="maxGraphRequestsCount"
-              name="maxGraphRequestsCount"
-              required
-              numbersOnly
-              placeholder="0"
-              maxlength="6"
-              class="text-left"
-              autocomplete="do-not-autofill"
-            />
-            <app-input-error>Graph request count is invalid.</app-input-error>
+        <div class="password-protection">
+          <p>Max requests until unavailable</p>
+          <mat-slide-toggle
+            name="maxGraphRequestsCount"
+            (ngModelChange)="onToggleMaxRequestsUntilUnavailable()"
+            [(ngModel)]="toggleMaxRequestsInput"
+          >
+            Feature status: {{ toggleMaxRequestsInput ? 'active' : 'disabled' }}
+          </mat-slide-toggle>
+        </div>
+        <div class="form-group is-login-page" *ngIf="toggleMaxRequestsInput">
+          <div class="item">
+            <div class="profit-take-box">
+              <input
+                [(ngModel)]="notable.maxGraphRequestsCount"
+                type="text"
+                id="maxGraphRequestsCount"
+                name="maxGraphRequestsCount"
+                numbersOnly
+                placeholder="0"
+                maxlength="6"
+                class="text-left"
+              />
+              <app-input-error>Please enter a number greater than 0.</app-input-error>
+            </div>
+            <label> The maximum number of graphs the notable will sign. </label>
           </div>
-          <label> The maximum number of graphs the notable will sign. </label>
         </div>
       </div>
 
