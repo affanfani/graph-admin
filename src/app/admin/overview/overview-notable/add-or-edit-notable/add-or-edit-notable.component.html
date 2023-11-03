@@ -293,7 +293,7 @@
         <label> This will be displayed to users if notable is available for signing. </label>
       </div>
 
-      <div class="form-box">
+      <div class="form-box" *ngIf="isSuperadmin">
         <div class="password-protection">
           <p>Password protection</p>
           <mat-slide-toggle
