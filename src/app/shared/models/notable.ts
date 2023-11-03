@@ -83,7 +83,7 @@ export interface Notable extends BaseUser {
   asset?: NotableAsset; // only for adding and update
   assetsKeys?: NotableAsset[]; // only for adding
   deviceVerification?: DeviceVerification;
-  maxGraphRequestsCount: number;
+  maxGraphRequestsCount?: number;
   availableForSigning: NotableAvailableForSigningStatus;
   graphs?: Request[];
   introVideoAssets?: GraphAssets;

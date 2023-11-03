@@ -68,13 +68,13 @@
         <th mat-header-cell *matHeaderCellDef>Order ID</th>
         <ng-container *matCellDef="let row; let i = index">
           <td mat-cell [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''">
-            <p class="text-primary text-[14px] leading-5 font-medium">{{ row.numericId }}</p>
+            <p class="text-primary text-[12px] leading-5 font-medium">{{ row.numericId }}</p>
           </td>
         </ng-container>
       </ng-container>
 
       <ng-container matColumnDef="notableName">
-        <th mat-header-cell *matHeaderCellDef class="min-w-[260px]">
+        <th mat-header-cell *matHeaderCellDef class="min-w-[200px]">
           <app-sort-by-column-name
             [queryParams]="queryParams"
             [setQueryParams]="setQueryParams"
@@ -124,7 +124,7 @@
       </ng-container>
 
       <ng-container matColumnDef="paymentStatus">
-        <th mat-header-cell *matHeaderCellDef class="min-w-[160px]">
+        <th mat-header-cell *matHeaderCellDef>
           <app-sort-by-status
             [queryParams]="queryParams"
             [setQueryParams]="setQueryParams"
@@ -147,7 +147,7 @@
       </ng-container>
 
       <ng-container matColumnDef="totalCost">
-        <th mat-header-cell *matHeaderCellDef class="min-w-[130px]">
+        <th mat-header-cell *matHeaderCellDef>
           <app-sort-by-column-name
             [queryParams]="queryParams"
             [setQueryParams]="setQueryParams"
@@ -168,7 +168,7 @@
       </ng-container>
 
       <ng-container matColumnDef="hasFeedback">
-        <th mat-header-cell *matHeaderCellDef class="min-w-[150px]">
+        <th mat-header-cell *matHeaderCellDef>
           <app-sort-by-boolean-field
             [queryParams]="queryParams"
             [setQueryParams]="setQueryParams"
@@ -184,7 +184,7 @@
       </ng-container>
 
       <ng-container matColumnDef="orderDate">
-        <th mat-header-cell *matHeaderCellDef class="min-w-[180px]">
+        <th mat-header-cell *matHeaderCellDef class="min-w-[130px]">
           <app-sort-by-column-name
             [queryParams]="queryParams"
             [setQueryParams]="setQueryParams"
@@ -277,16 +277,16 @@
                     <div class="flex flex-col items-center gap-1">
                       <ng-container
                         *ngIf="{
-                          key: element.background.backgroundLoopUrl,
-                          url: element.background.backgroundLoopUrl,
+                          key: element.background?.backgroundLoopUrl,
+                          url: element.background?.backgroundLoopUrl,
                           type: AssetType.backgroundVideo,
-                          name: element.background.name,
-                          thumbnailUrl: element.background.backgroundLoopThumbnailUrl
+                          name: element.background?.name,
+                          thumbnailUrl: element.background?.backgroundLoopThumbnailUrl
                         } as variableAsset"
                       >
                         <app-asset-preview [asset]="variableAsset" class="is-video max-w-[100px]"></app-asset-preview>
                       </ng-container>
-                      <p class="text-xs gap-[14px] text-secondary">{{ element.background.name }}</p>
+                      <p class="text-xs gap-[14px] text-secondary">{{ element.background?.name }}</p>
                     </div>
                   </div>
                   <div class="flex items-center gap-2">
@@ -353,7 +353,7 @@
               </div>
             </div>
 
-            <div class="flex flex-col gap-4 p-4 bg-white border border-gray-300 h-fit">
+            <!-- <div class="flex flex-col gap-4 p-4 bg-white border border-gray-300 h-fit">
               <p class="text-sm font-bold text-left uppercase">Authenticity</p>
               <div class="flex gap-2">
                 <div class="flex flex-row w-full gap-4">
@@ -366,17 +366,17 @@
                       <img
                         [src]="element.verificationPictureUrls?.[0]"
                         (click)="openPictureOverlay(element?.verificationPictureUrls?.[0])"
-                        class="w-24 cursor-pointer h-[68px]"
+                        class="w-full cursor-pointer h-[100px] object-contain object-left"
                       />
                       <img
                         [src]="element?.verificationPictureUrls?.[1]"
                         (click)="openPictureOverlay(element?.verificationPictureUrls?.[1])"
-                        class="w-24 cursor-pointer h-[68px]"
+                        class="w-full cursor-pointer h-[100px] object-contain object-left"
                       />
                       <img
                         [src]="element?.verificationPictureUrls?.[2]"
                         (click)="openPictureOverlay(element?.verificationPictureUrls?.[2])"
-                        class="w-24 cursor-pointer h-[68px]"
+                        class="w-full cursor-pointer h-[100px] object-contain object-left"
                       />
                     </div>
                     <ng-template #missingPictures
@@ -385,7 +385,7 @@
                   </div>
                 </div>
               </div>
-            </div>
+            </div> -->
 
             <div class="flex flex-col gap-4 p-4 bg-white border border-gray-300 h-fit">
               <p class="text-sm font-bold text-left uppercase">Report</p>
