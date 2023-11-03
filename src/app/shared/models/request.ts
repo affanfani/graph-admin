@@ -85,7 +85,9 @@ export interface Request {
   background?: Asset;
   soundtrack?: Asset;
   reportDescription?: string;
+  reportDeclineDescription?: string;
   reportedAt?: Date;
+  reportDeclinedAt?: Date;
   feedback?: string;
   feedbackAt?: Date;
   userPicture?: {
