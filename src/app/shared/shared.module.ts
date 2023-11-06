@@ -92,6 +92,7 @@ import { FilterByApplicantWorkedBeforeComponent } from './components/filter-by-a
 import { MoreActionsApplicantsComponent } from './components/more-actions-applicants/more-actions-applicants.component';
 import { PictureOverlayComponent } from './components/picture-overlay/picture-overlay.component';
 import { SortByBooleanFieldComponent } from './components/sort-by-boolean-field/sort-by-boolean-field.component';
+import { DeclineReportDialogComponent } from './components/decline-report-dialog/decline-report-dialog.component';
 registerLocaleData(localeEnGb);
 
 export const DATE_FORMATS: MatDateFormats = {
@@ -207,6 +208,7 @@ const usedModules = [
     FilterByApplicantRoleComponent,
     FilterByApplicantWorkedBeforeComponent,
     MoreActionsApplicantsComponent,
+    DeclineReportDialogComponent,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
