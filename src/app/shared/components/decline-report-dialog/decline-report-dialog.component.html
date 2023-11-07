@@ -12,7 +12,12 @@
   </div>
   <div mat-dialog-actions>
     <button mat-flat-button (click)="dialogRef.close(false)">{{ cancelMessage }}</button>
-    <button mat-flat-button [color]="color" (click)="dialogRef.close(declineDescription)">
+    <button
+      mat-flat-button
+      [color]="color"
+      (click)="dialogRef.close(declineDescription)"
+      [disabled]="!declineDescription || declineDescription.length === 0"
+    >
       {{ actionMessage }}
     </button>
   </div>
