@@ -24,6 +24,8 @@ const routes: Routes = [
       },
       {
         path: 'assets',
+        canActivate: [RoleGuard],
+        data: { allowedTypes: [AdminType.SUPERADMIN] },
         loadChildren: () => import('./assets/assets.module').then((m) => m.AssetsModule),
       },
       {
@@ -51,7 +53,12 @@ const routes: Routes = [
       // },
     ],
   },
-  { path: 'users', loadChildren: () => import('./users/users.module').then(m => m.UsersModule) },
+  {
+    path: 'users',
+    canActivate: [RoleGuard],
+    data: { allowedTypes: [AdminType.SUPERADMIN] },
+    loadChildren: () => import('./users/users.module').then((m) => m.UsersModule),
+  },
 ];
 
 @NgModule({

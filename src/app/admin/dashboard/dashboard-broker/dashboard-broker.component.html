@@ -1,12 +1,5 @@
-<ng-container *ngIf="this.stats">
-  <div class="dashboard-wrapper">
-    <!-- <div class="dashboard-first-column">
-      <div class="all-time-earnings column-style">
-        <p>All time earnings</p>
-        <p>$ 8,250.00</p>
-        <span> Since 12 February, 2022 </span>
-      </div>
-
+<div class="dashboard-wrapper" *ngIf="this.stats">
+  <!-- <div class="dashboard-first-column">
       <div class="column-style-only-box-shadow">
         <div class="top-earners column-style-no-box-shadow">
           <p>Top earners</p>
@@ -28,7 +21,7 @@
         <div class="users column-style-no-box-shadow">
           <div class="user">
             <div class="details">
-              <img />
+              <img width="40" height="40" />
               <p>Matt Damon</p>
             </div>
             <span> $ 2,300.00 </span>
@@ -54,31 +47,41 @@
             </div>
             <span> $ 1,220.00 </span>
           </div>
+          <div class="user">
+            <div class="details">
+              <img width="40" height="40" />
+              <p>Dwayne 'The Rock' Johnson</p>
+            </div>
+            <span> $ 1,120.00 </span>
+          </div>
         </div>
       </div>
     </div> -->
 
-    <!-- <div class="dashboard-second-column">
-      <div class="second-column-stats">
-        <div class="item column-style">
-          <p>
-            {{ this.stats.clientsCount }}
-          </p>
-          <span>Notables</span>
-        </div>
-        <div class="item column-style">
-          <p>{{ this.stats.averageTake }} %</p>
-          <span>Avg. take/client</span>
-        </div>
-        <div class="item column-style">
-          <p>{{ this.stats.averageTurnover }} days (hardcoded)</p>
-          <span> Avg. turnover</span>
-        </div>
-        <div class="item column-style">
-          <p>{{ this.stats.graphsSoldCount }} (hardcoded)</p>
-          <span> Total graphs sold</span>
-        </div>
-      </div>
-    </div> -->
-  </div>
-</ng-container>
+  <!-- <section class="stats">
+    <article>
+      <p>{{ this.stats.notablesCount }}</p>
+      <span>Active Notables</span>
+    </article>
+    <article>
+      <p>{{ this.stats.clientsCount }}</p>
+      <span>Active Clients</span>
+    </article>
+    <article>
+      <p>{{ this.stats.brokersCount }}</p>
+      <span>Active Brokers</span>
+    </article>
+    <article>
+      <p>{{ this.stats.conciergesCount }}</p>
+      <span>Active Concierges</span>
+    </article>
+    <article>
+      <p>{{ this.stats.graphsSoldCount }}</p>
+      <span>Graphs sold</span>
+    </article>
+    <article>
+      <p>{{ this.stats.graphsCompletedCount }}</p>
+      <span>Graphs delivered</span>
+    </article>
+  </section> -->
+</div>

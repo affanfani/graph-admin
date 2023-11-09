@@ -19,8 +19,7 @@ export interface SuperAdminDashboardStats {
 export class DashboardSuperAdminComponent implements OnInit {
   stats: SuperAdminDashboardStats;
 
-  @Input()
-  user: Admin;
+  @Input() user: Admin;
 
   constructor(private adminUserService: AdminService) {}
 
