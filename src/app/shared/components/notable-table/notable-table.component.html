@@ -14,7 +14,7 @@
           </button>
         </ng-container>
 
-        <span *ngIf="isSuperadmin">
+        <span *ngIf="isSuperadmin" class="flex gap-2">
           <button *ngIf="selectedCount > 1 || selectedItem?.isHidden" (click)="bulkUpdate({ isHidden: false })">
             <span>Make public</span>
           </button>
