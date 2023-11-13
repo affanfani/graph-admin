@@ -8,6 +8,8 @@ import { DeviceVerificationDialogComponent } from './device-verification-dialog/
 import { Applicant } from 'src/app/shared/models/applicant';
 import { environment } from 'src/environments/environment';
 import { ConfirmationService } from 'src/app/shared/services/confirmation.service';
+import { AuthService } from 'src/app/shared/services/auth.service';
+import { AdminType } from 'src/app/shared/models/admin';
 
 export interface AddOrEditNotableProfileDialog {
   notable?: Notable;
@@ -34,7 +36,8 @@ export class NotableDetailsComponent implements OnChanges {
     private notableService: NotableService,
     private toast: ToastService,
     private dialog: MatDialog,
-    private confirmService: ConfirmationService
+    private confirmService: ConfirmationService,
+    public auth: AuthService
   ) {}
 
   ngOnChanges(changes: SimpleChanges): void {}
@@ -117,5 +120,9 @@ export class NotableDetailsComponent implements OnChanges {
       maxWidth: '100vw',
       data,
     });
+  }
+
+  get isSuperadmin() {
+    return this.auth.user.type === AdminType.SUPERADMIN;
   }
 }
