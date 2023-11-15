@@ -250,7 +250,7 @@
         <div class="password-protection">
           <p>Max requests until unavailable</p>
           <mat-slide-toggle
-            name="maxGraphRequestsCount"
+            name="toggleMaxRequestsInput"
             (ngModelChange)="onToggleMaxRequestsUntilUnavailable()"
             [(ngModel)]="toggleMaxRequestsInput"
           >
@@ -269,12 +269,13 @@
                 placeholder="0"
                 maxlength="6"
                 class="text-left"
+                [required]="toggleMaxRequestsInput"
               />
               <app-input-error>Please enter a number greater than 0.</app-input-error>
             </div>
-            <label> The maximum number of graphs the notable will sign. </label>
           </div>
         </div>
+        <label> The maximum number of graphs the notable will sign. </label>
       </div>
 
       <div class="form-box">
