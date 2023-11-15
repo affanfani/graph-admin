@@ -11,6 +11,7 @@ import { AssetType } from '../../shared/models/asset';
 import { ConfirmationService } from 'src/app/shared/services/confirmation.service';
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import { OverlayPictureService } from 'src/app/shared/services/overlay-picture.service';
+import { DeclineReportDialogComponent } from 'src/app/shared/components/decline-report-dialog/decline-report-dialog.component';
 
 @UntilDestroy()
 @Component({
@@ -162,13 +163,18 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
   async declineReport() {
     const requestToDecline = this.selectedItems[0] || this.expandedElement;
     this.confirmationService.confirm({
-      message: `Are you sure you want to decline this report?`,
-      actionMessage: 'Decline',
-      onSuccess: async () => {
+      title: 'Enter decline reason',
+      message: `This will be sent to the Notable.`,
+      actionMessage: 'Send',
+      dialogComponent: DeclineReportDialogComponent,
+      onSuccess: async (resp: string) => {
         try {
           this.isLoading = true;
           this.error = null;
-          await this.requestService.updateOne(requestToDecline._id, { status: RequestStatus.PENDING });
+          await this.requestService.updateOne(requestToDecline._id, {
+            status: RequestStatus.PENDING,
+            reportDeclineDescription: resp,
+          });
           await this.reloadData();
           this.clearSelection();
           this.expandedRow = undefined;
