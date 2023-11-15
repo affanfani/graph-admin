@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.11.3](https://bitbucket.org/tapptitude/graph-admin/compare/v1.11.2...v1.11.3) (2023-11-15)
+
+
+### Features
+
+* **GRAP-1038:** make default private notable profile after onboarding and hide buttons if not admin ([d983b59](https://bitbucket.org/tapptitude/graph-admin/commit/d983b594574334737c82265a04d5b2ac0ccfb96f))
+* **GRAP-1038:** make default private notable profile after onboarding and hide buttons if not admin ([35aa0b6](https://bitbucket.org/tapptitude/graph-admin/commit/35aa0b6d3b378b6e079d23a622a2833ca7ed1447))
+* **GRAP-1038:** make default private notable profiles after onboarding ([64e321f](https://bitbucket.org/tapptitude/graph-admin/commit/64e321fd16c1d01fedd5921c40b70d22ab3b6d2f))
+* **GRAP-1049:** notable max requests until unavailable ([cc4d519](https://bitbucket.org/tapptitude/graph-admin/commit/cc4d51929206df99380f8aefc10e887480029886))
+* **GRAP-1049:** notable max requests until unavailable ([1c05bd5](https://bitbucket.org/tapptitude/graph-admin/commit/1c05bd596f8c8c0476b3f6b21a2716d546b9fa0d))
+* **GRAP-1049:** notable max requests until unavailable ([81b04af](https://bitbucket.org/tapptitude/graph-admin/commit/81b04af8347322bdb045dd7d0cd7f7bf16b54d07))
+
 ## [1.11.2](https://bitbucket.org/tapptitude/graph-admin/compare/v1.11.1...v1.11.2) (2023-11-02)
 
 
