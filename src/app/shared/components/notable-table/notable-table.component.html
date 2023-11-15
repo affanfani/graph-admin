@@ -14,24 +14,26 @@
           </button>
         </ng-container>
 
-        <button *ngIf="selectedCount > 1 || selectedItem?.isHidden" (click)="bulkUpdate({ isHidden: false })">
-          <span>Make public</span>
-        </button>
-        <button *ngIf="selectedCount > 1 || !selectedItem?.isHidden" (click)="bulkUpdate({ isHidden: true })">
-          <span>Make private</span>
-        </button>
-        <button
-          *ngIf="selectedCount > 1 || selectedItem?.status !== userStatuses.disabled"
-          (click)="bulkUpdate({ status: userStatuses.disabled })"
-        >
-          <span>Disable</span>
-        </button>
-        <button
-          *ngIf="selectedCount > 1 || selectedItem?.status !== userStatuses.active"
-          (click)="bulkUpdate({ status: userStatuses.active })"
-        >
-          <span>Activate</span>
-        </button>
+        <span *ngIf="isSuperadmin" class="flex gap-2">
+          <button *ngIf="selectedCount > 1 || selectedItem?.isHidden" (click)="bulkUpdate({ isHidden: false })">
+            <span>Make public</span>
+          </button>
+          <button *ngIf="selectedCount > 1 || !selectedItem?.isHidden" (click)="bulkUpdate({ isHidden: true })">
+            <span>Make private</span>
+          </button>
+          <button
+            *ngIf="selectedCount > 1 || selectedItem?.status !== userStatuses.disabled"
+            (click)="bulkUpdate({ status: userStatuses.disabled })"
+          >
+            <span>Disable</span>
+          </button>
+          <button
+            *ngIf="selectedCount > 1 || selectedItem?.status !== userStatuses.active"
+            (click)="bulkUpdate({ status: userStatuses.active })"
+          >
+            <span>Activate</span>
+          </button>
+        </span>
       </section>
 
       <!-- <div class="actions">
@@ -40,7 +42,7 @@
         </button>
       </div> -->
     </div>
-    <div class="flex-row-wrapper w-full search-bar-add-user-wrapper">
+    <div class="w-full flex-row-wrapper search-bar-add-user-wrapper">
       <app-filters [(displayedColumns)]="displayedColumns"> </app-filters>
       <div class="header-tools" *ngIf="shouldShowAddButton">
         <button mat-flat-button class="add-button" color="primary" (click)="addOrEditNotableProfile('add')">
@@ -174,7 +176,7 @@
           <i class="icon">add</i>
         </th>
         <td mat-cell *matCellDef="let row">
-          <div class="flex-row-wrapper w-full social-icons">
+          <div class="w-full flex-row-wrapper social-icons">
             <img src="/assets/images/icons/twitter.svg" />
             <img src="/assets/images/icons/instagram.svg" />
           </div>

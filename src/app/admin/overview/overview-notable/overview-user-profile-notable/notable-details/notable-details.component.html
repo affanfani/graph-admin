@@ -1,4 +1,4 @@
-<div class="flex-row-wrapper w-full user-details-wrapper">
+<div class="w-full flex-row-wrapper user-details-wrapper">
   <div class="flex-row-wrapper user-image-arrows">
     <!-- <i class="icon">keyboard_arrow_left</i> -->
     <app-avatar
@@ -11,9 +11,9 @@
     ></app-avatar>
     <!-- <i class="icon">keyboard_arrow_right</i> -->
   </div>
-  <div class="flex-column-wrapper w-full user-image-details-right-side">
+  <div class="w-full flex-column-wrapper user-image-details-right-side">
     <div class="user-bio">
-      <div class="flex-row-wrapper w-full status-and-more-actions">
+      <div class="w-full flex-row-wrapper status-and-more-actions">
         <div class="flex-row-wrapper status-and-last-activity">
           <app-badge [color]="notable?.status">{{ notable?.status | textHumanize }}</app-badge>
           <app-badge *ngIf="notable?.isHidden" color="warn" matTooltip="Not visible on supporter app homepage.">
@@ -27,22 +27,24 @@
           </button>
           <mat-menu #menu="matMenu" class="menu-wrapper">
             <button mat-menu-item (click)="editProfile()">Edit</button>
-            <button mat-menu-item *ngIf="!notable.isHidden" (click)="changeIsHidden(true)">Make private</button>
-            <button mat-menu-item *ngIf="notable.isHidden" (click)="changeIsHidden(false)">Make public</button>
-            <button
-              mat-menu-item
-              *ngIf="notable?.status !== notableStatus.disabled"
-              (click)="changeStatus(notable?._id, notableStatus.disabled)"
-            >
-              Disable
-            </button>
-            <button
-              mat-menu-item
-              *ngIf="notable?.status !== notableStatus.active"
-              (click)="changeStatus(notable?._id, notableStatus.active)"
-            >
-              Activate
-            </button>
+            <span *ngIf="isSuperadmin">
+              <button mat-menu-item *ngIf="!notable.isHidden" (click)="changeIsHidden(true)">Make private</button>
+              <button mat-menu-item *ngIf="notable.isHidden" (click)="changeIsHidden(false)">Make public</button>
+              <button
+                mat-menu-item
+                *ngIf="notable?.status !== notableStatus.disabled"
+                (click)="changeStatus(notable?._id, notableStatus.disabled)"
+              >
+                Disable
+              </button>
+              <button
+                mat-menu-item
+                *ngIf="notable?.status !== notableStatus.active"
+                (click)="changeStatus(notable?._id, notableStatus.active)"
+              >
+                Activate
+              </button>
+            </span>
           </mat-menu>
         </div>
       </div>
@@ -59,7 +61,7 @@
 
     <div class="flex-row-wrapper notable-earnings">
       <div class="flex-row-wrapper money-details">
-        <div class="flex-row-wrapper w-full">
+        <div class="w-full flex-row-wrapper">
           <div class="flex-column-wrapper item item-variant-1">
             <p>Graph price</p>
             <p>{{ notable.graphPrice | moneyTransform }}</p>
