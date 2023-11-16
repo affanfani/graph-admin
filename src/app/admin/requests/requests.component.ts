@@ -50,6 +50,7 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
     [RequestPaymentStatus.REFUNDED]: 'warn',
     [RequestPaymentStatus.PENDING]: 'basic',
     [RequestPaymentStatus.PAID]: 'success',
+    [RequestPaymentStatus.EXPIRED]: 'expired',
     [RequestPaymentStatus.PARTIALLY_REFUNDED]: 'info',
   };
 
