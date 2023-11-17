@@ -331,7 +331,8 @@
                     [matTooltip]="
                       element.status === RequestStatus.STARTED_SIGNING
                         ? 'You cannot refund a request in \'Started Signing\' status'
-                        : element.paymentStatus === RequestPaymentStatus.PENDING
+                        : element.paymentStatus === RequestPaymentStatus.PENDING ||
+                          element.paymentStatus === RequestPaymentStatus.UNNACEPTED
                         ? 'You cannot refund an unpaid request'
                         : element.paymentStatus === RequestPaymentStatus.REFUNDED ||
                           element.paymentStatus === RequestPaymentStatus.PARTIALLY_REFUNDED

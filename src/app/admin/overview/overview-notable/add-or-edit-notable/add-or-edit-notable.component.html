@@ -250,37 +250,12 @@
         <div class="password-protection">
           <p>Max requests until unavailable</p>
           <mat-slide-toggle
-<<<<<<< HEAD
-            name="maxGraphRequestsCount"
-=======
             name="toggleMaxRequestsInput"
->>>>>>> 7384ce10a4cdc55ec2487251091cdf85a286642b
             (ngModelChange)="onToggleMaxRequestsUntilUnavailable()"
             [(ngModel)]="toggleMaxRequestsInput"
           >
             Feature status: {{ toggleMaxRequestsInput ? 'active' : 'disabled' }}
           </mat-slide-toggle>
-<<<<<<< HEAD
-        </div>
-        <div class="form-group is-login-page" *ngIf="toggleMaxRequestsInput">
-          <div class="item">
-            <div class="profit-take-box">
-              <input
-                [(ngModel)]="notable.maxGraphRequestsCount"
-                type="text"
-                id="maxGraphRequestsCount"
-                name="maxGraphRequestsCount"
-                numbersOnly
-                placeholder="0"
-                maxlength="6"
-                class="text-left"
-              />
-              <app-input-error>Graph request count is invalid.</app-input-error>
-            </div>
-            <label> The maximum number of graphs the notable will sign. </label>
-          </div>
-=======
->>>>>>> 7384ce10a4cdc55ec2487251091cdf85a286642b
         </div>
         <div class="form-group is-login-page" *ngIf="toggleMaxRequestsInput">
           <div class="item">
