@@ -2,6 +2,48 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.11.3](https://bitbucket.org/tapptitude/graph-admin/compare/v1.11.2...v1.11.3) (2023-11-15)
+
+
+### Features
+
+* **GRAP-1038:** make default private notable profile after onboarding and hide buttons if not admin ([d983b59](https://bitbucket.org/tapptitude/graph-admin/commit/d983b594574334737c82265a04d5b2ac0ccfb96f))
+* **GRAP-1038:** make default private notable profile after onboarding and hide buttons if not admin ([35aa0b6](https://bitbucket.org/tapptitude/graph-admin/commit/35aa0b6d3b378b6e079d23a622a2833ca7ed1447))
+* **GRAP-1038:** make default private notable profiles after onboarding ([64e321f](https://bitbucket.org/tapptitude/graph-admin/commit/64e321fd16c1d01fedd5921c40b70d22ab3b6d2f))
+* **GRAP-1049:** notable max requests until unavailable ([cc4d519](https://bitbucket.org/tapptitude/graph-admin/commit/cc4d51929206df99380f8aefc10e887480029886))
+* **GRAP-1049:** notable max requests until unavailable ([1c05bd5](https://bitbucket.org/tapptitude/graph-admin/commit/1c05bd596f8c8c0476b3f6b21a2716d546b9fa0d))
+* **GRAP-1049:** notable max requests until unavailable ([81b04af](https://bitbucket.org/tapptitude/graph-admin/commit/81b04af8347322bdb045dd7d0cd7f7bf16b54d07))
+
+## [1.11.2](https://bitbucket.org/tapptitude/graph-admin/compare/v1.11.1...v1.11.2) (2023-11-02)
+
+
+### Features
+
+* **GRAP-1024:** broker add notable ([69897ea](https://bitbucket.org/tapptitude/graph-admin/commit/69897eafa77f5656c31e2a30ecf384f43de011cd))
+* **GRAP-1032:** remove authenticity pictures ([dbe2e34](https://bitbucket.org/tapptitude/graph-admin/commit/dbe2e3486422fa17dd669c5e0b4e3a6986a66e04))
+* **GRAP-734:** implement talent enroll ([a5552a7](https://bitbucket.org/tapptitude/graph-admin/commit/a5552a7adfe769af74dca85c2e4d284dd65884f3))
+* **GRAP-852-GRAP-853-GRAP-966-GRAP-971-GRAP-876-GRAP-962:** add has feedback filter ([a4cac5a](https://bitbucket.org/tapptitude/graph-admin/commit/a4cac5ab2a6683ddf73d772d8712553ed59ef78d))
+* **GRAP-852-GRAP-853-GRAP-966-GRAP-971-GRAP-876-GRAP-962:** fix merge conflict ([fe87f25](https://bitbucket.org/tapptitude/graph-admin/commit/fe87f2538eba42be396ed51a5ef5f5796eeb38dd))
+* **GRAP-969:** add user feedback on expanded order details ([ac29170](https://bitbucket.org/tapptitude/graph-admin/commit/ac29170e7d86f91bb128240f5471d795051afee5))
+* **GRAP-969:** fix merge conflicts ([3a1a9aa](https://bitbucket.org/tapptitude/graph-admin/commit/3a1a9aa4fd829e7448311e4a710db1ca55cbd1dc))
+* **GRAP-987:** limit number of requests for notable ([3285d7a](https://bitbucket.org/tapptitude/graph-admin/commit/3285d7ab08a93c00422277cb09161f08dae1cbab))
+
+
+### Bug Fixes
+
+* adjust play video icon size ([2125027](https://bitbucket.org/tapptitude/graph-admin/commit/2125027498aa98678df3f126a13b6133fab85aff))
+* adjust play video icon size ([c62579d](https://bitbucket.org/tapptitude/graph-admin/commit/c62579d0d974e38950fdd60ceade71dd54afee94))
+* **GRAP-1010,GRAP-1009,GRAP-1011:** request details issues ([138d8be](https://bitbucket.org/tapptitude/graph-admin/commit/138d8be23532feae2e0dc49049b695571f055f1f))
+* improve design ([c735df7](https://bitbucket.org/tapptitude/graph-admin/commit/c735df700ed6ac48fef3a403eb69a226864b6157))
+* latest graph width and verification pictures preview ([0db0228](https://bitbucket.org/tapptitude/graph-admin/commit/0db022887cdcfc2574eebf18257c1482fc512c3d))
+* release fixes ([09d032b](https://bitbucket.org/tapptitude/graph-admin/commit/09d032bf19d2ba7946c6a3e35e1e709b210230d9))
+* release fixes ([c7844d4](https://bitbucket.org/tapptitude/graph-admin/commit/c7844d4a1d4beba7b5ef53fbba2de8b51cf4dab3))
+
+
+### Others
+
+* **release:** 1.11.1-1 ([52f3af8](https://bitbucket.org/tapptitude/graph-admin/commit/52f3af8398629bcaf1922dd59e86d8f653edd3e4))
+
 ## [1.11.1-1](https://bitbucket.org/tapptitude/graph-admin/compare/v1.11.1...v1.11.1-1) (2023-10-12)
 
 
