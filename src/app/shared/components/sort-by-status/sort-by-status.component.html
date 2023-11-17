@@ -102,6 +102,10 @@
         <span class="text-capitalize">{{ requestPaymentStatus.EXPIRED }}</span>
         <i *ngIf="activeStatus === requestPaymentStatus.EXPIRED" class="icon">check</i>
       </button>
+      <button mat-menu-item (click)="sortByStatusOnly(requestPaymentStatus.UNNACEPTED)">
+        <span class="text-capitalize">{{ requestPaymentStatus.UNNACEPTED }}</span>
+        <i *ngIf="activeStatus === requestPaymentStatus.UNNACEPTED" class="icon">check</i>
+      </button>
     </mat-menu>
   </ng-container>
   <ng-container *ngIf="statusEntityInput === statusEntity.APPLICANT">
