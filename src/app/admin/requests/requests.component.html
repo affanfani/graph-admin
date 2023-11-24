@@ -331,9 +331,10 @@
                     [matTooltip]="
                       element.status === RequestStatus.STARTED_SIGNING
                         ? 'You cannot refund a request in \'Started Signing\' status'
-                        : element.paymentStatus === RequestPaymentStatus.PENDING ||
-                          element.paymentStatus === RequestPaymentStatus.UNNACEPTED
-                        ? 'You cannot refund an unpaid request'
+                        : element.paymentStatus === RequestPaymentStatus.EXPIRED
+                        ? 'You cannot refund an expired request'
+                        : element.paymentStatus === RequestPaymentStatus.ON_HOLD
+                        ? 'You cannot refund a request with payment on bold'
                         : element.paymentStatus === RequestPaymentStatus.REFUNDED ||
                           element.paymentStatus === RequestPaymentStatus.PARTIALLY_REFUNDED
                         ? 'This order was already refunded'
@@ -344,7 +345,10 @@
                       (click)="refund()"
                       [disabled]="
                         element.status === RequestStatus.STARTED_SIGNING ||
-                        element.paymentStatus !== RequestPaymentStatus.PAID
+                        element.paymentStatus === RequestPaymentStatus.EXPIRED ||
+                        element.paymentStatus === RequestPaymentStatus.ON_HOLD ||
+                        element.paymentStatus === RequestPaymentStatus.REFUNDED ||
+                        element.paymentStatus === RequestPaymentStatus.PARTIALLY_REFUNDED
                       "
                     >
                       <span>Refund order</span>
