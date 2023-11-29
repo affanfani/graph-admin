@@ -5,7 +5,8 @@
 button.mat-button,
 button.mat-flat-button,
 button.mat-raised-button {
-  line-height: var(--height-input);
+  border-radius: 0;
+  line-height: 40px;
   min-width: 100px;
   // font-size: 13px;
 
@@ -15,6 +16,11 @@ button.mat-raised-button {
 
   &.mat-warn {
     background-color: var(--color-warn);
+  }
+
+  &.mat-accent {
+    background-color: var(--color-accent);
+    color: white;
   }
 }
 
@@ -269,15 +275,18 @@ mat-expansion-panel {
   align-self: flex-start;
   border-radius: 0;
 
-  .mat-button-toggle-label-content {
-    font-size: 13px;
-    line-height: 28px;
-  }
+  mat-button-toggle {
+    &.mat-button-toggle-checked {
+      background: #373737;
+      color: white;
+      font-weight: 600;
+    }
 
-  .mat-button-toggle-checked {
-    background-color: var(--color-accent);
-    color: white;
-    font-weight: 600;
+    .mat-button-toggle-label-content {
+      line-height: 40px;
+      padding: 0 16px;
+      font-size: 13px;
+    }
   }
 }
 

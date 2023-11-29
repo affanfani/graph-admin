@@ -4,8 +4,8 @@ import { AssetTab, AssetType } from './asset';
 export interface TableQueryParams {
   start?: number;
   length?: number;
-  sortColumn?: string;
-  sortOrder?: '' | 'asc' | 'desc';
+  column?: string;
+  sortOrder?: '' | 'asc' | 'desc' | -1 | 1;
   search?: string;
   adminType?: AdminType;
   assetType?: AssetType;

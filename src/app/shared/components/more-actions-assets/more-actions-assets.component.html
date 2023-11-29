@@ -3,6 +3,14 @@
     <button *ngIf="!hideMoveTo" (click)="openMoveToDialog()">
       <span>Move to...</span>
     </button>
+    <button
+      *ngIf="
+        selectedItem.type === assetType.backgroundIntroVideo || selectedItem.type === assetType.backgroundOutroVideo
+      "
+      (click)="makeAssetDefault()"
+    >
+      <span>Set as default</span>
+    </button>
     <button *ngIf="selectedItem.type === assetType.backgroundVideo" (click)="editAsset()">
       <span>Edit</span>
     </button>

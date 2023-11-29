@@ -1,6 +1,9 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { BackgroundUploadDialogComponent } from 'src/app/admin/assets/assets-backgrounds/background-upload-dialog/background-upload-dialog.component';
+import {
+  BackgroundUploadDialogComponent,
+  BackgroundUploadDialogData,
+} from 'src/app/shared/components/background-upload-dialog/background-upload-dialog.component';
 import {
   UploadAssetDialogData,
   UploadAssetsDialogComponent,
@@ -15,7 +18,7 @@ import { AssetsService } from 'src/app/shared/services/assets.service';
   styleUrls: ['./notable-assets.component.scss'],
 })
 export class NotableAssetsComponent implements OnInit, OnChanges {
-  @Input() user: Notable;
+  @Input() notable: Notable;
   @Input() assetType: AssetType;
 
   AssetType = AssetType;
@@ -30,7 +33,7 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
       case AssetType.audio:
         this.headerText = 'Custom Soundtracks';
         this.emptyAssetsText = 'There are no custom soundtracks.';
-        this.assetsToDisplay = this.user?.soundtracks;
+        this.assetsToDisplay = this.notable?.soundtracks;
         break;
       case AssetType.backgroundVideo:
         this.headerText = 'Background videos';
@@ -39,7 +42,7 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
       case AssetType.brush:
         this.headerText = 'Custom brushes';
         this.emptyAssetsText = 'There are no custom brushes ';
-        this.assetsToDisplay = this.user?.brushes;
+        this.assetsToDisplay = this.notable?.brushes;
         break;
 
       default:
@@ -50,21 +53,15 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
   ngOnChanges(changes: SimpleChanges) {
     switch (this.assetType) {
       case AssetType.audio:
-        this.assetsToDisplay = changes.user.currentValue?.soundtracks;
+        this.assetsToDisplay = changes.notable.currentValue?.soundtracks;
         break;
       case AssetType.backgroundVideo:
         this.assetsToDisplay = [];
-        changes.user.currentValue?.backgrounds.map((item: NotableAssetDisplayed) => {
+        changes.notable.currentValue?.backgrounds.map((item: NotableAssetDisplayed) => {
           let count = 0;
           while (count++ < 3) {
             this.assetsToDisplay.push({
               ...item,
-              name:
-                (count === 1
-                  ? item.backgroundIntroName
-                  : count == 2
-                  ? item.backgroundLoopName
-                  : item.backgroundOutroName) || item.name,
               title: item.name,
               url:
                 count === 1 ? item.backgroundIntroUrl : count === 2 ? item.backgroundLoopUrl : item.backgroundOutroUrl,
@@ -79,7 +76,7 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
         });
         break;
       case AssetType.brush:
-        this.assetsToDisplay = changes.user.currentValue?.brushes;
+        this.assetsToDisplay = changes.notable.currentValue?.brushes;
         break;
 
       default:
@@ -89,24 +86,19 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
 
   openUploadDialog() {
     if (this.assetType === AssetType.backgroundVideo) {
-      const data: UploadAssetDialogData = {
-        user: this.user,
-        assetType: this.assetType,
-        isGeneral: false,
-        isReassign: false,
-        isAlreadyAssignedNotable: true,
-      };
-
       this.dialog.open(BackgroundUploadDialogComponent, {
-        width: '600px',
         maxWidth: '95vw',
-        maxHeight: '90vh',
-        data,
+        maxHeight: '95vh',
+        data: {
+          notable: this.notable,
+          isAlreadyAssignedNotable: true,
+          mode: 'add',
+        } as BackgroundUploadDialogData,
         autoFocus: false,
       });
     } else {
       const data: UploadAssetDialogData = {
-        user: this.user,
+        user: this.notable,
         assetType: this.assetType,
         isGeneral: true,
         isReassign: false,

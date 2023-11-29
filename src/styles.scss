@@ -792,16 +792,18 @@ img {
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  padding: 2px 8px;
   gap: 10px;
   position: absolute;
   width: fit-content;
-  height: 20px;
   left: 8px;
   bottom: 8px;
-  background: rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(10px); /* Note: backdrop-filter has minimal browser support */
+  background: rgba(0, 0, 0, 0.7);
   border-radius: 20px;
+
+  &:not(:empty) {
+    padding: 2px 8px;
+    height: 20px;
+  }
 
   span {
     font-weight: 600;
@@ -813,7 +815,8 @@ img {
 
 .upload-assets-dialog {
   padding: 20px 24px 32px 24px;
-  width: 580px;
+  width: 95vw;
+  max-width: 580px;
   min-height: 520px;
   display: grid;
   align-content: flex-start;
@@ -865,29 +868,6 @@ img {
       color: #636363;
       font-weight: 700;
       margin-bottom: 12px;
-    }
-  }
-
-  mat-button-toggle-group {
-    mat-button-toggle {
-      background-color: #f6f6f6;
-      font-size: 14px;
-      line-height: 20px;
-      color: #272727;
-      font-weight: 600;
-      padding: 8px 6px;
-
-      &.mat-button-toggle-checked {
-        background: #373737;
-        color: #ffffff;
-      }
-
-      ::ng-deep {
-        .mat-button-toggle-label-content {
-          line-height: 40px;
-          padding: 0 16px;
-        }
-      }
     }
   }
 

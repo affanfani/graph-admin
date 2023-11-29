@@ -16,7 +16,14 @@
   <div class="inside-tab-wrapper">
     <app-assets-backgrounds *ngIf="tabService.tabEntity + 's' === tabs[0]"></app-assets-backgrounds>
     <app-assets-soundtracks *ngIf="tabService.tabEntity + 's' === tabs[1]"></app-assets-soundtracks>
-    <app-assets-brushes *ngIf="tabService.tabEntity + 's' === tabs[2]"></app-assets-brushes>
+    <app-intro-outro-videos
+      [assetType]="AssetType.backgroundIntroVideo"
+      *ngIf="tabService.tabEntity + 's' === tabs[2]"
+    ></app-intro-outro-videos>
+    <app-intro-outro-videos
+      [assetType]="AssetType.backgroundOutroVideo"
+      *ngIf="tabService.tabEntity + 's' === tabs[3]"
+    ></app-intro-outro-videos>
   </div>
 
   <mat-tab-nav-panel #tabPanel></mat-tab-nav-panel>

@@ -1,0 +1,25 @@
+<main class="p-6 text-[#373737]">
+  <header class="flex items-center justify-between mb-6">
+    <h2 class="text-xl font-bold mb-0">
+      Select {{ data.type === AssetType.backgroundIntroVideo ? 'intro' : 'outro' }} video
+    </h2>
+    <button (click)="dialogRef.close()" class="cursor-pointer" matTooltip="Cancel">
+      <img src="/assets/images/icons/close.svg" />
+    </button>
+  </header>
+
+  <section class="flex flex-col gap-2">
+    <p class="text-sm" *ngIf="data.assets.length === 0">No assets available. Please contact support.</p>
+    <article *ngFor="let asset of data.assets" class="flex flex-row items-center w-full">
+      <app-video-preview
+        class="w-28 min-w-[112px]"
+        [url]="asset.url"
+        [thumbnailUrl]="asset.thumbnailUrl"
+      ></app-video-preview>
+      <span class="text-sm font-semibold ml-2">{{ asset.name }}</span>
+      <div class="ml-auto pl-2">
+        <button mat-flat-button color="accent" (click)="dialogRef.close(asset)" class="!min-w-0">Select</button>
+      </div>
+    </article>
+  </section>
+</main>
