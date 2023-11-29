@@ -74,10 +74,6 @@
       <i></i>
     </button>
     <mat-menu #requestPaymentStatusMenu="matMenu" xPosition="before" class="menu-wrapper">
-      <button mat-menu-item (click)="sortByStatusOnly(requestPaymentStatus.PENDING)">
-        <span class="text-capitalize">{{ requestPaymentStatus.PENDING }}</span>
-        <i *ngIf="activeStatus === requestPaymentStatus.PENDING" class="icon">check</i>
-      </button>
       <button mat-menu-item (click)="sortByStatusOnly(requestPaymentStatus.WAITING_FOR_QUEUE)">
         <span class="text-capitalize">{{ requestPaymentStatus.WAITING_FOR_QUEUE }}</span>
         <i *ngIf="activeStatus === requestPaymentStatus.WAITING_FOR_QUEUE" class="icon">check</i>
@@ -89,6 +85,10 @@
       <button mat-menu-item (click)="sortByStatusOnly(requestPaymentStatus.PAID)">
         <span class="text-capitalize">{{ requestPaymentStatus.PAID }}</span>
         <i *ngIf="activeStatus === requestPaymentStatus.PAID" class="icon">check</i>
+      </button>
+      <button mat-menu-item (click)="sortByStatusOnly(requestPaymentStatus.UNNACEPTED)">
+        <span class="text-capitalize">{{ requestPaymentStatus.UNNACEPTED }}</span>
+        <i *ngIf="activeStatus === requestPaymentStatus.UNNACEPTED" class="icon">check</i>
       </button>
       <button mat-menu-item (click)="sortByStatusOnly(requestPaymentStatus.REFUNDED)">
         <span class="text-capitalize">{{ requestPaymentStatus.REFUNDED }}</span>
@@ -102,9 +102,9 @@
         <span class="text-capitalize">{{ requestPaymentStatus.EXPIRED }}</span>
         <i *ngIf="activeStatus === requestPaymentStatus.EXPIRED" class="icon">check</i>
       </button>
-      <button mat-menu-item (click)="sortByStatusOnly(requestPaymentStatus.UNNACEPTED)">
-        <span class="text-capitalize">{{ requestPaymentStatus.UNNACEPTED }}</span>
-        <i *ngIf="activeStatus === requestPaymentStatus.UNNACEPTED" class="icon">check</i>
+      <button mat-menu-item (click)="sortByStatusOnly(requestPaymentStatus.PENDING)">
+        <span class="text-capitalize">{{ requestPaymentStatus.PENDING }}</span>
+        <i *ngIf="activeStatus === requestPaymentStatus.PENDING" class="icon">check</i>
       </button>
     </mat-menu>
   </ng-container>
