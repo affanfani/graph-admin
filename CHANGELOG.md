@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.12.0](https://bitbucket.org/tapptitude/graph-admin/compare/v1.11.3...v1.12.0) (2023-11-29)
+
+
+### Features
+
+* **GRAP-1012:** add decline report reason ([2f9f30c](https://bitbucket.org/tapptitude/graph-admin/commit/2f9f30c29e0a95a88e6ea7462fabcb371019bb27))
+* **GRAP-1012:** add decline report reason ([84483cf](https://bitbucket.org/tapptitude/graph-admin/commit/84483cf0904f6620c622246a690456244150d6dc))
+* **GRAP-1012:** add decline report reason ([8ec5ac9](https://bitbucket.org/tapptitude/graph-admin/commit/8ec5ac9f797c6d6fdb57badde6f00ac88d83f9e7))
+* **GRAP-1076:** refund orders improvement ([cd7e263](https://bitbucket.org/tapptitude/graph-admin/commit/cd7e2633085a0e6b7acca2e0fce7e66286fba616))
+* **GRAP-667:** add unnacepted payment status filter ([a505528](https://bitbucket.org/tapptitude/graph-admin/commit/a505528c520e6f910defa4bc34e3d18933531989))
+* **GRAP-667:** add unnacepted payment status filter ([5dc3428](https://bitbucket.org/tapptitude/graph-admin/commit/5dc34284a9140bb595c07a7e17893e6adfbe25af))
+* **GRAP-667:** add unnacepted payment status flow ([f9e7e0d](https://bitbucket.org/tapptitude/graph-admin/commit/f9e7e0df270b0d050899cdb0f25939c15f38767d))
+* **GRAP-667:** add waiting for queue and on hold payment statuses filter for orders ([34600c6](https://bitbucket.org/tapptitude/graph-admin/commit/34600c67c4925c6fd22ec2f5c047dae57f4a451b))
+* **GRAP-667:** add waiting for queue and on hold payment statuses filter for orders ([1404dce](https://bitbucket.org/tapptitude/graph-admin/commit/1404dceb6733e531e8a30d0c80912a51165b6a62))
+* **GRAP-667:** fix merge conflicts ([f905818](https://bitbucket.org/tapptitude/graph-admin/commit/f905818b84132c7f54dc3a596dc1a05ef2e845c7))
+* **GRAP-987:** limit number of requests for notable ([720adaf](https://bitbucket.org/tapptitude/graph-admin/commit/720adaf48d605fa1e46a5f9f9c4e5fc4c921bca3))
+
 ## [1.11.3](https://bitbucket.org/tapptitude/graph-admin/compare/v1.11.2...v1.11.3) (2023-11-15)
 
 
