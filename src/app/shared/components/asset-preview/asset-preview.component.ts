@@ -1,6 +1,6 @@
 import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { AssetType, BackgroundTextPosition } from '../../models/asset';
+import { AssetType, BackgroundTextPosition, BackgroundType } from '../../models/asset';
 import { AssetResponseDto } from '../../services/assets.service';
 import { ImageVideoOverlayService } from '../../services/overlay-video.service';
 import { BrushDefinition } from '../../utils/constants';
@@ -28,6 +28,7 @@ export class AssetPreviewComponent implements OnInit {
   AssetType = AssetType;
   isAssetLoaded = false;
 
+  BackgroundType = BackgroundType;
   BackgroundTextPosition = BackgroundTextPosition;
   backgroundTextPosition = BackgroundTextPosition.LEFT;
 
