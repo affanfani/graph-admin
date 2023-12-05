@@ -16,7 +16,7 @@
         (saveRenameChange)="saveRenameChangeAsset($event, i)"
         (removeItemChange)="removeItem($event, i)"
         (backgroundTextPositionChange)="saveItemBackgroundTextPosition(asset, $event)"
-        [user]="user"
+        [notable]="notable"
         [isInputDisabled]="asset.type === AssetType.backgroundVideo"
         [hideRemove]="asset.type === AssetType.backgroundVideo && i % 3 !== 2"
         [hideEdit]="asset.type === AssetType.backgroundVideo && i % 3 !== 2"

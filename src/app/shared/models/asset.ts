@@ -13,6 +13,8 @@ export enum AssetType {
   brush = 'brush',
   brushDefinition = 'brushDefinition',
   soundtrackCategory = 'soundtrackCategory', // enforced
+  backgroundIntroVideo = 'backgroundIntroVideo',
+  backgroundOutroVideo = 'backgroundOutroVideo',
 }
 
 export enum BrushType {
@@ -34,19 +36,24 @@ export enum BackgroundTextPosition {
   RIGHT = 'Right',
 }
 
-export class CreateAssets {
-  assetsKeys: NotableAsset[];
-  notableId: string;
+export enum BackgroundType {
+  DYNAMIC_LEGACY = 'Dynamic legacy',
+  STATIC = 'Static',
+}
+
+export class CreateAssetsDto {
+  assets: NotableAsset[];
+  notableId?: string;
   soundtrackCategoryId?: string;
 }
 
-export class UpdateAssets {
-  assetsKeys: NotableAsset;
-  notableId: string;
+export class UpdateAssetsDto {
+  asset: NotableAsset;
+  notableId?: string;
 }
 
 export interface ReassignAssets {
-  assetsKeys: NotableAsset[];
+  assets: NotableAsset[];
   notableId?: string;
   soundtrackCategoryId?: string;
 }
@@ -62,10 +69,11 @@ export interface Asset {
   soundtrackCategoryId?: string;
   notableId: string;
   type: AssetType;
+  backgroundType?: BackgroundType;
   backgroundTextPosition?: BackgroundTextPosition;
   thumbnailKey?: string;
   thumbnailUrl?: string;
-  
+
   backgroundIntroKey?: string;
   backgroundIntroUrl?: string;
   backgroundIntroThumbnailKey?: string;
@@ -79,6 +87,10 @@ export interface Asset {
   backgroundOutroUrl?: string;
   backgroundOutroThumbnailKey?: string;
   backgroundOutroThumbnailUrl?: string;
+  backgroundStaticImageKey?: string;
+  backgroundStaticImageUrl?: string;
+  backgroundStaticImageThumbnailKey?: string;
+  backgroundStaticImageThumbnailUrl?: string;
 }
 
 export class GraphAssets {

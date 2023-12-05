@@ -13,8 +13,6 @@
               [accept]="acceptedMimeTypes.imageJpeg + ',' + acceptedMimeTypes.imagePng"
               (change)="fileDetails = $event"
               [dataType]="'image'"
-              [uploadKey]="data?.profilePictureKey"
-              [showInfo]="false"
               dataUrl="/assets/images/user-placeholder.svg"
             >
             </app-upload>
