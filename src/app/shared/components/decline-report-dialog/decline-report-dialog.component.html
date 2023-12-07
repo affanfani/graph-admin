@@ -1,0 +1,24 @@
+<section class="confirmation-dialog">
+  <h2 mat-dialog-title>{{ title }}</h2>
+  <div mat-dialog-content>
+    <p>{{ message }}</p>
+    <textarea
+      class="mt-6 w-full h-[116px]"
+      placeholder="Type here..."
+      maxlength="1000"
+      [(ngModel)]="declineDescription"
+    >
+    </textarea>
+  </div>
+  <div mat-dialog-actions>
+    <button mat-flat-button (click)="dialogRef.close(false)">{{ cancelMessage }}</button>
+    <button
+      mat-flat-button
+      [color]="color"
+      (click)="dialogRef.close(declineDescription)"
+      [disabled]="!declineDescription || declineDescription.length === 0"
+    >
+      {{ actionMessage }}
+    </button>
+  </div>
+</section>
