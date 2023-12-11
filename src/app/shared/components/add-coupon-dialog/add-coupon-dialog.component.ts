@@ -1,0 +1,71 @@
+import { Component, Inject, ViewChild } from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { AuthService } from '../../services/auth.service';
+import { TabService } from '../../services/tab.service';
+import { ToastService } from '../../services/toast.service';
+import { Coupon, CouponType, CouponTypeAll } from 'src/app/shared/models/coupon-model';
+import { CouponsService } from 'src/app/shared/services/coupons.service';
+
+export interface AddCouponDialogData extends Partial<Coupon> {
+  mode: 'add' | 'edit';
+  coupon?: Coupon;
+}
+
+@Component({
+  selector: 'app-add-coupon-dialog',
+  templateUrl: './add-coupon-dialog.component.html',
+  styleUrls: ['./add-coupon-dialog.component.scss'],
+})
+export class AddCouponDialogComponent {
+  error: any;
+  couponTypes = CouponTypeAll.map((item) => ({ label: item, value: item }));
+  isLoading: boolean;
+  CouponType = CouponType;
+  minDate = new Date();
+  coupon: Coupon;
+  isEditMode: boolean;
+  @ViewChild('couponForm') couponForm: HTMLFormElement;
+
+  constructor(
+    public dialogRef: MatDialogRef<AddCouponDialogComponent>,
+    private toastService: ToastService,
+    private authService: AuthService,
+    private couponService: CouponsService,
+    public tabService: TabService,
+    @Inject(MAT_DIALOG_DATA) public data: AddCouponDialogData,
+  ) {
+    this.isEditMode = data.mode === 'edit';
+    if (this.isEditMode && data.coupon) {
+      this.coupon = data.coupon;
+    } else {
+      this.coupon = { name: '', code: '', active: true, startDate: undefined, usage: undefined, value: undefined, type: CouponType.PERCENTAGE };
+    }
+  }
+
+  async onSaveChanges(): Promise<void> {
+    this.isLoading = true;
+    try {
+      if(this.coupon.type === CouponType.PERCENTAGE && this.coupon.value > 100){
+        this.couponForm.form.controls['value'].setErrors({'incorrect': true});
+        this.couponForm.form.controls['value'].markAsTouched();
+        this.error = 'The value cannot exceed 100%.'
+        return;
+      }
+      this.coupon.name = this.coupon.name.trim();
+      this.coupon.code = this.coupon.code.trim();
+      let newCoupon: Coupon;
+      if (this.isEditMode) {
+        newCoupon = await this.couponService.updateOne(this.coupon._id, this.coupon);
+      } else {
+        newCoupon = await this.couponService.addOne(this.coupon);
+      }
+      this.dialogRef.close({ hasAdded: true, couponId: newCoupon._id });
+      this.toastService.showSuccess(`Coupon ${this.isEditMode ? 'updated' : 'added'}`);
+    } catch (error) {
+      this.toastService.showError(error);
+    } finally {
+      this.isLoading = false;
+    }
+  }
+
+}

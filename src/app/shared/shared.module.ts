@@ -93,6 +93,9 @@ import { MoreActionsApplicantsComponent } from './components/more-actions-applic
 import { PictureOverlayComponent } from './components/picture-overlay/picture-overlay.component';
 import { SortByBooleanFieldComponent } from './components/sort-by-boolean-field/sort-by-boolean-field.component';
 import { DeclineReportDialogComponent } from './components/decline-report-dialog/decline-report-dialog.component';
+import { AddCouponDialogComponent } from 'src/app/shared/components/add-coupon-dialog/add-coupon-dialog.component';
+import { MatRadioModule } from '@angular/material/radio';
+
 registerLocaleData(localeEnGb);
 
 export const DATE_FORMATS: MatDateFormats = {
@@ -209,8 +212,9 @@ const usedModules = [
     FilterByApplicantWorkedBeforeComponent,
     MoreActionsApplicantsComponent,
     DeclineReportDialogComponent,
+    AddCouponDialogComponent,
   ],
-  imports: [CommonModule, ...materialModules, ...usedModules],
+  imports: [CommonModule, ...materialModules, ...usedModules, MatRadioModule],
   exports: [
     ...materialModules,
     ...usedModules,
@@ -287,4 +291,5 @@ const usedModules = [
     { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS },
   ],
 })
-export class SharedModule {}
+export class SharedModule {
+}
