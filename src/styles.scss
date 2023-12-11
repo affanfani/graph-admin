@@ -989,3 +989,38 @@ img {
     height: 20px !important;
   }
 }
+
+.input-with-icon {
+  display: grid;
+  grid-auto-flow: row;
+  align-items: center;
+  background: #ffffff;
+
+  span {
+    margin-left: 16px;
+    margin-bottom: -42px;
+    z-index: 10;
+    width: fit-content;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    color: #858585;
+    padding-right: 8px;
+  }
+
+  input {
+    border: 1px solid #dbdbdb !important;
+    background: #ffffff !important;
+    padding-left: 30px;
+    border: none;
+    text-align: right;
+
+    &:focus {
+      border: 1px solid #515151 !important;
+    }
+
+    &.ng-invalid.ng-touched {
+      border: 1px solid #f05252 !important;
+    }
+  }
+}

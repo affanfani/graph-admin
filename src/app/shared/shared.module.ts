@@ -96,6 +96,8 @@ import { BackgroundIntroOutroPickerDialogComponent } from './components/backgrou
 import { ImagePreviewComponent } from './components/image-preview/image-preview.component';
 import { ImageVideoOverlayComponent } from './components/image-video-overlay/image-video-overlay.component';
 import { DeclineReportDialogComponent } from './components/decline-report-dialog/decline-report-dialog.component';
+import { AddCouponDialogComponent } from 'src/app/shared/components/add-coupon-dialog/add-coupon-dialog.component';
+import { MatRadioModule } from '@angular/material/radio';
 
 registerLocaleData(localeEnGb);
 
@@ -216,8 +218,9 @@ const usedModules = [
     ImagePreviewComponent,
     ImageVideoOverlayComponent,
     DeclineReportDialogComponent,
+    AddCouponDialogComponent,
   ],
-  imports: [CommonModule, ...materialModules, ...usedModules],
+  imports: [CommonModule, ...materialModules, ...usedModules, MatRadioModule],
   exports: [
     ...materialModules,
     ...usedModules,
@@ -297,4 +300,5 @@ const usedModules = [
     { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS },
   ],
 })
-export class SharedModule {}
+export class SharedModule {
+}
