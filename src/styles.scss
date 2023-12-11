@@ -763,19 +763,11 @@ img {
   gap: 24px;
 
   .assets-wrapper {
-    display: grid;
-    grid-auto-flow: row;
+    display: flex;
+    flex-direction: column;
 
     &.is-background-video {
-      grid-template-columns: repeat(3, 262px);
-
-      app-asset {
-        &:last-child,
-        &:nth-last-child(2),
-        &:nth-last-child(3) {
-          border-bottom: none;
-        }
-      }
+      gap: 4px;
     }
   }
 

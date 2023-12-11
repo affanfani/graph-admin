@@ -11,17 +11,32 @@
     [class.is-background-video]="assetType === AssetType.backgroundVideo"
   >
     <ng-container *ngFor="let asset of assetsToDisplay; index as i">
-      <app-asset
-        [givenAsset]="asset"
-        (saveRenameChange)="saveRenameChangeAsset($event, i)"
-        (removeItemChange)="removeItem($event, i)"
-        (backgroundTextPositionChange)="saveItemBackgroundTextPosition(asset, $event)"
-        [notable]="notable"
-        [isInputDisabled]="asset.type === AssetType.backgroundVideo"
-        [hideRemove]="asset.type === AssetType.backgroundVideo && i % 3 !== 2"
-        [hideEdit]="asset.type === AssetType.backgroundVideo && i % 3 !== 2"
-        [shouldHaveWideEditArea]="false"
-      ></app-asset>
+      <ng-container *ngIf="asset.type === AssetType.backgroundVideo">
+        <div class="asset-preview">
+          <app-asset-preview [asset]="asset" class="is-video"></app-asset-preview>
+          <p>{{ asset.name }}</p>
+          <div class="flex items-center ml-auto gap-2">
+            <button mat-icon-button (click)="editBackgroundVideo(asset)">
+              <i class="icon w-[16px] h-[16px] !text-[16px] !leading-[16px]">edit</i>
+            </button>
+            <button mat-icon-button (click)="deleteBackgroundVideo(asset)" color="warn">
+              <i class="icon w-[16px] h-[16px] !text-[16px] !leading-[16px]">delete</i>
+            </button>
+          </div>
+        </div>
+      </ng-container>
+      <ng-container *ngIf="asset.type === AssetType.audio">
+        <app-asset
+          [givenAsset]="asset"
+          (saveRenameChange)="saveRenameChangeAsset($event, i)"
+          (removeItemChange)="removeItem($event, i)"
+          [notable]="notable"
+          [isInputDisabled]="false"
+          [hideRemove]="false"
+          [hideEdit]="false"
+          [shouldHaveWideEditArea]="false"
+        ></app-asset>
+      </ng-container>
     </ng-container>
   </div>
   <p class="no-assets" *ngIf="!assetsToDisplay?.length">{{ emptyAssetsText }}</p>

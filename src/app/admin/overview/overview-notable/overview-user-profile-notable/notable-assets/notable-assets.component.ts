@@ -1,16 +1,20 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { take } from 'rxjs';
 import {
   BackgroundUploadDialogComponent,
   BackgroundUploadDialogData,
 } from 'src/app/shared/components/background-upload-dialog/background-upload-dialog.component';
+import { ConfirmationDialogComponent } from 'src/app/shared/components/confirmation-dialog/confirmation-dialog.component';
 import {
   UploadAssetDialogData,
   UploadAssetsDialogComponent,
 } from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
-import { AssetType, BackgroundTextPosition } from 'src/app/shared/models/asset';
+import { Asset, AssetType, BackgroundTextPosition } from 'src/app/shared/models/asset';
 import { Notable, NotableAssetDisplayed, NotableAssetForUpdate } from 'src/app/shared/models/notable';
 import { AssetsService } from 'src/app/shared/services/assets.service';
+import { ConfirmationService } from 'src/app/shared/services/confirmation.service';
+import { ToastService } from 'src/app/shared/services/toast.service';
 
 @Component({
   selector: 'app-notable-assets',
@@ -26,7 +30,12 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
   emptyAssetsText: string;
   assetsToDisplay: NotableAssetDisplayed[] = [];
 
-  constructor(public dialog: MatDialog, private assetsService: AssetsService) {}
+  constructor(
+    public dialog: MatDialog,
+    private assetsService: AssetsService,
+    private confirmService: ConfirmationService,
+    private toast: ToastService
+  ) {}
 
   ngOnInit() {
     switch (this.assetType) {
@@ -56,24 +65,7 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
         this.assetsToDisplay = changes.notable.currentValue?.soundtracks;
         break;
       case AssetType.backgroundVideo:
-        this.assetsToDisplay = [];
-        changes.notable.currentValue?.backgrounds.map((item: NotableAssetDisplayed) => {
-          let count = 0;
-          while (count++ < 3) {
-            this.assetsToDisplay.push({
-              ...item,
-              title: item.name,
-              url:
-                count === 1 ? item.backgroundIntroUrl : count === 2 ? item.backgroundLoopUrl : item.backgroundOutroUrl,
-              thumbnailUrl:
-                count === 1
-                  ? item.backgroundIntroThumbnailUrl
-                  : count == 2
-                  ? item.backgroundLoopThumbnailUrl
-                  : item.backgroundOutroThumbnailUrl,
-            });
-          }
-        });
+        this.assetsToDisplay = changes.notable.currentValue?.backgrounds;
         break;
       case AssetType.brush:
         this.assetsToDisplay = changes.notable.currentValue?.brushes;
@@ -110,6 +102,33 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
         autoFocus: false,
       });
     }
+  }
+
+  editBackgroundVideo(asset: NotableAssetDisplayed) {
+    this.dialog
+      .open(BackgroundUploadDialogComponent, {
+        maxWidth: '95vw',
+        maxHeight: '95vh',
+        data: {
+          asset,
+          notableId: this.notable._id,
+          mode: 'edit',
+        } as BackgroundUploadDialogData,
+        autoFocus: false,
+      })
+      .afterClosed();
+  }
+
+  deleteBackgroundVideo(asset: NotableAssetDisplayed) {
+    this.confirmService.confirm({
+      onSuccess: async () => {
+        await this.assetsService.deleteMany([asset._id]);
+        this.toast.show('Asset deleted');
+      },
+      actionMessage: 'Delete video',
+      message: 'This action cannot be undone.',
+      title: `Remove ${asset.name} from video files?`,
+    });
   }
 
   async saveRenameChangeAsset(newName: string, index: number) {
