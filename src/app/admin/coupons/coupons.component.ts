@@ -10,7 +10,9 @@ import { PagedResponse } from 'src/app/shared/models/paged-response';
 import { untilDestroyed } from '@ngneat/until-destroy';
 import { TabService } from 'src/app/shared/services/tab.service';
 import { MatDialog } from '@angular/material/dialog';
-import { AddCouponDialogComponent } from 'src/app/shared/components/add-coupon-dialog/add-coupon-dialog.component';
+import {
+  AddOrEditCouponDialogComponent,
+} from 'src/app/shared/components/add-or-edit-coupon-dialog/add-or-edit-coupon-dialog.component';
 import dayjs from 'dayjs';
 import { ConfirmationService } from 'src/app/shared/services/confirmation.service';
 
@@ -63,20 +65,21 @@ export class CouponsComponent extends DataTableComponent<Coupon> implements OnIn
   }
 
   openAddCouponDialog() {
-    this.dialog.open(AddCouponDialogComponent, {
+    this.dialog.open(AddOrEditCouponDialogComponent, {
       width: '560px',
       data: {
-        mode: 'add'
+        mode: 'add',
       },
     });
   }
 
-  openEditCouponDialog(coupon: Coupon) {
-    this.dialog.open(AddCouponDialogComponent, {
+  openEditCouponDialog(coupon: Coupon, mouseEvent?: any) {
+    if (mouseEvent) mouseEvent.preventDefault();
+    this.dialog.open(AddOrEditCouponDialogComponent, {
       width: '560px',
       data: {
         mode: 'edit',
-        coupon: {...coupon},
+        coupon: { ...coupon },
       },
     });
   }

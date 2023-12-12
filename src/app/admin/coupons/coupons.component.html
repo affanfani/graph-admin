@@ -62,8 +62,15 @@
       <ng-container matColumnDef='actions'>
         <th mat-header-cell *matHeaderCellDef>Actions</th>
         <td mat-cell
-            *matCellDef='let row' (click)='deleteCoupon(row, $event)'>
-          <img class='w-6 h-6 stroke-red-500' src='/assets/images/icons/delete.svg'/>
+            *matCellDef='let row'>
+          <div class='flex gap-2'>
+            <img (click)='deleteCoupon(row, $event)' class='w-6 h-6 stroke-red-500'
+                 matTooltip="Delete"
+                 src='/assets/images/icons/delete.svg' />
+            <img (click)='openEditCouponDialog(row, $event)' class='w-6 h-6 stroke-red-500'
+                 matTooltip="Edit"
+                 src='/assets/images/icons/edit.svg' />
+          </div>
         </td>
       </ng-container>
 
