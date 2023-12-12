@@ -43,3 +43,8 @@ mat-radio-group {
 .dialog-header {
   margin-bottom: 0;
 }
+.disabled-input {
+  border: 1px solid #dbdbdb!important;
+  background-color: #fbfbfb!important;;
+  color: #858585;
+}

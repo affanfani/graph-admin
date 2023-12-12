@@ -27,7 +27,8 @@
             <div class='form-group w-full'>
               <label for='code'>Code</label>
               <input
-                [disabled]='data.mode === "edit"'
+                [class.disabled-input]='isEditMode'
+                [readOnly]='isEditMode'
                 [(ngModel)]='coupon.code'
                 type='text'
                 id='code'
@@ -36,6 +37,8 @@
                 maxlength='10'
                 #code
                 required
+                alphanumericOnly
+                capitalize
                 autocomplete='do-not-autofill'
               />
               <app-input-error>{{ code.validationMessage }}</app-input-error>
@@ -57,13 +60,12 @@
             <label for='code'>Usage</label>
             <input
               [(ngModel)]='coupon.usage'
-              [value]='coupon.usage || 0'
               placeholder='Insert number of times this coupon can be used'
               type='text'
               id='usage'
               name='usage'
-              min='0'
               numbersOnly
+              autocomplete='do-not-autofill'
               #usage
             />
             <app-input-error>{{ usage.validationMessage }}</app-input-error>
@@ -73,8 +75,10 @@
             <div class='form-group'>
               <label for='type'>Type</label>
               <mat-radio-group [(ngModel)]='coupon.type' name='type' id='type' #type>
-                <mat-radio-button *ngFor='let type of couponTypes'
-                                  [value]='type.value'>{{type.label}}</mat-radio-button>
+                <mat-radio-button
+                  [disabled]='isEditMode'
+                  *ngFor='let type of couponTypes'
+                  [value]='type.value'>{{type.label}}</mat-radio-button>
               </mat-radio-group>
             </div>
             <div class='form-group'>
@@ -82,6 +86,8 @@
               <div class='input-with-icon value-box w-20'>
                 <span>{{coupon.type === CouponType.PERCENTAGE ? '%' : '$'}}</span>
                 <input
+                  [class.disabled-input]='isEditMode'
+                  [readOnly]='isEditMode'
                   [(ngModel)]='coupon.value'
                   type='text'
                   id='value'
@@ -98,13 +104,13 @@
             </div>
 
           </div>
-          <div class='form-group'>
+          <div class='form-group max-w-fit'>
             <label for='isActive'>Status</label>
             <mat-slide-toggle
               name='isActive'
               id='isActive'
               [(ngModel)]='coupon.active'>
-              {{coupon.active ? '' : 'in'}}active
+              {{coupon.active ? 'enabled' : 'disabled'}}
             </mat-slide-toggle>
           </div>
 

@@ -6,17 +6,17 @@ import { ToastService } from '../../services/toast.service';
 import { Coupon, CouponType, CouponTypeAll } from 'src/app/shared/models/coupon-model';
 import { CouponsService } from 'src/app/shared/services/coupons.service';
 
-export interface AddCouponDialogData extends Partial<Coupon> {
+export interface AddOrEditCouponDialogData extends Partial<Coupon> {
   mode: 'add' | 'edit';
   coupon?: Coupon;
 }
 
 @Component({
-  selector: 'app-add-coupon-dialog',
-  templateUrl: './add-coupon-dialog.component.html',
-  styleUrls: ['./add-coupon-dialog.component.scss'],
+  selector: 'app-add-or-edit-coupon-dialog',
+  templateUrl: './add-or-edit-coupon-dialog.component.html',
+  styleUrls: ['./add-or-edit-coupon-dialog.component.scss'],
 })
-export class AddCouponDialogComponent {
+export class AddOrEditCouponDialogComponent {
   error: any;
   couponTypes = CouponTypeAll.map((item) => ({ label: item, value: item }));
   isLoading: boolean;
@@ -27,12 +27,12 @@ export class AddCouponDialogComponent {
   @ViewChild('couponForm') couponForm: HTMLFormElement;
 
   constructor(
-    public dialogRef: MatDialogRef<AddCouponDialogComponent>,
+    public dialogRef: MatDialogRef<AddOrEditCouponDialogComponent>,
     private toastService: ToastService,
     private authService: AuthService,
     private couponService: CouponsService,
     public tabService: TabService,
-    @Inject(MAT_DIALOG_DATA) public data: AddCouponDialogData,
+    @Inject(MAT_DIALOG_DATA) public data: AddOrEditCouponDialogData,
   ) {
     this.isEditMode = data.mode === 'edit';
     if (this.isEditMode && data.coupon) {
@@ -56,10 +56,11 @@ export class AddCouponDialogComponent {
       let newCoupon: Coupon;
       if (this.isEditMode) {
         newCoupon = await this.couponService.updateOne(this.coupon._id, this.coupon);
+        this.dialogRef.close({ hasChanged: true, couponId: newCoupon._id });
       } else {
         newCoupon = await this.couponService.addOne(this.coupon);
+        this.dialogRef.close({ hasAdded: true, couponId: newCoupon._id });
       }
-      this.dialogRef.close({ hasAdded: true, couponId: newCoupon._id });
       this.toastService.showSuccess(`Coupon ${this.isEditMode ? 'updated' : 'added'}`);
     } catch (error) {
       this.toastService.showError(error);

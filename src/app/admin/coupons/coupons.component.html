@@ -30,12 +30,12 @@
 
       <ng-container matColumnDef='name'>
         <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
-        <td mat-cell *matCellDef='let row' class='cell-right'>{{ row.name }}</td>
+        <td mat-cell *matCellDef='let row' class='name-display'>{{ row.name }}</td>
       </ng-container>
 
       <ng-container matColumnDef='code'>
         <th mat-header-cell *matHeaderCellDef mat-sort-header>Code</th>
-        <td mat-cell *matCellDef='let row' class='cell-right'>{{ row.code }}</td>
+        <td mat-cell *matCellDef='let row' class='text-primary'>{{ row.code }}</td>
       </ng-container>
 
       <ng-container matColumnDef='startDate'>
@@ -50,20 +50,29 @@
 
       <ng-container matColumnDef='value'>
         <th mat-header-cell *matHeaderCellDef mat-sort-header>Value</th>
-        <td mat-cell
+        <td mat-cell class='text-secondary'
             *matCellDef='let row'>{{ row.type === CouponType.PERCENTAGE ? row.value + '%' : '$' + row.value }}</td>
       </ng-container>
 
       <ng-container matColumnDef='active'>
         <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
-        <td mat-cell *matCellDef='let row'>{{ row.active ? 'Active' : 'Inactive' }}</td>
+        <td mat-cell *matCellDef='let row'>
+
+          <app-badge [color]="row.active ? 'active' : 'disabled'">{{ row.active ? 'enabled' : 'disabled' }}</app-badge>
       </ng-container>
 
       <ng-container matColumnDef='actions'>
         <th mat-header-cell *matHeaderCellDef>Actions</th>
         <td mat-cell
-            *matCellDef='let row' (click)='deleteCoupon(row, $event)'>
-          <img class='w-6 h-6 stroke-red-500' src='/assets/images/icons/delete.svg'/>
+            *matCellDef='let row'>
+          <div class='flex gap-2'>
+            <img (click)='deleteCoupon(row, $event)' class='w-4 h-4 stroke-red-500'
+                 matTooltip="Delete"
+                 src='/assets/images/icons/delete.svg' />
+            <img (click)='openEditCouponDialog(row, $event)' class='w-4 h-4 stroke-red-500'
+                 matTooltip="Edit"
+                 src='/assets/images/icons/edit.svg' />
+          </div>
         </td>
       </ng-container>
 

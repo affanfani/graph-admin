@@ -10,7 +10,9 @@ import { PagedResponse } from 'src/app/shared/models/paged-response';
 import { untilDestroyed } from '@ngneat/until-destroy';
 import { TabService } from 'src/app/shared/services/tab.service';
 import { MatDialog } from '@angular/material/dialog';
-import { AddCouponDialogComponent } from 'src/app/shared/components/add-coupon-dialog/add-coupon-dialog.component';
+import {
+  AddOrEditCouponDialogComponent,
+} from 'src/app/shared/components/add-or-edit-coupon-dialog/add-or-edit-coupon-dialog.component';
 import dayjs from 'dayjs';
 import { ConfirmationService } from 'src/app/shared/services/confirmation.service';
 
@@ -20,7 +22,7 @@ import { ConfirmationService } from 'src/app/shared/services/confirmation.servic
   styleUrls: ['./coupons.component.scss'],
 })
 export class CouponsComponent extends DataTableComponent<Coupon> implements OnInit {
-  displayedColumns = ['name', 'code', 'startDate', 'endDate', 'value', 'active', 'actions'];
+  displayedColumns = ['code', 'name', 'startDate', 'endDate', 'value', 'active', 'actions'];
   sortColumnType = SortColumnType;
   statusEntity = StatusEntity;
   CouponType = CouponType;
@@ -63,26 +65,27 @@ export class CouponsComponent extends DataTableComponent<Coupon> implements OnIn
   }
 
   openAddCouponDialog() {
-    this.dialog.open(AddCouponDialogComponent, {
+    this.dialog.open(AddOrEditCouponDialogComponent, {
       width: '560px',
       data: {
-        mode: 'add'
+        mode: 'add',
       },
     });
   }
 
-  openEditCouponDialog(coupon: Coupon) {
-    this.dialog.open(AddCouponDialogComponent, {
+  openEditCouponDialog(coupon: Coupon, mouseEvent?: any) {
+    if (mouseEvent) mouseEvent.stopPropagation();
+    this.dialog.open(AddOrEditCouponDialogComponent, {
       width: '560px',
       data: {
         mode: 'edit',
-        coupon: {...coupon},
+        coupon: { ...coupon },
       },
     });
   }
 
   parseDate(date?: Date) {
-    if (!date) return '';
+    if (!date) return '-';
     return dayjs(date).format('MMMM D, YYYY');
   }
 }
