@@ -389,6 +389,8 @@ export class BackgroundUploadDialogComponent implements OnInit {
       backgroundLoopKey: upload.key,
       backgroundLoopThumbnailKey: thumbnailUpload.key,
       backgroundLoopName: this.loopingVideo.filename,
+      width: upload.width,
+      height: upload.height,
     };
   }
 
@@ -431,6 +433,8 @@ export class BackgroundUploadDialogComponent implements OnInit {
       backgroundStaticImageKey: upload.key,
       backgroundStaticImageThumbnailKey: thumbnailUpload.key,
       backgroundStaticImageName: this.staticImage.filename,
+      width: this.staticImage.width,
+      height: this.staticImage.height,
     };
   }
 
