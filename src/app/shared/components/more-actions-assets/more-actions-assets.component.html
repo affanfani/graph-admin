@@ -8,6 +8,9 @@
         selectedItem.type === assetType.backgroundIntroVideo || selectedItem.type === assetType.backgroundOutroVideo
       "
       (click)="makeAssetDefault()"
+      [disabled]="selectedItem.status !== assetStatus.SHOWING"
+      matTooltip="Asset must not be disabled to be set as default"
+      [matTooltipDisabled]="selectedItem.status === assetStatus.SHOWING"
     >
       <span>Set as default</span>
     </button>

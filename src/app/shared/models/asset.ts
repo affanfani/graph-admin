@@ -91,6 +91,8 @@ export interface Asset {
   backgroundStaticImageUrl?: string;
   backgroundStaticImageThumbnailKey?: string;
   backgroundStaticImageThumbnailUrl?: string;
+  width?: number;
+  height?: number;
 }
 
 export class GraphAssets {

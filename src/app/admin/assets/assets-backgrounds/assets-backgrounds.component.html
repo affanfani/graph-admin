@@ -149,7 +149,16 @@
       </ng-container>
 
       <ng-container matColumnDef="backgroundType">
-        <th mat-header-cell *matHeaderCellDef>Type</th>
+        <th mat-header-cell *matHeaderCellDef>
+          <app-sort-by-status
+            [queryParams]="queryParams"
+            [setQueryParams]="setQueryParams"
+            [fragment]="constantsAssetTab.backgrounds"
+            columnName="backgroundType"
+            columnDisplayName="Type"
+            [statusEntityInput]="statusEntity.BACKGROUND_TYPE"
+          ></app-sort-by-status>
+        </th>
         <td mat-cell *matCellDef="let row; let i = index">
           <app-badge *ngIf="row.backgroundType" [color]="backgroundTypeColors[row.backgroundType]">
             {{ row.backgroundType === BackgroundType.STATIC ? 'Static' : 'Dynamic' }}
