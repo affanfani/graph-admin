@@ -431,6 +431,8 @@ export class BackgroundUploadDialogComponent implements OnInit {
       backgroundStaticImageKey: upload.key,
       backgroundStaticImageThumbnailKey: thumbnailUpload.key,
       backgroundStaticImageName: this.staticImage.filename,
+      width: this.staticImage.width,
+      height: this.staticImage.height,
     };
   }
 
