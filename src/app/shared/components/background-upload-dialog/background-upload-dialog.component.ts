@@ -373,8 +373,8 @@ export class BackgroundUploadDialogComponent implements OnInit {
       backgroundIntroKey: upload.key,
       backgroundIntroThumbnailKey: thumbnailUpload.key,
       backgroundIntroName: this.mainVideo.filename,
-      width: upload.width,
-      height: upload.height,
+      width: this.mainVideo.width,
+      height: this.mainVideo.height,
     };
   }
 
