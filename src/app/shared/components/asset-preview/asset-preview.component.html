@@ -1,6 +1,9 @@
 <div *ngIf="asset.type === AssetType.backgroundVideo" class="video-details" [appLoading]="isLoading">
   <ng-container
-    *ngIf="asset.backgroundType === BackgroundType.DYNAMIC_LEGACY || asset?.type.toString() === 'backgroundVideo'"
+    *ngIf="
+      asset.backgroundType === BackgroundType.DYNAMIC_LEGACY ||
+      (asset?.type === 'backgroundVideo' && asset?.backgroundType !== BackgroundType.STATIC)
+    "
   >
     <video
       class="thumbnail"
