@@ -1,5 +1,5 @@
 <div
-  class="container"
+  class="container px-3 flex-1 min-h-0 flex flex-col"
   appDragDrop
   [appLoading]="isLoading"
   [class.condensed]="condensed"
@@ -8,37 +8,41 @@
 >
   <div
     *ngIf="!hideFile && (fileDetails?.dataUrl || dataUrl)"
-    class="cursor-pointer"
+    class="cursor-pointer initial-image flex-1 min-h-0 flex flex-col"
     [class]="showSmallUploadArea ? 'img-wrapper center' : 'page-photo-upload'"
-    [class.initial-image]="(!!dataUrl && !fileDetails) || !showInfo"
     [ngClass]="shape"
     [class.cursor-default-important]="!!fileDetails"
   >
     <img
       *ngIf="(fileDetails?.type | isImage) || (dataType | isImage)"
-      class="picture"
+      class="picture min-h-0 max-w-full max-h-full"
       [src]="fileDetails?.dataUrl || dataUrl"
     />
 
-    <section [class.hide-element-display]="!isVideoFile()">
-      <div class="video-wrapper" [appLoading]="isLoading">
-        <video #videoElement>
+    <section [class.hide-element-display]="!isVideoFile()" class="flex flex-col flex-1 min-h-0">
+      <div
+        class="video-wrapper flex flex-col flex-1 min-h-0 items-center justify-center cursor-pointer"
+        (click)="playVideo($event)"
+      >
+        <video
+          class="max-w-full max-h-full min-h-0"
+          #videoElement
+          [currentTime]="videoDuration ? Math.floor(videoDuration / 2) : 0"
+        >
           <source [src]="fileDetails?.dataUrl || dataUrl" />
           Cannot play video file
         </video>
         <img
+          [matTooltip]="!isLoading && !videoElement.paused ? 'Pause video' : 'Play video'"
           [src]="
             !isLoading && !videoElement.paused
               ? '/assets/images/icons/pause-video-overlay.svg'
               : '/assets/images/icons/play-video-notable.svg'
           "
-          [matTooltip]="!isLoading && !videoElement.paused ? 'Pause video' : 'Play video'"
-          (click)="playVideo()"
-          class="cursor-pointer play-icon"
+          class="play-icon"
         />
         <div *ngIf="videoElement" class="video-duration">
-          <span *ngIf="!videoElement.duration" [appLoading]="!videoElement.duration"></span>
-          <span *ngIf="videoElement.duration"> {{ videoElement.duration | duration }} </span>
+          <span *ngIf="videoDuration"> {{ videoDuration | duration }} </span>
         </div>
       </div>
     </section>
@@ -50,21 +54,15 @@
       <img src="/assets/images/icons/trash-rounded.svg" matTooltip="Remove file" (click)="onCancel($event)" />
     </div>
   </div>
+
   <ng-container *ngIf="showSmallUploadArea">
     <div
       *ngIf="!fileDetails?.dataUrl && !dataUrl && userFullName"
-      class="cursor-pointer"
+      class="cursor-pointer initial-image"
       [class]="showSmallUploadArea ? 'img-wrapper center' : 'page-photo-upload'"
-      [class.initial-image]="(!!dataUrl && !fileDetails) || !showInfo"
       [ngClass]="shape"
     >
-      <app-avatar
-        width="140"
-        height="140"
-        [type]="'circle'"
-        [initialsFontSize]="'48px'"
-        [userFullName]="userFullName"
-      ></app-avatar>
+      <app-avatar [type]="'circle'" [initialsFontSize]="'48px'" [userFullName]="userFullName"></app-avatar>
     </div>
     <button class="photo-button">
       <img src="/assets/images/icons/choose-photo.svg" />
@@ -73,35 +71,22 @@
 
   <ng-container *ngIf="!showSmallUploadArea">
     <div
-      class="center no-file cursor-pointer {{ dataType }}"
+      class="center no-file cursor-pointer py-4 {{ dataType }}"
       *ngIf="(!fileDetails && !dataUrl) || hideFile"
       [class.has-image]="dataUrl"
       [ngClass]="shape"
     >
-      <div class="upload-text-and-icon">
-        <p class="message" *ngIf="message">{{ message }}</p>
-        <ng-container *ngIf="!allowBrowseFiles">
-          <img [src]="'/assets/images/icons/' + uploadIcon" />
-        </ng-container>
-        <ng-container *ngIf="allowBrowseFiles">
-          <p>or</p>
-          <div class="browse-files-text">
-            <p>Browse files</p>
-          </div>
-        </ng-container>
+      <div class="flex flex-col items-center">
+        <div class="flex flex-row items-center justify-center gap-3">
+          <img [src]="'/assets/images/icons/' + icons[dataType]" class="w-6" />
+          <p class="message" *ngIf="message">
+            {{ message }} or <span class="text-orange-500 hover:underline">click to browse</span>
+          </p>
+        </div>
+        <p *ngIf="supportMessage" class="!text-[11px] !text-gray-500">{{ supportMessage }}</p>
       </div>
     </div>
   </ng-container>
-
-  <div *ngIf="!hideFile && fileDetails && showInfo" class="file-info" (click)="$event.stopPropagation()">
-    <span class="type">{{ fileDetails.extension }}</span>
-    <p class="name">{{ fileDetails?.filename }}</p>
-    <p class="size">
-      {{ fileDetails?.size | filesize }}
-      <ng-container *ngIf="fileDetails.duration"> {{ fileDetails.duration | duration }}</ng-container>
-      <ng-container *ngIf="fileDetails.width"> ({{ fileDetails.width }} x {{ fileDetails.height }}px) </ng-container>
-    </p>
-  </div>
 
   <input
     type="file"

@@ -1,16 +1,15 @@
-import { Component, Inject, OnInit } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { Component, Inject, OnInit } from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { AssetType, CreateAssetsDto, ReassignAssets } from '../../models/asset';
 import { Notable, NotableAsset } from '../../models/notable';
-import { AssetType, CreateAssets, ReassignAssets } from '../../models/asset';
 import { UploadScope } from '../../models/upload';
 import { AssetResponseDto, AssetsService } from '../../services/assets.service';
 import { ToastService } from '../../services/toast.service';
 import { UploadService } from '../../services/upload.service';
-import { FileDetails } from '../upload/upload.component';
 import { HttpResultsScope } from '../select-http-input/select-http-input.component';
 import { EditSoundtracksCategoriesDialogData } from '../select-soundtrack-category-header/select-soundtrack-category-header.component';
-import { FileService } from '../../services/file.service';
+import { FileDetails } from '../upload/upload.component';
 
 export interface UploadAssetDialogData extends EditSoundtracksCategoriesDialogData {
   assetType: AssetType;
@@ -45,7 +44,6 @@ export class UploadAssetsDialogComponent implements OnInit {
     public dialogRef: MatDialogRef<UploadAssetsDialogComponent>,
     private uploadService: UploadService,
     private assetsService: AssetsService,
-    private fileService: FileService,
     private toastService: ToastService,
     @Inject(MAT_DIALOG_DATA) public data: UploadAssetDialogData
   ) {
@@ -78,7 +76,7 @@ export class UploadAssetsDialogComponent implements OnInit {
   async upload() {
     this.isLoading = true;
     try {
-      const assetsKeys: NotableAsset[] = [];
+      const assets: NotableAsset[] = [];
       let scope: UploadScope;
       switch (this.data.assetType) {
         case AssetType.audio:
@@ -103,15 +101,15 @@ export class UploadAssetsDialogComponent implements OnInit {
             },
           });
 
-          assetsKeys.push({
+          assets.push({
             key: uploadAssetFile.key,
             name: uploadAssetFile.upload.metadata.filename,
             type: this.data.assetType,
           });
         })
       );
-      const createAsset: CreateAssets = {
-        assetsKeys,
+      const createAsset: CreateAssetsDto = {
+        assets,
         ...(this.selectedNotableId && { notableId: this.selectedNotableId }),
         ...(this.data.isGeneral &&
           this.selectedSoundtrackCategoryId && {
@@ -148,7 +146,7 @@ export class UploadAssetsDialogComponent implements OnInit {
     try {
       this.isLoading = true;
       const reassignAssets: ReassignAssets = {
-        assetsKeys: this.data.partialAssets,
+        assets: this.data.partialAssets,
         ...(this.selectedNotableId && { notableId: this.selectedNotableId }),
         ...(this.selectedSoundtrackCategoryId && {
           soundtrackCategoryId: this.selectedSoundtrackCategoryId,

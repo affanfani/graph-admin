@@ -14,19 +14,19 @@ import { take } from 'rxjs/operators';
 import { AssetType, BackgroundTextPosition } from '../../models/asset';
 import { Notable } from '../../models/notable';
 import { AssetResponseDto } from '../../services/assets.service';
-import { OverlayVideoService } from '../../services/overlay-video.service';
-import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
+import { ImageVideoOverlayService } from '../../services/overlay-video.service';
 import {
-  EditBackgroundUploadDialogComponent,
-  EditBackgroundUploadDialogData,
-} from '../edit-background-upload-dialog/edit-background-upload-dialog.component';
+  BackgroundUploadDialogComponent,
+  BackgroundUploadDialogData,
+} from '../background-upload-dialog/background-upload-dialog.component';
+import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
 @Component({
   selector: 'app-asset',
   templateUrl: './asset.component.html',
   styleUrls: ['./asset.component.scss'],
 })
 export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
-  @Input() user: Notable;
+  @Input() notable: Notable;
   @Input() givenAsset: AssetResponseDto;
   @Input() isDisplayedOnTable = false;
   @Input() isOnModal = false;
@@ -66,7 +66,7 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
 
   constructor(
     public dialogConfirmation: MatDialog,
-    public overlayVideoService: OverlayVideoService,
+    public overlayVideoService: ImageVideoOverlayService,
     public dialog: MatDialog
   ) {}
 
@@ -139,18 +139,14 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
 
     event.target.blur();
 
-    const data: EditBackgroundUploadDialogData = {
-      assetType: AssetType.backgroundVideo,
-      partialAssets: this.givenAsset,
-      notableId: this.user._id,
-      backgroundVideosTitle: this.givenAsset?.title || this.givenAsset.name,
-    };
-
-    this.dialog.open(EditBackgroundUploadDialogComponent, {
-      width: '580px',
+    this.dialog.open(BackgroundUploadDialogComponent, {
       maxWidth: '95vw',
-      maxHeight: '92vh',
-      data,
+      maxHeight: '95vh',
+      data: {
+        notableId: this.notable._id,
+        asset: this.givenAsset,
+        mode: 'edit',
+      } as BackgroundUploadDialogData,
       autoFocus: false,
     });
   }
@@ -173,6 +169,8 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
         actionMessage += 'soundtrack';
         break;
       case AssetType.backgroundVideo:
+      case AssetType.backgroundIntroVideo:
+      case AssetType.backgroundOutroVideo:
         title += 'video files';
         actionMessage += 'video';
         break;
@@ -279,8 +277,10 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
         this.playPauseAudio();
         break;
       case this.allAssetTypes.backgroundVideo:
+      case this.allAssetTypes.backgroundIntroVideo:
+      case this.allAssetTypes.backgroundOutroVideo:
       case this.allAssetTypes.brush:
-        this.overlayVideoService.openVideoOverlay(this.givenAsset);
+        this.overlayVideoService.openOverlay(this.givenAsset.key, 'video');
         break;
       default:
         break;
@@ -288,8 +288,11 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
   }
 
   isVideoAsset() {
-    return (
-      this.givenAsset.type === this.allAssetTypes.backgroundVideo || this.givenAsset.type === this.allAssetTypes.brush
-    );
+    return [
+      AssetType.backgroundVideo,
+      AssetType.backgroundIntroVideo,
+      AssetType.backgroundOutroVideo,
+      AssetType.brush,
+    ].includes(this.givenAsset.type);
   }
 }

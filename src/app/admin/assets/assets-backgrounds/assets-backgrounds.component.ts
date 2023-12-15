@@ -4,17 +4,15 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DataTableComponent } from 'src/app/shared/components/data-table.component';
 import { SortColumnType } from 'src/app/shared/components/sort-by-column-name/sort-by-column-name.component';
 import { StatusEntity } from 'src/app/shared/components/sort-by-status/sort-by-status.component';
-import {
-  UploadAssetDialogData,
-  UploadAssetsDialogComponent,
-} from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
-import { Asset, AssetStatus, AssetType, BackgroundTextPosition } from 'src/app/shared/models/asset';
+import { Asset, AssetStatus, AssetType, BackgroundTextPosition, BackgroundType } from 'src/app/shared/models/asset';
 import { PagedResponse } from 'src/app/shared/models/paged-response';
 import { TableQueryParams } from 'src/app/shared/models/table-query-params';
 import { AssetsService } from 'src/app/shared/services/assets.service';
 import { TabService } from 'src/app/shared/services/tab.service';
 import { Constants } from 'src/app/shared/utils/constants';
-import { BackgroundUploadDialogComponent } from './background-upload-dialog/background-upload-dialog.component';
+import { BackgroundUploadDialogComponent } from '../../../shared/components/background-upload-dialog/background-upload-dialog.component';
+import { AuthService } from 'src/app/shared/services/auth.service';
+import { AdminType } from 'src/app/shared/models/admin';
 
 @UntilDestroy()
 @Component({
@@ -25,25 +23,59 @@ import { BackgroundUploadDialogComponent } from './background-upload-dialog/back
 export class AssetsBackgroundsComponent extends DataTableComponent<Asset> implements OnInit {
   assetStatus = AssetStatus;
   error: any;
-  displayedColumns = [
+
+  superadminColumns = [
     'select',
     'name',
     'backgroundTextPosition',
     'intro',
     'loop',
+    'staticImage',
+    'outro',
+    'status',
+    'backgroundType',
+    'notableInfo',
+    'createdAt',
+  ];
+  brokerColumns = [
+    'select',
+    'name',
+    'backgroundTextPosition',
+    'intro',
+    'staticImage',
     'outro',
     'status',
     'notableInfo',
     'createdAt',
   ];
+  displayedColumns: string[] = this.superadminColumns;
+
   assetType = AssetType;
   constantsAssetTab = Constants.assetsTabs;
   sortColumnType = SortColumnType;
   statusEntity = StatusEntity;
   BackgroundTextPosition = BackgroundTextPosition;
+  AdminType = AdminType;
+  BackgroundType = BackgroundType;
 
-  constructor(private assetsService: AssetsService, public tabService: TabService, public dialog: MatDialog) {
+  adminType: AdminType;
+
+  backgroundTypeColors = {
+    [BackgroundType.DYNAMIC_LEGACY]: 'active',
+    [BackgroundType.STATIC]: 'inactive',
+  };
+
+  constructor(
+    private authService: AuthService,
+    private assetsService: AssetsService,
+    public tabService: TabService,
+    public dialog: MatDialog
+  ) {
     super(assetsService, Constants.assetsTabs.backgrounds, true);
+    this.adminType = this.authService.user.type;
+    if (this.adminType !== AdminType.SUPERADMIN) {
+      this.displayedColumns = this.brokerColumns;
+    }
   }
 
   async ngOnInit() {
@@ -59,6 +91,8 @@ export class AssetsBackgroundsComponent extends DataTableComponent<Asset> implem
 
   async fetchData(params: TableQueryParams): Promise<PagedResponse<Asset>> {
     const data = await this.assetsService.getAll({
+      column: 'createdAt',
+      sortOrder: 'desc',
       ...params,
       assetType: AssetType.backgroundVideo,
     });
@@ -67,11 +101,10 @@ export class AssetsBackgroundsComponent extends DataTableComponent<Asset> implem
 
   openUploadDialog() {
     this.dialog.open(BackgroundUploadDialogComponent, {
-      width: '600px',
       maxWidth: '95vw',
-      maxHeight: '90vh',
+      maxHeight: '95vh',
       data: {
-        isReassign: false,
+        mode: 'add',
       },
       autoFocus: false,
     });
@@ -83,10 +116,6 @@ export class AssetsBackgroundsComponent extends DataTableComponent<Asset> implem
   }
 
   async saveItemBackgroundTextPosition(item: Asset) {
-    this.assetsService.updateOne(
-      item._id,
-      { backgroundTextPosition: item.backgroundTextPosition },
-      { skipTriggerChange: true }
-    );
+    this.assetsService.updateAsset(item._id, { asset: { backgroundTextPosition: item.backgroundTextPosition } });
   }
 }
