@@ -47,6 +47,7 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
       case AssetType.backgroundVideo:
         this.headerText = 'Background videos';
         this.emptyAssetsText = 'There are no background videos';
+        this.assetsToDisplay = this.notable?.backgrounds;
         break;
       case AssetType.brush:
         this.headerText = 'Custom brushes';
