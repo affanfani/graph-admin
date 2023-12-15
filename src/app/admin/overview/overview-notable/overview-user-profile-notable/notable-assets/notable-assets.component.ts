@@ -38,6 +38,7 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
   ) {}
 
   ngOnInit() {
+    console.log('this.notable?.backgrounds', this.notable?.backgrounds);
     switch (this.assetType) {
       case AssetType.audio:
         this.headerText = 'Custom Soundtracks';
@@ -47,6 +48,7 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
       case AssetType.backgroundVideo:
         this.headerText = 'Background videos';
         this.emptyAssetsText = 'There are no background videos';
+        this.assetsToDisplay = this.notable?.backgrounds;
         break;
       case AssetType.brush:
         this.headerText = 'Custom brushes';
