@@ -17,6 +17,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { MatRadioModule } from '@angular/material/radio';
 import { RouterModule } from '@angular/router';
 import { ErrorComponent } from './components/error/error.component';
 import { AvatarComponent } from './components/avatar/avatar.component';
@@ -96,6 +97,9 @@ import { BackgroundIntroOutroPickerDialogComponent } from './components/backgrou
 import { ImagePreviewComponent } from './components/image-preview/image-preview.component';
 import { ImageVideoOverlayComponent } from './components/image-video-overlay/image-video-overlay.component';
 import { DeclineReportDialogComponent } from './components/decline-report-dialog/decline-report-dialog.component';
+import { AddOrEditCouponDialogComponent } from 'src/app/shared/components/add-or-edit-coupon-dialog/add-or-edit-coupon-dialog.component';
+import { AlphanumericDirective } from 'src/app/shared/directives/alphanumeric.directive';
+import { CapitalizeDirective } from 'src/app/shared/directives/capitalize.directive';
 
 registerLocaleData(localeEnGb);
 
@@ -130,6 +134,7 @@ const materialModules = [
   MatTabsModule,
   MatButtonToggleModule,
   MatSlideToggleModule,
+  MatRadioModule,
 ];
 
 const usedModules = [
@@ -186,6 +191,8 @@ const usedModules = [
     TrackRecordComponent,
     AddAdminDialogComponent,
     NumbersOnlyDirective,
+    CapitalizeDirective,
+    AlphanumericDirective,
     ValidPhoneNumberDirective,
     GreaterThanZeroDirective,
     EditAdminDialogComponent,
@@ -216,6 +223,7 @@ const usedModules = [
     ImagePreviewComponent,
     ImageVideoOverlayComponent,
     DeclineReportDialogComponent,
+    AddOrEditCouponDialogComponent,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -259,6 +267,8 @@ const usedModules = [
     TrackRecordComponent,
     AddAdminDialogComponent,
     NumbersOnlyDirective,
+    CapitalizeDirective,
+    AlphanumericDirective,
     ValidPhoneNumberDirective,
     GreaterThanZeroDirective,
     EditAdminDialogComponent,
