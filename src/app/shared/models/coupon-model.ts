@@ -16,4 +16,5 @@ export interface Coupon extends BaseModel {
   type?: CouponType
   value: number;
   active: boolean;
+  usedCount?: { count: number};
 }

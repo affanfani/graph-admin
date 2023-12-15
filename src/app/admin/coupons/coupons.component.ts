@@ -22,7 +22,7 @@ import { ConfirmationService } from 'src/app/shared/services/confirmation.servic
   styleUrls: ['./coupons.component.scss'],
 })
 export class CouponsComponent extends DataTableComponent<Coupon> implements OnInit {
-  displayedColumns = ['code', 'name', 'startDate', 'endDate', 'value', 'active', 'actions'];
+  displayedColumns = ['code', 'name', 'startDate', 'endDate', 'value', 'usedCount', 'active', 'actions'];
   sortColumnType = SortColumnType;
   statusEntity = StatusEntity;
   CouponType = CouponType;
