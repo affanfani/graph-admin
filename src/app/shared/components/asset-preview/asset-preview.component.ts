@@ -35,7 +35,6 @@ export class AssetPreviewComponent implements OnInit {
   constructor(public dialogConfirmation: MatDialog, public overlayVideoService: ImageVideoOverlayService) {}
 
   ngOnInit(): void {
-    console.log('asset', this.asset);
     if ('key' in this.asset && this.asset.key) {
       this.assetId = this.asset.key.toString();
     }

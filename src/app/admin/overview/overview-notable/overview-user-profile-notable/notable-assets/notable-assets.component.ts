@@ -38,7 +38,6 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
   ) {}
 
   ngOnInit() {
-    console.log('this.notable?.backgrounds', this.notable?.backgrounds);
     switch (this.assetType) {
       case AssetType.audio:
         this.headerText = 'Custom Soundtracks';
