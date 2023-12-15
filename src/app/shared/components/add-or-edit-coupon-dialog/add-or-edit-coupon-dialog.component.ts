@@ -5,6 +5,7 @@ import { TabService } from '../../services/tab.service';
 import { ToastService } from '../../services/toast.service';
 import { Coupon, CouponType, CouponTypeAll } from 'src/app/shared/models/coupon-model';
 import { CouponsService } from 'src/app/shared/services/coupons.service';
+import dayjs from 'dayjs';
 
 export interface AddOrEditCouponDialogData extends Partial<Coupon> {
   mode: 'add' | 'edit';
@@ -67,6 +68,11 @@ export class AddOrEditCouponDialogComponent {
     } finally {
       this.isLoading = false;
     }
+  }
+
+  getMinEndDate = () => {
+    const fromDate = this.coupon.startDate ?? new Date();
+    return dayjs(fromDate).add(1,'day').toDate()
   }
 
 }
