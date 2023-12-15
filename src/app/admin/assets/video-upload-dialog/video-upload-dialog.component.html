@@ -1,0 +1,46 @@
+<form #assetForm="ngForm" class="upload-assets-dialog">
+  <div class="header-row">
+    <p>{{ title }}</p>
+    <button [appLoading]="isLoading">
+      <img src="/assets/images/icons/close.svg" matTooltip="Cancel" (click)="cancel()" class="cursor-pointer" />
+    </button>
+  </div>
+
+  <div class="content" [appLoading]="isLoading">
+    <div class="form-group">
+      <label for="title">Title</label>
+      <input
+        [(ngModel)]="assetTitle"
+        type="text"
+        placeholder="Title"
+        id="title"
+        name="title"
+        required
+        maxlength="200"
+        autocomplete="do-not-autofill"
+      />
+      <app-input-error>Title is invalid.</app-input-error>
+    </div>
+
+    <div class="form-group">
+      <label>Intro video</label>
+      <app-upload
+        [showSmallUploadArea]="false"
+        [showActions]="true"
+        [accept]="AcceptedMimeTypes.videoAccepted"
+        message="Drag and drop video files here or"
+        dataType="video"
+        (change)="setFile($event)"
+        [fileDetails]="videoFile"
+      ></app-upload>
+    </div>
+  </div>
+
+  <app-error [error]="error"></app-error>
+
+  <div class="actions">
+    <button (click)="upload()" [disabled]="!videoFile || isLoading || !assetTitle">
+      <span>Upload</span>
+    </button>
+  </div>
+</form>

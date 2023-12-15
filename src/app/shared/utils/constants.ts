@@ -28,6 +28,8 @@ export class Constants {
     backgrounds: 'backgrounds',
     soundtracks: 'soundtracks',
     brushes: 'brushes', // not used
+    introVideos: 'introVideos',
+    outroVideos: 'outroVideos',
   };
 
   static brushes: BrushDefinition[] = [

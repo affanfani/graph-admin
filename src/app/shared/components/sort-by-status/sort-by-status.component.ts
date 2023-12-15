@@ -1,6 +1,6 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
-import { AssetStatus } from '../../models/asset';
+import { AssetStatus, BackgroundType } from '../../models/asset';
 import { NotableStatus } from '../../models/notable';
 import { RequestPaymentStatus, RequestStatus } from '../../models/request';
 import { TableUtils } from '../../utils/table.utils';
@@ -14,6 +14,7 @@ export enum StatusEntity {
   REQUEST_PAYMENT = 'request payment',
   APPLICANT = 'applicant',
   USER = 'user',
+  BACKGROUND_TYPE = 'background type',
 }
 
 @Component({
@@ -24,16 +25,17 @@ export enum StatusEntity {
 export class SortByStatusComponent implements OnChanges {
   @Input() queryParams: ParamMap;
   @Input() fragment: string | null;
-  @Input() columnName: 'status' | 'paymentStatus' = 'status';
+  @Input() columnName: string = 'status';
   @Input() columnDisplayName: string;
   @Input('setQueryParams') setQueryParams: (queryParams: any) => Promise<void>;
   @Input() statusEntityInput: StatusEntity;
 
-  requestStatus = RequestStatus;
-  requestPaymentStatus = RequestPaymentStatus;
-  assetStatus = AssetStatus;
-  applicantStatus = ApplicantStatus;
-  userStatus = UserStatus;
+  RequestStatus = RequestStatus;
+  RequestPaymentStatus = RequestPaymentStatus;
+  AssetStatus = AssetStatus;
+  ApplicantStatus = ApplicantStatus;
+  UserStatus = UserStatus;
+  BackgroundType = BackgroundType;
 
   statusEntity = StatusEntity;
 
@@ -69,7 +71,15 @@ export class SortByStatusComponent implements OnChanges {
   }
 
   async sortByStatusOnly(
-    status: AssetStatus | NotableStatus | RequestStatus | ApplicantStatus | UserStatus | RequestPaymentStatus | ''
+    status:
+      | AssetStatus
+      | NotableStatus
+      | RequestStatus
+      | ApplicantStatus
+      | UserStatus
+      | RequestPaymentStatus
+      | BackgroundType
+      | ''
   ) {
     if (this.activeStatus === status) {
       status = null;
@@ -80,12 +90,7 @@ export class SortByStatusComponent implements OnChanges {
       column: status === null ? null : this.columnName,
       sortOrder: null,
       start: 0,
-      ...(this.columnName === 'status' && {
-        status,
-      }),
-      ...(this.columnName === 'paymentStatus' && {
-        paymentStatus: status,
-      }),
+      [this.columnName]: status,
     });
   }
 }

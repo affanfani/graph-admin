@@ -1,19 +1,24 @@
 <div *ngIf="asset.type === AssetType.backgroundVideo" class="video-details" [appLoading]="isLoading">
-  <video [id]="assetId" [poster]="asset.backgroundLoopThumbnailUrl || asset.thumbnailUrl || ''" #element>
-    <source *ngIf="isAssetLoaded" type="video/mp4" [src]="asset.url || asset.key" />
-    Cannot play video file
-  </video>
+  <ng-container *ngIf="asset.backgroundType === BackgroundType.DYNAMIC_LEGACY">
+    <video class="thumbnail" [id]="assetId" [poster]="asset.backgroundLoopThumbnailUrl || asset.thumbnailUrl || ''" #element>
+      <source *ngIf="isAssetLoaded" type="video/mp4" [src]="asset.url || asset.key" />
+      Cannot play video file
+    </video>
 
-  <img
-    [src]="
-      !isLoading && !element.paused
-        ? '/assets/images/icons/pause-video-overlay.svg'
-        : '/assets/images/icons/play-video.svg'
-    "
-    [matTooltip]="!isLoading && !element.paused ? 'Pause video' : 'Play video'"
-    (click)="loadAsset()"
-    class="cursor-pointer control-icon"
-  />
+    <img
+      [src]="
+        !isLoading && !element.paused
+          ? '/assets/images/icons/pause-video-overlay.svg'
+          : '/assets/images/icons/play-video.svg'
+      "
+      [matTooltip]="!isLoading && !element.paused ? 'Pause video' : 'Play video'"
+      (click)="loadAsset()"
+      class="cursor-pointer control-icon"
+    />
+  </ng-container>
+  <ng-container *ngIf="asset.backgroundType === BackgroundType.STATIC">
+    <img class="thumbnail" [src]="asset.backgroundStaticImageThumbnailUrl" />
+  </ng-container>
 </div>
 
 <div *ngIf="asset.type === AssetType.audio" class="audio-details">

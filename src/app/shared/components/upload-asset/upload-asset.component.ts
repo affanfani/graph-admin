@@ -62,6 +62,8 @@ export class UploadAssetComponent implements OnInit {
         this.acceptedFiles = AcceptedMimeTypes.audioAccepted;
         break;
       case AssetType.backgroundVideo:
+      case AssetType.backgroundIntroVideo:
+      case AssetType.backgroundOutroVideo:
         this.fileCategoryMessage = 'video files';
         this.iconDisplay = 'video';
         this.acceptedFiles = AcceptedMimeTypes.videoAccepted;

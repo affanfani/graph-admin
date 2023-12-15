@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.13.0](https://bitbucket.org/tapptitude/graph-admin/compare/v1.12.0...v1.13.0) (2023-12-15)
+
+
+### Features
+
+* coupons section ([2e9b3a0](https://bitbucket.org/tapptitude/graph-admin/commit/2e9b3a0aa24e8bc81792be883ffcd9ea431e4fa3))
+* **GRAP-1043,GRAP 1045:** intro video preview static vbgs ([af41bdf](https://bitbucket.org/tapptitude/graph-admin/commit/af41bdf3c9c5a2c840fbb7d079e642cf9f3f1063))
+* **GRAP-1043,GRAP 1045:** refactor upload vbgs modal add library intro and outro videos static vbgs ([f7c55ff](https://bitbucket.org/tapptitude/graph-admin/commit/f7c55ff615e7f6893c8a1682d8ace9b868ac5585))
+* **GRAP-1069:** fix merge conflict ([f96d2b4](https://bitbucket.org/tapptitude/graph-admin/commit/f96d2b48e28a7e1bf8491cee82e7a7d924295b4c))
+* number of uses column on coupons ([839bb03](https://bitbucket.org/tapptitude/graph-admin/commit/839bb03e13d4bb5bf5c6b412bb03998bd5f2c8a3))
+
+
+### Bug Fixes
+
+* dynamic legacy video width height ([de59531](https://bitbucket.org/tapptitude/graph-admin/commit/de59531768f8f85854adeb6289c9258193b05ec3))
+* **GRAP-1091,GRAP-1094,GRAP-1096:** set default, filter bg type, rework notable vbgs overview ([24dd712](https://bitbucket.org/tapptitude/graph-admin/commit/24dd7121b6535f2b4ebd442dded696d2d978b983))
+* min endDate ([392a3f8](https://bitbucket.org/tapptitude/graph-admin/commit/392a3f854cee95ee8961719b44fe3e17dc259b05))
+* pr changes ([4f45c5c](https://bitbucket.org/tapptitude/graph-admin/commit/4f45c5c0ce485b8f50ddf444798e8059c48c3840))
+* width height on a static background ([4fb1beb](https://bitbucket.org/tapptitude/graph-admin/commit/4fb1beb7aba34b27b9ec01d1b00c91b918675707))
+* width height on a static background ([f3d97da](https://bitbucket.org/tapptitude/graph-admin/commit/f3d97da5c6d6c64e9acc0db8266b5e7c82f82833))
+
 ## [1.12.0](https://bitbucket.org/tapptitude/graph-admin/compare/v1.11.3...v1.12.0) (2023-11-29)
 
 

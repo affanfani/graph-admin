@@ -3,7 +3,7 @@
   [imgPreloader]="src"
   [attr.alt]="alt"
   [ngClass]="{ square: type === 'square', circle: type === 'circle' }"
-  [ngStyle]="{ width: imgWidth, height: imgHeight }"
+  [ngStyle]="{ width: imgWidth, height: imgHeight, minWidth: imgWidth, minHeight: imgHeight }"
 />
 <i
   *ngIf="!src"
