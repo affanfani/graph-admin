@@ -69,7 +69,6 @@ import { PasswordConstraintsComponent } from './components/password-constraints/
 import { UploadAssetsDialogComponent } from './components/upload-assets-dialog/upload-assets-dialog.component';
 import { UploadAssetComponent } from './components/upload-asset/upload-asset.component';
 import { AssetComponent } from './components/asset/asset.component';
-import { VideoOverlayComponent } from './components/video-overlay/video-overlay.component';
 import { TrimFileExtensionPipe } from './pipes/trim-file-extension.pipe';
 import { QRCodeModule } from 'angularx-qrcode';
 import { MoreActionsAssetsComponent } from './components/more-actions-assets/more-actions-assets.component';
@@ -82,7 +81,6 @@ import { SortBySoundtrackCategoryComponent } from './components/sort-by-soundtra
 import { SortByStatusComponent } from './components/sort-by-status/sort-by-status.component';
 import { AssetPreviewComponent } from './components/asset-preview/asset-preview.component';
 import { LogoComponent } from './components/logo/logo.component';
-import { EditBackgroundUploadDialogComponent } from './components/edit-background-upload-dialog/edit-background-upload-dialog.component';
 import { TrimFileNamePipe } from './pipes/trim-file-name.pipe';
 import { LightboxModule } from 'ngx-lightbox';
 import { FilterByPlatformComponent } from './components/filter-by-platform/filter-by-platform.component';
@@ -92,7 +90,13 @@ import { FilterByApplicantWorkedBeforeComponent } from './components/filter-by-a
 import { MoreActionsApplicantsComponent } from './components/more-actions-applicants/more-actions-applicants.component';
 import { PictureOverlayComponent } from './components/picture-overlay/picture-overlay.component';
 import { SortByBooleanFieldComponent } from './components/sort-by-boolean-field/sort-by-boolean-field.component';
+import { VideoPreviewComponent } from './components/video-preview/video-preview.component';
+import { BackgroundIntroOutroPickerComponent } from './components/background-intro-outro-picker/background-intro-outro-picker.component';
+import { BackgroundIntroOutroPickerDialogComponent } from './components/background-intro-outro-picker-dialog/background-intro-outro-picker-dialog.component';
+import { ImagePreviewComponent } from './components/image-preview/image-preview.component';
+import { ImageVideoOverlayComponent } from './components/image-video-overlay/image-video-overlay.component';
 import { DeclineReportDialogComponent } from './components/decline-report-dialog/decline-report-dialog.component';
+
 registerLocaleData(localeEnGb);
 
 export const DATE_FORMATS: MatDateFormats = {
@@ -194,7 +198,6 @@ const usedModules = [
     SelectSoundtrackCategoryHeaderComponent,
     EditSoundtracksCategoriesDialogComponent,
     ItemSelectionTextComponent,
-    VideoOverlayComponent,
     PictureOverlayComponent,
     SortByColumnNameComponent,
     SortBySoundtrackCategoryComponent,
@@ -202,12 +205,16 @@ const usedModules = [
     SortByBooleanFieldComponent,
     AssetPreviewComponent,
     LogoComponent,
-    EditBackgroundUploadDialogComponent,
     FilterByPlatformComponent,
     FilterByApplicantTypeComponent,
     FilterByApplicantRoleComponent,
     FilterByApplicantWorkedBeforeComponent,
     MoreActionsApplicantsComponent,
+    VideoPreviewComponent,
+    BackgroundIntroOutroPickerComponent,
+    BackgroundIntroOutroPickerDialogComponent,
+    ImagePreviewComponent,
+    ImageVideoOverlayComponent,
     DeclineReportDialogComponent,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
@@ -264,7 +271,6 @@ const usedModules = [
     SelectSoundtrackCategoryHeaderComponent,
     EditSoundtracksCategoriesDialogComponent,
     ItemSelectionTextComponent,
-    VideoOverlayComponent,
     PictureOverlayComponent,
     SortByColumnNameComponent,
     SortBySoundtrackCategoryComponent,
@@ -272,12 +278,16 @@ const usedModules = [
     SortByBooleanFieldComponent,
     AssetPreviewComponent,
     LogoComponent,
-    EditBackgroundUploadDialogComponent,
     FilterByPlatformComponent,
     FilterByApplicantTypeComponent,
     FilterByApplicantRoleComponent,
     FilterByApplicantWorkedBeforeComponent,
     MoreActionsApplicantsComponent,
+    VideoPreviewComponent,
+    BackgroundIntroOutroPickerComponent,
+    BackgroundIntroOutroPickerDialogComponent,
+    ImagePreviewComponent,
+    ImageVideoOverlayComponent,
   ],
   providers: [
     {

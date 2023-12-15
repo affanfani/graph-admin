@@ -3,13 +3,21 @@
   [class.is-on-table]="isDisplayedOnTable"
   [class.is-audio]="givenAsset.type === allAssetTypes.audio"
   [class.is-soundtrack-category]="givenAsset.type === allAssetTypes.soundtrackCategory"
-  [class.is-background-video]="givenAsset.type === allAssetTypes.backgroundVideo"
+  [class.is-background-video]="
+    givenAsset.type === allAssetTypes.backgroundVideo ||
+    givenAsset.type === allAssetTypes.backgroundIntroVideo ||
+    givenAsset.type === allAssetTypes.backgroundOutroVideo
+  "
   [class.should-show-large-video]="shouldShowLargeVideo"
 >
   <div
     class="asset-wrapper-icon-text"
     [class.is-audio]="givenAsset.type === allAssetTypes.audio"
-    [class.is-background-video]="givenAsset.type === allAssetTypes.backgroundVideo"
+    [class.is-background-video]="
+      givenAsset.type === allAssetTypes.backgroundVideo ||
+      givenAsset.type === allAssetTypes.backgroundIntroVideo ||
+      givenAsset.type === allAssetTypes.backgroundOutroVideo
+    "
     [class.is-on-table]="isDisplayedOnTable"
     [class.should-show-large-video]="shouldShowLargeVideo"
   >
@@ -99,7 +107,11 @@
         <div class="item-details">
           <div
             class="asset-name"
-            [class.is-background-video]="givenAsset.type === allAssetTypes.backgroundVideo"
+            [class.is-background-video]="
+              givenAsset.type === allAssetTypes.backgroundVideo ||
+              givenAsset.type === allAssetTypes.backgroundIntroVideo ||
+              givenAsset.type === allAssetTypes.backgroundOutroVideo
+            "
             [class.wide-edit-area]="shouldHaveWideEditArea"
           >
             <input
@@ -124,25 +136,6 @@
               <button (click)="onCancelRename($event)">Cancel</button>
             </div>
           </div>
-
-          <!-- <div
-            class="background-text-position"
-            *ngIf="givenAsset.type === allAssetTypes.backgroundVideo && !isDisplayedOnTable"
-          >
-            <label>Text position:</label>
-            <mat-button-toggle-group
-              [(ngModel)]="backgroundTextPosition"
-              (ngModelChange)="backgroundTextPositionChange.emit($event)"
-              name="backgroundTextPosition"
-            >
-              <mat-button-toggle [value]="BackgroundTextPosition.LEFT">
-                {{ BackgroundTextPosition.LEFT }}
-              </mat-button-toggle>
-              <mat-button-toggle [value]="BackgroundTextPosition.RIGHT">
-                {{ BackgroundTextPosition.RIGHT }}
-              </mat-button-toggle>
-            </mat-button-toggle-group>
-          </div> -->
         </div>
       </div>
     </div>

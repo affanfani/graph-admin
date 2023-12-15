@@ -1,0 +1,17 @@
+<app-error [error]="error"></app-error>
+
+<section *ngIf="!isLoading">
+  <button mat-flat-button color="accent" *ngIf="!value" (click)="selectFromLibrary()">Select</button>
+
+  <div *ngIf="value" class="flex flex-row items-center w-full">
+    <app-video-preview
+      class="w-28 min-w-[112px]"
+      [url]="value.url"
+      [thumbnailUrl]="value.thumbnailUrl"
+    ></app-video-preview>
+    <span class="text-sm font-semibold ml-2">{{ value.name }}</span>
+    <div class="ml-auto pl-2" *ngIf="assets?.length > 1">
+      <button mat-flat-button color="accent" (click)="selectFromLibrary()">Change</button>
+    </div>
+  </div>
+</section>

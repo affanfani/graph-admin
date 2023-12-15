@@ -1,6 +1,19 @@
-.intro-video-delay {
-	width: 250px;
+app-error {
+	margin-top: 16px;
+	margin-bottom: -16px;
+}
 
+app-upload {
+  max-height: 120px;
+}
+
+.description {
+  font-size: 11px;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.intro-video-delay {
   input::-webkit-outer-spin-button,
   input::-webkit-inner-spin-button {
     display: none;
@@ -11,9 +24,15 @@
   input[type='number'] {
     -moz-appearance: textfield; /* Firefox */
   }
-
+  
   .suffix {
-    top: 30px;
+    top: unset;
+    bottom: 36px;
     transform: none;
+  }
+  
+  .ng-valid ~ .suffix,
+  .ng-untouched ~ .suffix {
+    bottom: 12px;
   }
 }

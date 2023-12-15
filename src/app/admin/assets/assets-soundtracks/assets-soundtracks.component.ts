@@ -32,7 +32,6 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
   assetType = AssetType;
   assetTabs = AssetTab;
   currentTab: AssetTab;
-  dialogRef: MatDialogRef<UploadAssetsDialogComponent, UploadAssetsDialogComponent>;
   partialAssets: AssetResponseDto[] = [];
   constantsAssetTab = Constants.assetsTabs;
   sortColumnType = SortColumnType;
@@ -104,7 +103,7 @@ export class AssetsSoundtracksComponent extends DataTableComponent<Asset> implem
       isReassign: false,
     };
 
-    this.dialogRef = this.dialog.open(UploadAssetsDialogComponent, {
+    this.dialog.open(UploadAssetsDialogComponent, {
       width: '560px',
       data,
       autoFocus: false,

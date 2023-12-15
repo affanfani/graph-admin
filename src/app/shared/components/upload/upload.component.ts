@@ -1,8 +1,18 @@
-import { Component, ElementRef, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  ElementRef,
+  EventEmitter,
+  Input,
+  OnChanges,
+  OnInit,
+  Output,
+  ViewChild,
+} from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { AssetType, BackgroundTextPosition } from '../../models/asset';
 import { AssetResponseDto } from '../../services/assets.service';
-import { OverlayVideoService } from '../../services/overlay-video.service';
+import { ImageVideoOverlayService } from '../../services/overlay-video.service';
 // import getBlobDuration from 'get-blob-duration';
 import { FileMetadata } from '../../models/upload';
 import { UploadService } from '../../services/upload.service';
@@ -41,10 +51,11 @@ export enum AcceptedMimeTypes {
   templateUrl: './upload.component.html',
   styleUrls: ['./upload.component.scss'],
 })
-export class UploadComponent implements OnChanges {
-  @ViewChild('videoElement') assetElement: ElementRef<HTMLVideoElement>;
-  // Message to display below the drag-and-drop area
+export class UploadComponent implements OnInit {
+  @ViewChild('videoElement') videoElement: ElementRef<HTMLVideoElement>;
+
   @Input() message;
+  @Input() supportMessage;
 
   // Accepted file mime types
   @Input() accept: string = AcceptedMimeTypes.all;
@@ -58,8 +69,11 @@ export class UploadComponent implements OnChanges {
   // Programmatically added file type
   @Input() dataType: 'image' | 'audio' | 'video' | null;
 
-  // Programmatically added file key
-  @Input() uploadKey: string;
+  icons = {
+    image: 'image.svg',
+    audio: 'music.svg',
+    video: 'video.svg',
+  };
 
   // If resizing the image, specify the maximum size in px (eg. max width / height is 1500px)
   @Input() imageMaxDimension = 1500;
@@ -74,9 +88,6 @@ export class UploadComponent implements OnChanges {
   @Input() resize = true;
 
   // Should show file details or not
-  @Input() showInfo = true;
-
-  // Should show file details or not
   @Input() showActions = false;
 
   // Condense paddings
@@ -86,12 +97,10 @@ export class UploadComponent implements OnChanges {
   @Input() showSmallUploadArea = true;
 
   // Default upload icon
-  @Input() uploadIcon = 'upload-picture.svg';
+  @Input() uploadIcon = 'image.svg';
 
   // User full name for displaying initials when empty dataUrl image
   @Input() userFullName: string;
-
-  @Input() allowBrowseFiles = false;
 
   // emits when file upload is finished and when file is canceled
   // emits an object with two properties
@@ -107,33 +116,24 @@ export class UploadComponent implements OnChanges {
   isLoading = false;
 
   selectedFile: any;
+  Math = Math;
 
   constructor(
-    private uploadService: UploadService,
     private sanitizer: DomSanitizer,
-    private overlayVideoService: OverlayVideoService
+    private overlayVideoService: ImageVideoOverlayService,
+    private cdr: ChangeDetectorRef
   ) {}
 
-  ngOnChanges(changes: SimpleChanges) {
-    if (changes.uploadKey && changes.uploadKey.previousValue !== changes.uploadKey.currentValue && this.uploadKey) {
-      // Get upload from API to display metadata
-      if (this.showInfo) {
-        this.loadFileMetadataFromApi();
-      }
-    }
+  get videoDuration() {
+    const val = this.fileDetails?.duration ?? this.videoElement?.nativeElement?.duration ?? 0;
+    return isNaN(val) ? 0 : val;
   }
 
-  async loadFileMetadataFromApi() {
-    try {
-      const upload = await this.uploadService.getUploadByKey(this.uploadKey);
-      if (upload.metadata) {
-        this.fileDetails = {
-          ...upload.metadata,
-          extension: upload.mimetype.split('/').pop(),
-        };
-      }
-    } catch (error) {
-      console.error(error);
+  ngOnInit(): void {
+    if (this.dataUrl) {
+      setTimeout(() => {
+        this.cdr.detectChanges();
+      }, 3000);
     }
   }
 
@@ -202,7 +202,6 @@ export class UploadComponent implements OnChanges {
     this.fileDetails = null;
     this.finalFileDetails = null;
     this.dataUrl = null;
-    this.uploadKey = null;
     // this.dataType = null;
     this.emitChanges();
     this.selectedFile = null;
@@ -356,12 +355,8 @@ export class UploadComponent implements OnChanges {
     return this.fileDetails?.type?.includes('video') || this?.dataType === 'video';
   }
 
-  playVideo() {
-    const asset: AssetResponseDto = {
-      key: (this.fileDetails?.dataUrl || this.dataUrl) as any,
-      name: this.fileDetails?.filename || '',
-      type: AssetType.backgroundVideo,
-    };
-    this.overlayVideoService.openVideoOverlay(asset);
+  playVideo(e: MouseEvent) {
+    e.stopPropagation();
+    this.overlayVideoService.openOverlay(this.fileDetails?.dataUrl || (this.dataUrl as any), 'video');
   }
 }
