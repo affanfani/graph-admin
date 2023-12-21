@@ -1,0 +1,43 @@
+<div class="flex flex-col transition duration-500">
+  <div class="gradient-border-top w-full overflow-hidden bg-white/[0.06] p-4">
+    <header class="flex items-start justify-between pb-8"><p class="text-[22px] font-normal leading-6">Choose Soundtrack</p></header>
+    <div class="px-6 -mx-6">
+      <drag-scroll class="w-[400px] h-[44px]">
+        <div class="flex" role="tablist" aria-orientation="horizontal">
+          <ng-container *ngFor="let sound of addOrEditRequestService.orderForm.notable?.soundtracks">
+            <button
+              class="whitespace-nowrap border-b px-5 py-[14px] text-sm font-medium uppercase leading-none tracking-wide transition-all border-b-transparent text-white/70"
+              [class.border-orange]="sound.soundtrackCategoryId === selectedSound.soundtrackCategoryId"
+              [class.text-white]="sound.soundtrackCategoryId === selectedSound.soundtrackCategoryId"
+              [class]="sound.soundtrackCategoryId === selectedSound ? 'bg-white/10' : ''"
+              role="tab"
+              type="button"
+              [tabindex]="sound.soundtrackCategoryId === selectedSound.soundtrackCategoryId ? -1 : 0"
+              (click)="selectCategory(sound)"
+            >
+              {{ sound.soundtrackCategoryName }}
+            </button>
+          </ng-container>
+        </div>
+      </drag-scroll>
+    </div>
+    <div class="mt-6 max-h-[341px]">
+      <div class="scrollbar-thin flex max-h-[341px] flex-col gap-6 overflow-y-auto pr-1">
+        <ng-container *ngFor="let sound of addOrEditRequestService.orderForm.notable?.soundtracks">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <button type="button" class="flex">
+                <div class="relative w-9 h-9">
+                  <img alt="Play" src="/assets/images/icons/play-rounded.svg" decoding="async" data-nimg="fill" />
+                </div>
+                <audio [src]="sound.url"></audio>
+              </button>
+              <p class="text-base">{{ sound.name }}</p>
+            </div>
+            <button class="border border-white/20 hover:bg-white/10 pt-2 pb-[7px] px-3 font-medium text-[11px] leading-none tracking-wider group/button inline-flex cursor-pointer items-center justify-center gap-2 uppercase transition text-white/80" type="button">Add</button>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</div>

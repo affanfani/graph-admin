@@ -1,9 +1,4 @@
-<form
-  *ngIf="!isEditingCategories"
-  #assetForm="ngForm"
-  class="upload-assets-dialog"
-  [class.is-assigning]="data.assetType !== assetType.brush"
->
+<form *ngIf="!isEditingCategories" #assetForm="ngForm" class="upload-assets-dialog" [class.is-assigning]="data.assetType !== assetType.brush">
   <div>
     <div class="header-row">
       <p>{{ uploadTitle }}</p>
@@ -12,33 +7,14 @@
       </button>
     </div>
 
-    <div
-      *ngIf="!this.data.isGeneral || (this.data.isReassign && this.data.assetType !== assetType.audio)"
-      [class]="assets?.length ? 'form-group assign-wrapper adjust-spacing' : 'form-group assign-wrapper'"
-    >
+    <div *ngIf="!this.data.isGeneral || (this.data.isReassign && this.data.assetType !== assetType.audio)" [class]="assets?.length ? 'form-group assign-wrapper adjust-spacing' : 'form-group assign-wrapper'">
       <div class="form-group">
         <label for="selectedNotable">Assign to</label>
-        <app-select-http-input
-          url="notables"
-          placeholder="Select a notable"
-          labelField="fullName"
-          valueField="_id"
-          imageField="profilePictureUrl"
-          additionalFields="profilePictureKey"
-          [(ngModel)]="selectedNotableId"
-          [httpResultsScopeInput]="httpResultsScope.NOTABLES"
-          [showCloseIconInput]="data.showCloseIcon"
-          name="selectedNotable"
-        >
-        </app-select-http-input>
+        <app-select-http-input url="notables" placeholder="Select a notable" labelField="fullName" valueField="_id" imageField="profilePictureUrl" additionalFields="profilePictureKey" [(ngModel)]="selectedNotableId" [httpResultsScopeInput]="httpResultsScope.NOTABLES" [showCloseIconInput]="data.showCloseIcon" name="selectedNotable"> </app-select-http-input>
       </div>
     </div>
 
-    <div
-      *ngIf="this.data.assetType === assetType.audio && this.data.isGeneral && !this.data.user"
-      class="form-group assign-wrapper"
-      [class.adjust-spacing]="assets?.length"
-    >
+    <div *ngIf="this.data.assetType === assetType.audio && this.data.isGeneral && !this.data.user" class="form-group assign-wrapper" [class.adjust-spacing]="assets?.length">
       <div class="form-group">
         <label for="selectedCategory">Category</label>
         <app-select-http-input
@@ -52,7 +28,7 @@
           [httpResultsScopeInput]="httpResultsScope.SOUNDTRACKS"
           [showCloseIconInput]="data.showCloseIcon"
           [typeToSearchTextInput]="'No category found. Start adding categories.'"
-          (emitSelectedSoundtrackCategoryId)="selectedSoundtrackCategoryId = $event"
+          (emitSelectedId)="selectedSoundtrackCategoryId = $event"
           name="selectedCategory"
         >
         </app-select-http-input>
@@ -61,41 +37,24 @@
 
     <div *ngIf="this.data.isReassign" class="to-upload-assets-dialog thin-scrollbar">
       <ng-container *ngFor="let partialAsset of data.partialAssets; index as i">
-        <app-asset
-          [isOnModal]="true"
-          [givenAsset]="partialAsset"
-          [isInputDisabled]="true"
-          [hideRemove]="true"
-        ></app-asset>
+        <app-asset [isOnModal]="true" [givenAsset]="partialAsset" [isInputDisabled]="true" [hideRemove]="true"></app-asset>
       </ng-container>
     </div>
 
     <div *ngIf="!this.data.isReassign" [appLoading]="isLoading">
-      <app-upload-asset
-        (changeFiles)="assets = $event"
-        [assetType]="data.assetType"
-        [isGeneralTab]="this.data.isGeneral"
-      >
-      </app-upload-asset>
+      <app-upload-asset (changeFiles)="assets = $event" [assetType]="data.assetType" [isGeneralTab]="this.data.isGeneral"> </app-upload-asset>
     </div>
     <app-error [error]="error"></app-error>
   </div>
 
-  <div
-    *ngIf="!this.data.isReassign && assets?.length && (selectedSoundtrackCategoryId || selectedNotableId)"
-    class="actions"
-  >
+  <div *ngIf="!this.data.isReassign && assets?.length && (selectedSoundtrackCategoryId || selectedNotableId)" class="actions">
     <button (click)="upload()" [appLoading]="isLoading">
       <span>Upload</span>
     </button>
   </div>
 
   <div *ngIf="this.data.isReassign" class="actions">
-    <button
-      (click)="reassignItems()"
-      [appLoading]="isLoading"
-      [disabled]="!selectedNotableId && !selectedSoundtrackCategoryId"
-    >
+    <button (click)="reassignItems()" [appLoading]="isLoading" [disabled]="!selectedNotableId && !selectedSoundtrackCategoryId">
       <span *ngIf="this.data.partialAssets.length < 2"> Move 1 item</span>
       <span *ngIf="this.data.partialAssets.length >= 2">Move {{ this.data.partialAssets.length }} items</span>
     </button>

@@ -40,7 +40,7 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
   @Input() httpResultsScopeInput: HttpResultsScope;
   @Input() showCloseIconInput = true;
   @Input() typeToSearchTextInput = 'Type to search';
-  @Output() emitSelectedSoundtrackCategoryId: EventEmitter<string> = new EventEmitter();
+  @Output() emitSelectedId: EventEmitter<string> = new EventEmitter();
 
   isAfterFirstOpen = false;
   isOpenedSelect = false;
@@ -59,10 +59,7 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
 
   itemsSubject = new Subject();
 
-  constructor(
-    private autocompleteService: AutocompleteService,
-    private soundtrackCategoryService: SoundtrackCategoryService
-  ) {
+  constructor(private autocompleteService: AutocompleteService, private soundtrackCategoryService: SoundtrackCategoryService) {
     super();
   }
 
@@ -202,12 +199,12 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
   }
 
   onChangeSelect(event) {
-    this.emitSelectedSoundtrackCategoryId.emit(event?._id ?? null);
+    this.emitSelectedId.emit(event?._id ?? null);
     this.isOpenedSelect = false;
   }
 
   onClearSelect() {
-    this.emitSelectedSoundtrackCategoryId.emit('');
+    this.emitSelectedId.emit('');
     this.isOpenedSelect = true;
     this.input = '';
     this.input$.next('');

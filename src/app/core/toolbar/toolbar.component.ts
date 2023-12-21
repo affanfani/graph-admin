@@ -15,7 +15,7 @@ export class ToolbarComponent implements OnInit {
 
   isMobile: boolean;
   pageName = 'Dashboard';
-  allAvailablePages = ['overview', 'dashboard', 'assets', 'orders', 'homepage', 'customers', 'coupons'];
+  allAvailablePages = ['overview', 'dashboard', 'assets', 'orders', 'homepage', 'customers', 'coupons', 'add-or-edit'];
   pageTitlesBySegment = {
     'consumer-homepage': 'homepage',
     overview: 'overview',

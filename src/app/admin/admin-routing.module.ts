@@ -43,8 +43,7 @@ const routes: Routes = [
         path: 'coupons',
         canActivate: [RoleGuard],
         data: { allowedTypes: [AdminType.SUPERADMIN] },
-        loadChildren: () =>
-          import('./coupons/coupons.module').then((m) => m.CouponsModule),
+        loadChildren: () => import('./coupons/coupons.module').then((m) => m.CouponsModule),
       },
       // {
       //   path: 'users',
@@ -58,7 +57,7 @@ const routes: Routes = [
       // },
     ],
   },
-  { path: 'users', loadChildren: () => import('./users/users.module').then(m => m.UsersModule) },
+  { path: 'users', loadChildren: () => import('./users/users.module').then((m) => m.UsersModule) },
 ];
 
 @NgModule({

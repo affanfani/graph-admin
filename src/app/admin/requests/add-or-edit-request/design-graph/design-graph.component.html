@@ -1,0 +1,40 @@
+<div class="flex flex-col w-full gap-4">
+  <div class="gradient-border-top w-full overflow-hidden bg-white/[0.06] p-4">
+    <div class="flex flex-col transition duration-500">
+      <p class="text-[22px] font-normal leading-6 mb-6 w-full">Choose Background</p>
+      <div class="scrollbar-thin grid max-h-[228px] grid-cols-2 gap-3 overflow-y-auto pr-1 text-[0px]">
+        <ng-container *ngFor="let bg of addOrEditRequestService.orderForm.notable.backgrounds">
+          <div class="relative h-[92px] cursor-pointer border transition hover:border-white !border-white" (click)="selectBackground(bg)">
+            <img [src]="bg.backgroundLoopThumbnailUrl || bg.backgroundStaticImageThumbnailUrl" alt="Background image" class="object-cover object-center w-full h-full" />
+            <div *ngIf="bg._id === addOrEditRequestService.orderForm?.setupGraphFormBackground?._id" class="relative bottom-[60%] left-[40%] -mb-6" style="width: 24px; height: 24px">
+              <img src="/assets/images/icons/check.svg" alt="Background image" class="object-cover object-center w-full h-full" />
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+  <div class="gradient-border-top w-full overflow-hidden bg-white/[0.06] p-4">
+    <div class="flex flex-col transition duration-500">
+      <p class="text-[22px] font-normal leading-6 mb-6 w-full">Choose Color</p>
+      <div class="pt-2 -mr-4 md:mr-0 indiana-scroll-container indiana-scroll-container--hide-scrollbars">
+        <div class="grid grid-cols-5 pr-4 -ml-2 md:pr-0">
+          <ng-container *ngFor="let brush of brushes">
+            <div (click)="selectBrushTexture(brush)" class="group flex min-w-[48px] cursor-pointer flex-col items-center gap-3">
+              <div
+                class="relative overflow-hidden rounded-full ring-1 ring-[#3D3F4E] ring-offset-4 ring-offset-dark transition-all group-hover:ring-2 h-[45px] w-[45px]"
+                [class.!ring-1]="brush._id === addOrEditRequestService.orderForm?.setupGraphFormBrushTexture?._id"
+                [class.!ring-offset-4]="brush._id === addOrEditRequestService.orderForm?.setupGraphFormBrushTexture?._id"
+                [class.!ring-white]="brush._id === addOrEditRequestService.orderForm?.setupGraphFormBrushTexture?._id"
+              >
+                <img [src]="brush.thumbnailUrl" alt="Rubin" class="object-cover object-center w-full h-full" />
+                <img *ngIf="brush._id === addOrEditRequestService.orderForm?.setupGraphFormBrushTexture?._id" src="/assets/images/icons/check.svg" class="w-[18px] h-[18px] relative bottom-[68%] left-[30%]" />
+              </div>
+              <p class="text-center text-[11px] font-bold uppercase leading-4 tracking-wide text-[#979798]">{{ brush.name }}</p>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

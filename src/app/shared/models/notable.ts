@@ -23,6 +23,7 @@ export interface NotableAsset {
   backgroundType?: BackgroundType;
 
   key?: string | ArrayBuffer | SafeResourceUrl;
+  url?: string;
   thumbnailKey?: string | ArrayBuffer | SafeResourceUrl;
 
   backgroundTextPosition?: BackgroundTextPosition;
