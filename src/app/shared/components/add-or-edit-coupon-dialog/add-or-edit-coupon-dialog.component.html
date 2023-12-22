@@ -44,6 +44,19 @@
               <app-input-error>{{ code.validationMessage }}</app-input-error>
             </div>
           </div>
+          <div class='add-coupon-row form-group w-full'>
+            <label for="notable">Notable</label>
+            <ng-select
+              [(ngModel)]="coupon.notableId"
+              [items]="notables"
+              bindLabel='fullName'
+              bindValue='_id'
+              placeholder="Select notable"
+              name="notable"
+              id='notable'
+            >
+            </ng-select>
+          </div>
           <div class='add-coupon-row'>
             <div class='form-group w-full'>
               <label for='start-date'>Start date</label>

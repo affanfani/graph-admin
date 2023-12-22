@@ -10,6 +10,7 @@ import dayjs from 'dayjs';
 export interface AddOrEditCouponDialogData extends Partial<Coupon> {
   mode: 'add' | 'edit';
   coupon?: Coupon;
+  notables: {_id: string; fullName: string}[];
 }
 
 @Component({
@@ -25,6 +26,7 @@ export class AddOrEditCouponDialogComponent {
   minDate = new Date();
   coupon: Coupon;
   isEditMode: boolean;
+  notables: {_id: string; fullName: string}[];
   @ViewChild('couponForm') couponForm: HTMLFormElement;
 
   constructor(
@@ -35,6 +37,7 @@ export class AddOrEditCouponDialogComponent {
     public tabService: TabService,
     @Inject(MAT_DIALOG_DATA) public data: AddOrEditCouponDialogData,
   ) {
+    this.notables = data.notables;
     this.isEditMode = data.mode === 'edit';
     if (this.isEditMode && data.coupon) {
       this.coupon = data.coupon;
