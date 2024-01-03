@@ -1,9 +1,9 @@
 <div class="w-full flex-row-wrapper custom-assets-wrapper">
   <div class="w-full flex-row-wrapper section-wrapper-text">
     <p>Latest graph</p>
-    <!-- <button>
+    <a class='font-bold text-accent text-sm' href="admin/orders?notableId={{user._id}}&status=delivered">
       <span>View all</span>
-    </button> -->
+    </a>
   </div>
   <div *ngIf="latestGraph" class="assets-wrapper">
     <app-asset [givenAsset]="video" [shouldShowLargeVideo]="true" [shouldHideActions]="true"></app-asset>
