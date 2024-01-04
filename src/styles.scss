@@ -1035,3 +1035,23 @@ img {
   border-image: linear-gradient(to right bottom, #33c08d, #e16d32, #ffb649);
   border-image-slice: 1;
 }
+
+.red-filter {
+  filter: invert(12%) sepia(34%) saturate(4494%) hue-rotate(343deg) brightness(95%) contrast(105%);
+}
+
+::-webkit-input-placeholder {
+  font-size: 14px !important;
+}
+
+::-moz-placeholder {
+  font-size: 14px !important;
+} /* firefox 19+ */
+
+:-ms-input-placeholder {
+  font-size: 14px !important;
+} /* ie */
+
+input:-moz-placeholder {
+  font-size: 14px !important;
+}

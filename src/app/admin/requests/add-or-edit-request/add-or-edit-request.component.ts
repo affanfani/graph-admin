@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { UntilDestroy } from '@ngneat/until-destroy';
+import { SuccessScreenComponent } from 'src/app/core/success-screen/success-screen.component';
 import { HttpResultsScope } from 'src/app/shared/components/select-http-input/select-http-input.component';
-import { Notable } from 'src/app/shared/models/notable';
 import { ORDER_TABS, OrderFlowTab } from 'src/app/shared/models/request';
 import { AddOrEditRequestService } from 'src/app/shared/services/add-or-edit-request.service';
 import { NotableService } from 'src/app/shared/services/notable.service';
@@ -24,7 +25,7 @@ export class AddOrEditRequestComponent implements OnInit {
   });
   selectedNotableId: string;
 
-  constructor(public addOrEditRequestService: AddOrEditRequestService, private notableService: NotableService) {}
+  constructor(public addOrEditRequestService: AddOrEditRequestService, private notableService: NotableService, public dialog: MatDialog) {}
 
   async ngOnInit() {}
 
@@ -105,5 +106,17 @@ export class AddOrEditRequestComponent implements OnInit {
       default:
         return false;
     }
+  }
+
+  placeOrder() {
+    this.dialog.open(SuccessScreenComponent, {
+      width: '100vw',
+      height: '100vh',
+      maxWidth: '100vw',
+      data: {
+        // TODO: set order id
+        orderId: '112',
+      },
+    });
   }
 }

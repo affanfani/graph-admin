@@ -15,7 +15,7 @@ export class ToolbarComponent implements OnInit {
 
   isMobile: boolean;
   pageName = 'Dashboard';
-  allAvailablePages = ['overview', 'dashboard', 'assets', 'orders', 'homepage', 'customers', 'coupons', 'add-or-edit'];
+  allAvailablePages = ['overview', 'dashboard', 'assets', 'orders', 'homepage', 'customers', 'coupons'];
   pageTitlesBySegment = {
     'consumer-homepage': 'homepage',
     overview: 'overview',
@@ -26,12 +26,7 @@ export class ToolbarComponent implements OnInit {
     coupons: 'coupons',
   };
 
-  constructor(
-    private breakpointObserver: BreakpointObserver,
-    private router: Router,
-    public dialog: MatDialog,
-    protected adminUserService: AdminService
-  ) {}
+  constructor(private breakpointObserver: BreakpointObserver, private router: Router, public dialog: MatDialog, protected adminUserService: AdminService) {}
 
   ngOnInit() {
     this.updatePageNameInHeader();

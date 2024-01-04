@@ -7,15 +7,11 @@ import { DesignGraphComponent } from './design-graph/design-graph.component';
 import { MusicGraphComponent } from './music-graph/music-graph.component';
 import { RecipientGraphComponent } from './recipient-graph/recipient-graph.component';
 import { PreviewGraphComponent } from './preview-graph/preview-graph.component';
+import { InstructionsGraphComponent } from './instructions-graph/instructions-graph.component';
+import { ReviewGraphComponent } from './review-graph/review-graph.component';
 
 @NgModule({
-  declarations: [
-    AddOrEditRequestComponent,
-    DesignGraphComponent,
-    MusicGraphComponent,
-    RecipientGraphComponent,
-    PreviewGraphComponent,
-  ],
+  declarations: [AddOrEditRequestComponent, DesignGraphComponent, MusicGraphComponent, RecipientGraphComponent, PreviewGraphComponent, InstructionsGraphComponent, ReviewGraphComponent],
   imports: [CommonModule, AddOrEditRequestRoutingModule, SharedModule],
 })
 export class AddOrEditRequestModule {}

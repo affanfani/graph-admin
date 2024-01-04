@@ -15,10 +15,15 @@
                   <app-design-graph *ngIf="currentStep === OrderFlowTab.DESIGN"></app-design-graph>
                   <app-music-graph *ngIf="currentStep === OrderFlowTab.MUSIC"></app-music-graph>
                   <app-recipient-graph *ngIf="currentStep === OrderFlowTab.RECIPIENT"></app-recipient-graph>
+                  <app-instructions-graph *ngIf="currentStep === OrderFlowTab.INSTRUCTIONS"></app-instructions-graph>
+                  <app-review-graph *ngIf="currentStep === OrderFlowTab.REVIEW"></app-review-graph>
 
                   <div class="sticky bottom-0 left-0 flex justify-between px-4 py-5 bg-dark lg:px-0 max-w-[392px] w-full">
-                    <button class="border border-white/20 hover:bg-white/10 pt-[16px] pb-[14px] px-6 font-medium text-[12px] md:text-[14px] leading-none md:leading-4 tracking-wide group/button inline-flex cursor-pointer items-center justify-center gap-2 uppercase transition text-white" [class.invisible]="currentStep === OrderFlowTab.DESIGN" type="button" (click)="back()">Back</button
-                    ><button class="bg-white text-dark border border-white hover:bg-orange hover:border-orange hover:text-white pt-[16px] pb-[14px] px-6 font-medium text-[12px] md:text-[14px] leading-none md:leading-4 tracking-wide group/button inline-flex cursor-pointer items-center justify-center gap-2 uppercase transition" type="submit" (click)="next()">Next step</button>
+                    <button class="border border-white/20 hover:bg-white/10 pt-[16px] pb-[14px] px-6 font-medium text-[12px] md:text-[14px] leading-none md:leading-4 tracking-wide group/button inline-flex cursor-pointer items-center justify-center gap-2 uppercase transition text-white" [class.invisible]="currentStep === OrderFlowTab.DESIGN" type="button" (click)="back()">Back</button>
+                    <button *ngIf="currentStep !== OrderFlowTab.REVIEW" class="bg-white text-dark border border-white hover:bg-orange hover:border-orange hover:text-white pt-[16px] pb-[14px] px-6 font-medium text-[12px] md:text-[14px] leading-none md:leading-4 tracking-wide group/button inline-flex cursor-pointer items-center justify-center gap-2 uppercase transition" type="submit" (click)="next()">Next step</button>
+                    <button *ngIf="currentStep === OrderFlowTab.REVIEW" class="bg-white text-dark border border-white hover:bg-orange hover:border-orange hover:text-white pt-[16px] pb-[14px] px-6 font-medium text-[12px] md:text-[14px] leading-none md:leading-4 tracking-wide group/button inline-flex cursor-pointer items-center justify-center gap-2 uppercase transition" type="submit" (click)="placeOrder()">
+                      Place order
+                    </button>
                   </div>
                 </div>
               </section>
@@ -31,7 +36,7 @@
           <ng-container *ngFor="let step of steps">
             <div class="flex items-center gap-2">
               <span class="text-xs font-bold leading-3 tracking-wide uppercase cursor-default opacity-30" [class.text-orange]="step.isComplete" [class.!opacity-100]="step.isComplete">{{ step.name }}</span>
-              <div *ngIf="step.name !== OrderFlowTab.PAY" class="relative flex items-center mr-2 opacity-100" [class.!opacity-30]="!step.isComplete" style="width: 28px; height: 28px">
+              <div *ngIf="step.name !== OrderFlowTab.PAY" class="relative flex items-center mr-2 opacity-100 w-[28px] h-[28px]" [class.!opacity-30]="!step.isComplete">
                 <img alt="horizontal line icon" src="/assets/images/icons/line-white.svg" decoding="async" />
               </div>
             </div>

@@ -1,1 +1,49 @@
-<p>Recipient step</p>
+<div class="gradient-border-top w-full overflow-hidden bg-white/[0.06] p-4">
+  <header class="flex items-start justify-between pb-8"><p class="text-[22px] font-normal leading-6">Who is this Graph for?</p></header>
+  <div class="relative flex flex-col mb-10 gap-y-1">
+    <div class="flex">
+      <ng-container *ngFor="let person of requestGraphForPersonValues">
+        <button type="button" class="flex h-12 w-full flex-col items-center justify-center bg-white/[0.08] transition hover:bg-white/[0.08] border border-transparent" [class.!border-orange]="selectedTab === person" (click)="selectTab(person)">
+          <span class="text-xs font-bold leading-3 tracking-wide uppercase cursor-pointer">{{ person }}</span>
+        </button>
+      </ng-container>
+    </div>
+  </div>
+  <section *ngIf="selectedTab === RequestGraphForPerson.SOMEONE_ELSE">
+    <div class="relative flex flex-col my-4 gap-y-1">
+      <label class="text-sm" for="requestGraphForFirstName">To (first name): </label>
+      <input (blur)="onBlurForFirstName()" [(ngModel)]="requestGraphForFirstName" class="flex h-14 w-full border border-white/[0.12] bg-white/[0.08] py-3 text-lg leading-6 text-white transition placeholder:text-white placeholder:opacity-50 focus:border-white/[0.64] focus:ring-0" type="text" name="requestGraphForFirstName" id="requestGraphForFirstName" placeholder="To: Name" maxlength="50" />
+    </div>
+    <div class="flex gap-3">
+      <ng-container *ngFor="let pronoun of requestGraphForPronounValues">
+        <button type="button" class="h-8 px-2 transition border rounded cursor-pointer border-white/20 text-white/50" [class.!border-white]="requestGraphForToPronoun === pronoun" [class.!bg-white]="requestGraphForToPronoun === pronoun" [class.!text-dark]="requestGraphForToPronoun === pronoun" (click)="selectGraphForToPronoun(pronoun)">
+          <p class="text-base font-normal">{{ pronoun }}</p>
+        </button>
+      </ng-container>
+    </div>
+    <div class="relative flex flex-col my-4 gap-y-1">
+      <label class="text-sm" for="requestGraphFromFirstName">From (first name): </label>
+      <input (blur)="onBlurFromFirstName()" [(ngModel)]="requestGraphFromFirstName" class="flex h-14 w-full border border-white/[0.12] bg-white/[0.08] py-3 text-lg leading-6 text-white transition placeholder:text-white placeholder:opacity-50 focus:border-white/[0.64] focus:ring-0" type="text" name="requestGraphFromFirstName" id="requestGraphFromFirstName" placeholder="From: Name" maxlength="50" />
+    </div>
+    <div class="flex gap-3">
+      <ng-container *ngFor="let pronoun of requestGraphForPronounValues">
+        <button type="button" class="h-8 px-2 transition border rounded cursor-pointer border-white/20 text-white/50" [class.!border-white]="requestGraphFromToPronoun === pronoun" [class.!bg-white]="requestGraphFromToPronoun === pronoun" [class.!text-dark]="requestGraphFromToPronoun === pronoun" (click)="selectGraphFromToPronoun(pronoun)">
+          <p class="text-base font-normal">{{ pronoun }}</p>
+        </button>
+      </ng-container>
+    </div>
+  </section>
+  <section *ngIf="selectedTab === RequestGraphForPerson.MYSELF">
+    <div class="relative flex flex-col my-4 gap-y-1">
+      <label class="text-sm" for="requestGraphForFirstName">To (first name): </label>
+      <input (blur)="onBlurForFirstName()" [(ngModel)]="requestGraphForFirstName" class="flex h-14 w-full border border-white/[0.12] bg-white/[0.08] py-3 text-lg leading-6 text-white transition placeholder:text-white placeholder:opacity-50 focus:border-white/[0.64] focus:ring-0" type="text" name="requestGraphForFirstName" id="requestGraphForFirstName" placeholder="To: Name" maxlength="50" />
+    </div>
+    <div class="flex gap-3">
+      <ng-container *ngFor="let pronoun of requestGraphForPronounValues">
+        <button type="button" class="h-8 px-2 transition border rounded cursor-pointer border-white/20 text-white/50" [class.!border-white]="requestGraphForToPronoun === pronoun" [class.!bg-white]="requestGraphForToPronoun === pronoun" [class.!text-dark]="requestGraphForToPronoun === pronoun" (click)="selectGraphForToPronoun(pronoun)">
+          <p class="text-base font-normal">{{ pronoun }}</p>
+        </button>
+      </ng-container>
+    </div>
+  </section>
+</div>

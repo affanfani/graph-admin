@@ -3,12 +3,7 @@ import { COMMA, ENTER } from '@angular/cdk/keycodes';
 import { formatNumber, parseNumber, ParsedNumber } from 'libphonenumber-js';
 
 import { AcceptedMimeTypes, FileDetails } from 'src/app/shared/components/upload/upload.component';
-import {
-  Notable,
-  NotableAvailableForSigningStatus,
-  NotableProfession,
-  NotableStatus,
-} from 'src/app/shared/models/notable';
+import { Notable, NotableAvailableForSigningStatus, NotableProfession, NotableStatus } from 'src/app/shared/models/notable';
 import { NotableService } from 'src/app/shared/services/notable.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { StringUtils } from 'src/app/shared/utils/string.utils';
@@ -27,8 +22,9 @@ import { AuthService } from '../../../../shared/services/auth.service';
 import { AdminType } from '../../../../shared/models/admin';
 import { ConfirmationService } from 'src/app/shared/services/confirmation.service';
 
-export interface CreateUserProfileDialog {
+export interface SuccessScreenDialog {
   notableId?: string;
+  orderId?: string;
   hasCreatedAdminAccount?: boolean;
 }
 
@@ -80,8 +76,7 @@ export class AddOrEditNotableComponent {
     hasChangedProfilePicture: false,
     hasChangedIntroVideo: false,
   };
-  entityTooLargeMessage =
-    'Your upload exceeds the maximum allowed size. Maximum allowed size for profile picture is 1 MB compressed and 300 MB for each video file.';
+  entityTooLargeMessage = 'Your upload exceeds the maximum allowed size. Maximum allowed size for profile picture is 1 MB compressed and 300 MB for each video file.';
   notableBioTextLength = 500;
   toggleMaxRequestsInput = false;
 
@@ -141,10 +136,7 @@ export class AddOrEditNotableComponent {
   async onSubmit() {
     if (!this.notable.phone) delete this.notable.phone;
     if (!this.notable.email) delete this.notable.email;
-    if (
-      this.notable.graphWithVoiceOverPrice != null &&
-      (this.notable.graphWithVoiceOverPrice.toString() === '' || this.notable.graphWithVoiceOverPrice === 0)
-    ) {
+    if (this.notable.graphWithVoiceOverPrice != null && (this.notable.graphWithVoiceOverPrice.toString() === '' || this.notable.graphWithVoiceOverPrice === 0)) {
       delete this.notable.graphWithVoiceOverPrice;
     }
 
@@ -174,10 +166,7 @@ export class AddOrEditNotableComponent {
           if (this.notable.graphPrice !== TableUtils.convertCentsToDollars(this.editNotableData.notable.graphPrice)) {
             editedUser.graphPrice = TableUtils.convertDollarsToCents(this.notable.graphPrice);
           }
-          if (
-            this.notable.graphWithVoiceOverPrice !==
-            TableUtils.convertCentsToDollars(this.editNotableData.notable.graphWithVoiceOverPrice)
-          ) {
+          if (this.notable.graphWithVoiceOverPrice !== TableUtils.convertCentsToDollars(this.editNotableData.notable.graphWithVoiceOverPrice)) {
             editedUser.graphWithVoiceOverPrice = TableUtils.convertDollarsToCents(this.notable.graphWithVoiceOverPrice);
           }
           if (this.notable.brokerTakePercent !== this.editNotableData.notable.brokerTakePercent) {
@@ -187,10 +176,7 @@ export class AddOrEditNotableComponent {
             editedUser.noteTakePercent = parseInt(this.notable.noteTakePercent.toString());
           }
           if (this.notable.maxGraphRequestsCount !== this.editNotableData.notable?.maxGraphRequestsCount) {
-            editedUser.maxGraphRequestsCount =
-              this.notable.maxGraphRequestsCount == undefined
-                ? null
-                : parseInt(this.notable.maxGraphRequestsCount.toString());
+            editedUser.maxGraphRequestsCount = this.notable.maxGraphRequestsCount == undefined ? null : parseInt(this.notable.maxGraphRequestsCount.toString());
           }
           if (this.notable.availableForSigning !== this.editNotableData.notable.availableForSigning) {
             editedUser.availableForSigning = this.notable.availableForSigning;
@@ -244,19 +230,12 @@ export class AddOrEditNotableComponent {
             noteTakePercent: parseInt(this.notable.noteTakePercent.toString()),
             graphPrice: parseInt(TableUtils.convertDollarsToCents(this.notable.graphPrice).toString()),
             ...(this.notable.graphWithVoiceOverPrice && {
-              graphWithVoiceOverPrice: parseInt(
-                TableUtils.convertDollarsToCents(this.notable.graphWithVoiceOverPrice).toString()
-              ),
+              graphWithVoiceOverPrice: parseInt(TableUtils.convertDollarsToCents(this.notable.graphWithVoiceOverPrice).toString()),
             }),
             ...(this.notable.phone && {
-              phone: !this.editNotableData.country
-                ? formatNumber(parseNumber(this.notable.phone, 'US') as ParsedNumber, 'E.164')
-                : formatNumber(parseNumber(this.notable.phone) as ParsedNumber, 'E.164'),
+              phone: !this.editNotableData.country ? formatNumber(parseNumber(this.notable.phone, 'US') as ParsedNumber, 'E.164') : formatNumber(parseNumber(this.notable.phone) as ParsedNumber, 'E.164'),
             }),
-            maxGraphRequestsCount:
-              this.notable.maxGraphRequestsCount == undefined
-                ? null
-                : parseInt(this.notable.maxGraphRequestsCount.toString()),
+            maxGraphRequestsCount: this.notable.maxGraphRequestsCount == undefined ? null : parseInt(this.notable.maxGraphRequestsCount.toString()),
           });
           const newNotableId = newNotable._id;
 
@@ -282,11 +261,7 @@ export class AddOrEditNotableComponent {
       }
     } catch (error) {
       const customError = error as HttpErrorResponse;
-      if (
-        customError?.error &&
-        typeof customError.error === 'string' &&
-        customError.error?.includes('EntityTooLarge')
-      ) {
+      if (customError?.error && typeof customError.error === 'string' && customError.error?.includes('EntityTooLarge')) {
         this.error = this.entityTooLargeMessage;
         return;
       }
@@ -351,11 +326,7 @@ export class AddOrEditNotableComponent {
   }
 
   async uploadIntroVideoThumbnailFile(notableId: string) {
-    const {
-      blob: thumbnailBlob,
-      width: thumbnailWidth,
-      height: thumbnailHeight,
-    } = await this.fileService.getVideoThumbnail(this.introVideoFile.file);
+    const { blob: thumbnailBlob, width: thumbnailWidth, height: thumbnailHeight } = await this.fileService.getVideoThumbnail(this.introVideoFile.file);
     const thumbnailFile = new File([thumbnailBlob], `thumbnail for ${this.introVideoFile.filename}`, {
       type: 'image/jpeg',
     });
