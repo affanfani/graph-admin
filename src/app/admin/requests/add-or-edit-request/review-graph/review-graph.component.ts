@@ -13,14 +13,17 @@ export class ReviewGraphComponent implements OnInit {
 
   constructor(public addOrEditRequestService: AddOrEditRequestService) {}
 
-  async ngOnInit() {}
+  ngOnInit() {
+    const orderForm = this.addOrEditRequestService.orderForm;
+    this.isGift = orderForm.isGift;
+    this.giftEmail = orderForm.giftEmail;
+  }
 
   sendToSomeoneElse(event: any) {
     event.preventDefault();
     event.stopPropagation();
 
     this.isGift = !this.isGift;
-    console.log(' this.isGift', this.isGift);
     this.addOrEditRequestService.updateForm({ isGift: this.isGift });
   }
 

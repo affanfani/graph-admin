@@ -24,8 +24,10 @@ export class MusicGraphComponent implements OnInit {
   async ngOnInit() {
     this.soundtrackTabs = this.orderTabs();
     this.selectedCategory = this.soundtrackTabs[0];
-    // TODO: retrieve from local storage
-    // this.selectedSound = this.addOrEditRequestService.orderForm?.setupGraphFormSoundtrack || this.addOrEditRequestService.orderForm.notable?.soundtracks[0];
+    if (this.addOrEditRequestService.orderForm.mode === 'edit') {
+      this.selectedSound = this.addOrEditRequestService.orderForm.setupGraphFormSoundtrack;
+      this.selectedCategory = this.soundtrackTabs.find((tab) => tab.soundtracks.find((sound) => sound._id === this.selectedSound._id));
+    }
   }
 
   selectCategory(category: SetupGraphSoundtrackTab) {

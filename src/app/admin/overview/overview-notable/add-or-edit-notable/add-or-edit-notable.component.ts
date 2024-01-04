@@ -25,6 +25,7 @@ import { ConfirmationService } from 'src/app/shared/services/confirmation.servic
 export interface SuccessScreenDialog {
   notableId?: string;
   orderId?: string;
+  mode?: 'add' | 'edit';
   hasCreatedAdminAccount?: boolean;
 }
 

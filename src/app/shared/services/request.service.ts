@@ -18,9 +18,7 @@ export class RequestService extends CrudService<Request> {
 
   async getAll(params: TableQueryParams): Promise<PagedResponse<Request>> {
     const queryParams = TableUtils.prepareForApiParams(params);
-    const pagedData = await firstValueFrom(
-      this.http.get<PagedResponse<Request>>(this.endpoint, { params: queryParams })
-    );
+    const pagedData = await firstValueFrom(this.http.get<PagedResponse<Request>>(this.endpoint, { params: queryParams }));
     pagedData.data.forEach((item: Request) => {
       item.price = TableUtils.moneyFormatter(TableUtils.convertCentsToDollars(item.price as number));
       item.brokerTake = TableUtils.moneyFormatter(TableUtils.convertCentsToDollars(item.brokerTake as number));

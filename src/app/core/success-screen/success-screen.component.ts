@@ -15,7 +15,6 @@ export class SuccessScreenComponent implements OnInit {
     if (data && data.notableId) {
       this.notableId = data.notableId;
     }
-    console.log('data', data);
   }
 
   ngOnInit(): void {

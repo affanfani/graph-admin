@@ -66,12 +66,9 @@ export enum OrderFlowTab {
   RECIPIENT = 'Recipient',
   INSTRUCTIONS = 'Instructions',
   REVIEW = 'Review',
-  PAY = 'Pay',
-  SUCCESS = 'Success',
-  NOTIFY = 'Notify',
 }
 
-export const ORDER_TABS = [OrderFlowTab.DESIGN, OrderFlowTab.MUSIC, OrderFlowTab.RECIPIENT, OrderFlowTab.INSTRUCTIONS, OrderFlowTab.REVIEW, OrderFlowTab.PAY, OrderFlowTab.SUCCESS, OrderFlowTab.NOTIFY];
+export const ORDER_TABS = [OrderFlowTab.DESIGN, OrderFlowTab.MUSIC, OrderFlowTab.RECIPIENT, OrderFlowTab.INSTRUCTIONS, OrderFlowTab.REVIEW];
 export const ORDER_DATA_STORAGE_KEY = 'order-data';
 
 export interface OrderGraphFormData {
@@ -116,19 +113,25 @@ export interface OrderGraphFormData {
   hasUnsavedChanges: boolean;
   setupIntentId: string | undefined;
   setupIntentClientSecret: string | undefined;
-  paymentGraphIsSavingCard: boolean;
   orderId: string | undefined;
 
   graphType: GraphType;
 
   hasAcceptedTerms: boolean;
-  isGift: boolean | undefined;
+
+  isGift: boolean;
   giftEmail: string | undefined;
 
-  createdAt?: Date;
+  createdAt?: Date | string;
   coupon?: Coupon;
 
   notable: Notable | undefined;
+  notableId: string | undefined;
+
+  userEmail: string | undefined;
+
+  mode: 'add' | 'edit';
+  numericId: string | undefined;
 }
 
 export const ORDER_FORM_INITIAL_DATA: OrderGraphFormData = {
@@ -151,16 +154,15 @@ export const ORDER_FORM_INITIAL_DATA: OrderGraphFormData = {
   setupGraphFormSoundtrack: undefined,
   setupGraphFormSoundtrackTab: undefined,
   setupGraphFormDataErrors: undefined,
-  paymentGraphIsSavingCard: false,
   graphType: GraphType.STANDARD,
 
   hasUnsavedChanges: true,
   setupIntentId: undefined,
   setupIntentClientSecret: undefined,
   orderId: undefined,
-  hasAcceptedTerms: false,
+  hasAcceptedTerms: true,
 
-  isGift: undefined,
+  isGift: false,
   giftEmail: '',
 
   createdAt: undefined,
@@ -168,6 +170,12 @@ export const ORDER_FORM_INITIAL_DATA: OrderGraphFormData = {
   coupon: undefined,
 
   notable: undefined,
+  notableId: undefined,
+
+  userEmail: undefined,
+
+  mode: 'add',
+  numericId: undefined,
 };
 
 export interface Request {
@@ -178,7 +186,7 @@ export interface Request {
   userId: string;
   notableId: string;
   notable: Pick<Notable, '_id' | 'fullName' | 'profilePictureKey' | 'profilePictureUrl'>;
-  user: Pick<User, '_id' | 'fullName'>;
+  user: Pick<User, '_id' | 'email' | 'fullName'>;
   graphId?: string;
   instructions: string;
   isPrivate: boolean;
@@ -210,4 +218,35 @@ export interface Request {
     profilePictureKey?: string;
     profilePictureUrl?: string;
   };
+  isGift?: boolean;
+  giftEmail?: string;
+  coupon?: Coupon;
+}
+
+export interface CreateGraphRequest {
+  _id?: string;
+  notableId: string;
+  instructions?: string;
+  isPrivate: boolean;
+  for: {
+    type: RequestGraphForPerson;
+    name: string;
+    pronoun: Pronoun;
+  };
+  from?: {
+    name: string;
+    pronoun: Pronoun;
+  };
+  assets: {
+    backgroundId: string;
+    soundtrackId: string;
+    brushType: BrushType;
+  };
+  graphType: GraphType;
+
+  paymentIntentId?: string;
+  setupIntentId?: string;
+  isGift?: boolean;
+  giftEmail?: string;
+  userEmail: string;
 }

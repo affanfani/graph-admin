@@ -13,18 +13,27 @@ export class RecipientGraphComponent implements OnInit {
   requestGraphForPersonValues = Object.values(RequestGraphForPerson);
   Pronoun = Pronoun;
   requestGraphForPronounValues = Object.values(Pronoun);
-  selectedTab = RequestGraphForPerson.SOMEONE_ELSE;
+  requestGraphForPerson = RequestGraphForPerson.SOMEONE_ELSE;
   requestGraphForFirstName = undefined;
   requestGraphForToPronoun = undefined;
   requestGraphFromFirstName = undefined;
   requestGraphFromToPronoun = undefined;
+  userEmail = undefined;
 
   constructor(private addOrEditRequestService: AddOrEditRequestService) {}
 
-  async ngOnInit() {}
+  ngOnInit() {
+    const orderForm = this.addOrEditRequestService.orderForm;
+    this.requestGraphForPerson = orderForm.requestGraphForPerson;
+    this.requestGraphForFirstName = orderForm.requestGraphForFirstName;
+    this.requestGraphForToPronoun = orderForm.requestGraphForToPronoun;
+    this.requestGraphFromFirstName = orderForm.requestGraphFromFirstName;
+    this.requestGraphFromToPronoun = orderForm.requestGraphFromToPronoun;
+    this.userEmail = orderForm.userEmail;
+  }
 
   selectTab(person: RequestGraphForPerson) {
-    this.selectedTab = person;
+    this.requestGraphForPerson = person;
     this.addOrEditRequestService.updateForm({ requestGraphForPerson: person });
   }
 
@@ -44,5 +53,9 @@ export class RecipientGraphComponent implements OnInit {
 
   onBlurFromFirstName() {
     this.addOrEditRequestService.updateForm({ requestGraphFromFirstName: this.requestGraphFromFirstName });
+  }
+
+  onBlurUserEmail() {
+    this.addOrEditRequestService.updateForm({ userEmail: this.userEmail });
   }
 }

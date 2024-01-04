@@ -16,7 +16,12 @@ export class InstructionsGraphComponent implements OnInit {
 
   constructor(public addOrEditRequestService: AddOrEditRequestService) {}
 
-  async ngOnInit() {}
+  ngOnInit() {
+    const orderForm = this.addOrEditRequestService.orderForm;
+    this.requestGraphInstructions = orderForm.requestGraphInstructions;
+    this.requestGraphIsPublicGraph = orderForm.requestGraphIsPublicGraph;
+    this.selectedGraphType = orderForm.graphType;
+  }
 
   selectGraphType(graphType: GraphType) {
     this.selectedGraphType = graphType;

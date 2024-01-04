@@ -8,7 +8,7 @@
         <button (click)="selectGraphType(GraphType.STANDARD)" type="button" [class.!border-orange]="selectedGraphType === GraphType.STANDARD" [class.!opacity-100]="selectedGraphType === GraphType.STANDARD" class="flex w-full flex-1 flex-col items-center justify-center bg-white/[0.08] py-3 transition hover:bg-white/[0.08] border border-transparent opacity-70">
           <span class="text-xs font-bold leading-3 tracking-wide uppercase cursor-pointer">{{ GraphType.STANDARD }}</span>
           <span class="cursor-pointer text-xs font-bold uppercase leading-3 tracking-wide mt-[6px]">
-            <span class="text-orange">{{ addOrEditRequestService.orderForm.notable?.graphPrice | moneyTransform }}</span>
+            <!-- <span class="text-orange">{{ addOrEditRequestService.orderForm.notable?.graphPrice | moneyTransform }}</span> -->
           </span>
         </button>
         <button
@@ -21,7 +21,7 @@
         >
           <span class="text-xs font-bold leading-3 tracking-wide uppercase cursor-pointer">{{ GraphType.WITH_VOICE_OVER | textHumanize }}</span>
           <span class="cursor-pointer text-xs font-bold uppercase leading-3 tracking-wide mt-[6px]">
-            <span class="text-orange">{{ addOrEditRequestService.orderForm.notable?.graphWithVoiceOverPrice | moneyTransform }}</span>
+            <!-- <span class="text-orange">{{ addOrEditRequestService.orderForm.notable?.graphWithVoiceOverPrice | moneyTransform }}</span> -->
           </span>
         </button>
       </div>

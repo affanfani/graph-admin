@@ -3,13 +3,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DataTableComponent } from 'src/app/shared/components/data-table.component';
 import { SortColumnType } from 'src/app/shared/components/sort-by-column-name/sort-by-column-name.component';
 import { StatusEntity } from 'src/app/shared/components/sort-by-status/sort-by-status.component';
-import {
-  GraphType,
-  Request,
-  RequestGraphForPerson,
-  RequestPaymentStatus,
-  RequestStatus,
-} from 'src/app/shared/models/request';
+import { GraphType, OrderFlowTab, Request, RequestGraphForPerson, RequestPaymentStatus, RequestStatus } from 'src/app/shared/models/request';
 import { ExportService } from 'src/app/shared/services/export.service';
 import { RequestService } from 'src/app/shared/services/request.service';
 import { TableUtils } from 'src/app/shared/utils/table.utils';
@@ -18,40 +12,30 @@ import { ConfirmationService } from 'src/app/shared/services/confirmation.servic
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import { OverlayPictureService } from 'src/app/shared/services/overlay-picture.service';
 import { DeclineReportDialogComponent } from 'src/app/shared/components/decline-report-dialog/decline-report-dialog.component';
+import { Router } from '@angular/router';
+import { AddOrEditRequestService } from 'src/app/shared/services/add-or-edit-request.service';
+import { NotableService } from 'src/app/shared/services/notable.service';
+import { ErrorUtils } from 'src/app/shared/utils/error.utils';
+import { BrushDefinition, Constants } from 'src/app/shared/utils/constants';
 
 @UntilDestroy()
 @Component({
   selector: 'app-requests',
   templateUrl: './requests.component.html',
   styleUrls: ['./requests.component.scss'],
-  animations: [
-    trigger('detailExpand', [
-      state('collapsed', style({ height: '0px', minHeight: '0' })),
-      state('expanded', style({ height: '*' })),
-      transition('expanded <=> collapsed', animate('225ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
-    ]),
-  ],
+  animations: [trigger('detailExpand', [state('collapsed', style({ height: '0px', minHeight: '0' })), state('expanded', style({ height: '*' })), transition('expanded <=> collapsed', animate('225ms cubic-bezier(0.4, 0.0, 0.2, 1)'))])],
 })
 export class RequestsComponent extends DataTableComponent<Request> implements OnInit {
   exportLoading = false;
   error: any;
   statusEntity = StatusEntity;
   sortColumnType = SortColumnType;
-  displayedColumns = [
-    'orderId',
-    'clientName',
-    'notableName',
-    'status',
-    'totalCost',
-    'paymentStatus',
-    'hasFeedback',
-    'orderDate',
-    'preview',
-  ];
+  displayedColumns = ['orderId', 'clientName', 'notableName', 'status', 'totalCost', 'paymentStatus', 'hasFeedback', 'orderDate', 'preview'];
   AssetType = AssetType;
   RequestGraphForPerson = RequestGraphForPerson;
   RequestPaymentStatus = RequestPaymentStatus;
   GraphType = GraphType;
+  isEditLoading = false;
 
   paymentStatusColors = {
     [RequestPaymentStatus.REFUNDED]: 'warn',
@@ -65,12 +49,7 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
 
   RequestStatus = RequestStatus;
 
-  constructor(
-    private requestService: RequestService,
-    private exportService: ExportService,
-    private confirmationService: ConfirmationService,
-    private overlayPictureService: OverlayPictureService
-  ) {
+  constructor(private requestService: RequestService, private exportService: ExportService, private confirmationService: ConfirmationService, private overlayPictureService: OverlayPictureService, public router: Router, private addOrEditRequestService: AddOrEditRequestService, private notableService: NotableService) {
     super(requestService);
   }
 
@@ -91,52 +70,17 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
 
       const batchSize = 1000;
       const queryParams = {
-        ...TableUtils.parseParams(
-          this.queryParams,
-          this.activePage,
-          this.activeLength,
-          this.activeSort,
-          this.activeSortDirection
-        ),
+        ...TableUtils.parseParams(this.queryParams, this.activePage, this.activeLength, this.activeSort, this.activeSortDirection),
         length: batchSize,
       };
 
-      const columns = [
-        'user.fullName',
-        'numericId',
-        'notable.fullName',
-        'status',
-        'price',
-        'paymentStatus',
-        'brokerTake',
-        'stripeTake',
-        'platformTake',
-        'notableTake',
-        'createdAt',
-      ];
-      const headers = [
-        'Client name',
-        'Order ID',
-        'Notable Name',
-        'Status',
-        'Total Cost',
-        'Payment Status',
-        "Broker's Cut",
-        "Stripe's Cut",
-        "Neon Mango's Cut",
-        "Notable's Cut",
-        'Order date',
-      ];
-      await this.exportService.exportCsv<Request, RequestService>(
-        this.requestService,
-        { ...queryParams, start: 0 },
-        'orders.csv',
-        {
-          headers,
-          columns,
-          ids: this.selection?.selected || [],
-        }
-      );
+      const columns = ['user.fullName', 'numericId', 'notable.fullName', 'status', 'price', 'paymentStatus', 'brokerTake', 'stripeTake', 'platformTake', 'notableTake', 'createdAt'];
+      const headers = ['Client name', 'Order ID', 'Notable Name', 'Status', 'Total Cost', 'Payment Status', "Broker's Cut", "Stripe's Cut", "Neon Mango's Cut", "Notable's Cut", 'Order date'];
+      await this.exportService.exportCsv<Request, RequestService>(this.requestService, { ...queryParams, start: 0 }, 'orders.csv', {
+        headers,
+        columns,
+        ids: this.selection?.selected || [],
+      });
     } catch (error) {
       this.error = error;
     } finally {
@@ -164,6 +108,62 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
         }
       },
     });
+  }
+
+  async edit() {
+    try {
+      this.addOrEditRequestService.resetForm();
+
+      const requestToEdit = this.selectedItems[0] || this.expandedElement;
+      const brush: BrushDefinition = Constants.brushes.find((brush) => brush.name === requestToEdit.assets.brushType);
+
+      console.log('requestToEdit', requestToEdit);
+      const selectedNotable = await this.notableService.getOne(requestToEdit.notable._id);
+      this.addOrEditRequestService.updateForm({
+        isDesignStepComplete: true,
+        isMusicStepComplete: true,
+        isRecipientStepComplete: true,
+        isInstructionsStepComplete: true,
+        isReviewStepComplete: true,
+        currentStep: OrderFlowTab.DESIGN,
+        requestGraphForPerson: requestToEdit.for.type,
+        requestGraphForFirstName: requestToEdit.for.name,
+        requestGraphForToPronoun: requestToEdit.for.pronoun,
+        requestGraphFromFirstName: requestToEdit.from?.name,
+        requestGraphFromToPronoun: requestToEdit.from?.pronoun,
+        requestGraphInstructions: requestToEdit.instructions,
+        requestGraphIsPublicGraph: !requestToEdit.isPrivate,
+        requestGraphFormErrors: undefined,
+        setupGraphFormBackground: requestToEdit.background,
+        setupGraphFormBrushTexture: brush,
+        setupGraphFormSoundtrack: requestToEdit.soundtrack,
+        setupGraphFormSoundtrackTab: undefined,
+        setupGraphFormDataErrors: undefined,
+        graphType: requestToEdit.graphType,
+
+        hasUnsavedChanges: true,
+        hasAcceptedTerms: true,
+
+        isGift: requestToEdit.isGift,
+        giftEmail: requestToEdit.giftEmail,
+
+        createdAt: requestToEdit.createdAt,
+
+        coupon: requestToEdit.coupon,
+
+        orderId: requestToEdit._id,
+        notable: selectedNotable,
+        notableId: selectedNotable._id,
+        numericId: requestToEdit.numericId,
+        userEmail: requestToEdit.user.email,
+        mode: 'edit',
+      });
+      await this.router.navigate(['/admin/orders/add-or-edit']);
+    } catch (error) {
+      this.error = ErrorUtils.toString(error);
+    } finally {
+      this.isEditLoading = false;
+    }
   }
 
   async declineReport() {
@@ -205,5 +205,12 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
 
   openPictureOverlay(imageUrl: string) {
     this.overlayPictureService.openPictureOverlay(imageUrl);
+  }
+
+  async createOrder() {
+    if (this.addOrEditRequestService.orderForm.mode === 'edit') {
+      this.addOrEditRequestService.resetForm();
+    }
+    await this.router.navigate(['/admin/orders/add-or-edit']);
   }
 }
