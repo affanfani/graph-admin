@@ -17,4 +17,5 @@ export interface Coupon extends BaseModel {
   value: number;
   active: boolean;
   usedCount?: { count: number };
+  notableId?: string;
 }

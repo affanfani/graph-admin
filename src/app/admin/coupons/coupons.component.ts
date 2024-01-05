@@ -13,6 +13,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { AddOrEditCouponDialogComponent } from 'src/app/shared/components/add-or-edit-coupon-dialog/add-or-edit-coupon-dialog.component';
 import dayjs from 'dayjs';
 import { ConfirmationService } from 'src/app/shared/services/confirmation.service';
+import { NotableService } from 'src/app/shared/services/notable.service';
 
 @Component({
   selector: 'app-coupons',
@@ -24,8 +25,10 @@ export class CouponsComponent extends DataTableComponent<Coupon> implements OnIn
   sortColumnType = SortColumnType;
   statusEntity = StatusEntity;
   CouponType = CouponType;
+  notablesList = [];
 
   constructor(
+    private notableService: NotableService,
     private couponsService: CouponsService,
     private toast: ToastService,
     public tabService: TabService,
@@ -37,6 +40,9 @@ export class CouponsComponent extends DataTableComponent<Coupon> implements OnIn
 
   async fetchData(params: TableQueryParams): Promise<PagedResponse<Coupon>> {
     const data = await this.couponsService.getAll(params);
+    this.notablesList = (await this.notableService.getAll({})).data.map((el) => {
+      return { _id: el._id, fullName: el.fullName };
+    });
     return data;
   }
 
@@ -72,6 +78,7 @@ export class CouponsComponent extends DataTableComponent<Coupon> implements OnIn
       width: '560px',
       data: {
         mode: 'add',
+        notables: this.notablesList,
       },
     });
   }
@@ -83,6 +90,7 @@ export class CouponsComponent extends DataTableComponent<Coupon> implements OnIn
       data: {
         mode: 'edit',
         coupon: { ...coupon },
+        notables: this.notablesList,
       },
     });
   }

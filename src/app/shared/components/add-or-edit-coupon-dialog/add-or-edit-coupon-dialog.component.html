@@ -9,7 +9,7 @@
       <div class="user-image-and-details">
         <div class="add-coupon-wrapper">
           <div class="add-coupon-row">
-            <div class="form-group w-full">
+            <div class="w-full form-group">
               <label for="name">Name</label>
               <input
                 [(ngModel)]="coupon.name"
@@ -24,7 +24,7 @@
               />
               <app-input-error>{{ name.validationMessage }}</app-input-error>
             </div>
-            <div class="form-group w-full">
+            <div class="w-full form-group">
               <label for="code">Code</label>
               <input
                 [class.disabled-input]="isEditMode"
@@ -44,8 +44,21 @@
               <app-input-error>{{ code.validationMessage }}</app-input-error>
             </div>
           </div>
+          <div class="w-full add-coupon-row form-group">
+            <label for="notable">Notable</label>
+            <ng-select
+              [(ngModel)]="coupon.notableId"
+              [items]="notables"
+              bindLabel="fullName"
+              bindValue="_id"
+              placeholder="Select notable"
+              name="notable"
+              id="notable"
+            >
+            </ng-select>
+          </div>
           <div class="add-coupon-row">
-            <div class="form-group w-full">
+            <div class="w-full form-group">
               <label for="start-date">Start date</label>
               <app-date-input
                 [(ngModel)]="coupon.startDate"
@@ -55,7 +68,7 @@
                 required
               ></app-date-input>
             </div>
-            <div class="form-group w-full">
+            <div class="w-full form-group">
               <label for="end-date">End date</label>
               <app-date-input
                 [(ngModel)]="coupon.endDate"
@@ -65,7 +78,7 @@
               ></app-date-input>
             </div>
           </div>
-          <div class="form-group w-full">
+          <div class="w-full form-group">
             <label for="code">Usage</label>
             <input
               [(ngModel)]="coupon.usage"
@@ -80,7 +93,7 @@
             <app-input-error>{{ usage.validationMessage }}</app-input-error>
           </div>
 
-          <div class="flex gap-3 justify-start">
+          <div class="flex justify-start gap-3">
             <div class="form-group">
               <label for="type">Type</label>
               <mat-radio-group [(ngModel)]="coupon.type" name="type" id="type" #type>
@@ -91,7 +104,7 @@
             </div>
             <div class="form-group">
               <label for="value">Value</label>
-              <div class="input-with-icon value-box w-20">
+              <div class="w-20 input-with-icon value-box">
                 <span>{{ coupon.type === CouponType.PERCENTAGE ? '%' : '$' }}</span>
                 <input
                   [class.disabled-input]="isEditMode"
