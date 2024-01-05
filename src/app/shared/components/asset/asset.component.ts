@@ -20,6 +20,7 @@ import {
   BackgroundUploadDialogData,
 } from '../background-upload-dialog/background-upload-dialog.component';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
+
 @Component({
   selector: 'app-asset',
   templateUrl: './asset.component.html',
