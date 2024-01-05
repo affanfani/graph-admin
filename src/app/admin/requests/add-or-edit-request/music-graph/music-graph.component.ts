@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { NotableAssetDisplayed } from 'src/app/shared/models/notable';
+import { OrderFlowTab } from 'src/app/shared/models/request';
 import { AddOrEditRequestService } from 'src/app/shared/services/add-or-edit-request.service';
 import { StringUtils } from 'src/app/shared/utils/string.utils';
 
@@ -24,9 +25,11 @@ export class MusicGraphComponent implements OnInit {
   async ngOnInit() {
     this.soundtrackTabs = this.orderTabs();
     this.selectedCategory = this.soundtrackTabs[0];
-    if (this.addOrEditRequestService.orderForm.mode === 'edit') {
+    if (this.addOrEditRequestService.orderForm.setupGraphFormSoundtrack) {
       this.selectedSound = this.addOrEditRequestService.orderForm.setupGraphFormSoundtrack;
-      this.selectedCategory = this.soundtrackTabs.find((tab) => tab.soundtracks.find((sound) => sound._id === this.selectedSound._id));
+      this.selectedCategory = this.soundtrackTabs.find((tab) =>
+        tab.soundtracks.find((sound) => sound._id === this.selectedSound._id)
+      );
     }
   }
 
@@ -47,7 +50,11 @@ export class MusicGraphComponent implements OnInit {
 
   deSelectSound() {
     this.selectedSound = undefined;
-    this.addOrEditRequestService.updateForm({ setupGraphFormSoundtrack: undefined });
+    this.addOrEditRequestService.updateForm({
+      setupGraphFormSoundtrack: undefined,
+      isMusicStepComplete: false,
+      currentStep: OrderFlowTab.MUSIC,
+    });
   }
 
   orderTabs() {

@@ -10,9 +10,7 @@ import { PagedResponse } from 'src/app/shared/models/paged-response';
 import { untilDestroyed } from '@ngneat/until-destroy';
 import { TabService } from 'src/app/shared/services/tab.service';
 import { MatDialog } from '@angular/material/dialog';
-import {
-  AddOrEditCouponDialogComponent,
-} from 'src/app/shared/components/add-or-edit-coupon-dialog/add-or-edit-coupon-dialog.component';
+import { AddOrEditCouponDialogComponent } from 'src/app/shared/components/add-or-edit-coupon-dialog/add-or-edit-coupon-dialog.component';
 import dayjs from 'dayjs';
 import { ConfirmationService } from 'src/app/shared/services/confirmation.service';
 
@@ -27,7 +25,13 @@ export class CouponsComponent extends DataTableComponent<Coupon> implements OnIn
   statusEntity = StatusEntity;
   CouponType = CouponType;
 
-  constructor(private couponsService: CouponsService, private toast: ToastService, public tabService: TabService, public dialog: MatDialog, public confirmationService: ConfirmationService) {
+  constructor(
+    private couponsService: CouponsService,
+    private toast: ToastService,
+    public tabService: TabService,
+    public dialog: MatDialog,
+    public confirmationService: ConfirmationService
+  ) {
     super(couponsService);
   }
 
@@ -61,7 +65,6 @@ export class CouponsComponent extends DataTableComponent<Coupon> implements OnIn
         }
       },
     });
-
   }
 
   openAddCouponDialog() {

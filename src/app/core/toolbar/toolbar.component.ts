@@ -26,7 +26,12 @@ export class ToolbarComponent implements OnInit {
     coupons: 'coupons',
   };
 
-  constructor(private breakpointObserver: BreakpointObserver, private router: Router, public dialog: MatDialog, protected adminUserService: AdminService) {}
+  constructor(
+    private breakpointObserver: BreakpointObserver,
+    private router: Router,
+    public dialog: MatDialog,
+    protected adminUserService: AdminService
+  ) {}
 
   ngOnInit() {
     this.updatePageNameInHeader();

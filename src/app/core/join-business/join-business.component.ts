@@ -24,7 +24,13 @@ export class JoinBusinessComponent implements OnInit {
   token: string;
   invitedAdmin: Partial<Admin>;
 
-  constructor(private router: Router, private authService: AuthService, private route: ActivatedRoute, public dialog: MatDialog, private successDialogService: SuccessDialogService) {}
+  constructor(
+    private router: Router,
+    private authService: AuthService,
+    private route: ActivatedRoute,
+    public dialog: MatDialog,
+    private successDialogService: SuccessDialogService
+  ) {}
 
   async ngOnInit() {
     this.route.params.pipe(untilDestroyed(this)).subscribe(async (params) => {
@@ -56,7 +62,9 @@ export class JoinBusinessComponent implements OnInit {
       }
 
       if (!CustomValidators.isPasswordValid(this.password)) {
-        throw new Error('Your password must be at least 8 characters long, must contain at least 1 uppercase letter, 1 lowercase letter, 1 number and 1 special character.');
+        throw new Error(
+          'Your password must be at least 8 characters long, must contain at least 1 uppercase letter, 1 lowercase letter, 1 number and 1 special character.'
+        );
       }
       await this.authService.joinBusiness(this.token, this.password);
       const data: SuccessScreenDialog = {

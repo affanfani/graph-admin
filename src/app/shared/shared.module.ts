@@ -117,9 +117,38 @@ export const DATE_FORMATS: MatDateFormats = {
   },
 };
 
-const materialModules = [MatCardModule, MatButtonModule, MatDialogModule, MatTooltipModule, MatMenuModule, MatTableModule, MatSortModule, MatPaginatorModule, MatCheckboxModule, MatChipsModule, MatExpansionModule, MatDatepickerModule, MatNativeDateModule, MatSnackBarModule, MatTabsModule, MatButtonToggleModule, MatSlideToggleModule, MatRadioModule];
+const materialModules = [
+  MatCardModule,
+  MatButtonModule,
+  MatDialogModule,
+  MatTooltipModule,
+  MatMenuModule,
+  MatTableModule,
+  MatSortModule,
+  MatPaginatorModule,
+  MatCheckboxModule,
+  MatChipsModule,
+  MatExpansionModule,
+  MatDatepickerModule,
+  MatNativeDateModule,
+  MatSnackBarModule,
+  MatTabsModule,
+  MatButtonToggleModule,
+  MatSlideToggleModule,
+  MatRadioModule,
+];
 
-const usedModules = [FormsModule, ReactiveFormsModule, DragDropModule, RouterModule, HttpClientModule, NgSelectModule, PickerModule, QRCodeModule, LightboxModule];
+const usedModules = [
+  FormsModule,
+  ReactiveFormsModule,
+  DragDropModule,
+  RouterModule,
+  HttpClientModule,
+  NgSelectModule,
+  PickerModule,
+  QRCodeModule,
+  LightboxModule,
+];
 
 @NgModule({
   declarations: [

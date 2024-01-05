@@ -68,7 +68,13 @@ export enum OrderFlowTab {
   REVIEW = 'Review',
 }
 
-export const ORDER_TABS = [OrderFlowTab.DESIGN, OrderFlowTab.MUSIC, OrderFlowTab.RECIPIENT, OrderFlowTab.INSTRUCTIONS, OrderFlowTab.REVIEW];
+export const ORDER_TABS = [
+  OrderFlowTab.DESIGN,
+  OrderFlowTab.MUSIC,
+  OrderFlowTab.RECIPIENT,
+  OrderFlowTab.INSTRUCTIONS,
+  OrderFlowTab.REVIEW,
+];
 export const ORDER_DATA_STORAGE_KEY = 'order-data';
 
 export interface OrderGraphFormData {
@@ -104,31 +110,19 @@ export interface OrderGraphFormData {
   setupGraphFormSoundtrack: Partial<AudioAsset> | undefined;
   setupGraphFormSoundtrackTab: string | undefined;
 
-  setupGraphFormDataErrors?: {
-    setupGraphFormBackgroundError?: string;
-    setupGraphFormBrushTextureError?: string;
-    setupGraphFormSoundtrackError?: string;
-  };
-
-  hasUnsavedChanges: boolean;
-  setupIntentId: string | undefined;
-  setupIntentClientSecret: string | undefined;
   orderId: string | undefined;
 
   graphType: GraphType;
-
-  hasAcceptedTerms: boolean;
 
   isGift: boolean;
   giftEmail: string | undefined;
 
   createdAt?: Date | string;
-  coupon?: Coupon;
 
   notable: Notable | undefined;
   notableId: string | undefined;
 
-  userEmail: string | undefined;
+  clientEmail: string | undefined;
 
   mode: 'add' | 'edit';
   numericId: string | undefined;
@@ -153,26 +147,19 @@ export const ORDER_FORM_INITIAL_DATA: OrderGraphFormData = {
   setupGraphFormBrushTexture: undefined,
   setupGraphFormSoundtrack: undefined,
   setupGraphFormSoundtrackTab: undefined,
-  setupGraphFormDataErrors: undefined,
   graphType: GraphType.STANDARD,
 
-  hasUnsavedChanges: true,
-  setupIntentId: undefined,
-  setupIntentClientSecret: undefined,
   orderId: undefined,
-  hasAcceptedTerms: true,
 
   isGift: false,
   giftEmail: '',
 
   createdAt: undefined,
 
-  coupon: undefined,
-
   notable: undefined,
   notableId: undefined,
 
-  userEmail: undefined,
+  clientEmail: undefined,
 
   mode: 'add',
   numericId: undefined,
@@ -248,5 +235,5 @@ export interface CreateGraphRequest {
   setupIntentId?: string;
   isGift?: boolean;
   giftEmail?: string;
-  userEmail: string;
+  clientEmail: string;
 }

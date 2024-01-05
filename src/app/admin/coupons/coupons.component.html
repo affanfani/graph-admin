@@ -1,101 +1,108 @@
-<section class='table-wrapper' [appLoading]='isLoading'>
-  <div class='search-and-table-selection'>
+<section class="table-wrapper" [appLoading]="isLoading">
+  <div class="search-and-table-selection">
     <div
-      [class.visible]='selection?.selected?.length'
+      [class.visible]="selection?.selected?.length"
       [class]="selection?.selected?.length ? 'table-selection' : 'table-selection hide-element-display'"
     >
-      <app-item-selection-text [count]='selection?.selected?.length'></app-item-selection-text>
+      <app-item-selection-text [count]="selection?.selected?.length"></app-item-selection-text>
     </div>
-    <div class='flex-row-wrapper w-full search-bar-add-user-wrapper'>
-      <app-filters [(displayedColumns)]='displayedColumns' searchPlaceholder='Search coupon'></app-filters>
-      <div class='header-tools'>
-        <button mat-flat-button class='add-button' color='primary' (click)='openAddCouponDialog()'>
-          Add coupon
-        </button>
+    <div class="flex-row-wrapper w-full search-bar-add-user-wrapper">
+      <app-filters [(displayedColumns)]="displayedColumns" searchPlaceholder="Search coupon"></app-filters>
+      <div class="header-tools">
+        <button mat-flat-button class="add-button" color="primary" (click)="openAddCouponDialog()">Add coupon</button>
       </div>
     </div>
   </div>
 
-  <div class='table-container'>
-    <table mat-table matSort [dataSource]='data' [matSortActive]='activeSort' [matSortDirection]='activeSortDirection'>
-      <ng-container matColumnDef='select'>
+  <div class="table-container">
+    <table mat-table matSort [dataSource]="data" [matSortActive]="activeSort" [matSortDirection]="activeSortDirection">
+      <ng-container matColumnDef="select">
         <th mat-header-cell *matHeaderCellDef>
-          <mat-checkbox (change)='$event ? masterToggle($event) : null' #masterToggleCheckbox></mat-checkbox>
+          <mat-checkbox (change)="$event ? masterToggle($event) : null" #masterToggleCheckbox></mat-checkbox>
         </th>
-        <td mat-cell *matCellDef='let row' (click)='handleClickSelect($event, row._id)'>
-          <mat-checkbox (change)='$event ? toggleCheckbox(row._id) : null' [checked]='selection.isSelected(row._id)'>
+        <td mat-cell *matCellDef="let row" (click)="handleClickSelect($event, row._id)">
+          <mat-checkbox (change)="$event ? toggleCheckbox(row._id) : null" [checked]="selection.isSelected(row._id)">
           </mat-checkbox>
         </td>
       </ng-container>
 
-      <ng-container matColumnDef='name'>
+      <ng-container matColumnDef="name">
         <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
-        <td mat-cell *matCellDef='let row' class='name-display'>{{ row.name }}</td>
+        <td mat-cell *matCellDef="let row" class="name-display">{{ row.name }}</td>
       </ng-container>
 
-      <ng-container matColumnDef='code'>
+      <ng-container matColumnDef="code">
         <th mat-header-cell *matHeaderCellDef mat-sort-header>Code</th>
-        <td mat-cell *matCellDef='let row' class='text-primary'>{{ row.code }}</td>
+        <td mat-cell *matCellDef="let row" class="text-primary">{{ row.code }}</td>
       </ng-container>
 
-      <ng-container matColumnDef='startDate'>
+      <ng-container matColumnDef="startDate">
         <th mat-header-cell *matHeaderCellDef mat-sort-header>Start Date</th>
-        <td mat-cell *matCellDef='let row'> {{ parseDate(row.startDate)}}</td>
+        <td mat-cell *matCellDef="let row">{{ parseDate(row.startDate) }}</td>
       </ng-container>
 
-      <ng-container matColumnDef='endDate'>
+      <ng-container matColumnDef="endDate">
         <th mat-header-cell *matHeaderCellDef mat-sort-header>End Date</th>
-        <td mat-cell *matCellDef='let row'>{{ parseDate(row.endDate) }}</td>
+        <td mat-cell *matCellDef="let row">{{ parseDate(row.endDate) }}</td>
       </ng-container>
 
-      <ng-container matColumnDef='value'>
+      <ng-container matColumnDef="value">
         <th mat-header-cell *matHeaderCellDef mat-sort-header>Value</th>
-        <td mat-cell class='text-secondary'
-            *matCellDef='let row'>{{ row.type === CouponType.PERCENTAGE ? row.value + '%' : '$' + row.value }}</td>
+        <td mat-cell class="text-secondary" *matCellDef="let row">
+          {{ row.type === CouponType.PERCENTAGE ? row.value + '%' : '$' + row.value }}
+        </td>
       </ng-container>
 
-      <ng-container matColumnDef='usedCount'>
+      <ng-container matColumnDef="usedCount">
         <th mat-header-cell *matHeaderCellDef mat-sort-header># of uses</th>
-        <td mat-cell class='text-secondary'
-            *matCellDef='let row'>{{ row.usedCount? row.usedCount.count : 0 }}</td>
+        <td mat-cell class="text-secondary" *matCellDef="let row">{{ row.usedCount ? row.usedCount.count : 0 }}</td>
       </ng-container>
 
-      <ng-container matColumnDef='active'>
+      <ng-container matColumnDef="active">
         <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
-        <td mat-cell *matCellDef='let row'>
-
+        <td mat-cell *matCellDef="let row">
           <app-badge [color]="row.active ? 'active' : 'disabled'">{{ row.active ? 'enabled' : 'disabled' }}</app-badge>
-      </ng-container>
+        </td></ng-container
+      >
 
-      <ng-container matColumnDef='actions'>
+      <ng-container matColumnDef="actions">
         <th mat-header-cell *matHeaderCellDef>Actions</th>
-        <td mat-cell
-            *matCellDef='let row'>
-          <div class='flex gap-2'>
-            <img (click)='deleteCoupon(row, $event)' class='w-4 h-4 stroke-red-500'
-                 matTooltip="Delete"
-                 src='/assets/images/icons/delete.svg' />
-            <img (click)='openEditCouponDialog(row, $event)' class='w-4 h-4 stroke-red-500'
-                 matTooltip="Edit"
-                 src='/assets/images/icons/edit.svg' />
+        <td mat-cell *matCellDef="let row">
+          <div class="flex gap-2">
+            <img
+              (click)="deleteCoupon(row, $event)"
+              class="w-4 h-4 stroke-red-500"
+              matTooltip="Delete"
+              src="/assets/images/icons/delete.svg"
+            />
+            <img
+              (click)="openEditCouponDialog(row, $event)"
+              class="w-4 h-4 stroke-red-500"
+              matTooltip="Edit"
+              src="/assets/images/icons/edit.svg"
+            />
           </div>
         </td>
       </ng-container>
 
-      <tr mat-header-row *matHeaderRowDef='displayedColumns'></tr>
-      <tr mat-row class='cursor-pointer' (click)='openEditCouponDialog(row)'
-          *matRowDef='let row; columns: displayedColumns; let i = index'></tr>
-      <tr class='mat-row empty-table-row' *matNoDataRow>
-        <td class='mat-cell' [attr.colspan]='displayedColumns.length'>No data available in table</td>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr
+        mat-row
+        class="cursor-pointer"
+        (click)="openEditCouponDialog(row)"
+        *matRowDef="let row; columns: displayedColumns; let i = index"
+      ></tr>
+      <tr class="mat-row empty-table-row" *matNoDataRow>
+        <td class="mat-cell" [attr.colspan]="displayedColumns.length">No data available in table</td>
       </tr>
     </table>
   </div>
 
   <mat-paginator
-    [pageSizeOptions]='pageSizeOptions'
-    [pageSize]='activeLength'
-    [pageIndex]='activePage'
-    [length]='dataLength'
+    [pageSizeOptions]="pageSizeOptions"
+    [pageSize]="activeLength"
+    [pageIndex]="activePage"
+    [length]="dataLength"
   >
   </mat-paginator>
 </section>

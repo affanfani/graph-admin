@@ -18,7 +18,7 @@ export class RecipientGraphComponent implements OnInit {
   requestGraphForToPronoun = undefined;
   requestGraphFromFirstName = undefined;
   requestGraphFromToPronoun = undefined;
-  userEmail = undefined;
+  clientEmail = undefined;
 
   constructor(private addOrEditRequestService: AddOrEditRequestService) {}
 
@@ -29,7 +29,7 @@ export class RecipientGraphComponent implements OnInit {
     this.requestGraphForToPronoun = orderForm.requestGraphForToPronoun;
     this.requestGraphFromFirstName = orderForm.requestGraphFromFirstName;
     this.requestGraphFromToPronoun = orderForm.requestGraphFromToPronoun;
-    this.userEmail = orderForm.userEmail;
+    this.clientEmail = orderForm.clientEmail;
   }
 
   selectTab(person: RequestGraphForPerson) {
@@ -48,14 +48,20 @@ export class RecipientGraphComponent implements OnInit {
   }
 
   onBlurForFirstName() {
+    // if (!this.requestGraphForFirstName || this.requestGraphForFirstName.length === 0) return;
+
     this.addOrEditRequestService.updateForm({ requestGraphForFirstName: this.requestGraphForFirstName });
   }
 
   onBlurFromFirstName() {
+    // if (!this.requestGraphFromFirstName || this.requestGraphFromFirstName.length === 0) return;
+
     this.addOrEditRequestService.updateForm({ requestGraphFromFirstName: this.requestGraphFromFirstName });
   }
 
   onBlurUserEmail() {
-    this.addOrEditRequestService.updateForm({ userEmail: this.userEmail });
+    // if (!this.clientEmail || this.clientEmail.length === 0) return;
+
+    this.addOrEditRequestService.updateForm({ clientEmail: this.clientEmail });
   }
 }

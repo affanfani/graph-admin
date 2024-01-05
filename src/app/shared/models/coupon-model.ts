@@ -13,8 +13,8 @@ export interface Coupon extends BaseModel {
   startDate: Date;
   endDate?: Date;
   usage: number;
-  type?: CouponType
+  type?: CouponType;
   value: number;
   active: boolean;
-  usedCount?: { count: number};
+  usedCount?: { count: number };
 }

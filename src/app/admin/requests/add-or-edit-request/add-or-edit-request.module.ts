@@ -11,7 +11,15 @@ import { InstructionsGraphComponent } from './instructions-graph/instructions-gr
 import { ReviewGraphComponent } from './review-graph/review-graph.component';
 
 @NgModule({
-  declarations: [AddOrEditRequestComponent, DesignGraphComponent, MusicGraphComponent, RecipientGraphComponent, PreviewGraphComponent, InstructionsGraphComponent, ReviewGraphComponent],
+  declarations: [
+    AddOrEditRequestComponent,
+    DesignGraphComponent,
+    MusicGraphComponent,
+    RecipientGraphComponent,
+    PreviewGraphComponent,
+    InstructionsGraphComponent,
+    ReviewGraphComponent,
+  ],
   imports: [CommonModule, AddOrEditRequestRoutingModule, SharedModule],
 })
 export class AddOrEditRequestModule {}

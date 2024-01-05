@@ -11,7 +11,11 @@ import { SuccessScreenDialog } from 'src/app/admin/overview/overview-notable/add
 export class SuccessScreenComponent implements OnInit {
   notableId: string;
 
-  constructor(private router: Router, public dialogRef: MatDialogRef<SuccessScreenComponent>, @Inject(MAT_DIALOG_DATA) public data: SuccessScreenDialog) {
+  constructor(
+    private router: Router,
+    public dialogRef: MatDialogRef<SuccessScreenComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: SuccessScreenDialog
+  ) {
     if (data && data.notableId) {
       this.notableId = data.notableId;
     }

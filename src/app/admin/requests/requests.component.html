@@ -1,29 +1,64 @@
 <section class="table-wrapper" [appLoading]="isLoading">
   <div class="search-and-table-selection">
-    <div [class.visible]="selection?.selected?.length" [class]="selection?.selected?.length ? 'table-selection' : 'table-selection hide-element-display'">
+    <div
+      [class.visible]="selection?.selected?.length"
+      [class]="selection?.selected?.length ? 'table-selection' : 'table-selection hide-element-display'"
+    >
       <app-item-selection-text [count]="selection?.selected?.length"></app-item-selection-text>
     </div>
     <div class="w-full flex-row-wrapper search-bar-add-user-wrapper">
       <div class="notable-filter">
-        <app-select-http-filter field="notableId" url="notables" additionalFields="profilePictureKey" imageField="profilePictureUrl" labelField="fullName" valueField="_id" placeholder="Filter by notable"> </app-select-http-filter>
+        <app-select-http-filter
+          field="notableId"
+          url="notables"
+          additionalFields="profilePictureKey"
+          imageField="profilePictureUrl"
+          labelField="fullName"
+          valueField="_id"
+          placeholder="Filter by notable"
+        >
+        </app-select-http-filter>
       </div>
       <app-date-range-filter startField="startDate" endField="endDate"></app-date-range-filter>
-      <app-filters searchPlaceholder="Search order by ID, client name or client email" [(displayedColumns)]="displayedColumns"> </app-filters>
+      <app-filters
+        searchPlaceholder="Search order by ID, client name or client email"
+        [(displayedColumns)]="displayedColumns"
+      >
+      </app-filters>
       <div class="flex gap-1 header-tools">
         <button mat-flat-button color="accent" class="export-button" (click)="createOrder()">Create order</button>
-        <button [appLoading]="exportLoading" mat-flat-button color="accent" class="export-button" (click)="exportCsv()"><i class="icon">file_download</i> Export .CSV</button>
+        <button [appLoading]="exportLoading" mat-flat-button color="accent" class="export-button" (click)="exportCsv()">
+          <i class="icon">file_download</i> Export .CSV
+        </button>
       </div>
     </div>
   </div>
   <app-error [error]="error"></app-error>
   <div class="table-container">
-    <table mat-table matSort [dataSource]="data" [matSortActive]="activeSort" [matSortDirection]="activeSortDirection" multiTemplateDataRows>
+    <table
+      mat-table
+      matSort
+      [dataSource]="data"
+      [matSortActive]="activeSort"
+      [matSortDirection]="activeSortDirection"
+      multiTemplateDataRows
+    >
       <ng-container matColumnDef="clientName">
         <th mat-header-cell *matHeaderCellDef>
-          <app-sort-by-column-name [queryParams]="queryParams" [setQueryParams]="setQueryParams" columnName="clientName" columnDisplayName="Client" [sortColumnTypeInput]="sortColumnType.ALPHABETICAL"></app-sort-by-column-name>
+          <app-sort-by-column-name
+            [queryParams]="queryParams"
+            [setQueryParams]="setQueryParams"
+            columnName="clientName"
+            columnDisplayName="Client"
+            [sortColumnTypeInput]="sortColumnType.ALPHABETICAL"
+          ></app-sort-by-column-name>
         </th>
         <ng-container *matCellDef="let row; let i = index">
-          <td mat-cell [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''" class="flex flex-col gap-1 min-h-[40px] !py-1">
+          <td
+            mat-cell
+            [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''"
+            class="flex flex-col gap-1 min-h-[40px] !py-1"
+          >
             <p class="text-[12px] font-semibold leading-4 m-0">{{ row.user?.fullName }}</p>
             <p class="text-[12px] leading-4 m-0">{{ row.user?.email }}</p>
           </td>
@@ -41,12 +76,30 @@
 
       <ng-container matColumnDef="notableName">
         <th mat-header-cell *matHeaderCellDef class="min-w-[200px]">
-          <app-sort-by-column-name [queryParams]="queryParams" [setQueryParams]="setQueryParams" columnName="notableName" columnDisplayName="Notable Name" [sortColumnTypeInput]="sortColumnType.ALPHABETICAL"></app-sort-by-column-name>
+          <app-sort-by-column-name
+            [queryParams]="queryParams"
+            [setQueryParams]="setQueryParams"
+            columnName="notableName"
+            columnDisplayName="Notable Name"
+            [sortColumnTypeInput]="sortColumnType.ALPHABETICAL"
+          ></app-sort-by-column-name>
         </th>
         <ng-container *matCellDef="let row; let i = index">
           <td mat-cell [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''">
-            <div class="user-image fit-content" *ngIf="row.notable" [routerLink]="row.notable ? ['/admin/overview/notable', row.notable?._id] : null" [class.cursor-pointer]="!!row.notable">
-              <app-avatar width="24" height="24" [type]="'circle'" [initialsFontSize]="'12px'" [src]="row.notable.profilePictureUrl" [userFullName]="row.notable.fullName || ''"></app-avatar>
+            <div
+              class="user-image fit-content"
+              *ngIf="row.notable"
+              [routerLink]="row.notable ? ['/admin/overview/notable', row.notable?._id] : null"
+              [class.cursor-pointer]="!!row.notable"
+            >
+              <app-avatar
+                width="24"
+                height="24"
+                [type]="'circle'"
+                [initialsFontSize]="'12px'"
+                [src]="row.notable.profilePictureUrl"
+                [userFullName]="row.notable.fullName || ''"
+              ></app-avatar>
               <p class="name-display">{{ row.notable?.fullName }}</p>
             </div>
             <p *ngIf="!row.notable" style="font-size: 12px">Deleted notable</p>
@@ -56,7 +109,13 @@
 
       <ng-container matColumnDef="status">
         <th mat-header-cell *matHeaderCellDef>
-          <app-sort-by-status [queryParams]="queryParams" [setQueryParams]="setQueryParams" columnName="status" columnDisplayName="Status" [statusEntityInput]="statusEntity.REQUEST"></app-sort-by-status>
+          <app-sort-by-status
+            [queryParams]="queryParams"
+            [setQueryParams]="setQueryParams"
+            columnName="status"
+            columnDisplayName="Status"
+            [statusEntityInput]="statusEntity.REQUEST"
+          ></app-sort-by-status>
         </th>
         <ng-container *matCellDef="let row; let i = index">
           <td mat-cell [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''">
@@ -67,21 +126,43 @@
 
       <ng-container matColumnDef="paymentStatus">
         <th mat-header-cell *matHeaderCellDef>
-          <app-sort-by-status [queryParams]="queryParams" [setQueryParams]="setQueryParams" columnName="paymentStatus" columnDisplayName="Payment status" [statusEntityInput]="statusEntity.REQUEST_PAYMENT"></app-sort-by-status>
+          <app-sort-by-status
+            [queryParams]="queryParams"
+            [setQueryParams]="setQueryParams"
+            columnName="paymentStatus"
+            columnDisplayName="Payment status"
+            [statusEntityInput]="statusEntity.REQUEST_PAYMENT"
+          ></app-sort-by-status>
         </th>
         <ng-container *matCellDef="let row; let i = index">
-          <td mat-cell [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''" class="min-w-[100px]">
-            <app-badge [color]="paymentStatusColors[row.paymentStatus] || 'unknown'">{{ (row.paymentStatus | textHumanize) || 'Unknown' }}</app-badge>
+          <td
+            mat-cell
+            [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''"
+            class="min-w-[100px]"
+          >
+            <app-badge [color]="paymentStatusColors[row.paymentStatus] || 'unknown'">{{
+              (row.paymentStatus | textHumanize) || 'Unknown'
+            }}</app-badge>
           </td>
         </ng-container>
       </ng-container>
 
       <ng-container matColumnDef="totalCost">
         <th mat-header-cell *matHeaderCellDef>
-          <app-sort-by-column-name [queryParams]="queryParams" [setQueryParams]="setQueryParams" columnName="price" columnDisplayName="Total Cost" [sortColumnTypeInput]="sortColumnType.NUMERICAL"></app-sort-by-column-name>
+          <app-sort-by-column-name
+            [queryParams]="queryParams"
+            [setQueryParams]="setQueryParams"
+            columnName="price"
+            columnDisplayName="Total Cost"
+            [sortColumnTypeInput]="sortColumnType.NUMERICAL"
+          ></app-sort-by-column-name>
         </th>
         <ng-container *matCellDef="let row; let i = index">
-          <td mat-cell [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''" class="cell-right">
+          <td
+            mat-cell
+            [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''"
+            class="cell-right"
+          >
             <p class="m-0 text-[12px] leading-4 text-secondary">{{ row.price }}</p>
           </td>
         </ng-container>
@@ -89,7 +170,12 @@
 
       <ng-container matColumnDef="hasFeedback">
         <th mat-header-cell *matHeaderCellDef>
-          <app-sort-by-boolean-field [queryParams]="queryParams" [setQueryParams]="setQueryParams" columnName="hasFeedback" columnDisplayName="Has Feedback"></app-sort-by-boolean-field>
+          <app-sort-by-boolean-field
+            [queryParams]="queryParams"
+            [setQueryParams]="setQueryParams"
+            columnName="hasFeedback"
+            columnDisplayName="Has Feedback"
+          ></app-sort-by-boolean-field>
         </th>
         <ng-container *matCellDef="let row; let i = index">
           <td mat-cell [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''">
@@ -100,7 +186,13 @@
 
       <ng-container matColumnDef="orderDate">
         <th mat-header-cell *matHeaderCellDef class="min-w-[130px]">
-          <app-sort-by-column-name [queryParams]="queryParams" [setQueryParams]="setQueryParams" columnName="createdAt" columnDisplayName="Order date" [sortColumnTypeInput]="sortColumnType.DATE"></app-sort-by-column-name>
+          <app-sort-by-column-name
+            [queryParams]="queryParams"
+            [setQueryParams]="setQueryParams"
+            columnName="createdAt"
+            columnDisplayName="Order date"
+            [sortColumnTypeInput]="sortColumnType.DATE"
+          ></app-sort-by-column-name>
         </th>
         <ng-container *matCellDef="let row; let i = index">
           <td mat-cell [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''">
@@ -112,7 +204,11 @@
       <ng-container matColumnDef="preview">
         <th mat-header-cell *matHeaderCellDef class="min-w-[100px] max-h-[46px]">Preview</th>
         <ng-container *matCellDef="let row; let i = index">
-          <td mat-cell [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''" class="background-icon-preview-expand max-h-[46px] overflow-hidden">
+          <td
+            mat-cell
+            [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''"
+            class="background-icon-preview-expand max-h-[46px] overflow-hidden"
+          >
             <ng-container
               *ngIf="
                 row.graph && {
@@ -133,7 +229,12 @@
       <!-- Expanded Content Column - The detail row is made up of this one column that spans across all columns -->
       <ng-container matColumnDef="expandedDetail">
         <td mat-cell *matCellDef="let element" [attr.colspan]="displayedColumns.length">
-          <div class="gap-4 py-4 px-7 w-fit xl:grid-flow-col" [class]="expandedElement == element ? 'grid' : 'hidden'" [class.active-expand]="element == expandedElement" [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'">
+          <div
+            class="gap-4 py-4 px-7 w-fit xl:grid-flow-col"
+            [class]="expandedElement == element ? 'grid' : 'hidden'"
+            [class.active-expand]="element == expandedElement"
+            [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'"
+          >
             <div class="flex flex-col gap-4 p-4 bg-white border border-gray-300">
               <p class="text-sm font-bold text-left uppercase">Order details</p>
               <div class="flex gap-2">
@@ -144,7 +245,9 @@
                   </div>
                   <div class="flex items-center gap-2" *ngIf="element.for.type === RequestGraphForPerson.SOMEONE_ELSE">
                     <p class="font-medium text-[12px] leading-3 min-w-[120px]">From</p>
-                    <p class="text-xs gap-[14px] text-secondary">{{ element.from.name }} [{{ element.from.pronoun }}]</p>
+                    <p class="text-xs gap-[14px] text-secondary">
+                      {{ element.from.name }} [{{ element.from.pronoun }}]
+                    </p>
                   </div>
                   <div class="flex items-center gap-2">
                     <p class="font-medium text-[12px] leading-3 min-w-[120px]">Graph type</p>
@@ -191,7 +294,12 @@
                     <p class="font-medium text-[12px] leading-3 min-w-[120px]">Brush color</p>
                     <div class="flex items-center gap-1">
                       <p class="text-xs gap-[14px] text-secondary">{{ element.assets.brushType }}</p>
-                      <img [src]="'/assets/images/brushes/' + element.assets.brushType.replace(' ', '_').toLowerCase() + '.png'" class="w-3 h-3" />
+                      <img
+                        [src]="
+                          '/assets/images/brushes/' + element.assets.brushType.replace(' ', '_').toLowerCase() + '.png'
+                        "
+                        class="w-3 h-3"
+                      />
                     </div>
                   </div>
                   <div class="flex items-center gap-2">
@@ -220,8 +328,19 @@
                   </div>
 
                   <div class="flex gap-2">
-                    <section class="selection-wrapper" [matTooltip]="element.status !== RequestStatus.PENDING ? 'You cannot edit a request not in \'Pending\' status' : ''">
-                      <button [appLoading]="isEditLoading" (click)="edit()" [disabled]="element.status !== RequestStatus.PENDING">
+                    <section
+                      class="selection-wrapper"
+                      [matTooltip]="
+                        element.status !== RequestStatus.PENDING
+                          ? 'You cannot edit a request not in \'Pending\' status'
+                          : ''
+                      "
+                    >
+                      <button
+                        [appLoading]="isEditLoading"
+                        (click)="edit()"
+                        [disabled]="element.status !== RequestStatus.PENDING"
+                      >
                         <span>Edit order</span>
                       </button>
                     </section>
@@ -234,12 +353,22 @@
                           ? 'You cannot refund an expired request'
                           : element.paymentStatus === RequestPaymentStatus.ON_HOLD
                           ? 'You cannot refund a request with payment on bold'
-                          : element.paymentStatus === RequestPaymentStatus.REFUNDED || element.paymentStatus === RequestPaymentStatus.PARTIALLY_REFUNDED
+                          : element.paymentStatus === RequestPaymentStatus.REFUNDED ||
+                            element.paymentStatus === RequestPaymentStatus.PARTIALLY_REFUNDED
                           ? 'This order was already refunded'
                           : ''
                       "
                     >
-                      <button (click)="refund()" [disabled]="element.status === RequestStatus.STARTED_SIGNING || element.paymentStatus === RequestPaymentStatus.EXPIRED || element.paymentStatus === RequestPaymentStatus.ON_HOLD || element.paymentStatus === RequestPaymentStatus.REFUNDED || element.paymentStatus === RequestPaymentStatus.PARTIALLY_REFUNDED">
+                      <button
+                        (click)="refund()"
+                        [disabled]="
+                          element.status === RequestStatus.STARTED_SIGNING ||
+                          element.paymentStatus === RequestPaymentStatus.EXPIRED ||
+                          element.paymentStatus === RequestPaymentStatus.ON_HOLD ||
+                          element.paymentStatus === RequestPaymentStatus.REFUNDED ||
+                          element.paymentStatus === RequestPaymentStatus.PARTIALLY_REFUNDED
+                        "
+                      >
                         <span>Refund order</span>
                       </button>
                     </section>
@@ -284,7 +413,10 @@
 
             <div class="flex flex-col gap-4 p-4 bg-white border border-gray-300 h-fit">
               <p class="text-sm font-bold text-left uppercase">Report</p>
-              <div class="flex gap-2" *ngIf="element.status === RequestStatus.REPORTED || element.reportDescription; else missingReport">
+              <div
+                class="flex gap-2"
+                *ngIf="element.status === RequestStatus.REPORTED || element.reportDescription; else missingReport"
+              >
                 <div class="flex flex-col w-full gap-4">
                   <div class="flex items-center gap-2">
                     <p class="font-medium text-[12px] leading-3 min-w-[120px]">Reported by</p>
@@ -309,7 +441,9 @@
                   </div>
                 </div>
               </div>
-              <ng-template #missingReport><p class="text-xs gap-[14px] text-secondary">No report submitted</p></ng-template>
+              <ng-template #missingReport
+                ><p class="text-xs gap-[14px] text-secondary">No report submitted</p></ng-template
+              >
             </div>
 
             <div class="flex flex-col gap-4 p-4 bg-white border border-gray-300 h-fit">
@@ -319,7 +453,12 @@
                   <div class="flex items-center gap-2">
                     <p class="font-medium text-[12px] leading-3 min-w-[120px]">User</p>
                     <div class="flex items-center gap-3">
-                      <img *ngIf="element.userPicture?.profilePictureUrl" [src]="element.userPicture.profilePictureUrl" (click)="openPictureOverlay(element.userPicture.profilePictureUrl)" class="w-10 h-10 rounded-full cursor-pointer" />
+                      <img
+                        *ngIf="element.userPicture?.profilePictureUrl"
+                        [src]="element.userPicture.profilePictureUrl"
+                        (click)="openPictureOverlay(element.userPicture.profilePictureUrl)"
+                        class="w-10 h-10 rounded-full cursor-pointer"
+                      />
                       <p class="text-xs gap-[14px] text-secondary">
                         {{ element.user.email }}
                       </p>
@@ -339,17 +478,31 @@
                   </div>
                 </div>
               </div>
-              <ng-template #missingFeedback><p class="text-xs gap-[14px] text-secondary">No feedback submitted</p></ng-template>
+              <ng-template #missingFeedback
+                ><p class="text-xs gap-[14px] text-secondary">No feedback submitted</p></ng-template
+              >
             </div>
           </div>
         </td>
       </ng-container>
 
       <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-      <tr mat-row *matRowDef="let element; columns: displayedColumns" class="cursor-pointer for-expand-element-row" [class.expandeded-row]="expandedElement === element" (click)="expandedElement = expandedElement === element ? null : element"></tr>
+      <tr
+        mat-row
+        *matRowDef="let element; columns: displayedColumns"
+        class="cursor-pointer for-expand-element-row"
+        [class.expandeded-row]="expandedElement === element"
+        (click)="expandedElement = expandedElement === element ? null : element"
+      ></tr>
       <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="detail-row"></tr>
     </table>
   </div>
 
-  <mat-paginator [length]="dataLength" [pageIndex]="activePage" [pageSize]="activeLength" [pageSizeOptions]="pageSizeOptions"> </mat-paginator>
+  <mat-paginator
+    [length]="dataLength"
+    [pageIndex]="activePage"
+    [pageSize]="activeLength"
+    [pageSizeOptions]="pageSizeOptions"
+  >
+  </mat-paginator>
 </section>

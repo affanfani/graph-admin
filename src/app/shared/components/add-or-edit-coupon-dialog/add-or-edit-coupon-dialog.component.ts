@@ -33,23 +33,31 @@ export class AddOrEditCouponDialogComponent {
     private authService: AuthService,
     private couponService: CouponsService,
     public tabService: TabService,
-    @Inject(MAT_DIALOG_DATA) public data: AddOrEditCouponDialogData,
+    @Inject(MAT_DIALOG_DATA) public data: AddOrEditCouponDialogData
   ) {
     this.isEditMode = data.mode === 'edit';
     if (this.isEditMode && data.coupon) {
       this.coupon = data.coupon;
     } else {
-      this.coupon = { name: '', code: '', active: true, startDate: undefined, usage: undefined, value: undefined, type: CouponType.PERCENTAGE };
+      this.coupon = {
+        name: '',
+        code: '',
+        active: true,
+        startDate: undefined,
+        usage: undefined,
+        value: undefined,
+        type: CouponType.PERCENTAGE,
+      };
     }
   }
 
   async onSaveChanges(): Promise<void> {
     this.isLoading = true;
     try {
-      if(this.coupon.type === CouponType.PERCENTAGE && this.coupon.value > 100){
-        this.couponForm.form.controls['value'].setErrors({'incorrect': true});
+      if (this.coupon.type === CouponType.PERCENTAGE && this.coupon.value > 100) {
+        this.couponForm.form.controls['value'].setErrors({ incorrect: true });
         this.couponForm.form.controls['value'].markAsTouched();
-        this.error = 'The value cannot exceed 100%.'
+        this.error = 'The value cannot exceed 100%.';
         return;
       }
       this.coupon.name = this.coupon.name.trim();
@@ -72,7 +80,6 @@ export class AddOrEditCouponDialogComponent {
 
   getMinEndDate = () => {
     const fromDate = this.coupon.startDate ?? new Date();
-    return dayjs(fromDate).add(1,'day').toDate()
-  }
-
+    return dayjs(fromDate).add(1, 'day').toDate();
+  };
 }

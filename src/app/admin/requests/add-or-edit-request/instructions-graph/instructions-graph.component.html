@@ -5,8 +5,28 @@
     </header>
     <div class="relative flex flex-col gap-y-1">
       <div class="flex">
-        <button (click)="selectGraphType(GraphType.STANDARD)" type="button" [class.!border-orange]="selectedGraphType === GraphType.STANDARD" [class.!opacity-100]="selectedGraphType === GraphType.STANDARD" class="flex w-full flex-1 flex-col items-center justify-center bg-white/[0.08] py-3 transition hover:bg-white/[0.08] border border-transparent opacity-70">
-          <span class="text-xs font-bold leading-3 tracking-wide uppercase cursor-pointer">{{ GraphType.STANDARD }}</span>
+        <button
+          (click)="selectGraphType(GraphType.STANDARD)"
+          type="button"
+          [class.!border-orange]="selectedGraphType === GraphType.STANDARD"
+          [class.!opacity-100]="selectedGraphType === GraphType.STANDARD"
+          class="
+            flex
+            w-full
+            flex-1 flex-col
+            items-center
+            justify-center
+            bg-white/[0.08]
+            py-3
+            transition
+            hover:bg-white/[0.08]
+            border border-transparent
+            opacity-70
+          "
+        >
+          <span class="text-xs font-bold leading-3 tracking-wide uppercase cursor-pointer">{{
+            GraphType.STANDARD
+          }}</span>
           <span class="cursor-pointer text-xs font-bold uppercase leading-3 tracking-wide mt-[6px]">
             <!-- <span class="text-orange">{{ addOrEditRequestService.orderForm.notable?.graphPrice | moneyTransform }}</span> -->
           </span>
@@ -17,9 +37,23 @@
           type="button"
           [class.!border-orange]="selectedGraphType === GraphType.WITH_VOICE_OVER"
           [class.!opacity-100]="selectedGraphType === GraphType.WITH_VOICE_OVER"
-          class="flex w-full flex-1 flex-col items-center justify-center bg-white/[0.08] py-3 transition hover:bg-white/[0.08] border border-transparent opacity-70"
+          class="
+            flex
+            w-full
+            flex-1 flex-col
+            items-center
+            justify-center
+            bg-white/[0.08]
+            py-3
+            transition
+            hover:bg-white/[0.08]
+            border border-transparent
+            opacity-70
+          "
         >
-          <span class="text-xs font-bold leading-3 tracking-wide uppercase cursor-pointer">{{ GraphType.WITH_VOICE_OVER | textHumanize }}</span>
+          <span class="text-xs font-bold leading-3 tracking-wide uppercase cursor-pointer">{{
+            GraphType.WITH_VOICE_OVER | textHumanize
+          }}</span>
           <span class="cursor-pointer text-xs font-bold uppercase leading-3 tracking-wide mt-[6px]">
             <!-- <span class="text-orange">{{ addOrEditRequestService.orderForm.notable?.graphWithVoiceOverPrice | moneyTransform }}</span> -->
           </span>
@@ -28,13 +62,33 @@
     </div>
   </div>
   <div class="gradient-border-top w-full overflow-hidden bg-white/[0.06] p-4">
-    <header class="flex items-start justify-between pb-8"><p class="text-[22px] font-normal leading-6">Instructions</p></header>
+    <header class="flex items-start justify-between pb-8">
+      <p class="text-[22px] font-normal leading-6">Instructions</p>
+    </header>
     <div class="relative flex flex-col gap-y-1">
       <div class="relative w-full">
         <textarea
           (blur)="onBlurRequestGraphInstructions()"
           [(ngModel)]="requestGraphInstructions"
-          class="scrollbar-hidden resize-none pr-4 flex min-h-[160px] w-full border border-white/[0.12] bg-white/[0.08] py-3 text-lg leading-6 text-white transition placeholder:text-white placeholder:opacity-50 focus:border-white/[0.64] focus:ring-0"
+          class="
+            scrollbar-hidden
+            resize-none
+            pr-4
+            flex
+            min-h-[160px]
+            w-full
+            border border-white/[0.12]
+            bg-white/[0.08]
+            py-3
+            text-lg
+            leading-6
+            text-white
+            transition
+            placeholder:text-white
+            placeholder:opacity-50
+            focus:border-white/[0.64]
+            focus:ring-0
+          "
           name="requestGraphInstructions"
           id="requestGraphInstructions"
           placeholder="Let Gabriel Arghire know how to personalize your customized digital autograph and how your name is pronounced. This will allow them to create a unique experience for you."
@@ -46,7 +100,23 @@
   <div class="gradient-border-top w-full overflow-hidden bg-white/[0.06] p-4">
     <div class="flex flex-row gap-3">
       <div class="flex items-start justify-center">
-        <label (click)="makeGraphPublic($event)" [class.!bg-transparent]="!requestGraphIsPublicGraph" [class.!border-[#fff3]]="!requestGraphIsPublicGraph" class="inline-flex items-center justify-center w-6 h-6 transition border-2 cursor-pointer border-green bg-green">
+        <label
+          (click)="makeGraphPublic($event)"
+          [class.!bg-transparent]="!requestGraphIsPublicGraph"
+          [class.!border-[#fff3]]="!requestGraphIsPublicGraph"
+          class="
+            inline-flex
+            items-center
+            justify-center
+            w-6
+            h-6
+            transition
+            border-2
+            cursor-pointer
+            border-green
+            bg-green
+          "
+        >
           <input class="hidden" type="checkbox" checked="" />
           <div [class.!opacity-0]="!requestGraphIsPublicGraph" class="relative w-4 h-4 transition opacity-100">
             <img src="/assets/images/icons/check.svg" alt="check" class="object-cover object-center w-full h-full" />

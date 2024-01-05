@@ -6,7 +6,6 @@ import { HttpClient } from '@angular/common/http';
 @Injectable({
   providedIn: 'root',
 })
-
 export class CouponsService extends CrudService<Coupon> {
   constructor(http: HttpClient) {
     super(http, 'coupons');

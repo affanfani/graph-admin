@@ -3,7 +3,25 @@
   https://github.com/bfwg/ngx-drag-scroll/blob/develop/projects/ngx-drag-scroll/src/lib/ngx-drag-scroll-item.ts
 */
 
-import { ElementRef, Directive, Component, Renderer2, OnDestroy, Input, Output, AfterViewInit, OnChanges, EventEmitter, ViewChild, ContentChildren, AfterViewChecked, QueryList, Inject, HostBinding, HostListener } from '@angular/core';
+import {
+  ElementRef,
+  Directive,
+  Component,
+  Renderer2,
+  OnDestroy,
+  Input,
+  Output,
+  AfterViewInit,
+  OnChanges,
+  EventEmitter,
+  ViewChild,
+  ContentChildren,
+  AfterViewChecked,
+  QueryList,
+  Inject,
+  HostBinding,
+  HostListener,
+} from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 
 @Directive({
@@ -267,7 +285,11 @@ export class DragScrollComponent implements OnDestroy, AfterViewInit, OnChanges,
     this._snapDuration = value;
   }
 
-  constructor(@Inject(ElementRef) private _elementRef: ElementRef, @Inject(Renderer2) private _renderer: Renderer2, @Inject(DOCUMENT) private _document: any) {
+  constructor(
+    @Inject(ElementRef) private _elementRef: ElementRef,
+    @Inject(Renderer2) private _renderer: Renderer2,
+    @Inject(DOCUMENT) private _document: any
+  ) {
     this.scrollbarWidth = `${this.getScrollbarWidth()}px`;
   }
 
@@ -291,7 +313,8 @@ export class DragScrollComponent implements OnDestroy, AfterViewInit, OnChanges,
     // auto assign computed css
     this._renderer.setAttribute(this._contentRef.nativeElement, 'drag-scroll', 'true');
 
-    this.displayType = typeof window !== 'undefined' ? window.getComputedStyle(this._elementRef.nativeElement).display : 'block';
+    this.displayType =
+      typeof window !== 'undefined' ? window.getComputedStyle(this._elementRef.nativeElement).display : 'block';
 
     this._renderer.setStyle(this._contentRef.nativeElement, 'display', this.displayType);
     this._renderer.setStyle(this._contentRef.nativeElement, 'whiteSpace', 'noWrap');
@@ -306,8 +329,16 @@ export class DragScrollComponent implements OnDestroy, AfterViewInit, OnChanges,
       this.checkScrollbar();
     }
 
-    this._onMouseDownListener = this._renderer.listen(this._contentRef.nativeElement, 'mousedown', this.onMouseDownHandler.bind(this));
-    this._onScrollListener = this._renderer.listen(this._contentRef.nativeElement, 'scroll', this.onScrollHandler.bind(this));
+    this._onMouseDownListener = this._renderer.listen(
+      this._contentRef.nativeElement,
+      'mousedown',
+      this.onMouseDownHandler.bind(this)
+    );
+    this._onScrollListener = this._renderer.listen(
+      this._contentRef.nativeElement,
+      'scroll',
+      this.onScrollHandler.bind(this)
+    );
     // prevent Firefox from dragging images
     this._onDragStartListener = this._renderer.listen(this._contentRef.nativeElement, 'dragstart', (e) => {
       e.preventDefault();
@@ -439,7 +470,10 @@ export class DragScrollComponent implements OnDestroy, AfterViewInit, OnChanges,
     const container = this.wrapper || this.parentNode;
     const containerWidth = container ? container.clientWidth : 0;
 
-    if (!this.isScrollReachesRightEnd() && this.currIndex < this.maximumIndex(containerWidth, this._children.toArray())) {
+    if (
+      !this.isScrollReachesRightEnd() &&
+      this.currIndex < this.maximumIndex(containerWidth, this._children.toArray())
+    ) {
       this.currIndex++;
       clearTimeout(this.scrollToTimer as number);
       this.scrollTo(this._contentRef.nativeElement, this.toChildrenLocation(), this.snapDuration);
@@ -449,7 +483,11 @@ export class DragScrollComponent implements OnDestroy, AfterViewInit, OnChanges,
   moveTo(index: number) {
     const container = this.wrapper || this.parentNode;
     const containerWidth = container ? container.clientWidth : 0;
-    if (index >= 0 && index !== this.currIndex && this.currIndex <= this.maximumIndex(containerWidth, this._children.toArray())) {
+    if (
+      index >= 0 &&
+      index !== this.currIndex &&
+      this.currIndex <= this.maximumIndex(containerWidth, this._children.toArray())
+    ) {
       this.currIndex = Math.min(index, this.maximumIndex(containerWidth, this._children.toArray()));
       clearTimeout(this.scrollToTimer as number);
       this.scrollTo(this._contentRef.nativeElement, this.toChildrenLocation(), this.snapDuration);
@@ -459,7 +497,9 @@ export class DragScrollComponent implements OnDestroy, AfterViewInit, OnChanges,
   checkNavStatus() {
     setTimeout(() => {
       const onlyOneItem = Boolean(this._children.length <= 1);
-      const containerIsLargerThanContent = Boolean(this._contentRef.nativeElement.scrollWidth <= this._contentRef.nativeElement.clientWidth);
+      const containerIsLargerThanContent = Boolean(
+        this._contentRef.nativeElement.scrollWidth <= this._contentRef.nativeElement.clientWidth
+      );
       if (onlyOneItem || containerIsLargerThanContent) {
         // only one element
         this.reachesLeftBound.emit(true);
@@ -468,7 +508,10 @@ export class DragScrollComponent implements OnDestroy, AfterViewInit, OnChanges,
         // reached right end
         this.reachesLeftBound.emit(false);
         this.reachesRightBound.emit(true);
-      } else if (this._contentRef.nativeElement.scrollLeft === 0 && this._contentRef.nativeElement.scrollWidth > this._contentRef.nativeElement.clientWidth) {
+      } else if (
+        this._contentRef.nativeElement.scrollLeft === 0 &&
+        this._contentRef.nativeElement.scrollWidth > this._contentRef.nativeElement.clientWidth
+      ) {
         // reached left end
         this.reachesLeftBound.emit(true);
         this.reachesRightBound.emit(false);
@@ -646,7 +689,11 @@ export class DragScrollComponent implements OnDestroy, AfterViewInit, OnChanges,
     if (this.wrapper) {
       this._renderer.setStyle(this.wrapper, 'width', '100%');
       if (this._elementRef.nativeElement.style.height > 0 || this._elementRef.nativeElement.offsetHeight > 0) {
-        this._renderer.setStyle(this.wrapper, 'height', this._elementRef.nativeElement.style.height || this._elementRef.nativeElement.offsetHeight + 'px');
+        this._renderer.setStyle(
+          this.wrapper,
+          'height',
+          this._elementRef.nativeElement.style.height || this._elementRef.nativeElement.offsetHeight + 'px'
+        );
       } else {
         this._renderer.setStyle(this.wrapper, 'height', '100%');
       }
@@ -728,7 +775,15 @@ export class DragScrollComponent implements OnDestroy, AfterViewInit, OnChanges,
     });
   }
 
-  private currentChildWidth(cb: (currentClildWidth: number, nextChildrenWidth: number, childrenWidth: number, index: number, breakFunc: () => void) => void) {
+  private currentChildWidth(
+    cb: (
+      currentClildWidth: number,
+      nextChildrenWidth: number,
+      childrenWidth: number,
+      index: number,
+      breakFunc: () => void
+    ) => void
+  ) {
     let childrenWidth = 0;
     let shouldBreak = false;
     const breakFunc = function () {
@@ -813,7 +868,8 @@ export class DragScrollComponent implements OnDestroy, AfterViewInit, OnChanges,
   }
 
   private isScrollReachesRightEnd(): boolean {
-    const scrollLeftPos = Math.abs(this._contentRef.nativeElement.scrollLeft) + this._contentRef.nativeElement.offsetWidth;
+    const scrollLeftPos =
+      Math.abs(this._contentRef.nativeElement.scrollLeft) + this._contentRef.nativeElement.offsetWidth;
     return scrollLeftPos >= this._contentRef.nativeElement.scrollWidth;
   }
 

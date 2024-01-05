@@ -1,12 +1,27 @@
 <div class="flex flex-col transition duration-500">
   <div class="gradient-border-top w-full overflow-hidden bg-white/[0.06] p-4">
-    <header class="flex items-start justify-between pb-8"><p class="text-[22px] font-normal leading-6">Choose Soundtrack</p></header>
+    <header class="flex items-start justify-between pb-8">
+      <p class="text-[22px] font-normal leading-6">Choose Soundtrack</p>
+    </header>
     <div class="px-6 -mx-6">
       <drag-scroll class="w-[400px] h-[44px]">
         <div class="flex" role="tablist" aria-orientation="horizontal">
           <ng-container *ngFor="let tab of soundtrackTabs; let last = last">
             <button
-              class="whitespace-nowrap border-b px-5 py-[14px] text-sm font-medium uppercase leading-none tracking-wide transition-all border-b-transparent text-white/70"
+              class="
+                whitespace-nowrap
+                border-b
+                px-5
+                py-[14px]
+                text-sm
+                font-medium
+                uppercase
+                leading-none
+                tracking-wide
+                transition-all
+                border-b-transparent
+                text-white/70
+              "
               [class.!border-orange]="tab.tabName === selectedCategory.tabName"
               [class.!text-white]="tab.tabName === selectedCategory.tabName"
               [class]="tab.tabName === selectedCategory.tabName ? '!bg-white/10' : ''"
@@ -36,11 +51,54 @@
                 </button>
                 <p class="text-base">{{ sound.name | trimFileName }}</p>
               </div> -->
-              <app-asset class="!w-[300px] !border-0" [givenAsset]="sound" [isInputDisabled]="true" [hideRemove]="true" [hideEdit]="true" [shouldHaveWideEditArea]="true"></app-asset>
-              <button *ngIf="!selectedSound || sound._id !== selectedSound._id" (click)="selectSound(sound)" class="border border-white/20 hover:bg-white/10 pt-2 pb-[7px] px-3 font-medium text-[11px] leading-none tracking-wider group/button inline-flex cursor-pointer items-center justify-center gap-2 uppercase transition text-white/80" type="button">Add</button>
-              <button *ngIf="selectedSound && sound._id === selectedSound._id" (click)="deSelectSound()" class="w-[36px]">
+              <app-asset
+                class="!w-[300px] !border-0"
+                [givenAsset]="sound"
+                [isInputDisabled]="true"
+                [hideRemove]="true"
+                [hideEdit]="true"
+                [shouldHaveWideEditArea]="true"
+              ></app-asset>
+              <button
+                *ngIf="!selectedSound || sound._id !== selectedSound._id"
+                (click)="selectSound(sound)"
+                class="
+                  border border-white/20
+                  hover:bg-white/10
+                  pt-2
+                  pb-[7px]
+                  px-3
+                  font-medium
+                  text-[11px]
+                  leading-none
+                  tracking-wider
+                  group/button
+                  inline-flex
+                  cursor-pointer
+                  items-center
+                  justify-center
+                  gap-2
+                  uppercase
+                  transition
+                  text-white/80
+                "
+                type="button"
+              >
+                Add
+              </button>
+              <button
+                *ngIf="selectedSound && sound._id === selectedSound._id"
+                (click)="deSelectSound()"
+                class="w-[36px]"
+              >
                 <div class="relative w-5 h-5">
-                  <img class="red-filter" alt="Delete" src="/assets/images/icons/delete.svg" decoding="async" data-nimg="fill" />
+                  <img
+                    class="red-filter"
+                    alt="Delete"
+                    src="/assets/images/icons/delete.svg"
+                    decoding="async"
+                    data-nimg="fill"
+                  />
                 </div>
               </button>
             </div>

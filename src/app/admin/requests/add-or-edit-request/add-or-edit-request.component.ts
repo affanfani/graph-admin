@@ -8,6 +8,7 @@ import { AddOrEditRequestService } from 'src/app/shared/services/add-or-edit-req
 import { AdminService } from 'src/app/shared/services/admin-user.service';
 import { NotableService } from 'src/app/shared/services/notable.service';
 import { RequestService } from 'src/app/shared/services/request.service';
+import { CustomValidators } from 'src/app/shared/utils/custom-validators';
 import { ErrorUtils } from 'src/app/shared/utils/error.utils';
 
 @UntilDestroy()
@@ -22,6 +23,7 @@ export class AddOrEditRequestComponent implements OnInit {
   OrderFlowTab = OrderFlowTab;
   isLoading = false;
   selectedNotableId: string;
+  fieldError: any;
   error: any;
   steps = ORDER_TABS.slice(0, 6).map((item) => {
     return {
@@ -30,7 +32,13 @@ export class AddOrEditRequestComponent implements OnInit {
     };
   });
 
-  constructor(public addOrEditRequestService: AddOrEditRequestService, private notableService: NotableService, public dialog: MatDialog, private adminService: AdminService, private requestService: RequestService) {}
+  constructor(
+    public addOrEditRequestService: AddOrEditRequestService,
+    private notableService: NotableService,
+    public dialog: MatDialog,
+    private adminService: AdminService,
+    private requestService: RequestService
+  ) {}
 
   async ngOnInit() {
     this.selectedNotableId = this.addOrEditRequestService.orderForm?.notableId;
@@ -56,26 +64,90 @@ export class AddOrEditRequestComponent implements OnInit {
   }
 
   next() {
-    // TODO: trigger change for step.isComplete
-
     let nextStep: OrderFlowTab;
     switch (this.currentStep) {
       case OrderFlowTab.DESIGN:
+        if (!this.addOrEditRequestService.orderForm.setupGraphFormBackground) {
+          this.fieldError = 'Choose Background field is required';
+          this.steps[0].isComplete = false;
+          this.addOrEditRequestService.updateForm({ isDesignStepComplete: false });
+          return;
+        }
+        if (!this.addOrEditRequestService.orderForm.setupGraphFormBrushTexture) {
+          this.fieldError = 'Choose Color field is required';
+          this.steps[0].isComplete = false;
+          this.addOrEditRequestService.updateForm({ isDesignStepComplete: false });
+          return;
+        }
+
+        this.fieldError = undefined;
         nextStep = OrderFlowTab.MUSIC;
         this.steps[0].isComplete = true;
         this.addOrEditRequestService.updateForm({ isDesignStepComplete: true });
         break;
       case OrderFlowTab.MUSIC:
+        if (!this.addOrEditRequestService.orderForm.setupGraphFormSoundtrack) {
+          this.fieldError = 'Choose Soundtrack field is required';
+          this.steps[1].isComplete = false;
+          this.addOrEditRequestService.updateForm({ isMusicStepComplete: false });
+          return;
+        }
+
+        this.fieldError = undefined;
         nextStep = OrderFlowTab.RECIPIENT;
         this.steps[1].isComplete = true;
         this.addOrEditRequestService.updateForm({ isMusicStepComplete: true });
         break;
       case OrderFlowTab.RECIPIENT:
+        if (this.addOrEditRequestService.orderForm.requestGraphForFirstName?.length < 1) {
+          this.fieldError = 'To (first name) field is required';
+          this.steps[2].isComplete = false;
+          this.addOrEditRequestService.updateForm({ isRecipientStepComplete: false });
+          return;
+        }
+        if (!this.addOrEditRequestService.orderForm.requestGraphForToPronoun) {
+          this.fieldError = 'To Pronoun field is required';
+          this.steps[2].isComplete = false;
+          this.addOrEditRequestService.updateForm({ isRecipientStepComplete: false });
+          return;
+        }
+
+        if (this.addOrEditRequestService.orderForm.requestGraphForPerson === RequestGraphForPerson.SOMEONE_ELSE) {
+          if (this.addOrEditRequestService.orderForm.requestGraphFromFirstName?.length < 1) {
+            this.fieldError = 'From (first name) field is required';
+            this.steps[2].isComplete = false;
+            this.addOrEditRequestService.updateForm({ isRecipientStepComplete: false });
+            return;
+          }
+          if (!this.addOrEditRequestService.orderForm.requestGraphFromToPronoun) {
+            this.fieldError = 'From Pronoun field is required';
+            this.steps[2].isComplete = false;
+            this.addOrEditRequestService.updateForm({ isRecipientStepComplete: false });
+            return;
+          }
+        }
+
+        if (!CustomValidators.isEmailValid(this.addOrEditRequestService.orderForm.clientEmail)) {
+          this.fieldError = 'Client email field is required';
+          this.steps[2].isComplete = false;
+          this.addOrEditRequestService.updateForm({ isRecipientStepComplete: false });
+          return;
+        }
+
+        this.fieldError = undefined;
         nextStep = OrderFlowTab.INSTRUCTIONS;
         this.steps[2].isComplete = true;
         this.addOrEditRequestService.updateForm({ isRecipientStepComplete: true });
         break;
       case OrderFlowTab.INSTRUCTIONS:
+        if (this.addOrEditRequestService.orderForm.requestGraphInstructions?.length < 1) {
+          this.fieldError = 'Instructions field is required';
+          this.steps[3].isComplete = false;
+          this.addOrEditRequestService.updateForm({ isInstructionsStepComplete: false });
+          return;
+        }
+
+        this.fieldError = undefined;
         nextStep = OrderFlowTab.REVIEW;
         this.steps[3].isComplete = true;
         this.addOrEditRequestService.updateForm({ isInstructionsStepComplete: true });
@@ -89,8 +161,6 @@ export class AddOrEditRequestComponent implements OnInit {
   }
 
   back() {
-    // TODO: trigger change for step.isComplete
-
     let backStep: OrderFlowTab;
     switch (this.currentStep) {
       case OrderFlowTab.REVIEW:
@@ -110,6 +180,7 @@ export class AddOrEditRequestComponent implements OnInit {
         break;
     }
     this.currentStep = backStep;
+    this.addOrEditRequestService.updateForm({ currentStep: backStep });
   }
 
   canGoToStep(jumpStep: OrderFlowTab) {
@@ -132,6 +203,7 @@ export class AddOrEditRequestComponent implements OnInit {
   }
 
   goToStep(jumpStep: OrderFlowTab) {
+    if (!!this.fieldError) return;
     if (!this.canGoToStep(jumpStep)) return;
 
     this.currentStep = jumpStep;
@@ -143,7 +215,7 @@ export class AddOrEditRequestComponent implements OnInit {
 
     return {
       notableId: orderForm.notable._id.toString(),
-      userEmail: orderForm.userEmail,
+      clientEmail: orderForm.clientEmail,
       instructions: orderForm.requestGraphInstructions,
       isPrivate: !orderForm.requestGraphIsPublicGraph,
       for: {
@@ -169,6 +241,16 @@ export class AddOrEditRequestComponent implements OnInit {
   }
 
   async placeOrder() {
+    if (this.addOrEditRequestService.orderForm.isGift) {
+      if (!CustomValidators.isEmailValid(this.addOrEditRequestService.orderForm.giftEmail)) {
+        this.fieldError = `Recipient's Email field is required`;
+        this.steps[4].isComplete = false;
+        this.addOrEditRequestService.updateForm({ isReviewStepComplete: false });
+        return;
+      }
+      this.fieldError = undefined;
+    }
+
     try {
       this.isLoading = true;
       this.error = '';
@@ -198,7 +280,10 @@ export class AddOrEditRequestComponent implements OnInit {
       this.error = '';
 
       const requestForApi = this.createRequestForApi();
-      const updatedRequest = await this.requestService.updateOne(this.addOrEditRequestService.orderForm.orderId, requestForApi);
+      const updatedRequest = await this.requestService.updateOne(
+        this.addOrEditRequestService.orderForm.orderId,
+        requestForApi
+      );
 
       this.dialog.open(SuccessScreenComponent, {
         width: '100vw',

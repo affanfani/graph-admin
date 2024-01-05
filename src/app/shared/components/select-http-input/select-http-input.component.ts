@@ -59,7 +59,10 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
 
   itemsSubject = new Subject();
 
-  constructor(private autocompleteService: AutocompleteService, private soundtrackCategoryService: SoundtrackCategoryService) {
+  constructor(
+    private autocompleteService: AutocompleteService,
+    private soundtrackCategoryService: SoundtrackCategoryService
+  ) {
     super();
   }
 
