@@ -12,6 +12,7 @@ module.exports = {
         orange: '#EF5704',
         gold: '#988058',
         error: '#FB3A3A',
+        accent: 'hsl(32, 46%, 52%)',
       },
       letterSpacing: {
         wide: '.04em',

@@ -92,7 +92,7 @@ export interface Notable extends BaseUser {
   availableForSigning: NotableAvailableForSigningStatus;
   graphs?: Request[];
   introVideoAssets?: GraphAssets;
-  stats: { activeRequests: number; fulfilledRequests: number; declinedRequests: number };
+  stats: { activeRequests: number; fulfilledRequests: number; declinedRequests: number, expiredRequests: number};
   verificationPictureUrls?: string[];
   isHidden?: boolean;
   protectedUsername?: string;
