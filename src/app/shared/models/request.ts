@@ -30,6 +30,9 @@ export enum RequestPaymentStatus {
   PAID = 'paid',
   REFUNDED = 'refunded',
   PARTIALLY_REFUNDED = 'partially refunded',
+  WAITING_FOR_QUEUE = 'waiting for queue',
+  ON_HOLD = 'on hold',
+  UNNACEPTED = 'unnacepted',
 }
 
 export class RequestFor {
@@ -85,7 +88,9 @@ export interface Request {
   background?: Asset;
   soundtrack?: Asset;
   reportDescription?: string;
+  reportDeclineDescription?: string;
   reportedAt?: Date;
+  reportDeclinedAt?: Date;
   feedback?: string;
   feedbackAt?: Date;
   userPicture?: {

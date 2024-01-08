@@ -2,6 +2,56 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.13.0](https://bitbucket.org/tapptitude/graph-admin/compare/v1.12.0...v1.13.0) (2023-12-15)
+
+
+### Features
+
+* coupons section ([2e9b3a0](https://bitbucket.org/tapptitude/graph-admin/commit/2e9b3a0aa24e8bc81792be883ffcd9ea431e4fa3))
+* **GRAP-1043,GRAP 1045:** intro video preview static vbgs ([af41bdf](https://bitbucket.org/tapptitude/graph-admin/commit/af41bdf3c9c5a2c840fbb7d079e642cf9f3f1063))
+* **GRAP-1043,GRAP 1045:** refactor upload vbgs modal add library intro and outro videos static vbgs ([f7c55ff](https://bitbucket.org/tapptitude/graph-admin/commit/f7c55ff615e7f6893c8a1682d8ace9b868ac5585))
+* **GRAP-1069:** fix merge conflict ([f96d2b4](https://bitbucket.org/tapptitude/graph-admin/commit/f96d2b48e28a7e1bf8491cee82e7a7d924295b4c))
+* number of uses column on coupons ([839bb03](https://bitbucket.org/tapptitude/graph-admin/commit/839bb03e13d4bb5bf5c6b412bb03998bd5f2c8a3))
+
+
+### Bug Fixes
+
+* dynamic legacy video width height ([de59531](https://bitbucket.org/tapptitude/graph-admin/commit/de59531768f8f85854adeb6289c9258193b05ec3))
+* **GRAP-1091,GRAP-1094,GRAP-1096:** set default, filter bg type, rework notable vbgs overview ([24dd712](https://bitbucket.org/tapptitude/graph-admin/commit/24dd7121b6535f2b4ebd442dded696d2d978b983))
+* min endDate ([392a3f8](https://bitbucket.org/tapptitude/graph-admin/commit/392a3f854cee95ee8961719b44fe3e17dc259b05))
+* pr changes ([4f45c5c](https://bitbucket.org/tapptitude/graph-admin/commit/4f45c5c0ce485b8f50ddf444798e8059c48c3840))
+* width height on a static background ([4fb1beb](https://bitbucket.org/tapptitude/graph-admin/commit/4fb1beb7aba34b27b9ec01d1b00c91b918675707))
+* width height on a static background ([f3d97da](https://bitbucket.org/tapptitude/graph-admin/commit/f3d97da5c6d6c64e9acc0db8266b5e7c82f82833))
+
+## [1.12.0](https://bitbucket.org/tapptitude/graph-admin/compare/v1.11.3...v1.12.0) (2023-11-29)
+
+
+### Features
+
+* **GRAP-1012:** add decline report reason ([2f9f30c](https://bitbucket.org/tapptitude/graph-admin/commit/2f9f30c29e0a95a88e6ea7462fabcb371019bb27))
+* **GRAP-1012:** add decline report reason ([84483cf](https://bitbucket.org/tapptitude/graph-admin/commit/84483cf0904f6620c622246a690456244150d6dc))
+* **GRAP-1012:** add decline report reason ([8ec5ac9](https://bitbucket.org/tapptitude/graph-admin/commit/8ec5ac9f797c6d6fdb57badde6f00ac88d83f9e7))
+* **GRAP-1076:** refund orders improvement ([cd7e263](https://bitbucket.org/tapptitude/graph-admin/commit/cd7e2633085a0e6b7acca2e0fce7e66286fba616))
+* **GRAP-667:** add unnacepted payment status filter ([a505528](https://bitbucket.org/tapptitude/graph-admin/commit/a505528c520e6f910defa4bc34e3d18933531989))
+* **GRAP-667:** add unnacepted payment status filter ([5dc3428](https://bitbucket.org/tapptitude/graph-admin/commit/5dc34284a9140bb595c07a7e17893e6adfbe25af))
+* **GRAP-667:** add unnacepted payment status flow ([f9e7e0d](https://bitbucket.org/tapptitude/graph-admin/commit/f9e7e0df270b0d050899cdb0f25939c15f38767d))
+* **GRAP-667:** add waiting for queue and on hold payment statuses filter for orders ([34600c6](https://bitbucket.org/tapptitude/graph-admin/commit/34600c67c4925c6fd22ec2f5c047dae57f4a451b))
+* **GRAP-667:** add waiting for queue and on hold payment statuses filter for orders ([1404dce](https://bitbucket.org/tapptitude/graph-admin/commit/1404dceb6733e531e8a30d0c80912a51165b6a62))
+* **GRAP-667:** fix merge conflicts ([f905818](https://bitbucket.org/tapptitude/graph-admin/commit/f905818b84132c7f54dc3a596dc1a05ef2e845c7))
+* **GRAP-987:** limit number of requests for notable ([720adaf](https://bitbucket.org/tapptitude/graph-admin/commit/720adaf48d605fa1e46a5f9f9c4e5fc4c921bca3))
+
+## [1.11.3](https://bitbucket.org/tapptitude/graph-admin/compare/v1.11.2...v1.11.3) (2023-11-15)
+
+
+### Features
+
+* **GRAP-1038:** make default private notable profile after onboarding and hide buttons if not admin ([d983b59](https://bitbucket.org/tapptitude/graph-admin/commit/d983b594574334737c82265a04d5b2ac0ccfb96f))
+* **GRAP-1038:** make default private notable profile after onboarding and hide buttons if not admin ([35aa0b6](https://bitbucket.org/tapptitude/graph-admin/commit/35aa0b6d3b378b6e079d23a622a2833ca7ed1447))
+* **GRAP-1038:** make default private notable profiles after onboarding ([64e321f](https://bitbucket.org/tapptitude/graph-admin/commit/64e321fd16c1d01fedd5921c40b70d22ab3b6d2f))
+* **GRAP-1049:** notable max requests until unavailable ([cc4d519](https://bitbucket.org/tapptitude/graph-admin/commit/cc4d51929206df99380f8aefc10e887480029886))
+* **GRAP-1049:** notable max requests until unavailable ([1c05bd5](https://bitbucket.org/tapptitude/graph-admin/commit/1c05bd596f8c8c0476b3f6b21a2716d546b9fa0d))
+* **GRAP-1049:** notable max requests until unavailable ([81b04af](https://bitbucket.org/tapptitude/graph-admin/commit/81b04af8347322bdb045dd7d0cd7f7bf16b54d07))
+
 ## [1.11.2](https://bitbucket.org/tapptitude/graph-admin/compare/v1.11.1...v1.11.2) (2023-11-02)
 
 

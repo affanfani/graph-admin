@@ -1,0 +1,66 @@
+.confirmation-dialog {
+  width: 480px;
+  min-height: 350px;
+  max-height: 476px;
+  padding: 36px 0px 16px 0px;
+  display: grid;
+  gap: 24px;
+  overflow-y: auto;
+
+  .mat-dialog-title {
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 28px;
+    color: #373737;
+    margin: 0px;
+    text-align: left;
+    padding: 0px 28px 0px 28px;
+  }
+
+  .mat-dialog-content {
+    padding: 0px 28px 0px 28px;
+    margin: 0px;
+  }
+
+  p {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    color: #636363;
+    text-align: left;
+    margin: 0px;
+    padding: 0px;
+  }
+
+  .mat-dialog-actions {
+    display: grid;
+    grid-auto-flow: column;
+    align-items: center;
+    justify-content: flex-end;
+    margin: 16px 0 0 0;
+    min-height: fit-content;
+    padding: 0px;
+    border-top: 1px solid #e6e6e6;
+
+    button {
+      padding: 10px 12px;
+      width: 151px;
+      border-radius: 0px;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 20px;
+      color: #515151;
+      margin-top: 16px;
+
+      &:nth-child(1) {
+        background-color: transparent;
+        border: 1px solid #dbdbdb;
+      }
+
+      &:nth-child(2) {
+        color: #ffffff;
+        margin-right: 24px;
+      }
+    }
+  }
+}

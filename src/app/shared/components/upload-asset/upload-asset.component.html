@@ -1,6 +1,12 @@
 <section class="upload-asset size-{{ size }}">
   <p
-    *ngIf="size === 'big' && (assetType === allAssetType.backgroundVideo || assetType === allAssetType.brush)"
+    *ngIf="
+      size === 'big' &&
+      (assetType === allAssetType.backgroundVideo ||
+        assetType === allAssetType.brush ||
+        assetType === allAssetType.backgroundIntroVideo ||
+        assetType === allAssetType.backgroundOutroVideo)
+    "
     class="accepted-formats"
   >
     Accepted formats: .mp4

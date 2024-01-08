@@ -13,9 +13,9 @@ export class TableUtils {
   }
 
   static prepareForApiParams(params: TableQueryParams) {
-    let { column, sortOrder, start, length, search } = params as any;
+    let { column, sortOrder, start, length, search } = params;
     if (sortOrder) {
-      sortOrder = sortOrder === 'desc' ? -1 : 1;
+      sortOrder = sortOrder === 'desc' || sortOrder === -1 ? -1 : 1;
     }
     let queryParams: any = params;
     if (start && length) {

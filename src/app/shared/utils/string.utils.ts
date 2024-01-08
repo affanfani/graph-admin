@@ -12,7 +12,11 @@ dayjs.locale('en-gb');
 
 export class StringUtils {
   public static textHumanize(value: string) {
-    return (value || '').replace(/([A-Z])/g, ' $1').replace(/^./, (str) => str.toUpperCase());
+    return (value || '')
+      .replace(/([A-Z])/g, ' $1')
+      .replace(/[_|]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .replace(/^./, (str) => str.toUpperCase());
   }
 
   public static removePlural(value: string) {

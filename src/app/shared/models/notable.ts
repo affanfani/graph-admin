@@ -1,6 +1,6 @@
 import { SafeResourceUrl } from '@angular/platform-browser';
 import { AssetResponseDto } from '../services/assets.service';
-import { AssetStatus, AssetType, BackgroundTextPosition, GraphAssets } from './asset';
+import { AssetStatus, AssetType, BackgroundTextPosition, BackgroundType, GraphAssets } from './asset';
 import { Request } from './request';
 import { BaseUser } from './user';
 
@@ -18,7 +18,9 @@ export enum NotableStatus {
 export interface NotableAsset {
   _id?: string;
   name?: string;
+
   type?: AssetType;
+  backgroundType?: BackgroundType;
 
   key?: string | ArrayBuffer | SafeResourceUrl;
   thumbnailKey?: string | ArrayBuffer | SafeResourceUrl;
@@ -35,6 +37,9 @@ export interface NotableAsset {
   backgroundOutroKey?: string | ArrayBuffer | SafeResourceUrl;
   backgroundOutroThumbnailKey?: string | ArrayBuffer | SafeResourceUrl;
   backgroundOutroName?: string;
+  backgroundStaticImageKey?: string | ArrayBuffer | SafeResourceUrl;
+  backgroundStaticImageThumbnailKey?: string | ArrayBuffer | SafeResourceUrl;
+  backgroundStaticImageName?: string;
 
   width?: number;
   height?: number;
@@ -81,13 +86,12 @@ export interface Notable extends BaseUser {
   backgrounds?: NotableAssetDisplayed[];
   brushes?: NotableAssetDisplayed[];
   asset?: NotableAsset; // only for adding and update
-  assetsKeys?: NotableAsset[]; // only for adding
   deviceVerification?: DeviceVerification;
-  maxGraphRequestsCount?: number;
+  maxGraphRequestsCount?: number | null;
   availableForSigning: NotableAvailableForSigningStatus;
   graphs?: Request[];
   introVideoAssets?: GraphAssets;
-  stats: { activeRequests: number; fulfilledRequests: number; declinedRequests: number };
+  stats: { activeRequests: number; fulfilledRequests: number; declinedRequests: number, expiredRequests: number};
   verificationPictureUrls?: string[];
   isHidden?: boolean;
   protectedUsername?: string;

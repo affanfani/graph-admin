@@ -19,10 +19,9 @@
 
     <app-upload
       [showSmallUploadArea]="false"
-      [showInfo]="false"
       [showActions]="true"
       [accept]="videoMimetypes"
-      message="Upload hero video"
+      message="Drag and drop hero video"
       dataType="video"
       (change)="handleChangeHeroVideo($event)"
       [fileDetails]="heroVideoFile"
@@ -55,10 +54,9 @@
 
     <app-upload
       [showSmallUploadArea]="false"
-      [showInfo]="false"
       [showActions]="true"
       [accept]="imageMimetypes"
-      message="Upload authenticity image"
+      message="Drag and drop authenticity image"
       dataType="image"
       (change)="handleChangeAuthenticPicture($event)"
       [fileDetails]="authenticPictureFile"

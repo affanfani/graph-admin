@@ -3,6 +3,17 @@
     <button *ngIf="!hideMoveTo" (click)="openMoveToDialog()">
       <span>Move to...</span>
     </button>
+    <button
+      *ngIf="
+        selectedItem.type === assetType.backgroundIntroVideo || selectedItem.type === assetType.backgroundOutroVideo
+      "
+      (click)="makeAssetDefault()"
+      [disabled]="selectedItem.status !== assetStatus.SHOWING"
+      matTooltip="Asset must not be disabled to be set as default"
+      [matTooltipDisabled]="selectedItem.status === assetStatus.SHOWING"
+    >
+      <span>Set as default</span>
+    </button>
     <button *ngIf="selectedItem.type === assetType.backgroundVideo" (click)="editAsset()">
       <span>Edit</span>
     </button>

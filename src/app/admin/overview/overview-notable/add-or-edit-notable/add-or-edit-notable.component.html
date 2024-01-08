@@ -112,26 +112,13 @@
         <div class="grid-center-column-items item-upload">
           <app-upload
             [showSmallUploadArea]="false"
-            [showInfo]="false"
             [showActions]="true"
             [accept]="acceptedMimeTypes.imageAccepted"
             (change)="handleChangeProfilePicture($event)"
             [fileDetails]="profilePictureFile"
-            message="Upload profile picture"
+            message="Drag and drop profile picture"
             dataType="image"
           ></app-upload>
-          <!-- <app-upload
-            [showSmallUploadArea]="false"
-            [showInfo]="false"
-            [showActions]="true"
-            [accept]="acceptedMimeTypes.videoAccepted"
-            (change)="handleChangeIntroVideo($event)"
-            [fileDetails]="introVideoFile"
-            dataType="video"
-            uploadIcon="choose-video.svg"
-            message="Upload intro video"
-            dataType="video"
-          ></app-upload> -->
         </div>
       </div>
 
@@ -250,7 +237,7 @@
         <div class="password-protection">
           <p>Max requests until unavailable</p>
           <mat-slide-toggle
-            name="maxGraphRequestsCount"
+            name="toggleMaxRequestsInput"
             (ngModelChange)="onToggleMaxRequestsUntilUnavailable()"
             [(ngModel)]="toggleMaxRequestsInput"
           >
@@ -269,12 +256,13 @@
                 placeholder="0"
                 maxlength="6"
                 class="text-left"
+                [required]="toggleMaxRequestsInput"
               />
               <app-input-error>Please enter a number greater than 0.</app-input-error>
             </div>
-            <label> The maximum number of graphs the notable will sign. </label>
           </div>
         </div>
+        <label> The maximum number of graphs the notable will sign. </label>
       </div>
 
       <div class="form-box">
@@ -336,38 +324,6 @@
         </div>
         <label>Restrict access to notable's page in the supporter website.</label>
       </div>
-
-      <!-- <div *ngIf="mode === 'add' || mode === 'add-application'" class="form-box">
-        <p>Upload Graph background videos (optional)</p>
-        <div class="item">
-          <label for="graphAssetUrl"
-            >Will be used by the notable for creating graphs. Videos should have a resolution of 1920 x 1080.</label
-          >
-        </div>
-        <div *ngIf="!backgroundVideosFiles.length" class="grid-center-row-items">
-          <app-upload-asset
-            [assetType]="assetType.video"
-            [isAddingNotable]="true"
-            (changeFiles)="onUploadBackgroundVideos($event)"
-          >
-          </app-upload-asset>
-        </div>
-        <div *ngIf="backgroundVideosFiles.length" class="grid-center-row-items item-upload assets">
-          <ng-container *ngFor="let file of backgroundVideosFiles; index as i">
-            <app-upload
-              [showSmallUploadArea]="false"
-              [showInfo]="false"
-              [showActions]="true"
-              [accept]="acceptedMimeTypes.videoAccepted"
-              (change)="onRemoveBackgroundVideos($event, i)"
-              [fileDetails]="file"
-              message="Upload asset"
-              uploadIcon="video.svg"
-              dataType="video"
-            ></app-upload>
-          </ng-container>
-        </div>
-      </div> -->
 
       <app-error [error]="error"></app-error>
 
