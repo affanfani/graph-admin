@@ -30,6 +30,7 @@ export interface BackgroundUploadDialogData {
   notable?: Notable;
   isAlreadyAssignedNotable?: boolean;
   asset?: AssetResponseDto;
+  uploadWithoutNotable?: boolean;
 }
 
 const VALID_VIDEO_BG_RESOLUTIONS = [
@@ -49,6 +50,7 @@ export class BackgroundUploadDialogComponent implements OnInit {
 
   selectedNotableId: string;
   asset?: AssetResponseDto;
+  uploadWithoutNotable = false;
 
   mainVideo: FileDetails;
   loopingVideo: FileDetails;
@@ -94,6 +96,7 @@ export class BackgroundUploadDialogComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: BackgroundUploadDialogData
   ) {
     this.adminType = this.authService.user.type;
+    this.uploadWithoutNotable = this.data?.uploadWithoutNotable ?? false;
 
     if (this.adminType !== AdminType.SUPERADMIN) {
       this.backgroundType = BackgroundType.STATIC;
@@ -164,7 +167,7 @@ export class BackgroundUploadDialogComponent implements OnInit {
   get isUploadDisabled() {
     return (
       // No notable selected
-      !this.selectedNotableId ||
+      (!this.uploadWithoutNotable && !this.selectedNotableId) ||
       // No title
       !this.assetTitle ||
       // No intro duration
@@ -524,23 +527,32 @@ export class BackgroundUploadDialogComponent implements OnInit {
         };
       }
 
+      let assetObject: Asset;
+
       if (this.mode === 'edit') {
         const updateAsset: UpdateAssetsDto = {
           asset,
           notableId: this.selectedNotableId,
         };
-        await this.assetsService.updateAsset(updateAsset.asset._id, updateAsset);
+        const updatedObject = await this.assetsService.updateAsset(updateAsset.asset._id, updateAsset);
+        if(assetObject) {
+          assetObject = updatedObject;
+        }
         this.toastService.showSuccess('Background updated');
       } else {
         const createAsset: CreateAssetsDto = {
           assets: [asset],
           ...(this.selectedNotableId && { notableId: this.selectedNotableId }),
         };
-        await this.assetsService.addOne(createAsset);
+        // TODO: the output should be a single element, not an array
+        const createdAsset = await this.assetsService.addOne(createAsset);
+        if(createdAsset && createdAsset[0]) {
+          assetObject = createdAsset[0];
+        }
         this.toastService.showSuccess('Background added');
       }
 
-      this.dialogRef.close(true);
+      this.dialogRef.close(this.uploadWithoutNotable ? assetObject : true);
     } catch (error) {
       const customError = error as HttpErrorResponse;
       if (

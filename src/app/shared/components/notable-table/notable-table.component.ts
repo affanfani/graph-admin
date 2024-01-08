@@ -1,8 +1,12 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AddOrEditNotableComponent } from 'src/app/admin/overview/overview-notable/add-or-edit-notable/add-or-edit-notable.component';
-import { AddOrEditNotableProfileDialog } from 'src/app/admin/overview/overview-notable/overview-user-profile-notable/notable-details/notable-details.component';
+import {
+  AddOrEditNotableComponent,
+} from 'src/app/admin/overview/overview-notable/add-or-edit-notable/add-or-edit-notable.component';
+import {
+  AddOrEditNotableProfileDialog,
+} from 'src/app/admin/overview/overview-notable/overview-user-profile-notable/notable-details/notable-details.component';
 import { AdminType } from '../../models/admin';
 import { Notable, NotableStatus } from '../../models/notable';
 import { AuthService } from '../../services/auth.service';
@@ -12,12 +16,16 @@ import { ToastService } from '../../services/toast.service';
 import { Constants } from '../../utils/constants';
 import { DataTableComponent } from '../data-table.component';
 import { ConfirmationService } from '../../services/confirmation.service';
+import {
+  RegisterNotableComponent,
+} from 'src/app/admin/overview/overview-notable/register-notable/register-notable.component';
 
 export enum NotableTabs {
   financials = 'Financials',
   // requests = 'Requests',
   // internal = 'Internal',
 }
+
 @Component({
   selector: 'app-notable-table',
   templateUrl: './notable-table.component.html',
@@ -73,7 +81,7 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
     public tabService: TabService,
     public dialog: MatDialog,
     public auth: AuthService,
-    private confirmService: ConfirmationService
+    private confirmService: ConfirmationService,
   ) {
     super(notableService, Constants.overviewTabs.notables);
   }
@@ -153,22 +161,32 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
 
   addOrEditNotableProfile(mode: 'add' | 'edit', selectedItem?: Notable) {
     document.body.classList.add('hide-scrollbar');
-    const data: AddOrEditNotableProfileDialog = {
-      mode,
-      ...(mode === 'edit' && selectedItem && { notable: selectedItem }),
-    };
-    this.dialog
-      .open(AddOrEditNotableComponent, {
+    if (mode === 'add') {
+      this.dialog.open(RegisterNotableComponent, {
         width: '100vw',
-        height: '100vh',
+        height: '100vw',
         maxWidth: '100vw',
-        data,
-      })
-      .afterClosed()
-      .subscribe((result) => {
-        if (!result) return;
-        // if result is true, changes have been made
-        this.clearSelection();
+      }).afterClosed().subscribe(async (result) => {
       });
+    } else {
+      const data: AddOrEditNotableProfileDialog = {
+        mode,
+        ...(mode === 'edit' && selectedItem && { notable: selectedItem }),
+      };
+      this.dialog
+        .open(AddOrEditNotableComponent, {
+          width: '100vw',
+          height: '100vh',
+          maxWidth: '100vw',
+          data,
+        })
+        .afterClosed()
+        .subscribe((result) => {
+          if (!result) return;
+          // if result is true, changes have been made
+          this.clearSelection();
+        });
+    }
+
   }
 }
