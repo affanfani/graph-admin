@@ -1,5 +1,5 @@
 import { BrushDefinition } from '../utils/constants';
-import { Asset, AudioAsset, BackgroundAsset, BrushType } from './asset';
+import { BrushType, BackgroundAsset, AudioAsset, Asset } from './asset';
 import { Coupon } from './coupon-model';
 import { Graph } from './graph';
 import { Notable } from './notable';
@@ -19,6 +19,7 @@ export enum RequestStatus {
   REPORTED = 'reported',
   CANCELED = 'canceled',
   DECLINED = 'declined',
+  HIDDEN = 'hidden',
 }
 
 export enum RequestGraphForPerson {
@@ -68,6 +69,12 @@ export enum OrderFlowTab {
   REVIEW = 'Review',
 }
 
+export enum OrderFormMode {
+  ADD = 'add',
+  EDIT = 'edit',
+  REGENERATE = 'regenerate',
+}
+
 export const ORDER_TABS = [
   OrderFlowTab.DESIGN,
   OrderFlowTab.MUSIC,
@@ -75,6 +82,7 @@ export const ORDER_TABS = [
   OrderFlowTab.INSTRUCTIONS,
   OrderFlowTab.REVIEW,
 ];
+
 export const ORDER_DATA_STORAGE_KEY = 'order-data';
 
 export interface OrderGraphFormData {
@@ -124,7 +132,7 @@ export interface OrderGraphFormData {
 
   clientEmail: string | undefined;
 
-  mode: 'add' | 'edit';
+  mode: OrderFormMode;
   numericId: string | undefined;
 }
 
@@ -161,7 +169,7 @@ export const ORDER_FORM_INITIAL_DATA: OrderGraphFormData = {
 
   clientEmail: undefined,
 
-  mode: 'add',
+  mode: OrderFormMode.ADD,
   numericId: undefined,
 };
 

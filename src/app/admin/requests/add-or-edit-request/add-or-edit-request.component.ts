@@ -3,7 +3,14 @@ import { MatDialog } from '@angular/material/dialog';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { SuccessScreenComponent } from 'src/app/core/success-screen/success-screen.component';
 import { HttpResultsScope } from 'src/app/shared/components/select-http-input/select-http-input.component';
-import { CreateGraphRequest, ORDER_TABS, OrderFlowTab, RequestGraphForPerson } from 'src/app/shared/models/request';
+import {
+  CreateGraphRequest,
+  ORDER_TABS,
+  OrderFlowTab,
+  OrderFormMode,
+  RequestGraphForPerson,
+  RequestStatus,
+} from 'src/app/shared/models/request';
 import { AddOrEditRequestService } from 'src/app/shared/services/add-or-edit-request.service';
 import { AdminService } from 'src/app/shared/services/admin-user.service';
 import { NotableService } from 'src/app/shared/services/notable.service';
@@ -19,6 +26,7 @@ import { ErrorUtils } from 'src/app/shared/utils/error.utils';
 })
 export class AddOrEditRequestComponent implements OnInit {
   currentStep: OrderFlowTab;
+  OrderFormMode = OrderFormMode;
   HttpResultsScope = HttpResultsScope;
   OrderFlowTab = OrderFlowTab;
   isLoading = false;
@@ -60,7 +68,11 @@ export class AddOrEditRequestComponent implements OnInit {
     }
 
     const selectedNotable = await this.notableService.getOne(notableId);
-    this.addOrEditRequestService.updateForm({ notable: selectedNotable, notableId: selectedNotable._id });
+    this.addOrEditRequestService.updateForm({
+      notable: selectedNotable,
+      notableId: selectedNotable._id,
+      currentStep: OrderFlowTab.DESIGN,
+    });
   }
 
   next() {
@@ -257,6 +269,7 @@ export class AddOrEditRequestComponent implements OnInit {
 
       const requestForApi = this.createRequestForApi();
       const createdRequest = await this.requestService.addOne(requestForApi);
+      this.addOrEditRequestService.resetForm();
 
       this.dialog.open(SuccessScreenComponent, {
         width: '100vw',
@@ -264,7 +277,7 @@ export class AddOrEditRequestComponent implements OnInit {
         maxWidth: '100vw',
         data: {
           orderId: createdRequest._id,
-          mode: 'add',
+          mode: OrderFormMode.ADD,
         },
       });
     } catch (error) {
@@ -275,6 +288,16 @@ export class AddOrEditRequestComponent implements OnInit {
   }
 
   async editSaveChangesOrder() {
+    if (this.addOrEditRequestService.orderForm.isGift) {
+      if (!CustomValidators.isEmailValid(this.addOrEditRequestService.orderForm.giftEmail)) {
+        this.fieldError = `Recipient's Email field is required`;
+        this.steps[4].isComplete = false;
+        this.addOrEditRequestService.updateForm({ isReviewStepComplete: false });
+        return;
+      }
+      this.fieldError = undefined;
+    }
+
     try {
       this.isLoading = true;
       this.error = '';
@@ -284,6 +307,7 @@ export class AddOrEditRequestComponent implements OnInit {
         this.addOrEditRequestService.orderForm.orderId,
         requestForApi
       );
+      this.addOrEditRequestService.resetForm();
 
       this.dialog.open(SuccessScreenComponent, {
         width: '100vw',
@@ -291,7 +315,46 @@ export class AddOrEditRequestComponent implements OnInit {
         maxWidth: '100vw',
         data: {
           orderId: updatedRequest._id,
-          mode: 'edit',
+          mode: OrderFormMode.EDIT,
+        },
+      });
+    } catch (error) {
+      this.error = ErrorUtils.toString(error);
+    } finally {
+      this.isLoading = false;
+    }
+  }
+
+  async regenerateOrder() {
+    if (this.addOrEditRequestService.orderForm.isGift) {
+      if (!CustomValidators.isEmailValid(this.addOrEditRequestService.orderForm.giftEmail)) {
+        this.fieldError = `Recipient's Email field is required`;
+        this.steps[4].isComplete = false;
+        this.addOrEditRequestService.updateForm({ isReviewStepComplete: false });
+        return;
+      }
+      this.fieldError = undefined;
+    }
+
+    try {
+      this.isLoading = true;
+      this.error = '';
+
+      const requestForApi = this.createRequestForApi();
+      const createdRequest = await this.requestService.addOne(requestForApi);
+      const hiddenPreviousRequest = await this.requestService.updateOne(
+        this.addOrEditRequestService.orderForm.orderId,
+        { status: RequestStatus.HIDDEN }
+      );
+      this.addOrEditRequestService.resetForm();
+
+      this.dialog.open(SuccessScreenComponent, {
+        width: '100vw',
+        height: '100vh',
+        maxWidth: '100vw',
+        data: {
+          orderId: createdRequest._id,
+          mode: OrderFormMode.REGENERATE,
         },
       });
     } catch (error) {

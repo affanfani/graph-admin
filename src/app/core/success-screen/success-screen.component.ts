@@ -2,6 +2,7 @@ import { Component, Inject, OnInit } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { SuccessScreenDialog } from 'src/app/admin/overview/overview-notable/add-or-edit-notable/add-or-edit-notable.component';
+import { OrderFormMode } from 'src/app/shared/models/request';
 
 @Component({
   selector: 'app-success-screen',
@@ -9,6 +10,7 @@ import { SuccessScreenDialog } from 'src/app/admin/overview/overview-notable/add
   styleUrls: ['./success-screen.component.scss'],
 })
 export class SuccessScreenComponent implements OnInit {
+  OrderFormMode = OrderFormMode;
   notableId: string;
 
   constructor(

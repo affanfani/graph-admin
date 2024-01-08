@@ -26,11 +26,12 @@ import { ErrorUtils } from 'src/app/shared/utils/error.utils';
 import { AuthService } from '../../../../shared/services/auth.service';
 import { AdminType } from '../../../../shared/models/admin';
 import { ConfirmationService } from 'src/app/shared/services/confirmation.service';
+import { OrderFormMode } from 'src/app/shared/models/request';
 
 export interface SuccessScreenDialog {
   notableId?: string;
   orderId?: string;
-  mode?: 'add' | 'edit';
+  mode?: OrderFormMode;
   hasCreatedAdminAccount?: boolean;
 }
 

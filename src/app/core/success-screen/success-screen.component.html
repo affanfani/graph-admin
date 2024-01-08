@@ -17,11 +17,15 @@
     <p>Profile created</p>
     <p>successfully!</p>
   </div>
-  <div *ngIf="data.orderId && data.mode === 'add'">
+  <div *ngIf="data.orderId && data.mode === OrderFormMode.ADD">
     <p>Order created</p>
     <p>successfully!</p>
   </div>
-  <div *ngIf="data.orderId && data.mode === 'edit'">
+  <div *ngIf="data.orderId && data.mode === OrderFormMode.REGENERATE">
+    <p>Order regenerated</p>
+    <p>successfully!</p>
+  </div>
+  <div *ngIf="data.orderId && data.mode === OrderFormMode.EDIT">
     <p>Changes saved</p>
     <p>successfully!</p>
   </div>

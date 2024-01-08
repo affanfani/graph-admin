@@ -6,6 +6,7 @@ import { StatusEntity } from 'src/app/shared/components/sort-by-status/sort-by-s
 import {
   GraphType,
   OrderFlowTab,
+  OrderFormMode,
   Request,
   RequestGraphForPerson,
   RequestPaymentStatus,
@@ -58,7 +59,6 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
   RequestGraphForPerson = RequestGraphForPerson;
   RequestPaymentStatus = RequestPaymentStatus;
   GraphType = GraphType;
-  isEditLoading = false;
 
   paymentStatusColors = {
     [RequestPaymentStatus.REFUNDED]: 'warn',
@@ -169,8 +169,67 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
           this.expandedRow = undefined;
           this.expandedElement = undefined;
         } catch (error) {
-          this.isLoading = false;
           this.error = error;
+        } finally {
+          this.isLoading = false;
+        }
+      },
+    });
+  }
+
+  async regenerateOrder() {
+    const requestToRegenerate = this.selectedItems[0] || this.expandedElement;
+    this.confirmationService.confirm({
+      title: `Regenerate order for $0?`,
+      message: `Are you sure you want to regenerate the order ${requestToRegenerate.numericId} for $0? After completing all the steps, this order will be hidden from user orders.`,
+      actionMessage: 'Regenerate',
+      onSuccess: async () => {
+        try {
+          this.isLoading = true;
+          this.error = null;
+
+          this.addOrEditRequestService.resetForm();
+
+          const brush: BrushDefinition = Constants.brushes.find(
+            (brush) => brush.name === requestToRegenerate.assets.brushType
+          );
+
+          const selectedNotable = await this.notableService.getOne(requestToRegenerate.notable._id);
+          this.addOrEditRequestService.updateForm({
+            isDesignStepComplete: true,
+            isMusicStepComplete: true,
+            isRecipientStepComplete: true,
+            isInstructionsStepComplete: true,
+            isReviewStepComplete: true,
+            currentStep: OrderFlowTab.DESIGN,
+            requestGraphForPerson: requestToRegenerate.for.type,
+            requestGraphForFirstName: requestToRegenerate.for.name,
+            requestGraphForToPronoun: requestToRegenerate.for.pronoun,
+            requestGraphFromFirstName: requestToRegenerate.from?.name,
+            requestGraphFromToPronoun: requestToRegenerate.from?.pronoun,
+            requestGraphInstructions: requestToRegenerate.instructions,
+            requestGraphIsPublicGraph: !requestToRegenerate.isPrivate,
+            requestGraphFormErrors: undefined,
+            setupGraphFormBackground: requestToRegenerate.background,
+            setupGraphFormBrushTexture: brush,
+            setupGraphFormSoundtrack: requestToRegenerate.soundtrack,
+            setupGraphFormSoundtrackTab: undefined,
+            graphType: requestToRegenerate.graphType,
+            isGift: requestToRegenerate.isGift,
+            giftEmail: requestToRegenerate.giftEmail,
+            createdAt: requestToRegenerate.createdAt,
+            orderId: requestToRegenerate._id,
+            notable: selectedNotable,
+            notableId: selectedNotable._id,
+            numericId: requestToRegenerate.numericId,
+            clientEmail: requestToRegenerate.user.email,
+            mode: OrderFormMode.REGENERATE,
+          });
+          await this.router.navigate(['/admin/orders/add-or-edit']);
+        } catch (error) {
+          this.error = error;
+        } finally {
+          this.isLoading = false;
         }
       },
     });
@@ -178,6 +237,7 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
 
   async edit() {
     try {
+      this.isLoading = true;
       this.addOrEditRequestService.resetForm();
 
       const requestToEdit = this.selectedItems[0] || this.expandedElement;
@@ -212,13 +272,13 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
         notableId: selectedNotable._id,
         numericId: requestToEdit.numericId,
         clientEmail: requestToEdit.user.email,
-        mode: 'edit',
+        mode: OrderFormMode.EDIT,
       });
       await this.router.navigate(['/admin/orders/add-or-edit']);
     } catch (error) {
       this.error = ErrorUtils.toString(error);
     } finally {
-      this.isEditLoading = false;
+      this.isLoading = false;
     }
   }
 
@@ -264,7 +324,7 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
   }
 
   async createOrder() {
-    if (this.addOrEditRequestService.orderForm.mode === 'edit') {
+    if (this.addOrEditRequestService.orderForm.mode !== 'add') {
       this.addOrEditRequestService.resetForm();
     }
     await this.router.navigate(['/admin/orders/add-or-edit']);

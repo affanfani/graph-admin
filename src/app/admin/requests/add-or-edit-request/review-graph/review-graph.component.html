@@ -5,7 +5,10 @@
       <div class="flex items-center justify-end w-full">
         <div class="relative aspect-video h-[46px] w-[100px] border border-[#3D3F4E]">
           <img
-            [src]="addOrEditRequestService.orderForm.setupGraphFormBackground.backgroundLoopThumbnailUrl"
+            [src]="
+              addOrEditRequestService.orderForm.setupGraphFormBackground.backgroundLoopThumbnailUrl ||
+              addOrEditRequestService.orderForm.setupGraphFormBackground.backgroundStaticImageThumbnailUrl
+            "
             alt="Selected background"
             class="object-cover object-center w-full h-full"
           />

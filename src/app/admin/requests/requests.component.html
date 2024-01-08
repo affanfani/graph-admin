@@ -100,7 +100,7 @@
                 [src]="row.notable.profilePictureUrl"
                 [userFullName]="row.notable.fullName || ''"
               ></app-avatar>
-              <p class="name-display">{{ row.notable?.fullName }}</p>
+              <p class="name-display">{{ row.notable?.fullName | trimFileName : 20 }}</p>
             </div>
             <p *ngIf="!row.notable" style="font-size: 12px">Deleted notable</p>
           </td>
@@ -328,22 +328,25 @@
                   </div>
 
                   <div class="flex gap-2">
-                    <section
-                      class="selection-wrapper"
-                      [matTooltip]="
-                        element.status !== RequestStatus.PENDING
-                          ? 'You cannot edit a request not in \'Pending\' status'
-                          : ''
-                      "
-                    >
+                    <section class="selection-wrapper">
                       <button
-                        [appLoading]="isEditLoading"
+                        [appLoading]="isLoading"
                         (click)="edit()"
-                        [disabled]="element.status !== RequestStatus.PENDING"
+                        *ngIf="element.status === RequestStatus.PENDING"
                       >
                         <span>Edit order</span>
                       </button>
                     </section>
+                    <section class="-ml-2 selection-wrapper">
+                      <button
+                        [appLoading]="isLoading"
+                        (click)="regenerateOrder()"
+                        *ngIf="element.status === RequestStatus.DELIVERED"
+                      >
+                        <span>Regenerate order</span>
+                      </button>
+                    </section>
+
                     <section
                       class="selection-wrapper"
                       [matTooltip]="
