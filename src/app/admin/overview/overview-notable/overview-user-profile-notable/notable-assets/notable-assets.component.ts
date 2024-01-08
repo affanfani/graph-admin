@@ -122,20 +122,20 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
   }
 
   disableBackgroundVideo(asset: NotableAssetDisplayed) {
+    const isShowingAsset = asset.status === AssetStatus.SHOWING;
+
     this.confirmService.confirm({
-      title: `${asset.status === AssetStatus.SHOWING ? 'Disable' : 'Enable'} ${asset.name} from video files`,
-      message: `Are you sure you want to ${asset.status === AssetStatus.SHOWING ? 'disable' : 'enable'} ${
+      title: `${isShowingAsset ? 'Disable' : 'Enable'} ${asset.name} from video files`,
+      message: `Are you sure you want to ${isShowingAsset ? 'disable' : 'enable'} ${
         asset.name
-      } from video files? This will ${asset.status === AssetStatus.SHOWING ? 'hide' : 'unhide'} the asset.`,
-      actionMessage: `${asset.status === AssetStatus.SHOWING ? 'Disable' : 'Enable'}`,
+      } from video files? This will ${isShowingAsset ? 'hide' : 'unhide'} the asset.`,
+      actionMessage: `${isShowingAsset ? 'Disable' : 'Enable'}`,
       onSuccess: async () => {
         try {
           await this.assetsService.updateOne(asset._id, {
-            status: asset.status === AssetStatus.SHOWING ? AssetStatus.DISABLED : AssetStatus.SHOWING,
+            status: isShowingAsset ? AssetStatus.DISABLED : AssetStatus.SHOWING,
           });
-          this.toast.showSuccess(
-            `Video ${asset.name} ${asset.status === AssetStatus.SHOWING ? 'disableb' : 'enabled'}.`
-          );
+          this.toast.showSuccess(`Video ${asset.name} ${isShowingAsset ? 'disabled' : 'enabled'}.`);
         } catch (e) {
           this.toast.showError(e);
         } finally {
