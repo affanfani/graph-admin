@@ -40,6 +40,7 @@
     "dayjs": "^1.10.5",
     "include-media": "^1.4.10",
     "libphonenumber-js": "^1.10.11",
+    "memfs": "^4.6.0",
     "ng-recaptcha": "^9.0.0",
     "ngx-lightbox": "^2.6.2",
     "normalize.css": "^8.0.1",
