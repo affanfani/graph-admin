@@ -1,0 +1,214 @@
+<section class='section-wrapper'>
+  <div class='form-header'>
+    <app-logo></app-logo>
+    <h1>Join Neon Mango</h1>
+    <div class='close-wrapper'>
+      <button class='cursor-pointer close-button' (click)='closeAddOrEditNotable(false)'>
+        <img src='/assets/images/icons/close.svg' />
+      </button>
+    </div>
+  </div>
+
+  <div class='w-[1000px] h-[600px] flex bg-secondary-grey-white'>
+    <div class='bg-secondary-grey-900 w-[220px] flex px-6 py-14'>
+      <div>
+        <div *ngFor='let step of registerSteps; index as i'
+             class='flex flex-col'
+             [ngClass]='{"active-step": i === currentStep, "inactive-step": i !== currentStep}'
+        >
+          <div class='flex gap-5'>
+            <div
+              class='w-[12px] h-[12px] rounded-full outline outline-1 outline-offset-4 my-auto step-bullet'
+            ></div>
+            <div class='flex flex-col '>
+            <span
+              class='text-sm font-semibold step-title'>
+              {{step.title}}
+            </span>
+              <span
+                class='text-xs step-subtitle'>
+              {{step.subtitle}}
+            </span>
+            </div>
+          </div>
+          <div class='ml-[6px] h-12 w-[1px] bg-secondary-grey-700'
+               [ngClass]='{"hidden": i+1 === registerSteps.length}'></div>
+        </div>
+      </div>
+
+    </div>
+    <div class='px-20 py-12 relative'>
+
+      <div class='form-wrapper'>
+        <form #userForm='ngForm' (ngSubmit)='onSubmit()' [appLoading]='isLoading'>
+          <div *ngIf='currentStep === 0' class='flex flex-col gap-8'>
+            <div class='text-2xl font-bold'>General Information</div>
+            <div class='form-box'>
+              <div class='full-name'>
+                <div class='item'>
+                  <label for='firstName'>First name</label>
+                  <input
+                    [(ngModel)]='notable.firstName'
+                    type='text'
+                    placeholder='First name'
+                    id='firstName'
+                    name='firstName'
+                    required
+                    maxlength='200'
+                    autocomplete='do-not-autofill'
+                  />
+                  <app-input-error>First name is invalid.</app-input-error>
+                </div>
+                <div class='item'>
+                  <label for='lastName'>Last name</label>
+                  <!-- hidden input needed for disabling autofill -->
+                  <input class='hide-element-display' type='text' name='email' />
+                  <input
+                    [(ngModel)]='notable.lastName'
+                    type='text'
+                    placeholder='Last name'
+                    id='lastName'
+                    name='lastName'
+                    required
+                    maxlength='200'
+                    autocomplete='do-not-autofill'
+                  />
+                  <app-input-error>Last name is invalid.</app-input-error>
+                </div>
+              </div>
+
+              <div class='item'>
+                <ng-select
+                  [(ngModel)]='notable.profession'
+                  [items]='notableProfession'
+                  placeholder='Select profession'
+                  name='profession'
+                  id='profession'
+                  required
+                >
+                </ng-select>
+                <app-input-error>Profession is invalid.</app-input-error>
+              </div>
+
+              <div class='form-group handle'>
+                <label for='handle'>Profile page</label>
+                <p class='prefix'>https://neonmango.com/</p>
+                <input
+                  [(ngModel)]='notable.handle'
+                  type='text'
+                  placeholder='Profile page'
+                  id='handle'
+                  name='handle'
+                  required
+                  maxlength='200'
+                  autocomplete='do-not-autofill'
+                  pattern='^[a-z0-9]+$'
+                />
+                <app-input-error>
+                  {{ notable.handle ? 'Profile page must have only lowercase letters and numbers.' : 'Profile page is required' }}
+                </app-input-error>
+              </div>
+            </div>
+          </div>
+          <div *ngIf='currentStep === 1' class='flex flex-col gap-8'>
+            <div class='flex flex-col gap-3'>
+              <div class='text-2xl font-bold'>Upload a picture of yourself</div>
+              <div class='text-sm text-secondary-grey-500 flex gap-2'>
+                <span>This will be displayed on the notable’s official profile on Graph.</span>
+                <span> <img matTooltip='test' src='assets/images/icons/info-circle.svg'
+                            class='inline-block w-[16px] h-[16px] ml-[4px]' /></span>
+              </div>
+            </div>
+            <div
+              class='w-[432px] h-[300px]'>
+              <app-upload
+                [showSmallUploadArea]='false'
+                [showActions]='true'
+                [accept]='acceptedMimeTypes.imageAccepted'
+                (change)='handleChangeProfilePicture($event)'
+                [fileDetails]='profilePictureFile'
+                message='Upload profile picture'
+                dataType='image'
+              ></app-upload>
+            </div>
+
+          </div>
+          <div *ngIf='currentStep === 2' class='flex flex-col gap-8'>
+            <div class='flex flex-col gap-3'>
+              <div class='text-2xl font-bold'>General Information</div>
+              <div class='text-sm text-secondary-grey-500 flex gap-2'>
+                <span>This will be displayed on the notable’s official profile on Graph.</span>
+                <span> <img src='assets/images/icons/info-circle.svg' class='inline-block w-[16px] h-[16px] ml-[4px]' /></span>
+              </div>
+            </div>
+            <div class='relative'>
+              <textarea
+                [(ngModel)]='notable.bio'
+                id='bio'
+                name='bio'
+                placeholder='Write a short summary of the artist...'
+                [maxlength]='notableBioTextLength'
+                required
+                #notableBio
+              ></textarea>
+              <app-input-error>Notable bio is mandatory.</app-input-error>
+              <div class='absolute bottom-3 right-3 bg-secondary-grey-white text-sm text-secondary-grey-500'>
+              <span>{{ notableBio.textLength }}</span
+              ><span>/{{ notableBioTextLength }}</span>
+              </div>
+            </div>
+          </div>
+          <div *ngIf='currentStep === 3' class='flex flex-col gap-8'>
+            <div class='flex flex-col gap-3'>
+              <div class='text-2xl font-bold'>Upload a video for the Background</div>
+              <div class='text-sm text-secondary-grey-500 flex gap-2'>
+                <span>Will be used by  for creating graphs. Videos should have a resolution of 1920 x 1080.</span>
+                <span> <img src='assets/images/icons/info-circle.svg'
+                            class='inline-block w-[16px] h-[16px] ml-[4px]' /></span>
+              </div>
+            </div>
+            <div class='form-box'></div>
+          </div>
+          <div *ngIf='currentStep === 4' class='flex flex-col gap-8'>
+            <div class='flex flex-col gap-3'>
+              <div class='text-2xl font-bold'>How much to receive for one Graph?</div>
+              <div class='text-sm text-secondary-grey-500 flex gap-2'>
+                Text recommending a prince range based on the profession.
+              </div>
+            </div>
+            <div class='form-box'></div>
+          </div>
+          <div *ngIf='currentStep === 5' class='flex flex-col gap-8'>
+            <div class='text-2xl font-bold'>{{registerSteps[currentStep].title}}</div>
+            <div class='form-box'></div>
+          </div>
+        </form>
+      </div>
+
+      <div class='flex gap-4 absolute bottom-12 right-20'>
+        <button
+          mat-flat-button
+          *ngIf='currentStep>0'
+          class='next-button w-[152px] py-[10px]'
+          color='primary'
+          (click)='prevStep()'>
+          ← Previous
+        </button>
+        <button
+          mat-flat-button
+          class='next-button w-[152px] py-[10px]'
+          color='primary'
+          (click)='nextStep()'>
+          Continue →
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class='form-wrapper'>
+    <form #userForm='ngForm' (ngSubmit)='onSubmit()' [appLoading]='isLoading'>
+    </form>
+  </div>
+</section>

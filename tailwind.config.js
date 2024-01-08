@@ -6,6 +6,12 @@ module.exports = {
       colors: {
         primary: '#bd884c',
         secondary: '#636363',
+        "secondary-grey-white": '#FFF',
+        "secondary-grey-050": '#FBFBFB',
+        "secondary-grey-400": '#AFAFAF',
+        "secondary-grey-500": '#858585',
+        "secondary-grey-700": '#515151',
+        "secondary-grey-900": '#272727',
       },
       letterSpacing: {
         wide: '.04em',
@@ -43,7 +49,8 @@ module.exports = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+  ],
 };
 
 // Breakpoints

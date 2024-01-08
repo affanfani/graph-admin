@@ -10,10 +10,17 @@ import { Applicant, ApplicantStatus, EnrollType } from '../../models/applicant';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
 import { take } from 'rxjs/operators';
 import { ApplicantService } from '../../services/applicant.service';
-import { AddOrEditNotableComponent } from 'src/app/admin/overview/overview-notable/add-or-edit-notable/add-or-edit-notable.component';
-import { AddOrEditNotableProfileDialog } from 'src/app/admin/overview/overview-notable/overview-user-profile-notable/notable-details/notable-details.component';
+import {
+  AddOrEditNotableComponent,
+} from 'src/app/admin/overview/overview-notable/add-or-edit-notable/add-or-edit-notable.component';
+import {
+  AddOrEditNotableProfileDialog,
+} from 'src/app/admin/overview/overview-notable/overview-user-profile-notable/notable-details/notable-details.component';
 import { AddAdminDialogComponent } from '../add-admin-dialog/add-admin-dialog.component';
 import { ErrorUtils } from '../../utils/error.utils';
+import {
+  RegisterNotableComponent,
+} from 'src/app/admin/overview/overview-notable/register-notable/register-notable.component';
 
 @Component({
   selector: 'app-more-actions-applicants',
@@ -41,8 +48,9 @@ export class MoreActionsApplicantsComponent implements OnInit {
     private authService: AuthService,
     private applicantService: ApplicantService,
     public tabService: TabService,
-    public dialog: MatDialog
-  ) {}
+    public dialog: MatDialog,
+  ) {
+  }
 
   async ngOnInit() {
     this.loggedInUser = this.authService.user;
@@ -57,25 +65,28 @@ export class MoreActionsApplicantsComponent implements OnInit {
   }
 
   openCreateNotableDialog() {
-    this.dialog
-      .open(AddOrEditNotableComponent, {
-        width: '100vw',
-        height: '100vh',
-        maxWidth: '100vw',
-        data: {
-          mode: 'add-application',
-          applicant: this.selectedItem,
-        },
-      })
-      .afterClosed()
-      .subscribe(async (result) => {
-        if (!result) return;
-        try {
-          await this.applicantService.updateOne(this.selectedId, { status: ApplicantStatus.APPROVED });
-        } catch (error) {
-          this.toastService.show(ErrorUtils.toString(error));
-        }
-      });
+    console.log('openCreateNotableDialog');
+    this.dialog.open(RegisterNotableComponent, {}).afterClosed().subscribe(async (result) => {
+    });
+    // this.dialog
+    //   .open(AddOrEditNotableComponent, {
+    //     width: '100vw',
+    //     height: '100vh',
+    //     maxWidth: '100vw',
+    //     data: {
+    //       mode: 'add-application',
+    //       applicant: this.selectedItem,
+    //     },
+    //   })
+    //   .afterClosed()
+    //   .subscribe(async (result) => {
+    //     if (!result) return;
+    //     try {
+    //       await this.applicantService.updateOne(this.selectedId, { status: ApplicantStatus.APPROVED });
+    //     } catch (error) {
+    //       this.toastService.show(ErrorUtils.toString(error));
+    //     }
+    //   });
   }
 
   openCreateBrokerDialog() {
