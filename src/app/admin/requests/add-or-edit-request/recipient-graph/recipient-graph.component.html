@@ -7,18 +7,7 @@
       <ng-container *ngFor="let person of requestGraphForPersonValues">
         <button
           type="button"
-          class="
-            flex
-            h-12
-            w-full
-            flex-col
-            items-center
-            justify-center
-            bg-white/[0.08]
-            transition
-            hover:bg-white/[0.08]
-            border border-transparent
-          "
+          class="flex h-12 w-full flex-col items-center justify-center bg-white/[0.08] transition hover:bg-white/[0.08] border border-transparent"
           [class.!border-orange]="requestGraphForPerson === person"
           (click)="selectTab(person)"
         >
@@ -33,22 +22,7 @@
       <input
         (blur)="onBlurForFirstName()"
         [(ngModel)]="requestGraphForFirstName"
-        class="
-          flex
-          h-14
-          w-full
-          border border-white/[0.12]
-          bg-white/[0.08]
-          py-3
-          text-lg
-          leading-6
-          text-white
-          transition
-          placeholder:text-white
-          placeholder:opacity-50
-          focus:border-white/[0.64]
-          focus:ring-0
-        "
+        class="flex h-14 w-full border border-white/[0.12] bg-white/[0.08] py-3 text-lg leading-6 text-white transition placeholder:text-white placeholder:opacity-50 focus:border-white/[0.64] focus:ring-0"
         type="text"
         name="requestGraphForFirstName"
         id="requestGraphForFirstName"
@@ -75,22 +49,7 @@
       <input
         (blur)="onBlurFromFirstName()"
         [(ngModel)]="requestGraphFromFirstName"
-        class="
-          flex
-          h-14
-          w-full
-          border border-white/[0.12]
-          bg-white/[0.08]
-          py-3
-          text-lg
-          leading-6
-          text-white
-          transition
-          placeholder:text-white
-          placeholder:opacity-50
-          focus:border-white/[0.64]
-          focus:ring-0
-        "
+        class="flex h-14 w-full border border-white/[0.12] bg-white/[0.08] py-3 text-lg leading-6 text-white transition placeholder:text-white placeholder:opacity-50 focus:border-white/[0.64] focus:ring-0"
         type="text"
         name="requestGraphFromFirstName"
         id="requestGraphFromFirstName"
@@ -119,22 +78,7 @@
       <input
         (blur)="onBlurForFirstName()"
         [(ngModel)]="requestGraphForFirstName"
-        class="
-          flex
-          h-14
-          w-full
-          border border-white/[0.12]
-          bg-white/[0.08]
-          py-3
-          text-lg
-          leading-6
-          text-white
-          transition
-          placeholder:text-white
-          placeholder:opacity-50
-          focus:border-white/[0.64]
-          focus:ring-0
-        "
+        class="flex h-14 w-full border border-white/[0.12] bg-white/[0.08] py-3 text-lg leading-6 text-white transition placeholder:text-white placeholder:opacity-50 focus:border-white/[0.64] focus:ring-0"
         type="text"
         name="requestGraphForFirstName"
         id="requestGraphForFirstName"
@@ -163,22 +107,7 @@
     <input
       (blur)="onBlurUserEmail()"
       [(ngModel)]="clientEmail"
-      class="
-        flex
-        h-14
-        w-full
-        border border-white/[0.12]
-        bg-white/[0.08]
-        py-3
-        text-lg
-        leading-6
-        text-white
-        transition
-        placeholder:text-white
-        placeholder:opacity-50
-        focus:border-white/[0.64]
-        focus:ring-0
-      "
+      class="flex h-14 w-full border border-white/[0.12] bg-white/[0.08] py-3 text-lg leading-6 text-white transition placeholder:text-white placeholder:opacity-50 focus:border-white/[0.64] focus:ring-0"
       type="text"
       name="userEmail"
       id="userEmail"

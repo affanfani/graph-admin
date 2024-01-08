@@ -8,20 +8,7 @@
         <div class="flex" role="tablist" aria-orientation="horizontal">
           <ng-container *ngFor="let tab of soundtrackTabs; let last = last">
             <button
-              class="
-                whitespace-nowrap
-                border-b
-                px-5
-                py-[14px]
-                text-sm
-                font-medium
-                uppercase
-                leading-none
-                tracking-wide
-                transition-all
-                border-b-transparent
-                text-white/70
-              "
+              class="whitespace-nowrap border-b px-5 py-[14px] text-sm font-medium uppercase leading-none tracking-wide transition-all border-b-transparent text-white/70"
               [class.!border-orange]="tab.tabName === selectedCategory.tabName"
               [class.!text-white]="tab.tabName === selectedCategory.tabName"
               [class]="tab.tabName === selectedCategory.tabName ? '!bg-white/10' : ''"
@@ -31,7 +18,7 @@
               [tabindex]="tab.tabName === selectedCategory.tabName ? -1 : 0"
               (click)="selectCategory(tab)"
             >
-              {{ tab.tabName | trimFileName: 18 }}
+              {{ tab.tabName | trimFileName : 18 }}
             </button>
           </ng-container>
         </div>
@@ -62,26 +49,7 @@
               <button
                 *ngIf="!selectedSound || sound._id !== selectedSound._id"
                 (click)="selectSound(sound)"
-                class="
-                  border border-white/20
-                  hover:bg-white/10
-                  pt-2
-                  pb-[7px]
-                  px-3
-                  font-medium
-                  text-[11px]
-                  leading-none
-                  tracking-wider
-                  group/button
-                  inline-flex
-                  cursor-pointer
-                  items-center
-                  justify-center
-                  gap-2
-                  uppercase
-                  transition
-                  text-white/80
-                "
+                class="border border-white/20 hover:bg-white/10 pt-2 pb-[7px] px-3 font-medium text-[11px] leading-none tracking-wider group/button inline-flex cursor-pointer items-center justify-center gap-2 uppercase transition text-white/80"
                 type="button"
               >
                 Add

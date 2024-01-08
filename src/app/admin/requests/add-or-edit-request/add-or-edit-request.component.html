@@ -28,18 +28,9 @@
 >
   <section class="flex min-h-[calc(100vh-48px)] flex-col bg-dark pb-12 pt-4">
     <div
-      class="
-        grid
-        grid-rows-[max-content_max-content_1fr]
-        gap-6
-        lg:mt-[16px]
-        lg:grid-cols-[minmax(360px,_408px)_1fr]
-        lg:grid-rows-[unset]
-        lg:gap-4
-        lg:px-4
-      "
+      class="grid grid-rows-[max-content_max-content_1fr] gap-6 lg:mt-[16px] lg:grid-cols-[minmax(360px,_408px)_1fr] lg:grid-rows-[unset] lg:gap-4 lg:px-4"
     >
-      <div class="order-1 flex flex-col justify-start lg:-order-1 lg:ml-4 lg:min-w-[360px]">
+      <div class="flex flex-col justify-start lg:ml-4 lg:min-w-[360px]">
         <div class="flex flex-col items-center">
           <form class="w-full animate-fadeIn" novalidate="">
             <div class="grid items-start w-full gap-6">
@@ -58,28 +49,7 @@
                     class="sticky bottom-0 left-0 flex justify-between px-4 py-5 bg-dark lg:px-0 max-w-[392px] w-full"
                   >
                     <button
-                      class="
-                        border border-white/20
-                        hover:bg-white/10
-                        pt-[16px]
-                        pb-[14px]
-                        px-6
-                        font-medium
-                        text-[12px]
-                        md:text-[14px]
-                        leading-none
-                        md:leading-4
-                        tracking-wide
-                        group/button
-                        inline-flex
-                        cursor-pointer
-                        items-center
-                        justify-center
-                        gap-2
-                        uppercase
-                        transition
-                        text-white
-                      "
+                      class="border border-white/20 hover:bg-white/10 pt-[16px] pb-[14px] px-6 font-medium text-[12px] md:text-[14px] leading-none md:leading-4 tracking-wide group/button inline-flex cursor-pointer items-center justify-center gap-2 uppercase transition text-white"
                       [class.invisible]="currentStep === OrderFlowTab.DESIGN"
                       type="button"
                       (click)="back()"
@@ -88,31 +58,7 @@
                     </button>
                     <button
                       *ngIf="currentStep !== OrderFlowTab.REVIEW"
-                      class="
-                        bg-white
-                        text-dark
-                        border border-white
-                        hover:bg-orange
-                        hover:border-orange
-                        hover:text-white
-                        pt-[16px]
-                        pb-[14px]
-                        px-6
-                        font-medium
-                        text-[12px]
-                        md:text-[14px]
-                        leading-none
-                        md:leading-4
-                        tracking-wide
-                        group/button
-                        inline-flex
-                        cursor-pointer
-                        items-center
-                        justify-center
-                        gap-2
-                        uppercase
-                        transition
-                      "
+                      class="bg-white text-dark border border-white hover:bg-orange hover:border-orange hover:text-white pt-[16px] pb-[14px] px-6 font-medium text-[12px] md:text-[14px] leading-none md:leading-4 tracking-wide group/button inline-flex cursor-pointer items-center justify-center gap-2 uppercase transition"
                       type="submit"
                       (click)="next()"
                     >
@@ -122,31 +68,7 @@
                       [appLoading]="isLoading"
                       [disabled]="isLoading"
                       *ngIf="currentStep === OrderFlowTab.REVIEW && addOrEditRequestService.orderForm.mode === 'add'"
-                      class="
-                        bg-white
-                        text-dark
-                        border border-white
-                        hover:bg-orange
-                        hover:border-orange
-                        hover:text-white
-                        pt-[16px]
-                        pb-[14px]
-                        px-6
-                        font-medium
-                        text-[12px]
-                        md:text-[14px]
-                        leading-none
-                        md:leading-4
-                        tracking-wide
-                        group/button
-                        inline-flex
-                        cursor-pointer
-                        items-center
-                        justify-center
-                        gap-2
-                        uppercase
-                        transition
-                      "
+                      class="bg-white text-dark border border-white hover:bg-orange hover:border-orange hover:text-white pt-[16px] pb-[14px] px-6 font-medium text-[12px] md:text-[14px] leading-none md:leading-4 tracking-wide group/button inline-flex cursor-pointer items-center justify-center gap-2 uppercase transition"
                       type="submit"
                       (click)="placeOrder()"
                     >
@@ -156,31 +78,7 @@
                       [appLoading]="isLoading"
                       [disabled]="isLoading"
                       *ngIf="currentStep === OrderFlowTab.REVIEW && addOrEditRequestService.orderForm.mode === 'edit'"
-                      class="
-                        bg-white
-                        text-dark
-                        border border-white
-                        hover:bg-orange
-                        hover:border-orange
-                        hover:text-white
-                        pt-[16px]
-                        pb-[14px]
-                        px-6
-                        font-medium
-                        text-[12px]
-                        md:text-[14px]
-                        leading-none
-                        md:leading-4
-                        tracking-wide
-                        group/button
-                        inline-flex
-                        cursor-pointer
-                        items-center
-                        justify-center
-                        gap-2
-                        uppercase
-                        transition
-                      "
+                      class="bg-white text-dark border border-white hover:bg-orange hover:border-orange hover:text-white pt-[16px] pb-[14px] px-6 font-medium text-[12px] md:text-[14px] leading-none md:leading-4 tracking-wide group/button inline-flex cursor-pointer items-center justify-center gap-2 uppercase transition"
                       type="submit"
                       (click)="editSaveChangesOrder()"
                     >
@@ -194,16 +92,7 @@
         </div>
       </div>
       <div
-        class="
-          scrollbar-hidden
-          overflow-x-hidden overflow-y-visible
-          bg-dark
-          lg:unset
-          scrollbar-hidden
-          sticky
-          top-12
-          lg:top-[unset]
-        "
+        class="scrollbar-hidden overflow-x-hidden overflow-y-visible bg-dark lg:unset scrollbar-hidden sticky top-12 lg:top-[unset]"
       >
         <div class="flex pl-4 pr-4 overflow-x-auto scrollbar-hidden animate-fadeIn lg:px-0" id="order-steps">
           <ng-container *ngFor="let step of steps">

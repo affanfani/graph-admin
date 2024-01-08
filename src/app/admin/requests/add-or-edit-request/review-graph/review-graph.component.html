@@ -22,16 +22,7 @@
             {{ addOrEditRequestService.orderForm.setupGraphFormBrushTexture.name | textHumanize }}
           </p>
           <div
-            class="
-              relative
-              overflow-hidden
-              rounded-full
-              ring-1 ring-[#3D3F4E] ring-offset-4 ring-offset-dark
-              transition-all
-              group-hover:ring-2
-              h-[45px]
-              w-[45px]
-            "
+            class="relative overflow-hidden rounded-full ring-1 ring-[#3D3F4E] ring-offset-4 ring-offset-dark transition-all group-hover:ring-2 h-[45px] w-[45px]"
           >
             <img
               [src]="addOrEditRequestService.orderForm.setupGraphFormBrushTexture.thumbnailUrl"
@@ -52,7 +43,7 @@
             <img src="/assets/images/icons/music.svg" alt="music" class="object-cover object-center w-full h-full" />
           </div>
           <p class="text-base font-normal">
-            {{ addOrEditRequestService.orderForm.setupGraphFormSoundtrack.name | trimFileName: 20 }}
+            {{ addOrEditRequestService.orderForm.setupGraphFormSoundtrack.name | trimFileName : 20 }}
           </p>
         </div>
       </div>
@@ -88,18 +79,7 @@
           (click)="sendToSomeoneElse($event)"
           [class.!bg-green]="!!isGift"
           [class.!border-green]="!!isGift"
-          class="
-            inline-flex
-            items-center
-            border-[#fff3]
-            justify-center
-            w-6
-            h-6
-            transition
-            bg-transparent
-            border-2
-            cursor-pointer
-          "
+          class="inline-flex items-center border-[#fff3] justify-center w-6 h-6 transition bg-transparent border-2 cursor-pointer"
         >
           <input class="hidden" type="checkbox" checked="" />
           <div [class.!opacity-100]="!!isGift" class="relative w-4 h-4 transition opacity-0">
@@ -114,22 +94,7 @@
           <input
             (blur)="onBlurGiftEmail()"
             [(ngModel)]="giftEmail"
-            class="
-              flex
-              h-14
-              w-full
-              border border-white/[0.12]
-              bg-white/[0.08]
-              py-3
-              text-lg
-              leading-6
-              text-white
-              transition
-              placeholder:text-white
-              placeholder:opacity-50
-              focus:border-white/[0.64]
-              focus:ring-0
-            "
+            class="flex h-14 w-full border border-white/[0.12] bg-white/[0.08] py-3 text-lg leading-6 text-white transition placeholder:text-white placeholder:opacity-50 focus:border-white/[0.64] focus:ring-0"
             type="text"
             name="giftEmail"
             id="giftEmail"
