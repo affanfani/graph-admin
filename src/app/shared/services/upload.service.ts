@@ -24,6 +24,6 @@ export class UploadService {
   }
 
   public async getUploadByKey(key: string): Promise<Upload> {
-    return this.http.get<Upload>('uploads', { params: { key } }).toPromise();
+    return this.http.get<Upload>('uploads/', { params: { key } }).toPromise();
   }
 }
