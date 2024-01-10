@@ -38,14 +38,18 @@
                 </button>
                 <p class="text-base">{{ sound.name | trimFileName }}</p>
               </div> -->
-              <app-asset
-                class="!w-[300px] !border-0"
-                [givenAsset]="sound"
-                [isInputDisabled]="true"
-                [hideRemove]="true"
-                [hideEdit]="true"
-                [shouldHaveWideEditArea]="true"
-              ></app-asset>
+              <div class="flex items-center gap-2">
+                <app-asset
+                  class="!w-[30px] !border-0"
+                  [givenAsset]="sound"
+                  [isInputDisabled]="true"
+                  [hideRemove]="true"
+                  [hideEdit]="true"
+                  [hideNameInput]="true"
+                  [shouldHaveWideEditArea]="true"
+                ></app-asset>
+                <p>{{ sound.name | trimFileName: 30 }}</p>
+              </div>
               <button
                 *ngIf="!selectedSound || sound._id !== selectedSound._id"
                 (click)="selectSound(sound)"
