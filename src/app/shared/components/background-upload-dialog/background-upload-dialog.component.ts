@@ -14,15 +14,18 @@ import {
   UpdateAssetsDto,
 } from 'src/app/shared/models/asset';
 import { Notable, NotableAsset } from 'src/app/shared/models/notable';
-import { UploadScope } from 'src/app/shared/models/upload';
+import { UploadRequest, UploadScope } from 'src/app/shared/models/upload';
 import { AssetResponseDto, AssetsService } from 'src/app/shared/services/assets.service';
 import { FileService } from 'src/app/shared/services/file.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { UploadService } from 'src/app/shared/services/upload.service';
 import { StringUtils } from 'src/app/shared/utils/string.utils';
-import { IntroOutroPickerAsset } from '../background-intro-outro-picker-dialog/background-intro-outro-picker-dialog.component';
+import {
+  IntroOutroPickerAsset,
+} from '../background-intro-outro-picker-dialog/background-intro-outro-picker-dialog.component';
 import { AuthService } from '../../services/auth.service';
 import { AdminType } from '../../models/admin';
+import { DomSanitizer } from '@angular/platform-browser';
 
 export interface BackgroundUploadDialogData {
   mode?: 'add' | 'edit';
@@ -30,6 +33,29 @@ export interface BackgroundUploadDialogData {
   notable?: Notable;
   isAlreadyAssignedNotable?: boolean;
   asset?: AssetResponseDto;
+  returnObjectWithoutUploading?: boolean;
+}
+
+export interface UploadFileData {
+  item: FileDetails;
+  scope: UploadScope;
+  thumbnailScope: UploadScope;
+}
+
+export interface AssetDataToUpload {
+  asset: Partial<NotableAsset>,
+  thumbnailBlob?: any,
+  staticImage?: AssetUploadData,
+  mainVideo?: AssetUploadData,
+  loopingVideo?: AssetUploadData,
+  uploadedIntroVideo?: AssetUploadData,
+  uploadedOutroVideo?: AssetUploadData,
+}
+
+export interface AssetUploadData {
+  uploadFileData: UploadRequest,
+  uploadThumbnailData: UploadRequest,
+  extraData: any
 }
 
 const VALID_VIDEO_BG_RESOLUTIONS = [
@@ -49,6 +75,9 @@ export class BackgroundUploadDialogComponent implements OnInit {
 
   selectedNotableId: string;
   asset?: AssetResponseDto;
+  returnObjectWithoutUploading = false;
+  // TODO: create an interface for this
+  objectToUploadAtTheEnd: AssetDataToUpload = { asset: {} };
 
   mainVideo: FileDetails;
   loopingVideo: FileDetails;
@@ -94,6 +123,7 @@ export class BackgroundUploadDialogComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: BackgroundUploadDialogData
   ) {
     this.adminType = this.authService.user.type;
+    this.returnObjectWithoutUploading = this.data?.returnObjectWithoutUploading ?? false;
 
     if (this.adminType !== AdminType.SUPERADMIN) {
       this.backgroundType = BackgroundType.STATIC;
@@ -134,10 +164,10 @@ export class BackgroundUploadDialogComponent implements OnInit {
       ]);
 
       this.introAssets = resp[0].data.filter(
-        (asset) => asset.status === AssetStatus.SHOWING
+        (asset) => asset.status === AssetStatus.SHOWING,
       ) as unknown as IntroOutroPickerAsset[];
       this.outroAssets = resp[1].data.filter(
-        (asset) => asset.status === AssetStatus.SHOWING
+        (asset) => asset.status === AssetStatus.SHOWING,
       ) as unknown as IntroOutroPickerAsset[];
 
       if (this.mode === 'edit') {
@@ -164,7 +194,7 @@ export class BackgroundUploadDialogComponent implements OnInit {
   get isUploadDisabled() {
     return (
       // No notable selected
-      !this.selectedNotableId ||
+      (!this.returnObjectWithoutUploading && !this.selectedNotableId) ||
       // No title
       !this.assetTitle ||
       // No intro duration
@@ -227,7 +257,7 @@ export class BackgroundUploadDialogComponent implements OnInit {
 
   setFile(
     event: FileDetails,
-    property: 'uploadedIntroVideo' | 'loopingVideo' | 'uploadedOutroVideo' | 'staticImage' | 'mainVideo'
+    property: 'uploadedIntroVideo' | 'loopingVideo' | 'uploadedOutroVideo' | 'staticImage' | 'mainVideo',
   ) {
     if (event && event.file != null) {
       if (!this.assetTitle || this.assetTitle == this.oldAssetTitle) {
@@ -275,16 +305,9 @@ export class BackgroundUploadDialogComponent implements OnInit {
     }
   }
 
-  private async uploadImage({
-    item,
-    scope,
-    thumbnailScope,
-  }: {
-    item: FileDetails;
-    scope: UploadScope;
-    thumbnailScope: UploadScope;
-  }) {
-    const upload = await this.uploadService.uploadFile({
+
+  private async generateUploadImageData({ item, scope, thumbnailScope }: UploadFileData) {
+    const uploadFileData = {
       name: item.filename,
       scope,
       file: item.file,
@@ -294,8 +317,7 @@ export class BackgroundUploadDialogComponent implements OnInit {
         height: item.height,
         width: item.width,
       },
-    });
-
+    };
     const {
       blob: thumbnailBlob,
       width: thumbnailWidth,
@@ -303,7 +325,7 @@ export class BackgroundUploadDialogComponent implements OnInit {
     } = await this.fileService.getImageThumbnail(item.file);
     const thumbnailFile = new File([thumbnailBlob], `thumbnail for ${item.filename}`, { type: 'image/jpeg' });
 
-    const thumbnailUpload = await this.uploadService.uploadFile({
+    const uploadThumbnailData = {
       name: thumbnailFile.name,
       scope: thumbnailScope,
       file: thumbnailFile,
@@ -313,21 +335,15 @@ export class BackgroundUploadDialogComponent implements OnInit {
         width: thumbnailWidth,
         height: thumbnailHeight,
       },
-    });
-
-    return { upload, thumbnailUpload };
+    };
+    return { uploadFileData, uploadThumbnailData, thumbnailBlob };
   }
 
-  private async uploadVideo({
-    item,
-    scope,
-    thumbnailScope,
-  }: {
-    item: FileDetails;
-    scope: UploadScope;
-    thumbnailScope: UploadScope;
-  }) {
-    const upload = await this.uploadService.uploadFile({
+  private async generateUploadVideoData({ item, scope, thumbnailScope }: UploadFileData): Promise<{
+    uploadFileData: UploadRequest,
+    uploadThumbnailData: UploadRequest
+  }> {
+    const uploadFileData = {
       name: item.filename,
       scope,
       file: item.file,
@@ -338,8 +354,7 @@ export class BackgroundUploadDialogComponent implements OnInit {
         height: item.height,
         width: item.width,
       },
-    });
-
+    } as UploadRequest;
     const {
       blob: thumbnailBlob,
       width: thumbnailWidth,
@@ -347,7 +362,7 @@ export class BackgroundUploadDialogComponent implements OnInit {
     } = await this.fileService.getVideoThumbnail(item.file);
     const thumbnailFile = new File([thumbnailBlob], `thumbnail for ${item.filename}`, { type: 'image/jpeg' });
 
-    const thumbnailUpload = await this.uploadService.uploadFile({
+    const uploadThumbnailData = {
       name: thumbnailFile.name,
       scope: thumbnailScope,
       file: thumbnailFile,
@@ -357,84 +372,10 @@ export class BackgroundUploadDialogComponent implements OnInit {
         width: thumbnailWidth,
         height: thumbnailHeight,
       },
-    });
-
-    return { upload, thumbnailUpload };
+    } as UploadRequest;
+    return { uploadFileData, uploadThumbnailData };
   }
 
-  private async uploadMainVideo(): Promise<Partial<NotableAsset>> {
-    const { upload, thumbnailUpload } = await this.uploadVideo({
-      item: this.mainVideo,
-      scope: UploadScope.assetBackgroundVideoIntro,
-      thumbnailScope: UploadScope.assetBackgroundVideoIntroThumbnail,
-    });
-
-    return {
-      backgroundIntroKey: upload.key,
-      backgroundIntroThumbnailKey: thumbnailUpload.key,
-      backgroundIntroName: this.mainVideo.filename,
-      width: this.mainVideo.width,
-      height: this.mainVideo.height,
-    };
-  }
-
-  private async uploadLoopingVideo(): Promise<Partial<NotableAsset>> {
-    const { upload, thumbnailUpload } = await this.uploadVideo({
-      item: this.loopingVideo,
-      scope: UploadScope.assetBackgroundVideoLoop,
-      thumbnailScope: UploadScope.assetBackgroundVideoLoopThumbnail,
-    });
-
-    return {
-      backgroundLoopKey: upload.key,
-      backgroundLoopThumbnailKey: thumbnailUpload.key,
-      backgroundLoopName: this.loopingVideo.filename,
-    };
-  }
-
-  private async uploadIntroVideo(): Promise<Partial<NotableAsset>> {
-    const { upload, thumbnailUpload } = await this.uploadVideo({
-      item: this.uploadedIntroVideo,
-      scope: UploadScope.assetBackgroundVideoIntro,
-      thumbnailScope: UploadScope.assetBackgroundVideoIntroThumbnail,
-    });
-
-    return {
-      backgroundIntroKey: upload.key,
-      backgroundIntroThumbnailKey: thumbnailUpload.key,
-      backgroundIntroName: this.uploadedIntroVideo.filename,
-    };
-  }
-
-  private async uploadOutroVideo(): Promise<Partial<NotableAsset>> {
-    const { upload, thumbnailUpload } = await this.uploadVideo({
-      item: this.uploadedOutroVideo,
-      scope: UploadScope.assetBackgroundVideoOutro,
-      thumbnailScope: UploadScope.assetBackgroundVideoOutroThumbnail,
-    });
-
-    return {
-      backgroundOutroKey: upload.key,
-      backgroundOutroThumbnailKey: thumbnailUpload.key,
-      backgroundOutroName: this.uploadedOutroVideo.filename,
-    };
-  }
-
-  private async uploadStaticImage(): Promise<Partial<NotableAsset>> {
-    const { upload, thumbnailUpload } = await this.uploadImage({
-      item: this.staticImage,
-      scope: UploadScope.assetBackgroundStaticImage,
-      thumbnailScope: UploadScope.assetBackgroundStaticImageThumbnail,
-    });
-
-    return {
-      backgroundStaticImageKey: upload.key,
-      backgroundStaticImageThumbnailKey: thumbnailUpload.key,
-      backgroundStaticImageName: this.staticImage.filename,
-      width: this.staticImage.width,
-      height: this.staticImage.height,
-    };
-  }
 
   async submit() {
     this.isLoading = true;
@@ -458,19 +399,36 @@ export class BackgroundUploadDialogComponent implements OnInit {
 
         // Selected main video from computer (else it's from edit mode)
         if (this.mainVideo) {
-          const mainVideoAssetDetails = await this.uploadMainVideo();
-          asset = {
-            ...asset,
-            ...mainVideoAssetDetails,
+          this.objectToUploadAtTheEnd.mainVideo = {
+            ...await this.generateUploadVideoData(
+              {
+                item: this.mainVideo,
+                scope: UploadScope.assetBackgroundVideoIntro,
+                thumbnailScope: UploadScope.assetBackgroundVideoIntroThumbnail,
+              },
+            ),
+            extraData: {
+              backgroundIntroName: this.mainVideo.filename,
+              width: this.mainVideo.width,
+              height: this.mainVideo.height,
+            },
           };
+          this.objectToUploadAtTheEnd.thumbnailBlob = this.objectToUploadAtTheEnd.mainVideo.uploadThumbnailData.file;
         }
 
         // Selected looping video from computer (else it's from edit mode)
         if (this.loopingVideo) {
-          const loopingVideoAssetDetails = await this.uploadLoopingVideo();
-          asset = {
-            ...asset,
-            ...loopingVideoAssetDetails,
+          this.objectToUploadAtTheEnd.loopingVideo = {
+            ...await this.generateUploadVideoData(
+              {
+                item: this.loopingVideo,
+                scope: UploadScope.assetBackgroundVideoLoop,
+                thumbnailScope: UploadScope.assetBackgroundVideoLoopThumbnail,
+              },
+            ),
+            extraData: {
+              backgroundLoopName: this.loopingVideo.filename,
+            },
           };
         }
       } else if (this.backgroundType === BackgroundType.STATIC) {
@@ -480,10 +438,17 @@ export class BackgroundUploadDialogComponent implements OnInit {
 
         // Is custom intro and has selected intro video from computer (else it's from edit mode)
         if (this.isCustomIntro && this.uploadedIntroVideo) {
-          const introVideoAssetDetails = await this.uploadIntroVideo();
-          asset = {
-            ...asset,
-            ...introVideoAssetDetails,
+          this.objectToUploadAtTheEnd.uploadedIntroVideo = {
+            ...await this.generateUploadVideoData(
+              {
+                item: this.uploadedIntroVideo,
+                scope: UploadScope.assetBackgroundVideoIntro,
+                thumbnailScope: UploadScope.assetBackgroundVideoIntroThumbnail,
+              },
+            ),
+            extraData: {
+              backgroundIntroName: this.uploadedIntroVideo.filename,
+            },
           };
         }
 
@@ -498,20 +463,38 @@ export class BackgroundUploadDialogComponent implements OnInit {
 
         // Selected static image from computer (else it's from edit mode)
         if (this.staticImage) {
-          const staticImageAssetDetails = await this.uploadStaticImage();
-          asset = {
-            ...asset,
-            ...staticImageAssetDetails,
+          const { uploadFileData, uploadThumbnailData, thumbnailBlob } = await this.generateUploadImageData(
+            {
+              item: this.staticImage,
+              scope: UploadScope.assetBackgroundStaticImage,
+              thumbnailScope: UploadScope.assetBackgroundStaticImageThumbnail,
+            },
+          );
+          this.objectToUploadAtTheEnd.staticImage = {
+            uploadFileData,
+            uploadThumbnailData,
+            extraData: {
+              backgroundStaticImageName: this.staticImage.filename,
+              width: this.staticImage.width,
+              height: this.staticImage.height,
+            },
           };
         }
       }
 
       // Is custom outro and has selected outro video from computer (else it's from edit mode)
       if (this.isCustomOutro && this.uploadedOutroVideo) {
-        const outroVideoAssetDetails = await this.uploadOutroVideo();
-        asset = {
-          ...asset,
-          ...outroVideoAssetDetails,
+        this.objectToUploadAtTheEnd.uploadedOutroVideo = {
+          ...await this.generateUploadVideoData(
+            {
+              item: this.uploadedOutroVideo,
+              scope: UploadScope.assetBackgroundVideoOutro,
+              thumbnailScope: UploadScope.assetBackgroundVideoOutroThumbnail,
+            },
+          ),
+          extraData: {
+            backgroundOutroName: this.uploadedOutroVideo.filename,
+          },
         };
       }
 
@@ -523,21 +506,30 @@ export class BackgroundUploadDialogComponent implements OnInit {
           backgroundOutroName: this.libraryOutroVideo.name,
         };
       }
+      this.objectToUploadAtTheEnd.asset = asset;
+
 
       if (this.mode === 'edit') {
         const updateAsset: UpdateAssetsDto = {
           asset,
           notableId: this.selectedNotableId,
         };
-        await this.assetsService.updateAsset(updateAsset.asset._id, updateAsset);
+        const updatedObject = await this.assetsService.updateAsset(updateAsset.asset._id, updateAsset);
         this.toastService.showSuccess('Background updated');
       } else {
-        const createAsset: CreateAssetsDto = {
-          assets: [asset],
-          ...(this.selectedNotableId && { notableId: this.selectedNotableId }),
-        };
-        await this.assetsService.addOne(createAsset);
-        this.toastService.showSuccess('Background added');
+        if (this.returnObjectWithoutUploading) {
+          return this.dialogRef.close(this.objectToUploadAtTheEnd);
+        } else {
+          const updatedAsset = await this.uploadService.uploadBackgroundVideoFilesFromObject(this.objectToUploadAtTheEnd);
+          const createAsset: CreateAssetsDto = {
+            assets: [updatedAsset],
+            ...(this.selectedNotableId && { notableId: this.selectedNotableId }),
+          };
+          // TODO: the output should be a single element, not an array
+          await this.assetsService.addOne(createAsset);
+          this.toastService.showSuccess('Background added');
+        }
+
       }
 
       this.dialogRef.close(true);

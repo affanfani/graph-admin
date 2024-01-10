@@ -1,4 +1,4 @@
-openCreateNotableDialog<form #assetForm="ngForm" class="upload-assets-dialog !max-w-[1000px]">
+<form #assetForm="ngForm" class="upload-assets-dialog !max-w-[1000px]">
   <div class="header-row">
     <p>{{ mode === 'add' ? 'Add' : 'Edit' }} background video</p>
     <button (click)="cancel()" class="cursor-pointer" matTooltip="Cancel">
@@ -8,7 +8,7 @@ openCreateNotableDialog<form #assetForm="ngForm" class="upload-assets-dialog !ma
 
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-8" [appLoading]="isLoading">
     <section class="flex flex-col gap-6">
-      <div *ngIf="!data?.isAlreadyAssignedNotable" class="form-group">
+      <div *ngIf="!data?.isAlreadyAssignedNotable && !data.returnObjectWithoutUploading" class="form-group">
         <label for="selectedNotable">Assign to</label>
         <app-select-http-input
           url="notables"
@@ -21,6 +21,7 @@ openCreateNotableDialog<form #assetForm="ngForm" class="upload-assets-dialog !ma
           [httpResultsScopeInput]="HttpResultsScope.NOTABLES"
           [showCloseIconInput]="true"
           name="selectedNotable"
+          id="selectedNotable"
         >
         </app-select-http-input>
       </div>

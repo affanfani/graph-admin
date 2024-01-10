@@ -4,6 +4,7 @@ import { AssetType, BackgroundTextPosition, BackgroundType } from '../../models/
 import { AssetResponseDto } from '../../services/assets.service';
 import { ImageVideoOverlayService } from '../../services/overlay-video.service';
 import { BrushDefinition } from '../../utils/constants';
+import { UploadService } from 'src/app/shared/services/upload.service';
 
 @Component({
   selector: 'app-asset-preview',
@@ -32,9 +33,10 @@ export class AssetPreviewComponent implements OnInit {
   BackgroundTextPosition = BackgroundTextPosition;
   backgroundTextPosition = BackgroundTextPosition.LEFT;
 
-  constructor(public dialogConfirmation: MatDialog, public overlayVideoService: ImageVideoOverlayService) {}
+  constructor(public dialogConfirmation: MatDialog, public overlayVideoService: ImageVideoOverlayService, public uploadService: UploadService) {
+  }
 
-  ngOnInit(): void {
+  async ngOnInit(): Promise<void> {
     if ('key' in this.asset && this.asset.key) {
       this.assetId = this.asset.key.toString();
     }
