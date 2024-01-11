@@ -27,7 +27,7 @@
     />
   </ng-container>
   <div *ngIf="asset.backgroundType === BackgroundType.STATIC">
-    <img class="w-[100px] h-[46px]" [src]="asset.thumbnailUrl" />
+    <img class="w-[100px] h-[46px]" [src]="asset.backgroundStaticImageThumbnailUrl || asset.thumbnailUrl" />
   </div>
 </div>
 

@@ -6,7 +6,7 @@
     </button>
   </div>
 
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8" [appLoading]="isLoading">
+  <div class="grid grid-cols-1 gap-8 lg:grid-cols-2" [appLoading]="isLoading">
     <section class="flex flex-col gap-6">
       <div *ngIf="!data?.isAlreadyAssignedNotable" class="form-group">
         <label for="selectedNotable">Assign to</label>
@@ -71,10 +71,10 @@
       </div>
     </section>
 
-    <section class="flex flex-col gap-6">
+    <section class="flex flex-col gap-6" [class.bg-[#FBFBFB]]="mode === 'edit'">
       <div class="form-group" *ngIf="adminType === AdminType.SUPERADMIN">
         <label>Type</label>
-        <mat-button-toggle-group [(ngModel)]="backgroundType" name="backgroundType">
+        <mat-button-toggle-group [(ngModel)]="backgroundType" name="backgroundType" [disabled]="mode === 'edit'">
           <mat-button-toggle [value]="BackgroundType.DYNAMIC_LEGACY">Dynamic</mat-button-toggle>
           <mat-button-toggle [value]="BackgroundType.STATIC">Static</mat-button-toggle>
         </mat-button-toggle-group>
@@ -85,7 +85,8 @@
         <span class="description">This is a 20-30 second mp4 that makes up the start of the Graph.</span>
         <app-upload
           [showSmallUploadArea]="false"
-          [showActions]="true"
+          [showActions]="mode !== 'edit'"
+          [shouldDisableUpload]="mode === 'edit'"
           [accept]="AcceptedMimeTypes.videoAccepted"
           message="Drag and drop video file here or"
           [supportMessage]="supportMessage"
@@ -103,7 +104,8 @@
         </span>
         <app-upload
           [showSmallUploadArea]="false"
-          [showActions]="true"
+          [showActions]="mode !== 'edit'"
+          [shouldDisableUpload]="mode === 'edit'"
           [accept]="AcceptedMimeTypes.videoAccepted"
           message="Drag and drop video file here or"
           [supportMessage]="supportMessage"
@@ -115,12 +117,17 @@
       </div>
 
       <div class="form-group" [class.hidden]="backgroundType !== BackgroundType.STATIC">
-        <div class="flex justify-between items-center mb-2">
+        <div class="flex items-center justify-between mb-2">
           <div class="flex flex-col">
             <label>Intro video</label>
             <span class="description !mb-0">Displayed at the beginning of the Graph.</span>
           </div>
-          <mat-slide-toggle name="isCustomIntro" [(ngModel)]="isCustomIntro" *ngIf="adminType === AdminType.SUPERADMIN">
+          <mat-slide-toggle
+            name="isCustomIntro"
+            [(ngModel)]="isCustomIntro"
+            *ngIf="adminType === AdminType.SUPERADMIN"
+            [disabled]="mode === 'edit'"
+          >
             Custom intro
           </mat-slide-toggle>
         </div>
@@ -128,7 +135,7 @@
         <div [class.hidden]="!isCustomIntro">
           <app-upload
             [showSmallUploadArea]="false"
-            [showActions]="true"
+            [showActions]="mode !== 'edit'"
             [accept]="AcceptedMimeTypes.videoAccepted"
             message="Drag and drop video file here or"
             [supportMessage]="supportMessage"
@@ -144,6 +151,7 @@
             [assetType]="AssetType.backgroundIntroVideo"
             [(value)]="libraryIntroVideo"
             [assets]="introAssets"
+            [shouldDisableActions]="mode === 'edit'"
           ></app-background-intro-outro-picker>
         </div>
       </div>
@@ -152,7 +160,8 @@
         <label>Main image</label>
         <app-upload
           [showSmallUploadArea]="false"
-          [showActions]="true"
+          [showActions]="mode !== 'edit'"
+          [shouldDisableUpload]="mode === 'edit'"
           [accept]="AcceptedMimeTypes.imageJpeg"
           message="Drag and drop image here or"
           [supportMessage]="supportMessage"
@@ -165,12 +174,17 @@
       </div>
 
       <div class="form-group">
-        <div class="flex justify-between items-center mb-2">
+        <div class="flex items-center justify-between mb-2">
           <div class="flex flex-col">
             <label>Outro video</label>
             <span class="description !mb-0">Displayed at the end of the Graph.</span>
           </div>
-          <mat-slide-toggle name="isCustomOutro" [(ngModel)]="isCustomOutro" *ngIf="adminType === AdminType.SUPERADMIN">
+          <mat-slide-toggle
+            name="isCustomOutro"
+            [(ngModel)]="isCustomOutro"
+            *ngIf="adminType === AdminType.SUPERADMIN"
+            [disabled]="mode === 'edit'"
+          >
             Custom outro
           </mat-slide-toggle>
         </div>
@@ -178,7 +192,8 @@
         <div [class.hidden]="!isCustomOutro">
           <app-upload
             [showSmallUploadArea]="false"
-            [showActions]="true"
+            [showActions]="mode !== 'edit'"
+            [shouldDisableUpload]="mode === 'edit'"
             [accept]="AcceptedMimeTypes.videoAccepted"
             message="Drag and drop video file here or"
             [supportMessage]="supportMessage"
@@ -194,6 +209,7 @@
             [assetType]="AssetType.backgroundOutroVideo"
             [(value)]="libraryOutroVideo"
             [assets]="outroAssets"
+            [shouldDisableActions]="mode === 'edit'"
           ></app-background-intro-outro-picker>
         </div>
       </div>

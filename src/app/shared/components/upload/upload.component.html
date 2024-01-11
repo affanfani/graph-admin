@@ -3,12 +3,13 @@
   appDragDrop
   [appLoading]="isLoading"
   [class.condensed]="condensed"
-  (click)="fileInput.click()"
-  (fileDropped)="onFileSelected($event['0'])"
+  (click)="shouldDisableUpload ? emptyFunction() : fileInput.click()"
+  (fileDropped)="shouldDisableUpload ? emptyFunction() : onFileSelected($event['0'])"
 >
   <div
     *ngIf="!hideFile && (fileDetails?.dataUrl || dataUrl)"
     class="cursor-pointer initial-image flex-1 min-h-0 flex flex-col"
+    [class.!cursor-default]="shouldDisableUpload"
     [class]="showSmallUploadArea ? 'img-wrapper center' : 'page-photo-upload'"
     [ngClass]="shape"
     [class.cursor-default-important]="!!fileDetails"
