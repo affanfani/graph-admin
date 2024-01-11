@@ -57,7 +57,7 @@ export class UploadComponent implements OnInit {
   @Input() message;
   @Input() supportMessage;
 
-  @Input() shouldDisableUpload = false;
+  @Input() disable = false;
 
   // Accepted file mime types
   @Input() accept: string = AcceptedMimeTypes.all;

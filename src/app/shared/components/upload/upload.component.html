@@ -1,28 +1,28 @@
 <div
-  class="container px-3 flex-1 min-h-0 flex flex-col"
+  class="container flex flex-col flex-1 min-h-0 px-3"
   appDragDrop
   [appLoading]="isLoading"
   [class.condensed]="condensed"
-  (click)="shouldDisableUpload ? emptyFunction() : fileInput.click()"
-  (fileDropped)="shouldDisableUpload ? emptyFunction() : onFileSelected($event['0'])"
+  (click)="disable ? emptyFunction() : fileInput.click()"
+  (fileDropped)="disable ? emptyFunction() : onFileSelected($event['0'])"
 >
   <div
     *ngIf="!hideFile && (fileDetails?.dataUrl || dataUrl)"
-    class="cursor-pointer initial-image flex-1 min-h-0 flex flex-col"
-    [class.!cursor-default]="shouldDisableUpload"
+    class="flex flex-col flex-1 min-h-0 cursor-pointer initial-image"
+    [class.!cursor-default]="disable"
     [class]="showSmallUploadArea ? 'img-wrapper center' : 'page-photo-upload'"
     [ngClass]="shape"
     [class.cursor-default-important]="!!fileDetails"
   >
     <img
       *ngIf="(fileDetails?.type | isImage) || (dataType | isImage)"
-      class="picture min-h-0 max-w-full max-h-full"
+      class="max-w-full max-h-full min-h-0 picture"
       [src]="fileDetails?.dataUrl || dataUrl"
     />
 
     <section [class.hide-element-display]="!isVideoFile()" class="flex flex-col flex-1 min-h-0">
       <div
-        class="video-wrapper flex flex-col flex-1 min-h-0 items-center justify-center cursor-pointer"
+        class="flex flex-col items-center justify-center flex-1 min-h-0 cursor-pointer video-wrapper"
         (click)="playVideo($event)"
       >
         <video
@@ -51,7 +51,7 @@
     <audio *ngIf="(fileDetails?.type | isAudio) || (dataType | isAudio)" controls style="width: 100%">
       <source [src]="fileDetails?.dataUrl || dataUrl" />
     </audio>
-    <div class="actions cursor-pointer" *ngIf="showActions">
+    <div class="cursor-pointer actions" *ngIf="showActions">
       <img src="/assets/images/icons/trash-rounded.svg" matTooltip="Remove file" (click)="onCancel($event)" />
     </div>
   </div>

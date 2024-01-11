@@ -86,7 +86,7 @@
         <app-upload
           [showSmallUploadArea]="false"
           [showActions]="mode !== 'edit'"
-          [shouldDisableUpload]="mode === 'edit'"
+          [disable]="mode === 'edit'"
           [accept]="AcceptedMimeTypes.videoAccepted"
           message="Drag and drop video file here or"
           [supportMessage]="supportMessage"
@@ -105,7 +105,7 @@
         <app-upload
           [showSmallUploadArea]="false"
           [showActions]="mode !== 'edit'"
-          [shouldDisableUpload]="mode === 'edit'"
+          [disable]="mode === 'edit'"
           [accept]="AcceptedMimeTypes.videoAccepted"
           message="Drag and drop video file here or"
           [supportMessage]="supportMessage"
@@ -161,7 +161,7 @@
         <app-upload
           [showSmallUploadArea]="false"
           [showActions]="mode !== 'edit'"
-          [shouldDisableUpload]="mode === 'edit'"
+          [disable]="mode === 'edit'"
           [accept]="AcceptedMimeTypes.imageJpeg"
           message="Drag and drop image here or"
           [supportMessage]="supportMessage"
@@ -193,7 +193,7 @@
           <app-upload
             [showSmallUploadArea]="false"
             [showActions]="mode !== 'edit'"
-            [shouldDisableUpload]="mode === 'edit'"
+            [disable]="mode === 'edit'"
             [accept]="AcceptedMimeTypes.videoAccepted"
             message="Drag and drop video file here or"
             [supportMessage]="supportMessage"
