@@ -1,5 +1,5 @@
-<div class="flex-row-wrapper w-full custom-assets-wrapper">
-  <div class="flex-row-wrapper w-full section-wrapper-text">
+<div class="w-full flex-row-wrapper custom-assets-wrapper">
+  <div class="w-full flex-row-wrapper section-wrapper-text">
     <p>{{ headerText }}</p>
     <button (click)="openUploadDialog()">
       <span>Upload</span>
@@ -14,8 +14,8 @@
       <ng-container *ngIf="asset.type === AssetType.backgroundVideo">
         <div class="asset-preview">
           <app-asset-preview [asset]="asset" class="is-video"></app-asset-preview>
-          <p>{{ asset.name }}</p>
-          <div class="flex items-center ml-auto gap-2">
+          <p>{{ asset.name | trimFileName: 20 }}</p>
+          <div class="flex items-center gap-2 ml-auto">
             <button mat-icon-button (click)="editBackgroundVideo(asset)">
               <i class="icon w-[16px] h-[16px] !text-[16px] !leading-[16px]">edit</i>
             </button>
