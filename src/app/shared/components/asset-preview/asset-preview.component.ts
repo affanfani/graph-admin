@@ -1,8 +1,8 @@
 import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { AssetType, BackgroundTextPosition } from '../../models/asset';
+import { AssetType, BackgroundTextPosition, BackgroundType } from '../../models/asset';
 import { AssetResponseDto } from '../../services/assets.service';
-import { OverlayVideoService } from '../../services/overlay-video.service';
+import { ImageVideoOverlayService } from '../../services/overlay-video.service';
 import { BrushDefinition } from '../../utils/constants';
 
 @Component({
@@ -28,10 +28,11 @@ export class AssetPreviewComponent implements OnInit {
   AssetType = AssetType;
   isAssetLoaded = false;
 
+  BackgroundType = BackgroundType;
   BackgroundTextPosition = BackgroundTextPosition;
   backgroundTextPosition = BackgroundTextPosition.LEFT;
 
-  constructor(public dialogConfirmation: MatDialog, public overlayVideoService: OverlayVideoService) {}
+  constructor(public dialogConfirmation: MatDialog, public overlayVideoService: ImageVideoOverlayService) {}
 
   ngOnInit(): void {
     if ('key' in this.asset && this.asset.key) {
@@ -117,7 +118,7 @@ export class AssetPreviewComponent implements OnInit {
         this.playPauseAudio();
         break;
       case this.AssetType.backgroundVideo:
-        this.overlayVideoService.openVideoOverlay(this.asset);
+        this.overlayVideoService.openOverlay(this.asset.url || this.asset.key, 'video');
         break;
       default:
         break;

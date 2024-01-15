@@ -1,26 +1,26 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
 import { SelectionModel } from '@angular/cdk/collections';
-import { AuthService } from '../../services/auth.service';
-import { ToastService } from '../../services/toast.service';
-import { TabService } from '../../services/tab.service';
-import { Admin } from '../../models/admin';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { ActivatedRoute, Router } from '@angular/router';
+import { take } from 'rxjs/operators';
+import { Admin } from '../../models/admin';
 import { Asset, AssetStatus, AssetType, ReassignAssets } from '../../models/asset';
+import { NotableAsset } from '../../models/notable';
 import { AssetResponseDto, AssetsService } from '../../services/assets.service';
+import { AuthService } from '../../services/auth.service';
+import { SoundtrackAssetsCategory } from '../../services/soundtrack-category.service';
+import { TabService } from '../../services/tab.service';
+import { ToastService } from '../../services/toast.service';
+import { ErrorUtils } from '../../utils/error.utils';
+import {
+  BackgroundUploadDialogComponent,
+  BackgroundUploadDialogData,
+} from '../background-upload-dialog/background-upload-dialog.component';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
 import {
   UploadAssetDialogData,
   UploadAssetsDialogComponent,
 } from '../upload-assets-dialog/upload-assets-dialog.component';
-import { NotableAsset } from '../../models/notable';
-import { SoundtrackAssetsCategory } from '../../services/soundtrack-category.service';
-import { take } from 'rxjs/operators';
-import {
-  EditBackgroundUploadDialogComponent,
-  EditBackgroundUploadDialogData,
-} from '../edit-background-upload-dialog/edit-background-upload-dialog.component';
-import { ErrorUtils } from '../../utils/error.utils';
 
 @Component({
   selector: 'app-more-actions-assets',
@@ -61,19 +61,15 @@ export class MoreActionsAssetsComponent implements OnInit {
   }
 
   async editAsset() {
-    const data: EditBackgroundUploadDialogData = {
-      assetType: AssetType.backgroundVideo,
-      partialAssets: this.selectedItem,
-      notableId: this.selectedItem.notableId,
-      backgroundVideosTitle: this.selectedItem.name,
-    };
-
     this.dialogEditBackground
-      .open(EditBackgroundUploadDialogComponent, {
-        width: '580px',
+      .open(BackgroundUploadDialogComponent, {
         maxWidth: '95vw',
-        maxHeight: '92vh',
-        data,
+        maxHeight: '95vh',
+        data: {
+          asset: this.selectedItem,
+          notableId: this.selectedItem.notableId,
+          mode: 'edit',
+        } as BackgroundUploadDialogData,
         autoFocus: false,
       })
       .afterClosed()
@@ -105,6 +101,20 @@ export class MoreActionsAssetsComponent implements OnInit {
       this.error = null;
       this.isLoading = true;
       this.deleteAsset();
+    } catch (error) {
+      this.error = error;
+      this.toastService.show(ErrorUtils.toString(this.error));
+    } finally {
+      this.isLoading = false;
+    }
+  }
+
+  async makeAssetDefault() {
+    try {
+      this.error = null;
+      this.isLoading = true;
+      await this.assetsService.makeDefault(this.selectedId);
+      this.afterAssetModify();
     } catch (error) {
       this.error = error;
       this.toastService.show(ErrorUtils.toString(this.error));
@@ -291,7 +301,7 @@ export class MoreActionsAssetsComponent implements OnInit {
     try {
       this.isLoading = true;
       const reassignAssets: ReassignAssets = {
-        assetsKeys: selectedAssets,
+        assets: selectedAssets,
       };
       await this.assetsService.updateManyData(reassignAssets);
       this.toastService.showSuccess('Assets updated');

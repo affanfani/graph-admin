@@ -15,7 +15,7 @@ export class ToolbarComponent implements OnInit {
 
   isMobile: boolean;
   pageName = 'Dashboard';
-  allAvailablePages = ['overview', 'dashboard', 'assets', 'orders', 'homepage', 'customers'];
+  allAvailablePages = ['overview', 'dashboard', 'assets', 'orders', 'homepage', 'customers', 'coupons'];
   pageTitlesBySegment = {
     'consumer-homepage': 'homepage',
     overview: 'overview',
@@ -23,6 +23,7 @@ export class ToolbarComponent implements OnInit {
     assets: 'assets',
     orders: 'orders',
     users: 'customers',
+    coupons: 'coupons',
   };
 
   constructor(

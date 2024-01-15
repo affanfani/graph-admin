@@ -1,0 +1,14 @@
+<div class="outer" (click)="closeOverlay()">
+  <div class="overlay-wrapper" (click)="$event.stopPropagation()">
+    <video controls autoplay muted *ngIf="type === 'video'">
+      <source [src]="url" type="video/mp4" />
+      Cannot play video file
+    </video>
+
+    <img [src]="url" *ngIf="type === 'image'" />
+
+    <button class="close-overlay opacity-zero-with-transition" (click)="closeOverlay()">
+      <img src="/assets/images/icons/close-video-overlay.svg" />
+    </button>
+  </div>
+</div>

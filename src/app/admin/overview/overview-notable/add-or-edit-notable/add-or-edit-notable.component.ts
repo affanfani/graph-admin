@@ -17,7 +17,7 @@ import { UploadScope } from 'src/app/shared/models/upload';
 import { TableUtils } from 'src/app/shared/utils/table.utils';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { SuccessScreenComponent } from 'src/app/core/success-screen/success-screen.component';
-import { AssetType, CreateAssets } from 'src/app/shared/models/asset';
+import { AssetType } from 'src/app/shared/models/asset';
 import { AssetsService } from 'src/app/shared/services/assets.service';
 import { FileService } from 'src/app/shared/services/file.service';
 import { AddOrEditNotableProfileDialog } from '../overview-user-profile-notable/notable-details/notable-details.component';
@@ -266,49 +266,6 @@ export class AddOrEditNotableComponent {
           if (this.introVideoFile) {
             await this.uploadIntroVideoFile(newNotableId);
           }
-
-          // if (this.backgroundVideosFiles) {
-          //   const assetsKeys: NotableAsset[] = [];
-          //   const scope = UploadScope.notableBackgroundVideo;
-          //   await Promise.all(
-          //     this.backgroundVideosFiles.map(async (item) => {
-          //       const uploadVideoFile = await this.uploadService.uploadFile({
-          //         name: item.filename,
-          //         scope,
-          //         file: item.file,
-          //         metadata: {
-          //           filename: item.filename,
-          //           size: item.size,
-          //           duration: item.duration,
-          //         },
-          //       });
-          //       const thumbnailBlob = (await this.fileService.getVideoThumbnail(item.file)) as Blob;
-          //       const thumbnailFile = new File([thumbnailBlob], `thumbnail for ${item.filename}`, {
-          //         type: 'image/jpeg',
-          //       });
-          //       const uploadThumbnailFile = await this.uploadService.uploadFile({
-          //         name: thumbnailFile.name,
-          //         scope: UploadScope.videoThumbnail,
-          //         file: thumbnailFile,
-          //         metadata: {
-          //           filename: thumbnailFile.name,
-          //           size: thumbnailFile.size,
-          //         },
-          //       });
-          //       assetsKeys.push({
-          //         key: uploadVideoFile.key,
-          //         name: uploadVideoFile.upload.metadata.filename,
-          //         type: this.assetType.video,
-          //         thumbnailKey: uploadThumbnailFile.key,
-          //       });
-          //     })
-          //   );
-          //   const createAssets: CreateAssets = {
-          //     assetsKeys,
-          //     notableId: newNotableId,
-          //   };
-          //   await this.assetsService.addOne(createAssets);
-          // }
 
           this.dialog.open(SuccessScreenComponent, {
             width: '100vw',
