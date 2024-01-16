@@ -4,7 +4,6 @@ import { AssetType, BackgroundTextPosition, BackgroundType } from '../../models/
 import { AssetResponseDto } from '../../services/assets.service';
 import { ImageVideoOverlayService } from '../../services/overlay-video.service';
 import { BrushDefinition } from '../../utils/constants';
-import { UploadService } from 'src/app/shared/services/upload.service';
 
 @Component({
   selector: 'app-asset-preview',
@@ -33,19 +32,16 @@ export class AssetPreviewComponent implements OnInit {
   BackgroundTextPosition = BackgroundTextPosition;
   backgroundTextPosition = BackgroundTextPosition.LEFT;
 
-  constructor(public dialogConfirmation: MatDialog, public overlayVideoService: ImageVideoOverlayService, public uploadService: UploadService) {
+  constructor(public dialogConfirmation: MatDialog, public overlayVideoService: ImageVideoOverlayService) {
   }
 
-  async ngOnInit(): Promise<void> {
+  ngOnInit(): void {
     if ('key' in this.asset && this.asset.key) {
       this.assetId = this.asset.key.toString();
     }
 
     this.assetName = this.asset?.name ?? '';
     this.beforeBlurAssetName = this.beforeRenameAssetName = this.assetName;
-    if (!(this.asset as AssetResponseDto).backgroundStaticImageThumbnailUrl) {
-      const thumb = await this.uploadService.getUploadByKey((this.asset as AssetResponseDto).backgroundStaticImageThumbnailKey);
-    }
   }
 
   ngAfterViewInit(): void {
