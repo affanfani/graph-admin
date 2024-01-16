@@ -4,13 +4,15 @@ import { firstValueFrom } from 'rxjs';
 import { Upload, UploadData, UploadRequest, UploadResponse } from '../models/upload';
 import { NotableAsset } from 'src/app/shared/models/notable';
 import {
-  AssetDataToUpload
+  AssetDataToUpload,
 } from 'src/app/shared/components/background-upload-dialog/background-upload-dialog.component';
+
 @Injectable({
   providedIn: 'root',
 })
 export class UploadService {
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) {
+  }
 
   public async uploadFile(data: UploadRequest): Promise<UploadResponse> {
     const requestObj = { ...data, mimetype: data.file.type };
@@ -28,48 +30,49 @@ export class UploadService {
   }
 
   public async uploadFileWithThumbnail(uploadFileData: UploadRequest, uploadThumbnailData: UploadRequest) {
+    const [upload, thumbnailUpload] = await Promise.all([this.uploadFile(uploadFileData), this.uploadFile(uploadThumbnailData)]);
     return {
-      upload: await this.uploadFile(uploadFileData),
-      thumbnailUpload: await this.uploadFile(uploadThumbnailData),
-    }
+      upload,
+      thumbnailUpload,
+    };
   }
 
   public async uploadBackgroundVideoFilesFromObject(filesToUpload: AssetDataToUpload): Promise<NotableAsset> {
-    let asset = {...filesToUpload.asset};
-    if(filesToUpload.mainVideo){
-      const mainVideoAssetDetails = await this.uploadMainVideo(filesToUpload.mainVideo)
+    let asset = { ...filesToUpload.asset };
+    if (filesToUpload.mainVideo) {
+      const mainVideoAssetDetails = await this.uploadMainVideo(filesToUpload.mainVideo);
       asset = {
         ...asset,
-        ...mainVideoAssetDetails
-      }
+        ...mainVideoAssetDetails,
+      };
     }
-    if(filesToUpload.loopingVideo){
-      const loopingVideoAssetDetails = await this.uploadLoopingVideo(filesToUpload.mainVideo)
+    if (filesToUpload.loopingVideo) {
+      const loopingVideoAssetDetails = await this.uploadLoopingVideo(filesToUpload.mainVideo);
       asset = {
         ...asset,
-        ...loopingVideoAssetDetails
-      }
+        ...loopingVideoAssetDetails,
+      };
     }
-    if(filesToUpload.uploadedIntroVideo){
-      const introVideoAssetDetails = await this.uploadIntroVideo(filesToUpload.uploadedIntroVideo)
+    if (filesToUpload.uploadedIntroVideo) {
+      const introVideoAssetDetails = await this.uploadIntroVideo(filesToUpload.uploadedIntroVideo);
       asset = {
         ...asset,
-        ...introVideoAssetDetails
-      }
+        ...introVideoAssetDetails,
+      };
     }
-    if(filesToUpload.uploadedOutroVideo){
-      const outroVideoAssetDetails = await this.uploadOutroVideo(filesToUpload.uploadedOutroVideo)
+    if (filesToUpload.uploadedOutroVideo) {
+      const outroVideoAssetDetails = await this.uploadOutroVideo(filesToUpload.uploadedOutroVideo);
       asset = {
         ...asset,
-        ...outroVideoAssetDetails
-      }
+        ...outroVideoAssetDetails,
+      };
     }
-    if(filesToUpload.staticImage){
-      const staticImageAssetDetails = await this.uploadStaticImage(filesToUpload.staticImage)
+    if (filesToUpload.staticImage) {
+      const staticImageAssetDetails = await this.uploadStaticImage(filesToUpload.staticImage);
       asset = {
         ...asset,
-        ...staticImageAssetDetails
-      }
+        ...staticImageAssetDetails,
+      };
     }
     return asset;
   }
@@ -78,52 +81,52 @@ export class UploadService {
     return this.http.get<Upload>('uploads/', { params: { key } }).toPromise();
   }
 
-  private async uploadMainVideo({uploadFileData, uploadThumbnailData, extraData}): Promise<Partial<NotableAsset>> {
+  private async uploadMainVideo({ uploadFileData, uploadThumbnailData, extraData }): Promise<Partial<NotableAsset>> {
     const { upload, thumbnailUpload } = await this.uploadFileWithThumbnail(uploadFileData, uploadThumbnailData);
 
     return {
       backgroundIntroKey: upload.key,
       backgroundIntroThumbnailKey: thumbnailUpload.key,
-      ...extraData
+      ...extraData,
     };
   }
 
-  private async uploadLoopingVideo({uploadFileData, uploadThumbnailData, extraData}): Promise<Partial<NotableAsset>> {
+  private async uploadLoopingVideo({ uploadFileData, uploadThumbnailData, extraData }): Promise<Partial<NotableAsset>> {
     const { upload, thumbnailUpload } = await this.uploadFileWithThumbnail(uploadFileData, uploadThumbnailData);
 
     return {
       backgroundLoopKey: upload.key,
       backgroundLoopThumbnailKey: thumbnailUpload.key,
-      ...extraData
+      ...extraData,
     };
   }
 
-  private async uploadIntroVideo({uploadFileData, uploadThumbnailData, extraData}): Promise<Partial<NotableAsset>> {
+  private async uploadIntroVideo({ uploadFileData, uploadThumbnailData, extraData }): Promise<Partial<NotableAsset>> {
     const { upload, thumbnailUpload } = await this.uploadFileWithThumbnail(uploadFileData, uploadThumbnailData);
 
     return {
       backgroundIntroKey: upload.key,
       backgroundIntroThumbnailKey: thumbnailUpload.key,
-      ...extraData
+      ...extraData,
     };
   }
 
-  private async uploadOutroVideo({uploadFileData, uploadThumbnailData, extraData}): Promise<Partial<NotableAsset>> {
+  private async uploadOutroVideo({ uploadFileData, uploadThumbnailData, extraData }): Promise<Partial<NotableAsset>> {
     const { upload, thumbnailUpload } = await this.uploadFileWithThumbnail(uploadFileData, uploadThumbnailData);
 
     return {
       backgroundOutroKey: upload.key,
       backgroundOutroThumbnailKey: thumbnailUpload.key,
-      ...extraData
+      ...extraData,
     };
   }
 
-  private async uploadStaticImage({uploadFileData, uploadThumbnailData, extraData}): Promise<Partial<NotableAsset>> {
+  private async uploadStaticImage({ uploadFileData, uploadThumbnailData, extraData }): Promise<Partial<NotableAsset>> {
     const { upload, thumbnailUpload } = await this.uploadFileWithThumbnail(uploadFileData, uploadThumbnailData);
     return {
       backgroundStaticImageKey: upload.key,
       backgroundStaticImageThumbnailKey: thumbnailUpload.key,
-      ...extraData
+      ...extraData,
     };
   }
 }

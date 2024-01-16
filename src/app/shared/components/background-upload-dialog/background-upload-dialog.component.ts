@@ -76,7 +76,6 @@ export class BackgroundUploadDialogComponent implements OnInit {
   selectedNotableId: string;
   asset?: AssetResponseDto;
   returnObjectWithoutUploading = false;
-  // TODO: create an interface for this
   objectToUploadAtTheEnd: AssetDataToUpload = { asset: {} };
 
   mainVideo: FileDetails;
@@ -343,7 +342,7 @@ export class BackgroundUploadDialogComponent implements OnInit {
     uploadFileData: UploadRequest,
     uploadThumbnailData: UploadRequest
   }> {
-    const uploadFileData = {
+    const uploadFileData: UploadRequest = {
       name: item.filename,
       scope,
       file: item.file,
@@ -354,7 +353,7 @@ export class BackgroundUploadDialogComponent implements OnInit {
         height: item.height,
         width: item.width,
       },
-    } as UploadRequest;
+    };
     const {
       blob: thumbnailBlob,
       width: thumbnailWidth,
@@ -362,7 +361,7 @@ export class BackgroundUploadDialogComponent implements OnInit {
     } = await this.fileService.getVideoThumbnail(item.file);
     const thumbnailFile = new File([thumbnailBlob], `thumbnail for ${item.filename}`, { type: 'image/jpeg' });
 
-    const uploadThumbnailData = {
+    const uploadThumbnailData: UploadRequest = {
       name: thumbnailFile.name,
       scope: thumbnailScope,
       file: thumbnailFile,
@@ -372,7 +371,7 @@ export class BackgroundUploadDialogComponent implements OnInit {
         width: thumbnailWidth,
         height: thumbnailHeight,
       },
-    } as UploadRequest;
+    };
     return { uploadFileData, uploadThumbnailData };
   }
 
@@ -413,7 +412,7 @@ export class BackgroundUploadDialogComponent implements OnInit {
               height: this.mainVideo.height,
             },
           };
-          this.objectToUploadAtTheEnd.thumbnailBlob = this.objectToUploadAtTheEnd.mainVideo.uploadThumbnailData.file;
+          this.objectToUploadAtTheEnd.thumbnailBlob = this.mainVideo.dataUrl;
         }
 
         // Selected looping video from computer (else it's from edit mode)
@@ -479,6 +478,7 @@ export class BackgroundUploadDialogComponent implements OnInit {
               height: this.staticImage.height,
             },
           };
+          this.objectToUploadAtTheEnd.thumbnailBlob = this.staticImage.dataUrl;
         }
       }
 
@@ -510,8 +510,9 @@ export class BackgroundUploadDialogComponent implements OnInit {
 
 
       if (this.mode === 'edit') {
+        const assetWithNewUploads = await this.uploadService.uploadBackgroundVideoFilesFromObject(this.objectToUploadAtTheEnd);
         const updateAsset: UpdateAssetsDto = {
-          asset,
+          asset: assetWithNewUploads,
           notableId: this.selectedNotableId,
         };
         const updatedObject = await this.assetsService.updateAsset(updateAsset.asset._id, updateAsset);

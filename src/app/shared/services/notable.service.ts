@@ -21,6 +21,10 @@ export class NotableService extends CrudService<Notable> {
     return response;
   }
 
+  async checkHandleExists(handle: string) {
+    return firstValueFrom(this.http.get<boolean>(`${this.endpoint}/check-handle/${handle}`));
+  }
+
   updateDeviceVerification(notableId: string, data: { deviceSerialNumber?: string }) {
     return firstValueFrom(
       this.http.put<Notable['deviceVerification']>(`${this.endpoint}/${notableId}/device-verification`, data)
