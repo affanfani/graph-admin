@@ -23,11 +23,11 @@
             <div class='flex flex-col '>
             <span
               class='text-sm font-semibold step-title'>
-              {{step.title}}
+              {{ step.title }}
             </span>
               <span
                 class='text-xs step-subtitle'>
-              {{step.subtitle}}
+              {{ step.subtitle }}
             </span>
             </div>
           </div>
@@ -38,7 +38,6 @@
 
     </div>
     <div class='px-20 py-12 relative'>
-
       <div class='form-wrapper'>
         <form #userForm='ngForm' (ngSubmit)='onSubmit()' [appLoading]='isLoading'>
           <div *ngIf='currentStep === 0' class='flex flex-col gap-8'>
@@ -62,7 +61,7 @@
                 <div class='item'>
                   <label for='lastName'>Last name</label>
                   <!-- hidden input needed for disabling autofill -->
-                  <input class='hide-element-display' type='text' name='email' />
+                  <input class='hide-element-display' type='text' name='lastName' />
                   <input
                     [(ngModel)]='notable.lastName'
                     type='text'
@@ -80,27 +79,27 @@
                 <div class='item'>
                   <label for='email'>Notable Email (optional)</label>
                   <input
-                    [(ngModel)]="notable.email"
-                    type="email"
-                    id="email"
-                    name="email"
-                    maxlength="100"
+                    [(ngModel)]='notable.email'
+                    type='email'
+                    id='email'
+                    name='email'
+                    maxlength='100'
                     email
-                    placeholder="i.e. brad.pitt@global.com"
-                    autocomplete="do-not-autofill"
+                    placeholder='i.e. full.name@email.com'
+                    autocomplete='do-not-autofill'
                   />
                   <app-input-error>Please enter valid email address.</app-input-error>
                 </div>
                 <div class='item'>
-                  <label for="phone">Phone number (optional)</label>
+                  <label for='phone'>Phone number (optional)</label>
                   <input
-                    [(ngModel)]="notable.phone"
-                    type="phone"
-                    placeholder="i.e. 2124567890"
-                    id="phone"
-                    name="phone"
+                    [(ngModel)]='notable.phone'
+                    type='phone'
+                    placeholder='i.e. 2124567890'
+                    id='phone'
+                    name='phone'
                     validPhoneNumber
-                    autocomplete="do-not-autofill"
+                    autocomplete='do-not-autofill'
                   />
                   <app-input-error>Phone number is invalid.</app-input-error>
                 </div>
@@ -119,7 +118,7 @@
                 <app-input-error>Profession is invalid.</app-input-error>
               </div>
 
-              <div class='form-group handle'>
+              <div class='form-group handle item'>
                 <label for='handle'>Profile page</label>
                 <p class='prefix'>https://neonmango.com/</p>
                 <input
@@ -198,14 +197,14 @@
             </div>
             <div class='form-box'>
               <button
-                *ngIf='!videoBackground'
+                *ngIf='!backgroundObjectToUpload'
                 mat-flat-button
                 class='next-button w-[152px] py-[10px]'
                 color='primary'
                 (click)='uploadVideoBackground()'>
                 Upload Video
               </button>
-              <app-asset-preview *ngIf='videoBackground' [asset]="videoBackground" class="is-video"></app-asset-preview>
+              {{videoBackground}}
             </div>
           </div>
           <div *ngIf='currentStep === 4' class='flex flex-col gap-8'>
@@ -215,104 +214,7 @@
                 Text recommending a prince range based on the profession.
               </div>
             </div>
-
-            <div class="form-box">
-              <div class='flex gap-3'>
-                <div class="item">
-                  <label for='graphPrice'>Simple Graph</label>
-                  <div class="input-with-icon graph-price-box">
-                    <span>$</span>
-                    <input
-                      [(ngModel)]="notable.graphPrice"
-                      type="graphPrice"
-                      id="graphPrice"
-                      name="graphPrice"
-                      required
-                      numbersOnly
-                      greaterThanZero
-                      placeholder="0"
-                      min="1"
-                      maxlength="6"
-                      autocomplete="do-not-autofill"
-                    />
-                    <app-input-error>Graph price is invalid.</app-input-error>
-                  </div>
-                </div>
-                <div class="item">
-                  <label for='graphWithVoiceOverPrice'>Graph price with voice over (optional)</label>
-                  <div class="input-with-icon graph-price-box">
-                    <span>$</span>
-                    <input
-                      [(ngModel)]="notable.graphWithVoiceOverPrice"
-                      type="graphWithVoiceOverPrice"
-                      id="graphWithVoiceOverPrice"
-                      name="graphWithVoiceOverPrice"
-                      numbersOnly
-                      placeholder="0"
-                      min="0"
-                      maxlength="6"
-                      autocomplete="do-not-autofill"
-                    />
-                    <app-input-error>Graph price with voice over is invalid.</app-input-error>
-                  </div>
-                </div>
-              </div>
-              <div class='flex gap-4'>
-                <div class="item">
-                  <label for='brokerTakePercent'>Broker's take</label>
-                  <div class="input-with-icon profit-take-box">
-                    <span>%</span>
-                    <input
-                      [(ngModel)]="notable.brokerTakePercent"
-                      type="brokerTakePercent"
-                      id="brokerTakePercent"
-                      name="brokerTakePercent"
-                      required
-                      numbersOnly
-                      placeholder="0"
-                      maxlength="2"
-                      autocomplete="do-not-autofill"
-                    />
-                    <app-input-error>Broker take is invalid.</app-input-error>
-                  </div>
-                </div>
-                <label class='self-end'>
-                  The percentage the broker takes from the note's take on each graph sale.
-                </label>
-              </div>
-            </div>
-
-            <div class='form-box'>
-              <div class=''>
-                Max requests until unavailable
-              </div>
-              <mat-slide-toggle
-                name="toggleMaxRequestsInput"
-                (ngModelChange)="onToggleMaxRequestsUntilUnavailable()"
-                [(ngModel)]="toggleMaxRequestsInput"
-              >
-                Feature status: {{ toggleMaxRequestsInput ? 'On' : 'Off' }}
-              </mat-slide-toggle>
-              <div class="form-group is-login-page" *ngIf="toggleMaxRequestsInput">
-                <div class="item">
-                  <div class="profit-take-box">
-                    <input
-                      [(ngModel)]="notable.maxGraphRequestsCount"
-                      type="text"
-                      id="maxGraphRequestsCount"
-                      name="maxGraphRequestsCount"
-                      numbersOnly
-                      placeholder="0"
-                      maxlength="6"
-                      class="text-left"
-                      [required]="toggleMaxRequestsInput"
-                    />
-                    <app-input-error>Please enter a number greater than 0.</app-input-error>
-                  </div>
-                </div>
-              </div>
-              <label> The maximum number of graphs the notable will sign. </label>
-            </div>
+            <div class='form-box'></div>
           </div>
           <div *ngIf='currentStep === 5' class='flex flex-col gap-8'>
             <div class='text-2xl font-bold'>{{registerSteps[currentStep].title}}</div>
@@ -321,21 +223,31 @@
         </form>
       </div>
 
+      {{this.error}}
       <div class='flex gap-4 absolute bottom-12 right-20'>
         <button
           mat-flat-button
-          *ngIf='currentStep>0'
-          class='next-button w-[152px] py-[10px]'
+          *ngIf='currentStep>0 && currentStep<5'
+          class='next-button w-[152px] h-10 py-[10px]'
           color='primary'
           (click)='prevStep()'>
           ← Previous
         </button>
         <button
+          *ngIf='currentStep<4'
           mat-flat-button
-          class='next-button w-[152px] py-[10px]'
+          class='next-button w-[152px] h-10 py-[10px]'
           color='primary'
           (click)='nextStep()'>
           Continue →
+        </button>
+        <button
+          *ngIf='currentStep===4'
+          mat-flat-button
+          class='next-button w-[152px] h-10 py-[10px]'
+          color='primary'
+          (click)='onSubmit()'>
+          Submit
         </button>
       </div>
 
@@ -343,8 +255,4 @@
 
   </div>
 
-  <div class='form-wrapper'>
-    <form #userForm='ngForm' (ngSubmit)='onSubmit()' [appLoading]='isLoading'>
-    </form>
-  </div>
 </section>
