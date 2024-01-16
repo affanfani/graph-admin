@@ -65,28 +65,8 @@ export class MoreActionsApplicantsComponent implements OnInit {
   }
 
   openCreateNotableDialog() {
-    console.log('openCreateNotableDialog');
     this.dialog.open(RegisterNotableComponent, {}).afterClosed().subscribe(async (result) => {
     });
-    // this.dialog
-    //   .open(AddOrEditNotableComponent, {
-    //     width: '100vw',
-    //     height: '100vh',
-    //     maxWidth: '100vw',
-    //     data: {
-    //       mode: 'add-application',
-    //       applicant: this.selectedItem,
-    //     },
-    //   })
-    //   .afterClosed()
-    //   .subscribe(async (result) => {
-    //     if (!result) return;
-    //     try {
-    //       await this.applicantService.updateOne(this.selectedId, { status: ApplicantStatus.APPROVED });
-    //     } catch (error) {
-    //       this.toastService.show(ErrorUtils.toString(error));
-    //     }
-    //   });
   }
 
   openCreateBrokerDialog() {
