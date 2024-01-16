@@ -9,6 +9,7 @@ module.exports = {
         accent: 'hsl(32, 46%, 52%)',
         "secondary-grey-white": '#FFF',
         "secondary-grey-050": '#FBFBFB',
+        "secondary-grey-300": '#DBDBDB',
         "secondary-grey-400": '#AFAFAF',
         "secondary-grey-500": '#858585',
         "secondary-grey-700": '#515151',

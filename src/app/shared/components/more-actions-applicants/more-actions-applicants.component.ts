@@ -65,7 +65,14 @@ export class MoreActionsApplicantsComponent implements OnInit {
   }
 
   openCreateNotableDialog() {
-    this.dialog.open(RegisterNotableComponent, {}).afterClosed().subscribe(async (result) => {
+    this.dialog.open(RegisterNotableComponent, {
+      width: '100vw',
+      height: '100vw',
+      maxWidth: '100vw',
+      data:{
+        notable: this.selectedItem,
+      }
+    }).afterClosed().subscribe(async (result) => {
     });
   }
 
