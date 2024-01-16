@@ -70,4 +70,6 @@ export class Constants {
       type: AssetType.brushDefinition,
     },
   ];
+
+  static oneMBInBytes = 1048576;
 }

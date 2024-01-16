@@ -220,8 +220,10 @@
 
 .active-step {
   .step-bullet {
-    @apply bg-secondary-grey-050;
     @apply outline-secondary-grey-050;
+  }
+  .step-bullet-fill {
+    @apply bg-secondary-grey-050;
   }
   .step-title {
     @apply text-secondary-grey-white;
@@ -232,8 +234,10 @@
 }
 .inactive-step {
   .step-bullet {
-    @apply bg-secondary-grey-700;
     @apply outline-secondary-grey-700;
+  }
+  .step-bullet-fill {
+    @apply bg-secondary-grey-700;
   }
   .step-title {
     @apply text-secondary-grey-500;
@@ -292,5 +296,15 @@
   @apply text-sm;
   @apply gap-3;
   justify-content: start;
-  flex-direction: row-reverse!important;
+  flex-direction: row-reverse !important;
+}
+
+.video-wrapper {
+  .play-icon {
+    position: absolute;
+    left: calc(50% - 64px / 2);
+    top: calc(50% - 64px / 2);
+    width: 64px;
+    height: 64px;
+  }
 }

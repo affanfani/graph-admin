@@ -32,8 +32,7 @@ export class AssetPreviewComponent implements OnInit {
   BackgroundTextPosition = BackgroundTextPosition;
   backgroundTextPosition = BackgroundTextPosition.LEFT;
 
-  constructor(public dialogConfirmation: MatDialog, public overlayVideoService: ImageVideoOverlayService) {
-  }
+  constructor(public dialogConfirmation: MatDialog, public overlayVideoService: ImageVideoOverlayService) {}
 
   ngOnInit(): void {
     if ('key' in this.asset && this.asset.key) {

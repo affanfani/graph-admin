@@ -3,7 +3,7 @@
     <app-logo></app-logo>
     <h1>Join Neon Mango</h1>
     <div class='close-wrapper'>
-      <button class='cursor-pointer close-button' (click)='closeAddOrEditNotable(false)'>
+      <button class='cursor-pointer close-button' (click)='closeRegisterNotable()'>
         <img src='/assets/images/icons/close.svg' />
       </button>
     </div>
@@ -15,11 +15,18 @@
         <div *ngFor='let step of registerSteps; index as i'
              class='flex flex-col'
              [ngClass]='{"active-step": i === currentStep, "inactive-step": i !== currentStep}'
+             (click)='goBackToStep(i)'
         >
           <div class='flex gap-5'>
             <div
-              class='w-[12px] h-[12px] rounded-full outline outline-1 outline-offset-4 my-auto step-bullet'
-            ></div>
+              class='w-[12px] h-[12px] rounded-full outline outline-1 outline-offset-4 my-auto step-bullet relative'>
+              <div *ngIf='i>=currentStep' class='w-[12px] h-[12px] rounded-full step-bullet-fill'></div>
+              <svg *ngIf='i<currentStep' class='absolute -top-1/2 -left-1/2' width='20' height='20' viewBox='0 0 20 20'
+                   fill='none' xmlns='http://www.w3.org/2000/svg'>
+                <path d='M16.6666 5.8335L7.49998 15.0002L3.33331 10.8335' stroke='#FFFFFF' stroke-linecap='round'
+                      stroke-linejoin='round' />
+              </svg>
+            </div>
             <div class='flex flex-col '>
             <span
               class='text-sm font-semibold step-title'>
@@ -143,22 +150,30 @@
               <div class='text-2xl font-bold'>Upload a picture of yourself</div>
               <div class='text-sm text-secondary-grey-500 flex gap-2'>
                 <span>This will be displayed on the notable’s official profile on Graph.</span>
-                <span> <img matTooltip='test' src='assets/images/icons/info-circle.svg'
-                            class='inline-block w-[16px] h-[16px] ml-[4px]' /></span>
+                <span> <img
+                  (pointerover)='showImageTooltip = true'
+                  (pointerout)='showImageTooltip = false'
+                  src='assets/images/icons/info-circle.svg'
+                  class='inline-block w-[16px] h-[16px] ml-[4px] my-auto cursor-pointer' /></span>
               </div>
             </div>
-            <div
-              class='w-[432px] h-[300px]'>
-              <app-upload
-                [showSmallUploadArea]='false'
-                [showActions]='true'
-                [accept]='acceptedMimeTypes.imageAccepted'
-                (change)='handleChangeProfilePicture($event)'
-                [fileDetails]='profilePictureFile'
-                message='Upload profile picture'
-                dataType='image'
-              ></app-upload>
+            <div class='w-[630px] h-full relative'>
+              <img src='assets/images/register-notable-preview-upload-picture.png'
+                   [ngClass]='{hidden: !showImageTooltip}' class='z-20 absolute w-[630px] h-auto top-0 bottom-0' />
+              <div
+                class='w-[432px] h-[300px]'>
+                <app-upload
+                  [showSmallUploadArea]='false'
+                  [showActions]='true'
+                  [accept]='acceptedMimeTypes.imageAccepted'
+                  (change)='handleChangeProfilePicture($event)'
+                  [fileDetails]='profilePictureFile'
+                  message='Upload profile picture'
+                  dataType='image'
+                ></app-upload>
+              </div>
             </div>
+
 
           </div>
           <div *ngIf='currentStep === 2' class='flex flex-col gap-8'>
@@ -166,10 +181,18 @@
               <div class='text-2xl font-bold'>General Information</div>
               <div class='text-sm text-secondary-grey-500 flex gap-2'>
                 <span>This will be displayed on the notable’s official profile on Graph.</span>
-                <span> <img src='assets/images/icons/info-circle.svg' class='inline-block w-[16px] h-[16px] ml-[4px]' /></span>
+                <span>
+                  <img
+                    (pointerover)='showImageTooltip = true'
+                    (pointerout)='showImageTooltip = false'
+                    src='assets/images/icons/info-circle.svg'
+                    class='inline-block w-[16px] h-[16px] ml-[4px] cursor-pointer' />
+                </span>
               </div>
             </div>
             <div class='relative'>
+              <img src='assets/images/register-notable-preview-general-information.png'
+                   [ngClass]='{hidden: !showImageTooltip}' class='z-20 absolute w-[630px] h-auto top-0 bottom-0' />
               <textarea
                 [(ngModel)]='notable.bio'
                 id='bio'
@@ -191,11 +214,19 @@
               <div class='text-2xl font-bold'>Upload a video for the Background</div>
               <div class='text-sm text-secondary-grey-500 flex gap-2'>
                 <span>Will be used by  for creating graphs. Videos should have a resolution of 1920 x 1080.</span>
-                <span> <img src='assets/images/icons/info-circle.svg'
-                            class='inline-block w-[16px] h-[16px] ml-[4px]' /></span>
+                <span>
+                  <img
+                    (pointerover)='showImageTooltip = true'
+                    (pointerout)='showImageTooltip = false'
+                    src='assets/images/icons/info-circle.svg'
+                    class='inline-block w-[16px] h-[16px] ml-[4px] cursor-pointer' />
+                </span>
               </div>
             </div>
-            <div class='form-box'>
+            <div class='form-box relative'>
+
+              <img src='assets/images/register-notable-preview-background.png'
+                   [ngClass]='{hidden: !showImageTooltip}' class='z-20 absolute w-[630px] h-auto top-0 bottom-0' />
               <button
                 *ngIf='!backgroundObjectToUpload'
                 mat-flat-button
@@ -204,7 +235,37 @@
                 (click)='uploadVideoBackground()'>
                 Upload Video
               </button>
-              <img *ngIf='backgroundObjectToUpload' [src]='backgroundObjectToUpload.thumbnailBlob'/>
+              <div *ngIf='backgroundObjectToUpload' class='w-full h-full relative'>
+
+                <div class='actions cursor-pointer absolute bottom-4 right-4 z-10'>
+                  <img src='/assets/images/icons/trash-rounded.svg' matTooltip='Remove file' (click)='removeVideo()' />
+                </div>
+                <img *ngIf='backgroundObjectToUpload.staticImage' [src]='backgroundObjectToUpload.thumbnailBlob' />
+
+                <section *ngIf='backgroundObjectToUpload.mainVideo' [class.hide-element-display]='false'
+                         class='flex flex-col flex-1 min-h-0'>
+                  <div
+                    class='video-wrapper flex flex-col flex-1 min-h-0 items-center justify-center cursor-pointer'
+                    (click)='playVideo($event)'
+                  >
+                    <video
+                      class='max-w-full max-h-full min-h-0'
+                      #videoElement
+                    >
+                      <source [src]='backgroundObjectToUpload.thumbnailBlob' />
+                      Cannot play video file
+                    </video>
+                    <img
+                      [matTooltip]="!isLoading && !videoElement.paused ? 'Pause video' : 'Play video'"
+                      [src]="
+                        !isLoading && !videoElement.paused
+                          ? '/assets/images/icons/pause-video-overlay.svg'
+                          : '/assets/images/icons/play-video-notable.svg'"
+                      class='play-icon'
+                    />
+                  </div>
+                </section>
+              </div>
             </div>
           </div>
           <div *ngIf='currentStep === 4' class='flex flex-col gap-8'>
@@ -288,7 +349,7 @@
             <div class='form-box'>
               <div class='flex gap-1'>
                 <span class='text-lg font-bold text-secondary-grey-900'>Max requests until unavailable</span>
-                <img matTooltip="The maximum number of graphs the notable will sign."
+                <img matTooltip='The maximum number of graphs the notable will sign.'
                      src='assets/images/icons/info-circle.svg'
                      class='inline-block w-[16px] h-[16px] ml-[4px] my-auto' />
               </div>
@@ -319,10 +380,13 @@
               </div>
             </div>
           </div>
-          <div *ngIf='currentStep === 5' class=''>
+          <div *ngIf='currentStep === 5'>
             <div class='w-[450px] h-[600px] m-auto text-center'>
               <div class='text-2xl font-bold'>Profile created successfully!</div>
-              <div class='text-sm mt-8'>Please enter your email where you would like to receive the <span class='font-bold'>Credentials</span> to access the platform and the <span class='font-bold'>Instructions</span>.</div>
+              <div class='text-sm mt-8'>Please enter your email where you would like to receive the <span
+                class='font-bold'>Credentials</span> to access the platform and the <span
+                class='font-bold'>Instructions</span>.
+              </div>
 
               <div class='item mt-16 text-left'>
                 <label class='text-xs text-secondary-grey-500' for='emailInstructions'>Email Address</label>
@@ -342,7 +406,7 @@
                 mat-flat-button
                 class='next-button w-full h-10 py-[10px] mt-6'
                 color='primary'
-                (click)='sendInstructions()'>
+                (click)='sendInstructions($event)'>
                 Send me the Instructions
               </button>
             </div>
@@ -350,18 +414,18 @@
         </form>
       </div>
 
-      {{this.error}}
       <div class='flex gap-4 absolute bottom-12 right-20'>
+        <div class='mat-error pl-10 self-center'>{{ error }}</div>
         <button
           mat-flat-button
-          *ngIf='currentStep>0 && currentStep<5'
+          *ngIf='currentStep > 0 && currentStep < 5'
           class='next-button w-[152px] h-10 py-[10px]'
           color='primary'
           (click)='prevStep()'>
           ← Previous
         </button>
         <button
-          *ngIf='currentStep<4'
+          *ngIf='currentStep < 4'
           mat-flat-button
           class='next-button w-[152px] h-10 py-[10px]'
           color='primary'
@@ -369,7 +433,7 @@
           Continue →
         </button>
         <button
-          *ngIf='currentStep===4'
+          *ngIf='currentStep === 4'
           mat-flat-button
           class='next-button w-[152px] h-10 py-[10px]'
           color='primary'
