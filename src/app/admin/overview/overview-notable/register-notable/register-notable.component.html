@@ -94,6 +94,7 @@
                     email
                     placeholder='i.e. full.name@email.com'
                     autocomplete='do-not-autofill'
+                    #emailInput='ngModel'
                   />
                   <app-input-error>Please enter valid email address.</app-input-error>
                 </div>
@@ -107,6 +108,7 @@
                     name='phone'
                     validPhoneNumber
                     autocomplete='do-not-autofill'
+                    #phoneInput='ngModel'
                   />
                   <app-input-error>Phone number is invalid.</app-input-error>
                 </div>
@@ -138,6 +140,7 @@
                   maxlength='200'
                   autocomplete='do-not-autofill'
                   pattern='^[a-z0-9]+$'
+                  #handleInput='ngModel'
                 />
                 <app-input-error>
                   {{ notable.handle ? 'Profile page must have only lowercase letters and numbers.' : 'Profile page is required' }}

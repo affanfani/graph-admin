@@ -19,6 +19,8 @@ import { ErrorUtils } from 'src/app/shared/utils/error.utils';
 import { AssetsService } from 'src/app/shared/services/assets.service';
 import { ImageVideoOverlayService } from 'src/app/shared/services/overlay-video.service';
 import { Constants } from 'src/app/shared/utils/constants';
+import { NgModel } from '@angular/forms';
+import { ToastService } from 'src/app/shared/services/toast.service';
 
 @Component({
   selector: 'app-register-notable',
@@ -67,6 +69,9 @@ export class RegisterNotableComponent {
   createdNotableId: string;
   error: any;
   @ViewChild('userForm') userForm: HTMLFormElement;
+  @ViewChild('emailInput') emailInput: NgModel;
+  @ViewChild('phoneInput') phoneInput: NgModel;
+  @ViewChild('handleInput') handleInput: NgModel;
   currentStep = 0;
   toggleMaxRequestsInput = false;
   entityTooLargeMessage =
@@ -77,7 +82,8 @@ export class RegisterNotableComponent {
               private notableService: NotableService,
               private uploadService: UploadService,
               private assetsService: AssetsService,
-              private overlayVideoService: ImageVideoOverlayService,) {
+              private overlayVideoService: ImageVideoOverlayService,
+              private toastService: ToastService) {
   }
 
   closeRegisterNotable() {
@@ -97,7 +103,7 @@ export class RegisterNotableComponent {
   }
 
   async onSubmit() {
-    console.log('submit');
+    console.log('submit', this.userForm);
     if (!this.notable.graphPrice || !this.notable.brokerTakePercent || (this.toggleMaxRequestsInput && !this.notable.maxGraphRequestsCount)) {
       this.userForm.form.markAllAsTouched();
       return;
@@ -123,7 +129,7 @@ export class RegisterNotableComponent {
             ? null
             : parseInt(this.notable.maxGraphRequestsCount.toString()),
         status: NotableStatus.active,
-        isHidden: false
+        isHidden: false,
       });
       this.createdNotableId = newNotable._id;
       if (this.profilePictureFile) {
@@ -145,8 +151,8 @@ export class RegisterNotableComponent {
         customError.error?.includes('EntityTooLarge')
       ) {
         this.error = this.entityTooLargeMessage;
-        return;
       }
+      this.toastService.showError(this.error);
       this.error = ErrorUtils.toString(error);
     } finally {
       this.isLoading = false;
@@ -168,9 +174,21 @@ export class RegisterNotableComponent {
     });
   }
 
-  nextStep() {
+  async nextStep() {
+    console.log(this.currentStep, !this.notable.firstName)
     if (this.currentStep === 0) {
-      if (!this.notable.firstName || !this.notable.lastName || !this.notable.handle || !this.notable.profession) {
+      const handleExists = await this.notableService.checkHandleExists(this.notable.handle);
+      if(!handleExists){
+        this.error = null;
+      }
+      console.log(handleExists === true)
+      if (!this.notable.firstName || !this.notable.lastName || !this.notable.handle || !this.notable.profession
+        || handleExists === true || (this.notable.email && this.emailInput.invalid) || (this.notable.phone && this.phoneInput.invalid)) {
+        if (handleExists === true) {
+          this.error = 'Handle already exists';
+          this.handleInput.control.markAsDirty();
+          this.toastService.showError(this.error);
+        }
         this.userForm.form.markAllAsTouched();
         return;
       }
@@ -180,22 +198,23 @@ export class RegisterNotableComponent {
     } else if (this.currentStep === 1) {
       if (this.profilePictureFile && this.profilePictureFile.file && this.profilePictureFile.file.size >= Constants.oneMBInBytes) {
         this.error = this.entityTooLargeMessage;
-        return;
       }
       if (!this.profilePictureFile) {
         this.error = 'Please upload a profile picture';
-        return;
       }
     } else if (this.currentStep === 2) {
       if (!this.notable.bio) {
         this.userForm.form.markAllAsTouched();
-        return;
       }
     } else if (this.currentStep === 3) {
       if (!this.backgroundObjectToUpload) {
         this.error = 'Please upload a video background';
-        return;
       }
+    }
+    console.log(this.error);
+    if(this.error){
+      this.toastService.showError(this.error);
+      return;
     }
     this.currentStep++;
     this.error = null;
@@ -208,8 +227,8 @@ export class RegisterNotableComponent {
 
   async sendInstructions(e: MouseEvent) {
     e.preventDefault();
-    if(this.emailInstructions && this.createdNotableId){
-      await this.notableService.updateOne(this.createdNotableId, { email: this.emailInstructions});
+    if (this.emailInstructions && this.createdNotableId) {
+      await this.notableService.updateOne(this.createdNotableId, { email: this.emailInstructions });
     }
     this.closeRegisterNotable();
   }
@@ -238,7 +257,7 @@ export class RegisterNotableComponent {
   }
 
   removeVideo() {
-    this.backgroundObjectToUpload = null
+    this.backgroundObjectToUpload = null;
   }
 
   protected readonly Math = Math;
@@ -250,7 +269,7 @@ export class RegisterNotableComponent {
   }
 
   goBackToStep(step: number) {
-    if(step < this.currentStep){
+    if (step < this.currentStep) {
       this.currentStep = step;
     }
   }
