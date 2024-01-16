@@ -6,6 +6,7 @@ module.exports = {
       colors: {
         primary: '#bd884c',
         secondary: '#636363',
+        accent: 'hsl(32, 46%, 52%)',
         "secondary-grey-white": '#FFF',
         "secondary-grey-050": '#FBFBFB',
         "secondary-grey-400": '#AFAFAF',
