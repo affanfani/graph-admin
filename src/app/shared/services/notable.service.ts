@@ -22,6 +22,7 @@ export class NotableService extends CrudService<Notable> {
   }
 
   async checkHandleExists(handle: string) {
+    if(!handle) return false;
     return firstValueFrom(this.http.get<boolean>(`${this.endpoint}/check-handle/${handle}`));
   }
 

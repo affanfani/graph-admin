@@ -124,10 +124,6 @@ export class BackgroundUploadDialogComponent implements OnInit {
     this.adminType = this.authService.user.type;
     this.returnObjectWithoutUploading = this.data?.returnObjectWithoutUploading ?? false;
 
-    if (this.adminType !== AdminType.SUPERADMIN) {
-      this.backgroundType = BackgroundType.STATIC;
-    }
-
     if (this.data?.notable?._id) {
       this.selectedNotableId = this.data.notable._id;
     }
@@ -412,7 +408,6 @@ export class BackgroundUploadDialogComponent implements OnInit {
               height: this.mainVideo.height,
             },
           };
-          this.objectToUploadAtTheEnd.thumbnailBlob = this.mainVideo.dataUrl;
         }
 
         // Selected looping video from computer (else it's from edit mode)
@@ -429,6 +424,7 @@ export class BackgroundUploadDialogComponent implements OnInit {
               backgroundLoopName: this.loopingVideo.filename,
             },
           };
+          this.objectToUploadAtTheEnd.thumbnailBlob = this.loopingVideo.dataUrl;
         }
       } else if (this.backgroundType === BackgroundType.STATIC) {
         delete asset.backgroundLoopKey;

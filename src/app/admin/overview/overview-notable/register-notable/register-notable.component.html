@@ -14,7 +14,7 @@
       <div>
         <div *ngFor='let step of registerSteps; index as i'
              class='flex flex-col'
-             [ngClass]='{"active-step": i === currentStep, "inactive-step": i !== currentStep}'
+             [ngClass]='{"active-step": i === currentStep, "inactive-step": i !== currentStep, "cursor-pointer": i <= currentStep && currentStep < 5}'
              (click)='goBackToStep(i)'
         >
           <div class='flex gap-5'>

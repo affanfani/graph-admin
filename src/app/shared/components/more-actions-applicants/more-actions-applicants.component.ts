@@ -72,7 +72,10 @@ export class MoreActionsApplicantsComponent implements OnInit {
       data:{
         notable: this.selectedItem,
       }
-    }).afterClosed().subscribe(async (result) => {
+    }).afterClosed().pipe(take(1)).subscribe(async (result) => {
+      if(result && result.created){
+        await this.applicantService.updateOne(this.selectedId, { status: ApplicantStatus.APPROVED });
+      }
     });
   }
 

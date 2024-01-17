@@ -102,7 +102,7 @@ export class RegisterNotableComponent {
 
   closeRegisterNotable() {
     document.body.classList.remove('hide-scrollbar');
-    this.dialogRef.close();
+    this.dialogRef.close({created: this.createdNotableId !== undefined});
   }
 
   handleChangeProfilePicture(event) {
@@ -117,6 +117,16 @@ export class RegisterNotableComponent {
   }
 
   async onSubmit() {
+    if(!this.notable.email){
+      delete this.notable.email;
+    }
+    if(!this.notable.phone){
+      delete this.notable.phone;
+    }
+    if(!this.notable.graphWithVoiceOverPrice){
+      delete this.notable.graphWithVoiceOverPrice;
+    }
+
     if (!this.notable.graphPrice || !this.notable.brokerTakePercent || (this.toggleMaxRequestsInput && !this.notable.maxGraphRequestsCount)) {
       this.userForm.form.markAllAsTouched();
       return;
@@ -142,7 +152,7 @@ export class RegisterNotableComponent {
             ? null
             : parseInt(this.notable.maxGraphRequestsCount.toString()),
         status: NotableStatus.active,
-        isHidden: false,
+        isHidden: true,
       });
       this.createdNotableId = newNotable._id;
       if (this.profilePictureFile) {
@@ -290,7 +300,7 @@ export class RegisterNotableComponent {
   }
 
   goBackToStep(step: number) {
-    if (step < this.currentStep) {
+    if (step < this.currentStep && this.currentStep < 5) {
       this.currentStep = step;
     }
   }
