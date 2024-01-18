@@ -8,19 +8,8 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatInputModule } from '@angular/material/input';
 import { MatNativeDateModule } from '@angular/material/core';
 
-
 @NgModule({
-  declarations: [
-    CouponsComponent,
-  ],
-  imports: [
-    CommonModule,
-    CouponsRoutingModule,
-    SharedModule,
-    MatDatepickerModule,
-    MatInputModule,
-    MatNativeDateModule,
-  ],
+  declarations: [CouponsComponent],
+  imports: [CommonModule, CouponsRoutingModule, SharedModule, MatDatepickerModule, MatInputModule, MatNativeDateModule],
 })
-export class CouponsModule {
-}
+export class CouponsModule {}

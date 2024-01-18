@@ -4,6 +4,7 @@ import 'dayjs/locale/en-gb';
 import * as timezone from 'dayjs/plugin/timezone';
 import * as updateLocale from 'dayjs/plugin/updateLocale';
 import * as utc from 'dayjs/plugin/utc';
+import { Notable } from '../models/notable';
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -99,5 +100,9 @@ export class StringUtils {
 
   public static formatFullDate(date: Date | string) {
     return dayjs(date).utc().format('YYYY-MM-DD hh:mm:ssA [GMT]Z');
+  }
+
+  public static getNotableSoundtrackTabName(notable: Pick<Notable, 'firstName'>): string {
+    return `${notable?.firstName}${notable?.firstName?.endsWith('s') ? "'" : "'s"} Picks`;
   }
 }
