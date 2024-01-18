@@ -49,7 +49,7 @@ const allMenuItems: MenuItem[] = [
   {
     title: 'Assets',
     link: '/admin/assets',
-    roles: [AdminType.SUPERADMIN, AdminType.CONCIERGE, AdminType.BROKER],
+    roles: [AdminType.SUPERADMIN],
     icon: 'assets',
   },
   {

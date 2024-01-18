@@ -115,6 +115,7 @@
             [class.wide-edit-area]="shouldHaveWideEditArea"
           >
             <input
+              *ngIf="!hideNameInput"
               [(ngModel)]="assetName"
               [name]="assetName"
               (keydown.enter)="onSaveRename($event)"

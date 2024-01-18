@@ -4,10 +4,9 @@ import { AdminService } from 'src/app/shared/services/admin-user.service';
 
 export interface BrokerDashboardStats {
   clientsCount: number;
-  averageTake: number;
-  averageTurnover: number;
-  graphsSoldCount: number;
+  notablesCount: number;
 }
+
 @Component({
   selector: 'app-dashboard-broker',
   templateUrl: './dashboard-broker.component.html',
@@ -15,7 +14,7 @@ export interface BrokerDashboardStats {
 })
 export class DashboardBrokerComponent implements OnInit {
   stats: BrokerDashboardStats;
-  @Input() user: Admin;
+  @Input() admin: Admin;
 
   constructor(private adminUserService: AdminService) {}
 

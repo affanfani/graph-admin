@@ -1,7 +1,11 @@
 <div class="w-full flex-row-wrapper custom-assets-wrapper">
   <div class="w-full flex-row-wrapper section-wrapper-text">
     <p>Latest graph</p>
-    <a class='font-bold text-accent text-sm' href="admin/orders?notableId={{user._id}}&status=delivered">
+    <a
+      *ngIf="admin.type === AdminType.SUPERADMIN"
+      class="font-bold text-accent text-sm"
+      href="admin/orders?notableId={{ user._id }}&status=delivered"
+    >
       <span>View all</span>
     </a>
   </div>

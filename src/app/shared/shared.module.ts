@@ -103,6 +103,7 @@ import { CapitalizeDirective } from 'src/app/shared/directives/capitalize.direct
 import {
   BackgroundUploadDialogComponent
 } from 'src/app/shared/components/background-upload-dialog/background-upload-dialog.component';
+import { DragScrollComponent } from './utils/drag-scroll';
 
 registerLocaleData(localeEnGb);
 
@@ -228,6 +229,7 @@ const usedModules = [
     DeclineReportDialogComponent,
     AddOrEditCouponDialogComponent,
     BackgroundUploadDialogComponent,
+    DragScrollComponent,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -303,6 +305,7 @@ const usedModules = [
     ImagePreviewComponent,
     ImageVideoOverlayComponent,
     BackgroundUploadDialogComponent,
+    DragScrollComponent,
   ],
   providers: [
     {
