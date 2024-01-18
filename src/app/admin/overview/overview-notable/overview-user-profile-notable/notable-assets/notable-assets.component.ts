@@ -10,7 +10,7 @@ import {
   UploadAssetDialogData,
   UploadAssetsDialogComponent,
 } from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
-import { Asset, AssetType, BackgroundTextPosition } from 'src/app/shared/models/asset';
+import { Asset, AssetStatus, AssetType, BackgroundTextPosition } from 'src/app/shared/models/asset';
 import { Notable, NotableAssetDisplayed, NotableAssetForUpdate } from 'src/app/shared/models/notable';
 import { AssetsService } from 'src/app/shared/services/assets.service';
 import { ConfirmationService } from 'src/app/shared/services/confirmation.service';
@@ -25,6 +25,7 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
   @Input() notable: Notable;
   @Input() assetType: AssetType;
 
+  AssetStatus = AssetStatus;
   AssetType = AssetType;
   headerText: string;
   emptyAssetsText: string;
@@ -118,6 +119,29 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
         autoFocus: false,
       })
       .afterClosed();
+  }
+
+  disableBackgroundVideo(asset: NotableAssetDisplayed) {
+    const isShowingAsset = asset.status === AssetStatus.SHOWING;
+
+    this.confirmService.confirm({
+      title: `${isShowingAsset ? 'Disable' : 'Enable'} ${asset.name} from video files`,
+      message: `Are you sure you want to ${isShowingAsset ? 'disable' : 'enable'} ${
+        asset.name
+      } from video files? This will ${isShowingAsset ? 'hide' : 'unhide'} the asset.`,
+      actionMessage: `${isShowingAsset ? 'Disable' : 'Enable'}`,
+      onSuccess: async () => {
+        try {
+          await this.assetsService.updateOne(asset._id, {
+            status: isShowingAsset ? AssetStatus.DISABLED : AssetStatus.SHOWING,
+          });
+          this.toast.showSuccess(`Video ${asset.name} ${isShowingAsset ? 'disabled' : 'enabled'}.`);
+        } catch (e) {
+          this.toast.showError(e);
+        } finally {
+        }
+      },
+    });
   }
 
   deleteBackgroundVideo(asset: NotableAssetDisplayed) {
