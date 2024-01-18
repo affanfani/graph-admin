@@ -1,0 +1,454 @@
+<section class='section-wrapper'>
+  <div class='form-header'>
+    <app-logo></app-logo>
+    <h1>Join Neon Mango</h1>
+    <div class='close-wrapper'>
+      <button class='cursor-pointer close-button' (click)='closeRegisterNotable()'>
+        <img src='/assets/images/icons/close.svg' />
+      </button>
+    </div>
+  </div>
+
+  <div class='w-[1000px] h-[600px] flex bg-secondary-grey-white m-auto'>
+    <div class='bg-secondary-grey-900 w-[220px] flex px-6 py-14'>
+      <div>
+        <div *ngFor='let step of registerSteps; index as i'
+             class='flex flex-col'
+             [ngClass]='{"active-step": i === currentStep, "inactive-step": i !== currentStep, "cursor-pointer": i <= currentStep && currentStep < 5}'
+             (click)='goBackToStep(i)'
+        >
+          <div class='flex gap-5'>
+            <div
+              class='w-3 h-3 rounded-full outline outline-1 outline-offset-4 my-auto step-bullet relative'>
+              <div *ngIf='i>=currentStep' class='w-3 h-3 min-w-3 min-h-3 rounded-full step-bullet-fill'></div>
+              <svg *ngIf='i<currentStep' class='absolute -top-[33%] -left-[35%]' width='20' height='20' viewBox='0 0 20 20'
+                   fill='none' xmlns='http://www.w3.org/2000/svg'>
+                <path d='M16.6666 5.8335L7.49998 15.0002L3.33331 10.8335' stroke='#FFFFFF' stroke-linecap='round'
+                      stroke-linejoin='round' />
+              </svg>
+            </div>
+            <div class='flex flex-col w-[120px]'>
+            <span
+              class='text-sm font-semibold step-title'>
+              {{ step.title }}
+            </span>
+              <span
+                class='text-xs step-subtitle'>
+              {{ step.subtitle }}
+            </span>
+            </div>
+          </div>
+          <div class='ml-[6px] h-12 w-[1px] bg-secondary-grey-700'
+               [ngClass]='{"hidden": i+1 === registerSteps.length}'></div>
+        </div>
+      </div>
+
+    </div>
+    <div class='px-20 py-12 relative'>
+      <div class='form-wrapper'>
+        <form #userForm='ngForm' (ngSubmit)='onSubmit()' [appLoading]='isLoading'>
+          <div *ngIf='currentStep === 0' class='flex flex-col gap-8'>
+            <div class='text-2xl font-bold'>General Information</div>
+            <div class='form-box'>
+              <div class='full-name'>
+                <div class='item'>
+                  <label for='firstName'>First name</label>
+                  <input
+                    [(ngModel)]='notable.firstName'
+                    type='text'
+                    placeholder='First name'
+                    id='firstName'
+                    name='firstName'
+                    required
+                    maxlength='200'
+                    autocomplete='do-not-autofill'
+                  />
+                  <app-input-error>First name is invalid.</app-input-error>
+                </div>
+                <div class='item'>
+                  <label for='lastName'>Last name</label>
+                  <!-- hidden input needed for disabling autofill -->
+                  <input class='hide-element-display' type='text' name='lastName' />
+                  <input
+                    [(ngModel)]='notable.lastName'
+                    type='text'
+                    placeholder='Last name'
+                    id='lastName'
+                    name='lastName'
+                    required
+                    maxlength='200'
+                    autocomplete='do-not-autofill'
+                  />
+                  <app-input-error>Last name is invalid.</app-input-error>
+                </div>
+              </div>
+              <div class='full-name'>
+                <div class='item'>
+                  <label for='email'>Notable Email (optional)</label>
+                  <input
+                    [(ngModel)]='notable.email'
+                    type='email'
+                    id='email'
+                    name='email'
+                    maxlength='100'
+                    email
+                    placeholder='i.e. full.name@email.com'
+                    autocomplete='do-not-autofill'
+                    #emailInput='ngModel'
+                  />
+                  <app-input-error>Please enter valid email address.</app-input-error>
+                </div>
+                <div class='item'>
+                  <label for='phone'>Phone number (optional)</label>
+                  <input
+                    [(ngModel)]='notable.phone'
+                    type='phone'
+                    placeholder='i.e. 2124567890'
+                    id='phone'
+                    name='phone'
+                    validPhoneNumber
+                    autocomplete='do-not-autofill'
+                    #phoneInput='ngModel'
+                  />
+                  <app-input-error>Phone number is invalid.</app-input-error>
+                </div>
+              </div>
+
+              <div class='item'>
+                <ng-select
+                  [(ngModel)]='notable.profession'
+                  [items]='notableProfession'
+                  placeholder='Select profession'
+                  name='profession'
+                  id='profession'
+                  required
+                >
+                </ng-select>
+                <app-input-error>Profession is invalid.</app-input-error>
+              </div>
+
+              <div class='form-group handle item'>
+                <label for='handle'>Profile page</label>
+                <p class='prefix'>https://neonmango.com/</p>
+                <input
+                  [(ngModel)]='notable.handle'
+                  type='text'
+                  placeholder='Profile page'
+                  id='handle'
+                  name='handle'
+                  required
+                  maxlength='200'
+                  autocomplete='do-not-autofill'
+                  pattern='^[a-z0-9]+$'
+                  #handleInput='ngModel'
+                />
+                <app-input-error>
+                  {{ notable.handle ? 'Profile page must have only lowercase letters and numbers.' : 'Profile page is required' }}
+                </app-input-error>
+              </div>
+            </div>
+          </div>
+          <div *ngIf='currentStep === 1' class='flex flex-col gap-8'>
+            <div class='flex flex-col gap-3'>
+              <div class='text-2xl font-bold'>Upload a picture of yourself</div>
+              <div class='text-sm text-secondary-grey-500 flex gap-2'>
+                <span>This will be displayed on the notable’s official profile on Graph.</span>
+                <span> <img
+                  (pointerover)='showImageTooltip = true'
+                  (pointerout)='showImageTooltip = false'
+                  src='assets/images/icons/info-circle.svg'
+                  class='inline-block w-[16px] h-[16px] ml-[4px] my-auto cursor-pointer' /></span>
+              </div>
+            </div>
+            <div class='w-[630px] h-full relative'>
+              <img src='assets/images/register-notable-preview-upload-picture.png'
+                   [ngClass]='{hidden: !showImageTooltip}' class='z-20 absolute w-[630px] h-auto top-0 bottom-0' />
+              <div
+                class='w-[432px] h-[300px]'>
+                <app-upload
+                  [showSmallUploadArea]='false'
+                  [showActions]='true'
+                  [accept]='acceptedMimeTypes.imageAccepted'
+                  (change)='handleChangeProfilePicture($event)'
+                  [fileDetails]='profilePictureFile'
+                  message='Upload profile picture'
+                  dataType='image'
+                ></app-upload>
+              </div>
+            </div>
+
+
+          </div>
+          <div *ngIf='currentStep === 2' class='flex flex-col gap-8'>
+            <div class='flex flex-col gap-3'>
+              <div class='text-2xl font-bold'>General Information</div>
+              <div class='text-sm text-secondary-grey-500 flex gap-2'>
+                <span>This will be displayed on the notable’s official profile on Graph.</span>
+                <span>
+                  <img
+                    (pointerover)='showImageTooltip = true'
+                    (pointerout)='showImageTooltip = false'
+                    src='assets/images/icons/info-circle.svg'
+                    class='inline-block w-[16px] h-[16px] ml-[4px] cursor-pointer' />
+                </span>
+              </div>
+            </div>
+            <div class='relative'>
+              <img src='assets/images/register-notable-preview-general-information.png'
+                   [ngClass]='{hidden: !showImageTooltip}' class='z-20 absolute w-[630px] h-auto top-0 bottom-0' />
+              <textarea
+                [(ngModel)]='notable.bio'
+                id='bio'
+                name='bio'
+                placeholder='Write a short summary of the artist...'
+                [maxlength]='notableBioTextLength'
+                required
+                #bioInput='ngModel'
+                #bioTextarea
+              ></textarea>
+              <app-input-error>Notable bio is mandatory.</app-input-error>
+              <div class='absolute bottom-3 right-3 bg-secondary-grey-white text-sm text-secondary-grey-500'>
+              <span>{{ bioTextarea.textLength }}</span
+              ><span>/{{ notableBioTextLength }}</span>
+              </div>
+            </div>
+          </div>
+          <div *ngIf='currentStep === 3' class='flex flex-col gap-8'>
+            <div class='flex flex-col gap-3'>
+              <div class='text-2xl font-bold'>Upload a video for the Background</div>
+              <div class='text-sm text-secondary-grey-500 flex gap-2'>
+                <span>Will be used by  for creating graphs. Videos should have a resolution of 1920 x 1080.</span>
+                  <img
+                    (pointerover)='showImageTooltip = true'
+                    (pointerout)='showImageTooltip = false'
+                    src='assets/images/icons/info-circle.svg'
+                    class='inline-block w-[16px] h-[16px] ml-[4px] cursor-pointer my-auto' />
+              </div>
+            </div>
+            <div class='form-box relative'>
+
+              <img src='assets/images/register-notable-preview-background.png'
+                   [ngClass]='{hidden: !showImageTooltip}' class='z-20 absolute w-[630px] h-auto top-0 bottom-0' />
+              <div
+                *ngIf='!backgroundObjectToUpload'
+                class='w-[620px] h-[260px] flex cursor-pointer border border-dashed border-secondary-grey-300 hover:border-secondary-grey-500 text-secondary-grey-500 hover:text-secondary-grey-700'
+                (click)='uploadVideoBackground()'>
+                <div class='m-auto flex flex-col justify-center'>
+                  <span>Upload assets</span>
+                  <img src='assets/images/icons/upload-file.svg' class='w-10 h-10 m-auto' />
+                </div>
+
+              </div>
+
+              <div *ngIf='backgroundObjectToUpload' class='w-full h-full relative'>
+
+                <div class='actions cursor-pointer absolute bottom-4 right-4 z-10'>
+                  <img src='/assets/images/icons/trash-rounded.svg' matTooltip='Remove file' (click)='removeVideo()' />
+                </div>
+                <img *ngIf='backgroundObjectToUpload.staticImage' [src]='backgroundObjectToUpload.thumbnailBlob' />
+
+                <section *ngIf='backgroundObjectToUpload.mainVideo' [class.hide-element-display]='false'
+                         class='flex flex-col flex-1 min-h-0'>
+                  <div
+                    class='video-wrapper flex flex-col flex-1 min-h-0 items-center justify-center cursor-pointer'
+                    (click)='playVideo($event)'
+                  >
+                    <video
+                      class='max-w-full max-h-full min-h-0'
+                      #videoElement
+                    >
+                      <source [src]='backgroundObjectToUpload.thumbnailBlob' />
+                      Cannot play video file
+                    </video>
+                    <img
+                      [matTooltip]="!isLoading && !videoElement.paused ? 'Pause video' : 'Play video'"
+                      [src]="
+                        !isLoading && !videoElement.paused
+                          ? '/assets/images/icons/pause-video-overlay.svg'
+                          : '/assets/images/icons/play-video-notable.svg'"
+                      class='play-icon'
+                    />
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+          <div *ngIf='currentStep === 4' class='flex flex-col gap-8'>
+            <div class='flex flex-col gap-3'>
+              <div class='text-2xl font-bold'>How much to receive for one Graph?</div>
+              <div class='text-sm text-secondary-grey-500 flex gap-2'>
+                Text recommending a prince range based on the profession.
+              </div>
+            </div>
+
+            <div class='form-box'>
+              <div class='flex gap-3'>
+                <div class='item'>
+                  <label for='graphPrice'>Simple Graph</label>
+                  <div class='input-with-icon graph-price-box'>
+                    <span>$</span>
+                    <input
+                      [(ngModel)]='notable.graphPrice'
+                      type='graphPrice'
+                      id='graphPrice'
+                      name='graphPrice'
+                      required
+                      numbersOnly
+                      greaterThanZero
+                      placeholder='0'
+                      min='1'
+                      maxlength='6'
+                      autocomplete='do-not-autofill'
+                    />
+                    <app-input-error>Graph price is invalid.</app-input-error>
+                  </div>
+                </div>
+                <div class='item'>
+                  <label for='graphWithVoiceOverPrice'>Graph price with voice over (optional)</label>
+                  <div class='input-with-icon graph-price-box'>
+                    <span>$</span>
+                    <input
+                      [(ngModel)]='notable.graphWithVoiceOverPrice'
+                      type='graphWithVoiceOverPrice'
+                      id='graphWithVoiceOverPrice'
+                      name='graphWithVoiceOverPrice'
+                      numbersOnly
+                      placeholder='0'
+                      min='0'
+                      maxlength='6'
+                      autocomplete='do-not-autofill'
+                    />
+                    <app-input-error>Graph price with voice over is invalid.</app-input-error>
+                  </div>
+                </div>
+              </div>
+              <div class='flex gap-4'>
+                <div class='item'>
+                  <div class='flex gap-1'>
+                    <label for='brokerTakePercent'>Broker's take</label>
+                    <img matTooltip="The percentage the broker takes from the note's take on each graph sale."
+                         src='assets/images/icons/info-circle.svg'
+                         class='inline-block w-[16px] h-[16px] ml-[4px] m-auto' />
+                  </div>
+                  <div class='input-with-icon profit-take-box'>
+                    <span>%</span>
+                    <input
+                      [(ngModel)]='notable.brokerTakePercent'
+                      type='brokerTakePercent'
+                      id='brokerTakePercent'
+                      name='brokerTakePercent'
+                      required
+                      numbersOnly
+                      placeholder='0'
+                      maxlength='2'
+                      autocomplete='do-not-autofill'
+                    />
+                    <app-input-error>Broker take is invalid.</app-input-error>
+                  </div>
+                </div>
+                <label class='self-end'>
+                </label>
+              </div>
+            </div>
+
+            <div class='form-box'>
+              <div class='flex gap-1'>
+                <span class='text-lg font-bold text-secondary-grey-900'>Max requests until unavailable</span>
+                <img matTooltip='The maximum number of graphs the notable will sign.'
+                     src='assets/images/icons/info-circle.svg'
+                     class='inline-block w-[16px] h-[16px] ml-[4px] my-auto' />
+              </div>
+              <mat-slide-toggle
+                name='toggleMaxRequestsInput'
+                (ngModelChange)='onToggleMaxRequestsUntilUnavailable()'
+                [(ngModel)]='toggleMaxRequestsInput'
+              >
+                Feature status: {{ toggleMaxRequestsInput ? 'On' : 'Off' }}
+              </mat-slide-toggle>
+              <div class='form-group is-login-page' *ngIf='toggleMaxRequestsInput'>
+                <div class='item'>
+                  <div class='profit-take-box'>
+                    <input
+                      [(ngModel)]='notable.maxGraphRequestsCount'
+                      type='text'
+                      id='maxGraphRequestsCount'
+                      name='maxGraphRequestsCount'
+                      numbersOnly
+                      placeholder='0'
+                      maxlength='6'
+                      class='text-left'
+                      [required]='toggleMaxRequestsInput'
+                    />
+                    <app-input-error>Please enter a number greater than 0.</app-input-error>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div *ngIf='currentStep === 5'>
+            <div class='w-[450px] h-[600px] m-auto text-center'>
+              <div class='text-2xl font-bold'>Profile created successfully!</div>
+              <div class='text-sm mt-8'>Please enter your email where you would like to receive the <span
+                class='font-bold'>Credentials</span> to access the platform and the <span
+                class='font-bold'>Instructions</span>.
+              </div>
+
+              <div class='item mt-16 text-left'>
+                <label class='text-xs text-secondary-grey-500' for='emailInstructions'>Email Address</label>
+                <input
+                  [(ngModel)]='emailInstructions'
+                  type='email'
+                  id='emailInstructions'
+                  name='emailInstructions'
+                  maxlength='100'
+                  email
+                  placeholder='i.e. full.name@email.com'
+                  autocomplete='do-not-autofill'
+                  #emailInstructionsInput='ngModel'
+                />
+                <app-input-error>Please enter valid email address.</app-input-error>
+              </div>
+              <button
+                mat-flat-button
+                class='next-button w-full h-10 py-[10px] mt-6'
+                color='primary'
+                (click)='sendInstructions($event)'>
+                Send me the Instructions
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class='flex gap-4 absolute bottom-12 right-20'>
+        <button
+          mat-flat-button
+          *ngIf='currentStep > 0 && currentStep < 5'
+          class='next-button w-[152px] h-10 py-[10px]'
+          color='primary'
+          (click)='prevStep()'>
+          ← Previous
+        </button>
+        <button
+          *ngIf='currentStep < 4'
+          mat-flat-button
+          class='next-button w-[152px] h-10 py-[10px]'
+          color='primary'
+          (click)='nextStep()'>
+          Continue →
+        </button>
+        <button
+          *ngIf='currentStep === 4'
+          mat-flat-button
+          class='next-button w-[152px] h-10 py-[10px]'
+          color='primary'
+          (click)='onSubmit()'>
+          Submit
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

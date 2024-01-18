@@ -100,6 +100,9 @@ import { DeclineReportDialogComponent } from './components/decline-report-dialog
 import { AddOrEditCouponDialogComponent } from 'src/app/shared/components/add-or-edit-coupon-dialog/add-or-edit-coupon-dialog.component';
 import { AlphanumericDirective } from 'src/app/shared/directives/alphanumeric.directive';
 import { CapitalizeDirective } from 'src/app/shared/directives/capitalize.directive';
+import {
+  BackgroundUploadDialogComponent
+} from 'src/app/shared/components/background-upload-dialog/background-upload-dialog.component';
 import { DragScrollComponent } from './utils/drag-scroll';
 
 registerLocaleData(localeEnGb);
@@ -225,6 +228,7 @@ const usedModules = [
     ImageVideoOverlayComponent,
     DeclineReportDialogComponent,
     AddOrEditCouponDialogComponent,
+    BackgroundUploadDialogComponent,
     DragScrollComponent,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
@@ -300,6 +304,7 @@ const usedModules = [
     BackgroundIntroOutroPickerDialogComponent,
     ImagePreviewComponent,
     ImageVideoOverlayComponent,
+    BackgroundUploadDialogComponent,
     DragScrollComponent,
   ],
   providers: [

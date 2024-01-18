@@ -21,7 +21,8 @@ export class FilterByApplicantWorkedBeforeComponent implements OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    this.hasWorkedHereBefore = !!this.queryParams.get('hasWorkedHereBefore').valueOf().toString()
+    const hasWorkedHereBefore = this.queryParams.get('hasWorkedHereBefore');
+    this.hasWorkedHereBefore = hasWorkedHereBefore && !!hasWorkedHereBefore.valueOf().toString()
       ? this.queryParams.get('hasWorkedHereBefore').toString() === 'true'
       : undefined;
   }

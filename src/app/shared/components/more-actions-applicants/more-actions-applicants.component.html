@@ -1,6 +1,6 @@
 <section
   class="selection-wrapper"
-  *ngIf="selection?.selected?.length === 1 && selectedItem.status === ApplicantStatus.PENDING"
+  *ngIf="selection?.selected?.length === 1 && selectedItem && selectedItem.status === ApplicantStatus.PENDING"
 >
   <button (click)="createProfile()">
     <span>Create profile</span>
