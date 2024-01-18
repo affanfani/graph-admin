@@ -52,7 +52,7 @@
           [httpResultsScopeInput]="httpResultsScope.SOUNDTRACKS"
           [showCloseIconInput]="data.showCloseIcon"
           [typeToSearchTextInput]="'No category found. Start adding categories.'"
-          (emitSelectedSoundtrackCategoryId)="selectedSoundtrackCategoryId = $event"
+          (emitSelectedId)="selectedSoundtrackCategoryId = $event"
           name="selectedCategory"
         >
         </app-select-http-input>

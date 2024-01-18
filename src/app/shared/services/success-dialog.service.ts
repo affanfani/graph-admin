@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { CreateUserProfileDialog } from 'src/app/admin/overview/overview-notable/add-or-edit-notable/add-or-edit-notable.component';
+import { SuccessScreenDialog } from 'src/app/admin/overview/overview-notable/add-or-edit-notable/add-or-edit-notable.component';
 import { SuccessScreenComponent } from 'src/app/core/success-screen/success-screen.component';
 
 @Injectable({
@@ -9,7 +9,7 @@ import { SuccessScreenComponent } from 'src/app/core/success-screen/success-scre
 export class SuccessDialogService {
   constructor(private dialog: MatDialog) {}
 
-  openSuccessDialog(data: CreateUserProfileDialog = {}, width = '100vw', height = '100vh', maxWidth = '100vw') {
+  openSuccessDialog(data: SuccessScreenDialog = {}, width = '100vw', height = '100vh', maxWidth = '100vw') {
     this.dialog.open(SuccessScreenComponent, {
       width,
       height,

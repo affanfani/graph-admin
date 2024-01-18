@@ -1,6 +1,9 @@
-<ng-container *ngIf="user">
-  <app-dashboard-super-admin *ngIf="user.type === adminStatuses.SUPERADMIN" [user]="this.user">
+<ng-container *ngIf="admin">
+  <app-dashboard-super-admin *ngIf="admin.type === adminStatuses.SUPERADMIN" [admin]="this.admin">
   </app-dashboard-super-admin>
-  <app-dashboard-concierge *ngIf="user.type === adminStatuses.CONCIERGE" [user]="this.user"></app-dashboard-concierge>
-  <app-dashboard-broker *ngIf="user.type === adminStatuses.BROKER" [user]="this.user"></app-dashboard-broker>
+  <app-dashboard-concierge
+    *ngIf="admin.type === adminStatuses.CONCIERGE"
+    [admin]="this.admin"
+  ></app-dashboard-concierge>
+  <app-dashboard-broker *ngIf="admin.type === adminStatuses.BROKER" [admin]="this.admin"></app-dashboard-broker>
 </ng-container>

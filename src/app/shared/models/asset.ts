@@ -105,3 +105,17 @@ export class GraphAssets {
   brushType?: BrushType;
   brush?: BrushDefinition;
 }
+
+export interface BackgroundAsset extends Asset {
+  backgroundType?: BackgroundType;
+  backgroundTextPosition: BackgroundTextPosition;
+  backgroundLoopUrl?: string;
+  backgroundStaticImageUrl?: string;
+  width?: number;
+  height?: number;
+}
+
+export interface AudioAsset extends Asset {
+  soundtrackCategoryId: string;
+  soundtrackCategoryName: string;
+}
