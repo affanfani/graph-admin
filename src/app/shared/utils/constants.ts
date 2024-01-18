@@ -5,6 +5,7 @@ export type BrushDefinition = {
   name: BrushType;
   thumbnailUrl: string;
   type: AssetType.brushDefinition;
+  textureUrl: string;
 };
 
 export class Constants {
@@ -36,38 +37,46 @@ export class Constants {
     // {
     //   _id: BrushType.WHITE,
     //   name: BrushType.WHITE,
-    //   thumbnailUrl: 'images/brushes/white.png',
+    //   thumbnailUrl: 'assets/images/brushes/white.png',
+    //   textureUrl: 'assets/images/textures/white.png',
     //   type: AssetType.brushDefinition,
     // },
     {
       _id: BrushType.RUBIN,
       name: BrushType.RUBIN,
-      thumbnailUrl: 'images/brushes/rubin.png',
+      thumbnailUrl: 'assets/images/brushes/rubin.png',
+      textureUrl: 'assets/images/textures/rubin.png',
       type: AssetType.brushDefinition,
     },
     {
       _id: BrushType.GOLD,
       name: BrushType.GOLD,
-      thumbnailUrl: 'images/brushes/gold.png',
+      thumbnailUrl: 'assets/images/brushes/gold.png',
+      textureUrl: 'assets/images/textures/gold.png',
       type: AssetType.brushDefinition,
     },
     {
       _id: BrushType.SILVER,
       name: BrushType.SILVER,
-      thumbnailUrl: 'images/brushes/silver.png',
+      thumbnailUrl: 'assets/images/brushes/silver.png',
+      textureUrl: 'assets/images/textures/silver.png',
       type: AssetType.brushDefinition,
     },
     {
       _id: BrushType.ROYAL_BLUE,
       name: BrushType.ROYAL_BLUE,
-      thumbnailUrl: 'images/brushes/royal_blue.png',
+      thumbnailUrl: 'assets/images/brushes/royal_blue.png',
+      textureUrl: 'assets/images/textures/royal_blue.png',
       type: AssetType.brushDefinition,
     },
     {
       _id: BrushType.EMERALD,
       name: BrushType.EMERALD,
-      thumbnailUrl: 'images/brushes/emerald.png',
+      thumbnailUrl: 'assets/images/brushes/emerald.png',
+      textureUrl: 'assets/images/textures/emerald.png',
       type: AssetType.brushDefinition,
     },
   ];
+
+  static oneMBInBytes = 1048576;
 }

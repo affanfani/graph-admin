@@ -8,5 +8,4 @@ const routes: Routes = [{ path: '', component: CouponsComponent }];
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule],
 })
-export class CouponsRoutingModule {
-}
+export class CouponsRoutingModule {}

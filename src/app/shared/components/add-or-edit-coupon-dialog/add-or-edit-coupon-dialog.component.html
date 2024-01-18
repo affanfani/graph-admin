@@ -1,119 +1,135 @@
-<div class='add-coupon-dialog'>
-  <div class='dialog-header'>
-    <h1 mat-dialog-title>{{isEditMode ? 'Edit' : 'Add' }} coupon</h1>
-    <button cdkFocusInitial mat-dialog-close class='close-button'><img src='/assets/images/icons/close.svg' /></button>
+<div class="add-coupon-dialog">
+  <div class="dialog-header">
+    <h1 mat-dialog-title>{{ isEditMode ? 'Edit' : 'Add' }} coupon</h1>
+    <button cdkFocusInitial mat-dialog-close class="close-button"><img src="/assets/images/icons/close.svg" /></button>
   </div>
 
-  <form #couponForm='ngForm' class='dialog-form'>
+  <form #couponForm="ngForm" class="dialog-form">
     <div mat-dialog-content>
-      <div class='user-image-and-details'>
-        <div class='add-coupon-wrapper'>
-          <div class='add-coupon-row'>
-            <div class='form-group w-full'>
-              <label for='name'>Name</label>
+      <div class="user-image-and-details">
+        <div class="add-coupon-wrapper">
+          <div class="add-coupon-row">
+            <div class="w-full form-group">
+              <label for="name">Name</label>
               <input
-                [(ngModel)]='coupon.name'
-                type='text'
-                id='name'
-                name='name'
-                placeholder='Enter name'
-                maxlength='300'
+                [(ngModel)]="coupon.name"
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Enter name"
+                maxlength="300"
                 #name
                 required
-                autocomplete='do-not-autofill'
+                autocomplete="do-not-autofill"
               />
               <app-input-error>{{ name.validationMessage }}</app-input-error>
             </div>
-            <div class='form-group w-full'>
-              <label for='code'>Code</label>
+            <div class="w-full form-group">
+              <label for="code">Code</label>
               <input
-                [class.disabled-input]='isEditMode'
-                [readOnly]='isEditMode'
-                [(ngModel)]='coupon.code'
-                type='text'
-                id='code'
-                name='code'
-                placeholder='Enter code'
-                maxlength='10'
+                [class.disabled-input]="isEditMode"
+                [readOnly]="isEditMode"
+                [(ngModel)]="coupon.code"
+                type="text"
+                id="code"
+                name="code"
+                placeholder="Enter code"
+                maxlength="10"
                 #code
                 required
                 alphanumericOnly
                 capitalize
-                autocomplete='do-not-autofill'
+                autocomplete="do-not-autofill"
               />
               <app-input-error>{{ code.validationMessage }}</app-input-error>
             </div>
           </div>
-          <div class='add-coupon-row'>
-            <div class='form-group w-full'>
-              <label for='start-date'>Start date</label>
-              <app-date-input [(ngModel)]='coupon.startDate' name='start-date' id='start-date' [min]='minDate'
-                              required></app-date-input>
+          <div class="w-full add-coupon-row form-group">
+            <label for="notable">Notable</label>
+            <ng-select
+              [(ngModel)]="coupon.notableId"
+              [items]="notables"
+              bindLabel="fullName"
+              bindValue="_id"
+              placeholder="Select notable"
+              name="notable"
+              id="notable"
+            >
+            </ng-select>
+          </div>
+          <div class="add-coupon-row">
+            <div class="w-full form-group">
+              <label for="start-date">Start date</label>
+              <app-date-input
+                [(ngModel)]="coupon.startDate"
+                name="start-date"
+                id="start-date"
+                [min]="minDate"
+                required
+              ></app-date-input>
             </div>
-            <div class='form-group w-full'>
-              <label for='end-date'>End date</label>
-              <app-date-input [(ngModel)]='coupon.endDate' name='end-date' id='end-date'
-                              [min]='getMinEndDate()'></app-date-input>
+            <div class="w-full form-group">
+              <label for="end-date">End date</label>
+              <app-date-input
+                [(ngModel)]="coupon.endDate"
+                name="end-date"
+                id="end-date"
+                [min]="getMinEndDate()"
+              ></app-date-input>
             </div>
           </div>
-          <div class='form-group w-full'>
-            <label for='code'>Usage</label>
+          <div class="w-full form-group">
+            <label for="code">Usage</label>
             <input
-              [(ngModel)]='coupon.usage'
-              placeholder='Insert number of times this coupon can be used'
-              type='text'
-              id='usage'
-              name='usage'
+              [(ngModel)]="coupon.usage"
+              placeholder="Insert number of times this coupon can be used"
+              type="text"
+              id="usage"
+              name="usage"
               numbersOnly
-              autocomplete='do-not-autofill'
+              autocomplete="do-not-autofill"
               #usage
             />
             <app-input-error>{{ usage.validationMessage }}</app-input-error>
           </div>
 
-          <div class='flex gap-3 justify-start'>
-            <div class='form-group'>
-              <label for='type'>Type</label>
-              <mat-radio-group [(ngModel)]='coupon.type' name='type' id='type' #type>
-                <mat-radio-button
-                  [disabled]='isEditMode'
-                  *ngFor='let type of couponTypes'
-                  [value]='type.value'>{{type.label}}</mat-radio-button>
+          <div class="flex justify-start gap-3">
+            <div class="form-group">
+              <label for="type">Type</label>
+              <mat-radio-group [(ngModel)]="coupon.type" name="type" id="type" #type>
+                <mat-radio-button [disabled]="isEditMode" *ngFor="let type of couponTypes" [value]="type.value">{{
+                  type.label
+                }}</mat-radio-button>
               </mat-radio-group>
             </div>
-            <div class='form-group'>
-              <label for='value'>Value</label>
-              <div class='input-with-icon value-box w-20'>
-                <span>{{coupon.type === CouponType.PERCENTAGE ? '%' : '$'}}</span>
+            <div class="form-group">
+              <label for="value">Value</label>
+              <div class="w-20 input-with-icon value-box">
+                <span>{{ coupon.type === CouponType.PERCENTAGE ? '%' : '$' }}</span>
                 <input
-                  [class.disabled-input]='isEditMode'
-                  [readOnly]='isEditMode'
-                  [(ngModel)]='coupon.value'
-                  type='text'
-                  id='value'
-                  name='value'
+                  [class.disabled-input]="isEditMode"
+                  [readOnly]="isEditMode"
+                  [(ngModel)]="coupon.value"
+                  type="text"
+                  id="value"
+                  name="value"
                   required
                   numbersOnly
-                  placeholder='0'
-                  [maxlength]='3'
-                  autocomplete='do-not-autofill'
+                  placeholder="0"
+                  [maxlength]="3"
+                  autocomplete="do-not-autofill"
                   #value
                 />
                 <app-input-error>{{ value.validationMessage }}</app-input-error>
               </div>
             </div>
-
           </div>
-          <div class='form-group max-w-fit'>
-            <label for='isActive'>Status</label>
-            <mat-slide-toggle
-              name='isActive'
-              id='isActive'
-              [(ngModel)]='coupon.active'>
-              {{coupon.active ? 'enabled' : 'disabled'}}
+          <div class="form-group max-w-fit">
+            <label for="isActive">Status</label>
+            <mat-slide-toggle name="isActive" id="isActive" [(ngModel)]="coupon.active">
+              {{ coupon.active ? 'enabled' : 'disabled' }}
             </mat-slide-toggle>
           </div>
-
         </div>
       </div>
 
@@ -121,14 +137,14 @@
         <button
           mat-button
           [class]="'save-changes-button'"
-          [disabled]='couponForm.invalid'
-          (click)='onSaveChanges()'
-          [appLoading]='isLoading'
+          [disabled]="couponForm.invalid"
+          (click)="onSaveChanges()"
+          [appLoading]="isLoading"
         >
-          {{isEditMode ? 'Update' : 'Add' }}
+          {{ isEditMode ? 'Update' : 'Add' }}
         </button>
       </div>
-      <app-error [error]='error'></app-error>
+      <app-error [error]="error"></app-error>
     </div>
   </form>
 </div>

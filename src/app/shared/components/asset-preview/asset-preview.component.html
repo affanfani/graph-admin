@@ -26,9 +26,9 @@
       class="cursor-pointer control-icon"
     />
   </ng-container>
-  <ng-container *ngIf="asset.backgroundType === BackgroundType.STATIC">
-    <img class="thumbnail" [src]="asset.backgroundStaticImageThumbnailUrl" />
-  </ng-container>
+  <div *ngIf="asset.backgroundType === BackgroundType.STATIC">
+    <img class="thumbnail" [src]="asset.backgroundStaticImageThumbnailUrl || asset.thumbnailUrl" />
+  </div>
 </div>
 
 <div *ngIf="asset.type === AssetType.audio" class="audio-details">

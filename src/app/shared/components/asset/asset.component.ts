@@ -20,6 +20,7 @@ import {
   BackgroundUploadDialogData,
 } from '../background-upload-dialog/background-upload-dialog.component';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
+
 @Component({
   selector: 'app-asset',
   templateUrl: './asset.component.html',
@@ -37,6 +38,7 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
   @Input() isLocalFile = false;
   @Input() hideRemove = false;
   @Input() hideEdit = false;
+  @Input() hideNameInput = false;
   @Input() shouldHaveWideEditArea = true;
   @Input() shouldShowLargeVideo = false;
   @Input() shouldHideActions = false;
