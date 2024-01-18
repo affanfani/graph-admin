@@ -9,12 +9,24 @@
     <p>You’ve successfully created</p>
     <p>your Neon Mango password</p>
   </div>
-  <div *ngIf="!notableId && !data.hasCreatedAdminAccount">
+  <div *ngIf="!notableId && !data.hasCreatedAdminAccount && !data.orderId">
     <p>You’ve set up a</p>
     <p>new password</p>
   </div>
   <div *ngIf="notableId">
     <p>Profile created</p>
+    <p>successfully!</p>
+  </div>
+  <div *ngIf="data.orderId && data.mode === OrderFormMode.ADD">
+    <p>Order created</p>
+    <p>successfully!</p>
+  </div>
+  <div *ngIf="data.orderId && data.mode === OrderFormMode.REGENERATE">
+    <p>Order regenerated</p>
+    <p>successfully!</p>
+  </div>
+  <div *ngIf="data.orderId && data.mode === OrderFormMode.EDIT">
+    <p>Changes saved</p>
     <p>successfully!</p>
   </div>
 </section>

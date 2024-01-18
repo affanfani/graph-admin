@@ -22,6 +22,9 @@ import { NotableIntroVideoAssetsComponent } from './overview-notable/overview-us
 import { NotableSelectAssetDialogComponent } from './overview-notable/overview-user-profile-notable/notable-select-asset-dialog/notable-select-asset-dialog.component';
 import { NotableVerificationPicturesComponent } from './overview-notable/overview-user-profile-notable/notable-verification-pictures/notable-verification-pictures.component';
 import { OverviewApplicantsComponent } from './overview-applicants/overview-applicants.component';
+import {
+  RegisterNotableComponent
+} from 'src/app/admin/overview/overview-notable/register-notable/register-notable.component';
 @NgModule({
   declarations: [
     OverviewComponent,
@@ -31,6 +34,7 @@ import { OverviewApplicantsComponent } from './overview-applicants/overview-appl
     OverviewUserProfileConciergeComponent,
     OverviewUserProfileBrokerComponent,
     AddOrEditNotableComponent,
+    RegisterNotableComponent,
     OverviewUserProfileNotableComponent,
     OverviewCustomersComponent,
     NotableDetailsComponent,

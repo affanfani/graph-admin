@@ -6,7 +6,20 @@ module.exports = {
       colors: {
         primary: '#bd884c',
         secondary: '#636363',
+        dark: '#01050B',
+        turquoise: '#28A6A6',
+        green: '#1CAA7D',
+        orange: '#EF5704',
+        gold: '#988058',
+        error: '#FB3A3A',
         accent: 'hsl(32, 46%, 52%)',
+        "secondary-grey-white": '#FFF',
+        "secondary-grey-050": '#FBFBFB',
+        "secondary-grey-300": '#DBDBDB',
+        "secondary-grey-400": '#AFAFAF',
+        "secondary-grey-500": '#858585',
+        "secondary-grey-700": '#515151',
+        "secondary-grey-900": '#272727',
       },
       letterSpacing: {
         wide: '.04em',
@@ -44,7 +57,8 @@ module.exports = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+  ],
 };
 
 // Breakpoints

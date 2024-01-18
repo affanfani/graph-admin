@@ -12,12 +12,16 @@
   >
     <ng-container *ngFor="let asset of assetsToDisplay; index as i">
       <ng-container *ngIf="asset.type === AssetType.backgroundVideo">
-        <div class="asset-preview">
+        <div class="asset-preview" [class.bg-[#ffe3d6]]="asset.status === AssetStatus.DISABLED">
           <app-asset-preview [asset]="asset" class="is-video"></app-asset-preview>
           <p>{{ asset.name | trimFileName: 20 }}</p>
           <div class="flex items-center gap-2 ml-auto">
             <button mat-icon-button (click)="editBackgroundVideo(asset)">
               <i class="icon w-[16px] h-[16px] !text-[16px] !leading-[16px]">edit</i>
+            </button>
+            <button mat-icon-button (click)="disableBackgroundVideo(asset)" class="max-w-[16px]">
+              <img *ngIf="asset.status === AssetStatus.SHOWING" src="/assets/images/icons/eye-off.svg" />
+              <img *ngIf="asset.status === AssetStatus.DISABLED" src="/assets/images/icons/eye.svg" />
             </button>
             <button mat-icon-button (click)="deleteBackgroundVideo(asset)" color="warn">
               <i class="icon w-[16px] h-[16px] !text-[16px] !leading-[16px]">delete</i>

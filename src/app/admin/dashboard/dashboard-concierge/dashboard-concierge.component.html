@@ -1,6 +1,5 @@
-<ng-container *ngIf="this.stats">
-  <div class="dashboard-wrapper">
-    <!-- <div class="dashboard-first-column">
+<div class="dashboard-wrapper" *ngIf="this.stats">
+  <!-- <div class="dashboard-first-column">
       <div class="column-style-only-box-shadow">
         <div class="top-earners column-style-no-box-shadow">
           <p>Top earners</p>
@@ -59,29 +58,18 @@
       </div>
     </div> -->
 
-    <!-- <div class="dashboard-second-column">
-      <div class="second-column-stats">
-        <div class="item column-style">
-          <p>
-            {{ this.stats.clientsCount }}
-          </p>
-          <span>Notables</span>
-        </div>
-        <div class="item column-style">
-          <p>
-            {{ this.stats.averageTake }}
-          </p>
-          <span>Avg. take/client</span>
-        </div>
-        <div class="item column-style">
-          <p>{{ this.stats.graphsSoldCount }} (hardcoded)</p>
-          <span> Total graphs sold</span>
-        </div>
-        <div class="item column-style">
-          <p>{{ this.stats.clientsEarnings }} (hardcoded)</p>
-          <span> Client earnings</span>
-        </div>
-      </div>
-    </div> -->
-  </div>
-</ng-container>
+  <section class="stats">
+    <article>
+      <p>{{ this.stats.notablesCount }}</p>
+      <span>Active Notables</span>
+    </article>
+    <article>
+      <p>{{ this.stats.brokersCount }}</p>
+      <span>Active Brokers</span>
+    </article>
+    <article>
+      <p>{{ this.stats.clientsCount }}</p>
+      <span>Active Clients</span>
+    </article>
+  </section>
+</div>

@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { CreateUserProfileDialog } from 'src/app/admin/overview/overview-notable/add-or-edit-notable/add-or-edit-notable.component';
+import { SuccessScreenDialog } from 'src/app/admin/overview/overview-notable/add-or-edit-notable/add-or-edit-notable.component';
 import { Admin, AdminStatus } from 'src/app/shared/models/admin';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { SuccessDialogService } from 'src/app/shared/services/success-dialog.service';
@@ -67,7 +67,7 @@ export class JoinBusinessComponent implements OnInit {
         );
       }
       await this.authService.joinBusiness(this.token, this.password);
-      const data: CreateUserProfileDialog = {
+      const data: SuccessScreenDialog = {
         hasCreatedAdminAccount: true,
       };
       this.successDialogService.openSuccessDialog(data);
