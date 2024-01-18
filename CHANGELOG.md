@@ -2,6 +2,60 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.14.0](https://bitbucket.org/tapptitude/graph-admin/compare/v1.13.0...v1.14.0) (2024-01-18)
+
+
+### Features
+
+* **GRAP-1021-GRAP-1022:** add all order steps ([4c8c984](https://bitbucket.org/tapptitude/graph-admin/commit/4c8c984e69af789dd9d3e186b7ef072819dfa1b9))
+* **GRAP-1021-GRAP-1022:** add and edit create order for super admin ([944ca64](https://bitbucket.org/tapptitude/graph-admin/commit/944ca644fb0741c8935e86d4323179f9b58fde29))
+* **GRAP-1021-GRAP-1022:** add and edit create order for super admin ([f365980](https://bitbucket.org/tapptitude/graph-admin/commit/f3659801ad1f2f922a535dd2510f999e7a576eff))
+* **GRAP-1021-GRAP-1022:** add and edit create order for super admin ([f81b39e](https://bitbucket.org/tapptitude/graph-admin/commit/f81b39e8ea66868712d268ea4294f1cd5cfddb32))
+* **GRAP-1021-GRAP-1022:** add and edit create order for super admin ([3c7a623](https://bitbucket.org/tapptitude/graph-admin/commit/3c7a6237d1356479c1b96a37e04ba177a1e0227e))
+* **GRAP-1021-GRAP-1022:** add and edit create order for super admin ([a4b9bab](https://bitbucket.org/tapptitude/graph-admin/commit/a4b9bab8668e60b03d9ba18d5a6e263baeeef380))
+* **GRAP-1021-GRAP-1022:** add and edit create order for super admin ([dabc1d5](https://bitbucket.org/tapptitude/graph-admin/commit/dabc1d56be6644ac0d6fac312bd8835755fff7f6))
+* **GRAP-1021-GRAP-1022:** add and edit create order for super admin ([2c85eaf](https://bitbucket.org/tapptitude/graph-admin/commit/2c85eaf75d768cd85b3ee4cace3a2cad9526a04c))
+* **GRAP-1021-GRAP-1022:** add and edit create order for super admin ([6b3415a](https://bitbucket.org/tapptitude/graph-admin/commit/6b3415ad5f7c59ee982de76ce2edcb9d07cd2aa1))
+* **GRAP-1022:** initial create order flow ([bf0e1ee](https://bitbucket.org/tapptitude/graph-admin/commit/bf0e1ee227a21bce4746418ad691a050d70b7d37))
+* **GRAP-1035:** hide pages based on admin role ([c1b5b93](https://bitbucket.org/tapptitude/graph-admin/commit/c1b5b9364371966fad8061b105a4b3a0ab4597d4))
+* **GRAP-1035:** hide pages based on admin role ([0f8dfe5](https://bitbucket.org/tapptitude/graph-admin/commit/0f8dfe595fbe33037d82c8d6ec1a7500b5b37490))
+* **GRAP-1035:** hide pages based on admin role ([ec05736](https://bitbucket.org/tapptitude/graph-admin/commit/ec05736c06581bd1a1518660470c1b34a3896cea))
+* **GRAP-1035:** hide pages based on admin role ([d6ac8ae](https://bitbucket.org/tapptitude/graph-admin/commit/d6ac8aec1dca14dd575e1250d04a0d243079ea0e))
+* **GRAP-1035:** role actions ([c9ffd8e](https://bitbucket.org/tapptitude/graph-admin/commit/c9ffd8e691dfbdb7c96d98e5a03ed9e3b1e5c07e))
+* **GRAP-1037:** disable video asset from notable profile ([6102963](https://bitbucket.org/tapptitude/graph-admin/commit/6102963ea41c6fe62fbaa358b74ba3274981b885))
+* **GRAP-1037:** disable video asset from notable profile ([3b5fce6](https://bitbucket.org/tapptitude/graph-admin/commit/3b5fce631c0b395f0773afb7914ea704159f4851))
+* **GRAP-1037:** disable video asset from notable profile ([4b0112d](https://bitbucket.org/tapptitude/graph-admin/commit/4b0112dcfe270521422404c322906ba51981db45))
+* **GRAP-1037:** disable video asset from notable profile ([05dc0d8](https://bitbucket.org/tapptitude/graph-admin/commit/05dc0d83687e9196ef2cba70ed7a856c3b924464))
+* **GRAP-1085:** merge conflict ([9fd1a3c](https://bitbucket.org/tapptitude/graph-admin/commit/9fd1a3c05863ee1cf667d591ed1492f13672f4de))
+* **GRAP-1085:** updated create notable profile ([b9b16a0](https://bitbucket.org/tapptitude/graph-admin/commit/b9b16a08f1ed20a98817704012b6e866e687efcf))
+* **GRAP-1085:** updated create notable profile ([643a072](https://bitbucket.org/tapptitude/graph-admin/commit/643a07275998a8f2d4d20817c647d1f39258c3a8))
+* **GRAP-1086:** updates to the notable view ([6d5eb7c](https://bitbucket.org/tapptitude/graph-admin/commit/6d5eb7cafa6776b896357b4a959b8dd1730b82fd))
+* **GRAP-1086:** updates to the notable view ([0ceb11f](https://bitbucket.org/tapptitude/graph-admin/commit/0ceb11fbbd554039345d5fd688b56942d0b8da93))
+* **GRAP-1104:** display thumbnail for old assets ([07b6142](https://bitbucket.org/tapptitude/graph-admin/commit/07b6142c9f6dff0d64464daeb828fa46c8284f40))
+* **GRAP-1104:** display thumbnail for old assets ([cdb98ec](https://bitbucket.org/tapptitude/graph-admin/commit/cdb98ec78e0bed628e7a4f3716a2648a032d4d69))
+* **GRAP-1104:** display thumbnail for old assets ([0b23af1](https://bitbucket.org/tapptitude/graph-admin/commit/0b23af16d78bff50207d4e713e7f9daf7622176b))
+* **GRAP-1104:** display thumbnail for old assets ([03f589a](https://bitbucket.org/tapptitude/graph-admin/commit/03f589a086b41961c64bdf6324d841a577437d24))
+* **GRAP-1113:** coupon for a notable ([e3ffd3b](https://bitbucket.org/tapptitude/graph-admin/commit/e3ffd3b79ec0d3f431d62a42f92f2174ad6694fc))
+
+
+### Bug Fixes
+
+* adina bugfixes ([7dfc0a6](https://bitbucket.org/tapptitude/graph-admin/commit/7dfc0a6c29ce9f7b49fd5ce2c67c955ae2c0ccfc))
+* check handle exists on first step ([8c0c3a1](https://bitbucket.org/tapptitude/graph-admin/commit/8c0c3a1f0ec6c7c3ef5184c633fd3b0a31b43424))
+* **GRAP-1119:** display static background preview ([6650c20](https://bitbucket.org/tapptitude/graph-admin/commit/6650c20a80044c7232d67641cd0d1ee44eb12498))
+* **GRAP-1119:** display static background preview ([c691ea4](https://bitbucket.org/tapptitude/graph-admin/commit/c691ea441089ea7933c8d1f0d8bef0cd2196205e))
+* **GRAP-1119:** display static background preview ([7c08c99](https://bitbucket.org/tapptitude/graph-admin/commit/7c08c9946cd2c355600e859a9ad28927c874dbdd))
+* **GRAP-1119:** display static background preview ([7ad983e](https://bitbucket.org/tapptitude/graph-admin/commit/7ad983e65136078f5bbbe81bc0a0ff605ea5e866))
+* **GRAP-1119:** static-vbg-preview ([dc6204b](https://bitbucket.org/tapptitude/graph-admin/commit/dc6204b31322fdb05256b83540b48caab75607e0))
+* pr changes ([3528391](https://bitbucket.org/tapptitude/graph-admin/commit/3528391bcccc434d386f41da2410e1c951ed4e02))
+* pr fixes ([3aa162b](https://bitbucket.org/tapptitude/graph-admin/commit/3aa162b3983d5fbfae96f72a8b70f7bc438749a7))
+* pr fixes ([0e29ff6](https://bitbucket.org/tapptitude/graph-admin/commit/0e29ff64c97fb7ce7827dbf0d985563ef1ee4ffd))
+* register notable ([d3592fa](https://bitbucket.org/tapptitude/graph-admin/commit/d3592fac7cfeeb3503c5e5735cac5d12cf092ed8))
+* register notable add video background ([6cd31d0](https://bitbucket.org/tapptitude/graph-admin/commit/6cd31d016b40239c88bc6a54e49eedbdd4fede78))
+* register notable add video background ([b9d7535](https://bitbucket.org/tapptitude/graph-admin/commit/b9d75357c465a5647ed0cd613e9aa1c0e1511c0e))
+* small adjustments ([d13e7eb](https://bitbucket.org/tapptitude/graph-admin/commit/d13e7eba9db1913732d60945f9d7fe053a229796))
+* version update ([c6c4568](https://bitbucket.org/tapptitude/graph-admin/commit/c6c4568388e6b6f27e62faae5610fdef3d2ebf63))
+
 ## [1.13.0](https://bitbucket.org/tapptitude/graph-admin/compare/v1.12.0...v1.13.0) (2023-12-15)
 
 
