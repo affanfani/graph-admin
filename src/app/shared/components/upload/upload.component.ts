@@ -57,6 +57,8 @@ export class UploadComponent implements OnInit {
   @Input() message;
   @Input() supportMessage;
 
+  @Input() disable = false;
+
   // Accepted file mime types
   @Input() accept: string = AcceptedMimeTypes.all;
 
@@ -359,4 +361,6 @@ export class UploadComponent implements OnInit {
     e.stopPropagation();
     this.overlayVideoService.openOverlay(this.fileDetails?.dataUrl || (this.dataUrl as any), 'video');
   }
+
+  emptyFunction() {}
 }

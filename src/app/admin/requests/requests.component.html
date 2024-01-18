@@ -278,11 +278,18 @@
                     <div class="flex flex-col items-center gap-1">
                       <ng-container
                         *ngIf="{
-                          key: element.background?.backgroundLoopUrl,
-                          url: element.background?.backgroundLoopUrl,
+                          key:
+                            element.background?.backgroundLoopUrl ||
+                            element.background?.backgroundStaticImageThumbnailUrl,
+                          url:
+                            element.background?.backgroundLoopUrl ||
+                            element.background?.backgroundStaticImageThumbnailUrl,
                           type: AssetType.backgroundVideo,
+                          backgroundType: element.background?.backgroundType,
                           name: element.background?.name,
-                          thumbnailUrl: element.background?.backgroundLoopThumbnailUrl
+                          thumbnailUrl:
+                            element.background?.backgroundLoopThumbnailUrl ||
+                            element.background?.backgroundStaticImageThumbnailUrl
                         } as variableAsset"
                       >
                         <app-asset-preview [asset]="variableAsset" class="is-video max-w-[100px]"></app-asset-preview>

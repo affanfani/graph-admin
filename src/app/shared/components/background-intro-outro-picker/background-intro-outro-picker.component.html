@@ -11,7 +11,9 @@
     ></app-video-preview>
     <span class="text-sm font-semibold ml-2">{{ value.name }}</span>
     <div class="ml-auto pl-2" *ngIf="assets?.length > 1">
-      <button mat-flat-button color="accent" (click)="selectFromLibrary()">Change</button>
+      <button mat-flat-button color="accent" (click)="selectFromLibrary()" [disabled]="shouldDisableActions">
+        Change
+      </button>
     </div>
   </div>
 </section>

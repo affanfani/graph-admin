@@ -17,6 +17,7 @@ export class BackgroundIntroOutroPickerComponent implements OnInit {
   @Input() assetType: AssetType.backgroundIntroVideo | AssetType.backgroundOutroVideo;
   @Input() value: IntroOutroPickerAsset;
   @Input() assets: IntroOutroPickerAsset[];
+  @Input() shouldDisableActions = false;
 
   @Output() valueChange = new EventEmitter<IntroOutroPickerAsset>();
 
