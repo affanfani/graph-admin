@@ -8,10 +8,10 @@ import { AuthService } from 'src/app/shared/services/auth.service';
   styleUrls: ['./dashboard.component.scss'],
 })
 export class DashboardComponent {
-  user: Admin;
+  admin: Admin;
   adminStatuses = { ...AdminType };
 
   constructor(private authService: AuthService) {
-    this.user = this.authService.user;
+    this.admin = this.authService.user;
   }
 }

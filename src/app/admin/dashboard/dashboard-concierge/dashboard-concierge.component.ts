@@ -4,9 +4,8 @@ import { AdminService } from 'src/app/shared/services/admin-user.service';
 
 export interface ConciergeDashboardStats {
   clientsCount: number;
-  clientsEarnings: number;
-  averageTake: number;
-  graphsSoldCount: number;
+  brokersCount: number;
+  notablesCount: number;
 }
 
 @Component({
@@ -17,7 +16,7 @@ export interface ConciergeDashboardStats {
 export class DashboardConciergeComponent implements OnInit {
   stats: ConciergeDashboardStats;
 
-  @Input() user: Admin;
+  @Input() admin: Admin;
 
   constructor(private adminUserService: AdminService) {}
 
