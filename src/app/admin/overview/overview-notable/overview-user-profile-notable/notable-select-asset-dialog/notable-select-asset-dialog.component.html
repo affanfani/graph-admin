@@ -53,7 +53,7 @@
         <div class='brush-wrapper' *ngFor='let item of brushes'>
           <div (click)='prepareSelect(item)' [class.is-selected]='selectedAsset && item._id === selectedAsset._id'>
             <app-asset-preview [asset]='item'></app-asset-preview>
-            <div class='m-o w-[70px] h-10 text-center px-2 text-sm text-secondary-grey-500' [class.brush-selected]='selectedAsset && item._id === selectedAsset._id'>
+            <div class='m-0 w-[70px] h-10 text-center px-2 text-sm text-secondary-grey-500' [class.brush-selected]='selectedAsset && item._id === selectedAsset._id'>
               {{ item.name | trimFileName }}
             </div>
           </div>

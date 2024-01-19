@@ -157,7 +157,7 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
   async refund() {
     const requestToRefund = this.selectedItems[0] || this.expandedElement;
     this.confirmationService.confirm({
-      message: `Are you sure you want to refund ${requestToRefund.for.name} for ${requestToRefund.price}?`,
+      message: `Are you sure you want to refund ${requestToRefund.user.fullName} for ${requestToRefund.price}?`,
       actionMessage: 'Refund',
       onSuccess: async () => {
         try {

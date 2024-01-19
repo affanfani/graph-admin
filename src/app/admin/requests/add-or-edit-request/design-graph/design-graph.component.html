@@ -50,7 +50,7 @@
                 "
                 [class.!ring-white]="brush._id === addOrEditRequestService.orderForm?.setupGraphFormBrushTexture?._id"
               >
-                <img [src]="brush.thumbnailUrl" alt="Rubin" class="object-cover object-center w-full h-full" />
+                <img [src]="'assets/'+brush.thumbnailUrl" alt="Rubin" class="object-cover object-center w-full h-full" />
                 <img
                   *ngIf="brush._id === addOrEditRequestService.orderForm?.setupGraphFormBrushTexture?._id"
                   src="/assets/images/icons/check.svg"
