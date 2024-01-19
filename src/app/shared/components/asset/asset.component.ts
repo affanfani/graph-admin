@@ -218,6 +218,9 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
   }
 
   onSaveRename(event) {
+    if(!this.beforeBlurAssetName) {
+      return;
+    }
     event.preventDefault();
     event.stopPropagation();
     event.target.blur();
