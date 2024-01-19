@@ -171,3 +171,9 @@ main {
     }
   }
 }
+
+.brush-selected {
+   color: white;
+   border-color: var(--color-accent);
+   background-color: var(--color-accent);
+ }

@@ -10,10 +10,11 @@
         <div class="user-image-camera">
           <div class="form-group">
             <app-upload
+              class='min-w-[140px]'
               [accept]="acceptedMimeTypes.imageJpeg + ',' + acceptedMimeTypes.imagePng"
               (change)="fileDetails = $event"
               [dataType]="'image'"
-              [dataUrl]="data.profilePictureUrl"
+              [dataUrl]="data.profilePictureUrl || 'assets/images/user-placeholder.svg' "
               [userFullName]="data.fullName"
             >
             </app-upload>
