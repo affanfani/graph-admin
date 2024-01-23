@@ -150,12 +150,9 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
       })
       .pipe(
         map((val) => {
-          if (this.filterIds?.length > 0) {
-            val = val.filter((valItem) =>
-              this.filterIds.find((filterItem) => filterItem?.toString() === valItem._id.toString())
-            );
+          if (this.filterIds?.length > 0 && val?.length > 0) {
+            val = val.filter((item) => !this.filterIds.includes(item._id));
           }
-          console.log('val :>> ', val);
           return val.map((item) => ({
             ...item,
             label: this.labelField ? item[this.labelField] : this.labelFieldFunction(item),
