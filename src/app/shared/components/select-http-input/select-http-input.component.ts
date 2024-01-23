@@ -40,6 +40,7 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
   @Input() httpResultsScopeInput: HttpResultsScope;
   @Input() showCloseIconInput = true;
   @Input() typeToSearchTextInput = 'Type to search';
+  @Input() filterIds: string[] | undefined;
   @Output() emitSelectedId: EventEmitter<string> = new EventEmitter();
 
   isAfterFirstOpen = false;
@@ -149,6 +150,12 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
       })
       .pipe(
         map((val) => {
+          if (this.filterIds?.length > 0) {
+            val = val.filter((valItem) =>
+              this.filterIds.find((filterItem) => filterItem?.toString() === valItem._id.toString())
+            );
+          }
+          console.log('val :>> ', val);
           return val.map((item) => ({
             ...item,
             label: this.labelField ? item[this.labelField] : this.labelFieldFunction(item),
