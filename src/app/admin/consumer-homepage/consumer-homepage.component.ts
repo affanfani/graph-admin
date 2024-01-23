@@ -85,6 +85,10 @@ export class ConsumerHomepageComponent implements OnInit {
       this.error = null;
       this.isLoading = true;
 
+      if (!this.heroVideoFile?.dataUrl) {
+        throw ('Please upload video file to continue!');
+      }
+
       const changes: Partial<ConsumerHomepage> = {
         featuredNotableIds: [...this.data.featuredNotableIds].filter((v) => !!v),
         heroNotableId: this.data.heroNotableId,
