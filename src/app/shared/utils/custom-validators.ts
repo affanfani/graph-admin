@@ -46,11 +46,13 @@ export class CustomValidators {
           (?=.*[a-z])                                    must contain at least one lower case
           (?=.*?[0-9])                                   must contain at least one digit
           (?=.*?[!@#\$&*~`)\%\-(_+=;:,.<>/?"'[{\]}\|^])  must contain at least one special character
-          .{8,}                                          must be at least 8 characters long  
+          .{8,}                                          must be at least 8 characters long
         $
       */
 
     const regex = /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#\$&*~`)\%\-(_+=;:,.<>/?"'[{\]}\|^]).{8,}$/;
+    // TODO: will not get into this regex, a regex site handles <>/ as an error
+    if (password.length < 8) return false;
     if (!regex.test(password)) {
       return false;
     }
@@ -60,7 +62,7 @@ export class CustomValidators {
 
   static isEmailValid(email: string) {
     /*
-      SO answer: https://stackoverflow.com/a/9204568/11322237 
+      SO answer: https://stackoverflow.com/a/9204568/11322237
       Validates emails in form of anyString@anyString.anyString
 
       We keep a simple email validation just for the structure because

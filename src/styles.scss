@@ -347,8 +347,7 @@
 }
 
 .selection-wrapper {
-  display: grid;
-  grid-auto-flow: column;
+  display: flex;
   gap: 8px;
 
   button {

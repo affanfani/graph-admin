@@ -9,6 +9,7 @@ import { UploadScope } from '../../models/upload';
 import { ViewAsService } from '../../services/view-as.service';
 import { Admin, AdminTypeAll, AdminType } from '../../models/admin';
 import { SuccessDialogService } from '../../services/success-dialog.service';
+import { CustomValidators } from 'src/app/shared/utils/custom-validators';
 
 export interface ProfileDialogData extends Partial<Admin> {
   newPassword?: string;
@@ -130,6 +131,12 @@ export class ProfileDialogComponent {
 
       if (this.data.password === this.data.newPassword) {
         throw Error('Your new password must be different than your current password.');
+      }
+
+      if (!CustomValidators.isPasswordValid(this.data.newPassword)) {
+        throw new Error(
+          'Your password must be at least 8 characters long, must contain at least 1 number, 1 lowercase letter, 1 uppercase letter and 1 special character.'
+        );
       }
 
       await this.authService.changeAdminPasswordFromModal(this.data._id, this.data.password, this.data.newPassword);
