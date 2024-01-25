@@ -25,6 +25,7 @@ import { AddOrEditRequestService } from 'src/app/shared/services/add-or-edit-req
 import { NotableService } from 'src/app/shared/services/notable.service';
 import { ErrorUtils } from 'src/app/shared/utils/error.utils';
 import { BrushDefinition, Constants } from 'src/app/shared/utils/constants';
+import { ToastService } from 'src/app/shared/services/toast.service';
 
 @UntilDestroy()
 @Component({
@@ -79,7 +80,8 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
     private overlayPictureService: OverlayPictureService,
     public router: Router,
     private addOrEditRequestService: AddOrEditRequestService,
-    private notableService: NotableService
+    private notableService: NotableService,
+    private toast: ToastService
   ) {
     super(requestService);
   }
@@ -168,6 +170,7 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
           this.clearSelection();
           this.expandedRow = undefined;
           this.expandedElement = undefined;
+          this.toast.showSuccess('Refund successful');
         } catch (error) {
           this.error = error;
         } finally {
