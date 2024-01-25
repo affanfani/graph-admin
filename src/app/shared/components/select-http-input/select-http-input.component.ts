@@ -191,6 +191,10 @@ export class SelectHttpInputComponent extends AbstractInputComponent implements 
   }
 
   async onFocusSelect() {
+    if (this.filterIds?.length > 0 && this.items?.length > 0) {
+      await this.valueChanged();
+    }
+
     this.isOpenedSelect = true;
     if (this.soundtrackCategoryService.hasSavedChanges) {
       this.soundtrackCategoryService.hasSavedChanges = false;
