@@ -17,9 +17,9 @@ import { TabService } from '../../../app/shared/services/tab.service';
 export class OverviewComponent {
   displayedColumns = ['email', 'type', 'status', 'joinDate', 'actions'];
   tabs = [
+    Constants.overviewTabs.notables,
     Constants.overviewTabs.concierges,
     Constants.overviewTabs.brokers,
-    Constants.overviewTabs.notables,
     Constants.overviewTabs.customers,
     Constants.overviewTabs.applicants,
   ];

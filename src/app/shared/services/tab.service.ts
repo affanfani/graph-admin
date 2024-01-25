@@ -53,7 +53,7 @@ export class TabService {
 
     if (this.user.type === AdminType.SUPERADMIN) {
       if (this.router.url.includes(Constants.overviewPage)) {
-        this.tabEntity = RouterUtils.getUrlHash(this.router) || Constants.overviewTabs.concierges;
+        this.tabEntity = RouterUtils.getUrlHash(this.router) || Constants.overviewTabs.notables;
       } else {
         this.tabEntity = RouterUtils.getUrlHash(this.router) || Constants.assetsTabs.backgrounds;
       }

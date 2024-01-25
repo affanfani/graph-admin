@@ -28,15 +28,15 @@
   </ng-container>
 
   <div class="inside-tab-wrapper">
+    <app-overview-notable
+      *ngIf="tabService.tabEntity + 's' === tabs[0] || user.type === adminType.BROKER"
+    ></app-overview-notable>
     <app-overview-concierge
-      *ngIf="tabService.tabEntity + 's' === tabs[0] && user.type === adminType.SUPERADMIN"
+      *ngIf="tabService.tabEntity + 's' === tabs[1] && user.type === adminType.SUPERADMIN"
     ></app-overview-concierge>
     <app-overview-broker
-      *ngIf="tabService.tabEntity + 's' === tabs[1] && user.type !== adminType.BROKER"
+      *ngIf="tabService.tabEntity + 's' === tabs[2] && user.type !== adminType.BROKER"
     ></app-overview-broker>
-    <app-overview-notable
-      *ngIf="tabService.tabEntity + 's' === tabs[2] || user.type === adminType.BROKER"
-    ></app-overview-notable>
     <app-overview-customers
       *ngIf="tabService.tabEntity + 's' === tabs[3] && user.type === adminType.SUPERADMIN"
     ></app-overview-customers>
