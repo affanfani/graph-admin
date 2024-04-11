@@ -145,11 +145,31 @@ Below is the project structure:
         └── components
 ```
 
-The main logic of the application is found inside app folder. Here we will find the admin module, the core module and the shared module. 
+The main logic of the application is found inside app folder. Here we will find the admin module, the core module and the shared module.
 
-- The admin module contains all the pages and components of the app. 
-- The core module contains the login, register, forgot password, reset password and other core pages. 
+- The admin module contains all the pages and components of the app.
+- The core module contains the login, register, forgot password, reset password and other core pages.
 - The shared module contains all the shared components, directives, guards, models, pipes, services and utils.
+
+Below you will find a brief explanation of each directory:
+
+- `scripts`: This directory contains scripts that are used for tasks like database migrations, seeding, etc.
+
+- `src`: This is the source directory where the main application code resides. It includes:
+  - `app`: Contains the main application logic, divided into different modules.
+    - `admin`: Contains the logic for the admin part of the application.
+      - `assets`: Contains the logic for handling assets in the admin part.
+    - `consumer-homepage`: Contains the logic for the consumer homepage.
+    - `coupons`: Contains the logic for handling coupons.
+    - `dashboard`: Contains the logic for the dashboard, divided into different roles.
+    - `overview`: Contains the logic for the overview, divided into different roles.
+    - `requests`: Contains the logic for handling requests.
+    - `users`: Contains the logic for handling users.
+  - `core`: Contains the core functionality of the application, such as login, password reset, etc.
+  - `shared`: Contains shared components, directives, guards, models, pipes, services, and utilities.
+- `assets`: Contains static assets like fonts and images.
+- `environments`: Contains configuration files for different environments (e.g., development, production).
+- `styles`: Contains global CSS styles, including component-specific styles.
 
 ## Modules and pages generation
 
@@ -161,7 +181,7 @@ Example: `ng g m user --route users -m app`
 
 ## Components and styling
 
-After October 2023, we are using Tailwind class names for styling and responsive styling and this is the recommended way to do it now. 
+After October 2023, we are using Tailwind class names for styling and responsive styling and this is the recommended way to do it now.
 
 Below you will find information on how to use Angular material and the old styling system that should be used only for legacy code.
 
@@ -223,4 +243,3 @@ import * as dayjs from 'dayjs';
 ## Improving readme file
 
 If you have any suggestions on how to improve this readme file, please open a pull request with your changes.
-
