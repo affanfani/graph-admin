@@ -1,6 +1,155 @@
 # Neon Mango Admin
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files. For running with a different configuration (dev, staging, production) use the `-c` parameter (`ng serve -c staging`).
+## Description
+
+This project contains the frontend and functionality for the Neon Mango Admin panel. It is built using Angular 13 and Angular Material and Tailwind CSS and it is designed to be used with the Neon Mango API.
+
+## First time setup
+
+1. Install [Node.js](https://nodejs.org/en/download/)
+2. Install Angular CLI by running `npm install -g @angular/cli`
+3. Install dependencies by running `npm install`
+4. Run the app by running `npm run dev` for a dev server. The app will automatically navigate to `http://localhost:4200/` and reload if you change any of the source files. For running with a different configuration (dev, staging, production) you can run the commands `npm run staging`, `npm run production` or use the `-c` parameter (`ng serve -c staging` or `ng serve -c production`).
+
+## Project structure
+
+The project is structured in modules and pages. Each module contains a set of pages and components. The modules are lazy loaded and the pages are loaded inside the modules.
+
+Below is the project structure:
+
+```
+.
+├── scripts
+└── src
+    ├── app
+    │   ├── admin
+    │   │   ├── assets
+    │   │   │   ├── assets-backgrounds
+    │   │   │   ├── assets-intro-outro-videos
+    │   │   │   ├── assets-soundtracks
+    │   │   │   └── video-upload-dialog
+    │   │   ├── consumer-homepage
+    │   │   ├── coupons
+    │   │   ├── dashboard
+    │   │   │   ├── dashboard-broker
+    │   │   │   ├── dashboard-concierge
+    │   │   │   └── dashboard-super-admin
+    │   │   ├── overview
+    │   │   │   ├── overview-applicants
+    │   │   │   ├── overview-broker
+    │   │   │   │   └── overview-user-profile-broker
+    │   │   │   ├── overview-concierge
+    │   │   │   │   └── overview-user-profile-concierge
+    │   │   │   ├── overview-customers
+    │   │   │   └── overview-notable
+    │   │   │       ├── add-or-edit-notable
+    │   │   │       ├── overview-user-profile-notable
+    │   │   │       │   ├── notable-assets
+    │   │   │       │   ├── notable-brushes
+    │   │   │       │   ├── notable-details
+    │   │   │       │   │   └── device-verification-dialog
+    │   │   │       │   ├── notable-intro-video-assets
+    │   │   │       │   ├── notable-latest-graph
+    │   │   │       │   ├── notable-select-asset-dialog
+    │   │   │       │   ├── notable-stats
+    │   │   │       │   └── notable-verification-pictures
+    │   │   │       └── register-notable
+    │   │   ├── requests
+    │   │   │   └── add-or-edit-request
+    │   │   │       ├── design-graph
+    │   │   │       ├── instructions-graph
+    │   │   │       ├── music-graph
+    │   │   │       ├── preview-graph
+    │   │   │       ├── recipient-graph
+    │   │   │       └── review-graph
+    │   │   └── users
+    │   ├── core
+    │   │   ├── change-email
+    │   │   ├── forgot-password
+    │   │   ├── join-business
+    │   │   ├── login
+    │   │   ├── reset-password
+    │   │   ├── sidenav
+    │   │   ├── success-screen
+    │   │   └── toolbar
+    │   └── shared
+    │       ├── components
+    │       │   ├── add-admin-dialog
+    │       │   ├── add-or-edit-coupon-dialog
+    │       │   ├── asset
+    │       │   ├── asset-preview
+    │       │   ├── avatar
+    │       │   ├── back
+    │       │   ├── background-intro-outro-picker
+    │       │   ├── background-intro-outro-picker-dialog
+    │       │   ├── background-upload-dialog
+    │       │   ├── badge
+    │       │   ├── confirmation-dialog
+    │       │   ├── custom-tooltip
+    │       │   ├── date-filter
+    │       │   ├── date-input
+    │       │   ├── date-range-filter
+    │       │   ├── decline-report-dialog
+    │       │   ├── edit-admin-dialog
+    │       │   ├── edit-soundtracks-categories-dialog
+    │       │   ├── emoji-input
+    │       │   ├── error
+    │       │   ├── filter-by-applicant-role
+    │       │   ├── filter-by-applicant-type
+    │       │   ├── filter-by-applicant-work-before
+    │       │   ├── filter-by-platform
+    │       │   ├── filters
+    │       │   ├── image-preview
+    │       │   ├── image-video-overlay
+    │       │   ├── input-error
+    │       │   ├── item-selection-text
+    │       │   ├── logo
+    │       │   ├── more-actions
+    │       │   ├── more-actions-applicants
+    │       │   ├── more-actions-assets
+    │       │   ├── notable-table
+    │       │   ├── password-constraints
+    │       │   ├── picture-overlay
+    │       │   ├── profile-dialog
+    │       │   ├── query-filters
+    │       │   ├── search-bar
+    │       │   ├── select-filter
+    │       │   ├── select-http-filter
+    │       │   ├── select-http-input
+    │       │   ├── select-soundtrack-category-header
+    │       │   ├── sort-by-boolean-field
+    │       │   ├── sort-by-column-name
+    │       │   ├── sort-by-soundtrack-category
+    │       │   ├── sort-by-status
+    │       │   ├── track-record
+    │       │   ├── upload
+    │       │   ├── upload-asset
+    │       │   ├── upload-assets-dialog
+    │       │   ├── video-preview
+    │       │   └── view-as-banner
+    │       ├── directives
+    │       ├── guards
+    │       ├── models
+    │       ├── pipes
+    │       ├── services
+    │       └── utils
+    ├── assets
+    │   ├── fonts
+    │   │   └── fontello
+    │   └── images
+    │       ├── brushes
+    │       ├── icons
+    │       └── textures
+    ├── environments
+    └── styles
+        └── components
+```
+
+The main logic of the application is found inside app folder. Here we will find the admin module, the core module and the shared module. 
+
+- The admin module contains all the pages and components of the app. 
+- The core module contains the login, register, forgot password, reset password and other core pages. 
+- The shared module contains all the shared components, directives, guards, models, pipes, services and utils.
 
 ## Modules and pages generation
 
@@ -12,9 +161,13 @@ Example: `ng g m user --route users -m app`
 
 ## Components and styling
 
-The app is configured to use [Angular material](https://material.angular.io/).
+After October 2023, we are using Tailwind class names for styling and responsive styling and this is the recommended way to do it now. 
 
-For styling use the css variables defined in the `:root` section of `styles.scss`, using `var(--variable-name)` (e.g. `var(--color-primary)`).
+Below you will find information on how to use Angular material and the old styling system that should be used only for legacy code.
+
+Until October 2023, the app mainly was configured to use [Angular material](https://material.angular.io/).
+
+For styling with Angular material use the css variables defined in the `:root` section of `styles.scss`, using `var(--variable-name)` (e.g. `var(--color-primary)`).
 
 For writing responsive css use the [include-media](https://github.com/eduardoboucas/include-media) package by importing it:
 
@@ -59,10 +212,6 @@ For table filters use `<app-filters>`. If you don't use any filters just leave t
 
 The `[appLoading]` directive works on most html elements, including buttons.
 
-## Additional components
-
-You can install and set up [Nebular](https://akveo.github.io/nebular/) for more pre-built components. Be careful at the supported angular version. Instructions are [here](https://akveo.github.io/nebular/docs/guides/install-nebular#using-angular-cli).
-
 ## Manipulating dates
 
 [Day.js](https://day.js.org/) is the preffered library when working with dates and date manipulation. It's already installed and comes with a wide range of helper methods (e.g. add, substract, toSeconds, toMilliseconds, etc.). Import using the following syntax:
@@ -70,3 +219,8 @@ You can install and set up [Nebular](https://akveo.github.io/nebular/) for more 
 ```ts
 import * as dayjs from 'dayjs';
 ```
+
+## Improving readme file
+
+If you have any suggestions on how to improve this readme file, please open a pull request with your changes.
+
