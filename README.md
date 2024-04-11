@@ -181,7 +181,9 @@ Example: `ng g m user --route users -m app`
 
 ## Components and styling
 
-After October 2023, we are using Tailwind class names for styling and responsive styling and this is the recommended way to do it now.
+The design of the application is based on the design system provided in the [Figma file](https://www.figma.com/file/VvKWkUiOt1RIk3YS2qCUEd/Graph-W.---Admin?type=design&node-id=8488-25575&mode=design&t=fdf6FofAskp4aPWE-0). The design system includes colors, typography, spacing, and other design elements that are used consistently throughout the application.
+
+After October 2023, we are using Tailwind class names for styling and responsive styling and this is the recommended way to do it now. Use tailwind.config.js file to add custom styles and colors.
 
 Below you will find information on how to use Angular material and the old styling system that should be used only for legacy code.
 
@@ -239,6 +241,44 @@ The `[appLoading]` directive works on most html elements, including buttons.
 ```ts
 import * as dayjs from 'dayjs';
 ```
+
+## Deploy steps
+
+We are using Bitbucket pipelines. Note the `bitbucket-pipelines.yml` file in the root of the project. This file contains the configuration for the pipeline.
+
+### Deploy for dev environment
+
+In order to deploy the application for dev environment, follow these steps:
+
+- `merge` dev pull requests
+- go to Bitbucket dashboard, open the Pipelines tab, run the pipeline for `dev` environment
+- check everything is good on dev.domain.com
+
+### Deploy for staging environment
+
+In order to deploy the application for staging environment, follow these steps:
+
+- `merge` staging pull requests
+- go to Bitbucket dashboard, open the Pipelines tab, run the pipeline for `staging` environment
+- check everything is good on staging.domain.com
+- `git checkout staging`
+- `git pull origin staging`
+- `npm run release -- --release-as 0.0.0` (note: desired version)
+- `push` changes with `git push --follow-tags origin staging`
+
+Then, on `dev` branch
+
+- `git checkout dev`
+- `git pull origin staging`
+- `git push origin dev`
+
+### Deploy for production environment
+
+In order to deploy the application for production environment, follow these steps:
+
+- `merge` staging branch into production
+- go to Bitbucket dashboard, open the Pipelines tab, run the pipeline for `production` environment
+- check everything is good on domain.com
 
 ## Improving readme file
 
