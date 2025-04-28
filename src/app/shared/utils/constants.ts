@@ -76,6 +76,20 @@ export class Constants {
       textureUrl: 'images/textures/emerald.png',
       type: AssetType.brushDefinition,
     },
+    {
+      _id: BrushType.WHITE_SILVER,
+      name: BrushType.WHITE_SILVER,
+      thumbnailUrl: 'images/brushes/white_silver.png',
+      textureUrl: 'images/textures/white_silver.png',
+      type: AssetType.brushDefinition,
+    },
+    {
+      _id: BrushType.BLACK_SILVER,
+      name: BrushType.BLACK_SILVER,
+      thumbnailUrl: 'images/brushes/black_silver.png',
+      textureUrl: 'images/textures/black_silver.png',
+      type: AssetType.brushDefinition,
+    },
   ];
 
   static oneMBInBytes = 1048576;
