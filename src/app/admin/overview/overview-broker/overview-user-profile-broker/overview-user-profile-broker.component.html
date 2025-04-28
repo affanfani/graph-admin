@@ -3,7 +3,7 @@
     <div class="flex-row-wrapper w-full user-photo-and-divided-details">
       <app-avatar
         width="180"
-        [src]="user.profilePictureUrl"
+        [src]="user.profilePictureUrl || 'assets/images/user-placeholder.svg' "
         [type]="'square'"
         [userFullName]="user.fullName || user.firstName.concat(' ').concat(user.lastName)"
         [initialsFontSize]="'60px'"

@@ -20,8 +20,8 @@
               <i class="icon w-[16px] h-[16px] !text-[16px] !leading-[16px]">edit</i>
             </button>
             <button mat-icon-button (click)="disableBackgroundVideo(asset)" class="max-w-[16px]">
-              <img *ngIf="asset.status === AssetStatus.SHOWING" src="/assets/images/icons/eye-off.svg" />
-              <img *ngIf="asset.status === AssetStatus.DISABLED" src="/assets/images/icons/eye.svg" />
+              <img *ngIf="asset.status === AssetStatus.DISABLED" src="/assets/images/icons/eye-off.svg" />
+              <img *ngIf="asset.status === AssetStatus.SHOWING" src="/assets/images/icons/eye.svg" />
             </button>
             <button mat-icon-button (click)="deleteBackgroundVideo(asset)" color="warn">
               <i class="icon w-[16px] h-[16px] !text-[16px] !leading-[16px]">delete</i>
