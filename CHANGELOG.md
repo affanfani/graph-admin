@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.14.0](https://bitbucket.org/neonmango/graph-admin/compare/v1.13.0...v1.14.0) (2025-05-02)
+
+
+### Features
+
+* add new brushes ([9b25836](https://bitbucket.org/neonmango/graph-admin/commit/9b25836b40218ed94e5becf20f8197b068c7a78d))
+* **GRAP-1086:** updates to the notable view ([6d5eb7c](https://bitbucket.org/neonmango/graph-admin/commit/6d5eb7cafa6776b896357b4a959b8dd1730b82fd))
+* **GRAP-1104:** display thumbnail for old assets ([07b6142](https://bitbucket.org/neonmango/graph-admin/commit/07b6142c9f6dff0d64464daeb828fa46c8284f40))
+* **GRAP-1104:** display thumbnail for old assets ([cdb98ec](https://bitbucket.org/neonmango/graph-admin/commit/cdb98ec78e0bed628e7a4f3716a2648a032d4d69))
+* **GRAP-1104:** display thumbnail for old assets ([0b23af1](https://bitbucket.org/neonmango/graph-admin/commit/0b23af16d78bff50207d4e713e7f9daf7622176b))
+* **GRAP-1104:** display thumbnail for old assets ([03f589a](https://bitbucket.org/neonmango/graph-admin/commit/03f589a086b41961c64bdf6324d841a577437d24))
+* **GRAP-1113:** coupon for a notable ([e3ffd3b](https://bitbucket.org/neonmango/graph-admin/commit/e3ffd3b79ec0d3f431d62a42f92f2174ad6694fc))
+
+
+### Bug Fixes
+
+* typeScript error by adding textureUrl to BrushDefinition type ([97c3ac0](https://bitbucket.org/neonmango/graph-admin/commit/97c3ac0e9a0c4fce81489173056755dcee92c0af))
+
 ## [1.13.0](https://bitbucket.org/tapptitude/graph-admin/compare/v1.12.0...v1.13.0) (2023-12-15)
 
 
