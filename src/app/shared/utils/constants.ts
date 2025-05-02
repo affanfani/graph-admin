@@ -69,5 +69,19 @@ export class Constants {
       thumbnailUrl: 'images/brushes/emerald.png',
       type: AssetType.brushDefinition,
     },
+    {
+      _id: BrushType.WHITE_SILVER,
+      name: BrushType.WHITE_SILVER,
+      thumbnailUrl: 'images/brushes/white_silver.png',
+      textureUrl: 'images/textures/white_silver.png',
+      type: AssetType.brushDefinition,
+    },
+    {
+      _id: BrushType.BLACK_SILVER,
+      name: BrushType.BLACK_SILVER,
+      thumbnailUrl: 'images/brushes/black_silver.png',
+      textureUrl: 'images/textures/black_silver.png',
+      type: AssetType.brushDefinition,
+    },
   ];
 }
