@@ -4,6 +4,7 @@ export type BrushDefinition = {
   _id: string;
   name: BrushType;
   thumbnailUrl: string;
+  textureUrl?: string;
   type: AssetType.brushDefinition;
 };
 
