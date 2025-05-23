@@ -24,8 +24,6 @@ export enum BrushType {
   SILVER = 'Silver',
   ROYAL_BLUE = 'Royal blue',
   EMERALD = 'Emerald',
-  WHITE_SILVER = 'White Silver',
-  BLACK_SILVER = 'Black Silver'
 }
 
 export enum AssetTab {
