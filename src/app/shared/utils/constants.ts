@@ -4,7 +4,6 @@ export type BrushDefinition = {
   _id: string;
   name: BrushType;
   thumbnailUrl: string;
-  textureUrl?: string;
   type: AssetType.brushDefinition;
 };
 
@@ -68,20 +67,6 @@ export class Constants {
       _id: BrushType.EMERALD,
       name: BrushType.EMERALD,
       thumbnailUrl: 'images/brushes/emerald.png',
-      type: AssetType.brushDefinition,
-    },
-    {
-      _id: BrushType.WHITE_SILVER,
-      name: BrushType.WHITE_SILVER,
-      thumbnailUrl: 'images/brushes/white_silver.png',
-      textureUrl: 'images/textures/white_silver.png',
-      type: AssetType.brushDefinition,
-    },
-    {
-      _id: BrushType.BLACK_SILVER,
-      name: BrushType.BLACK_SILVER,
-      thumbnailUrl: 'images/brushes/black_silver.png',
-      textureUrl: 'images/textures/black_silver.png',
       type: AssetType.brushDefinition,
     },
   ];
