@@ -78,8 +78,11 @@ export interface Notable extends BaseUser {
   email: string;
   emails?: string[]; // deprecated - it was in initial implementation
   bio: string;
+  introVideoBackgroundName?:string,
   introVideoKey?: string;
   introVideoUrl?: string;
+  signatureKey?:string;
+  introVideoThumbnailUrl?:string;
   soundtracksKeys?: NotableAsset[]; // only for adding
   soundtracks?: NotableAssetDisplayed[];
   backgroundVideosKeys?: NotableAsset[]; // only for adding
@@ -89,6 +92,7 @@ export interface Notable extends BaseUser {
   deviceVerification?: DeviceVerification;
   maxGraphRequestsCount?: number | null;
   availableForSigning: NotableAvailableForSigningStatus;
+  introVideoThumbnailKey:string;
   graphs?: Request[];
   introVideoAssets?: GraphAssets;
   stats: { activeRequests: number; fulfilledRequests: number; declinedRequests: number, expiredRequests: number};

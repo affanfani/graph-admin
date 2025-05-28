@@ -22,6 +22,7 @@ import { NotableIntroVideoAssetsComponent } from './overview-notable/overview-us
 import { NotableSelectAssetDialogComponent } from './overview-notable/overview-user-profile-notable/notable-select-asset-dialog/notable-select-asset-dialog.component';
 import { NotableVerificationPicturesComponent } from './overview-notable/overview-user-profile-notable/notable-verification-pictures/notable-verification-pictures.component';
 import { OverviewApplicantsComponent } from './overview-applicants/overview-applicants.component';
+import { NotableRequestComponent } from './overview-notable/overview-user-profile-notable/notable-intro-video-assets/notable-request-table/notable-request-table.component';
 @NgModule({
   declarations: [
     OverviewComponent,
@@ -40,6 +41,7 @@ import { OverviewApplicantsComponent } from './overview-applicants/overview-appl
     NotableBrushesComponent,
     DeviceVerificationDialogComponent,
     NotableIntroVideoAssetsComponent,
+    NotableRequestComponent,
     NotableSelectAssetDialogComponent,
     NotableVerificationPicturesComponent,
     OverviewApplicantsComponent,

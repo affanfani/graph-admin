@@ -32,8 +32,12 @@ export class RequestService extends CrudService<Request> {
     return pagedData;
   }
 
-  async getNotableRequests(notableId: string) {
-    return firstValueFrom(this.http.get<PagedResponse<Request>>(`${this.endpoint}/notable/${notableId}`));
+  async getNotableRequests(notableId: string, params?: TableQueryParams) {
+    return firstValueFrom(
+      this.http.get<PagedResponse<Request>>(`${this.endpoint}/notable/${notableId}`, {
+        params: params || {} 
+      })
+    );
   }
 
   async refund(requestId: string) {
