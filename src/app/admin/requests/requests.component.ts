@@ -12,6 +12,8 @@ import { ConfirmationService } from 'src/app/shared/services/confirmation.servic
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import { OverlayPictureService } from 'src/app/shared/services/overlay-picture.service';
 import { DeclineReportDialogComponent } from 'src/app/shared/components/decline-report-dialog/decline-report-dialog.component';
+import * as JSZip from 'jszip';
+import { saveAs } from 'file-saver';
 
 @UntilDestroy()
 @Component({
@@ -28,10 +30,12 @@ import { DeclineReportDialogComponent } from 'src/app/shared/components/decline-
 })
 export class RequestsComponent extends DataTableComponent<Request> implements OnInit {
   exportLoading = false;
+  downloadLoading = false;
   error: any;
   statusEntity = StatusEntity;
   sortColumnType = SortColumnType;
   displayedColumns = [
+    'select',
     'orderId',
     'clientName',
     'notableName',
@@ -97,6 +101,7 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
 
       const columns = [
         'user.fullName',
+        'user.email',
         'numericId',
         'notable.fullName',
         'status',
@@ -110,6 +115,7 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
       ];
       const headers = [
         'Client name',
+        'Client email',
         'Order ID',
         'Notable Name',
         'Status',
@@ -135,6 +141,46 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
       this.error = error;
     } finally {
       this.exportLoading = false;
+    }
+  }
+
+  async downloadGraphs() {
+    try {
+      this.downloadLoading = true;
+  
+      const files: { blob: Blob; filename: string }[] = [];
+  
+      for (const item of this.selectedItems) {
+        const videoUrl = item.graph?.videoUrl;
+  
+        if (videoUrl) {
+          const response = await fetch(videoUrl);
+          const blob = await response.blob();
+          const filename = item.background?.name || 'video.mp4';
+          files.push({ blob, filename });
+        }
+      }
+  
+      if (files.length === 1) {
+        // Download single file directly
+        const { blob, filename } = files[0];
+        saveAs(blob, filename);
+      } else if (files.length > 1) {
+        // Zip and download
+        const zip = new JSZip();
+        for (const file of files) {
+          zip.file(file.filename, file.blob);
+        }
+        const zipBlob = await zip.generateAsync({ type: 'blob' });
+        saveAs(zipBlob, 'videos.zip');
+      } else {
+        // No valid video files
+        this.error = 'No downloadable video files found.';
+      }
+    } catch (error) {
+      this.error = error;
+    } finally {
+      this.downloadLoading = false;
     }
   }
 
