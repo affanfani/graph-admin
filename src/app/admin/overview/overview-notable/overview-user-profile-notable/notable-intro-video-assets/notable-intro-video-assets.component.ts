@@ -37,12 +37,13 @@ export class NotableIntroVideoAssetsComponent implements OnInit {
 
   ngOnChanges(changes: SimpleChanges): void {
 
+    console.log("notable",this.notable)
     if (changes['notable'] && this.notable) {
       this.introVideoPreviewAsset = {
         url: this.notable.introVideoUrl,
         thumbnailUrl: this.notable.introVideoThumbnailUrl,
         type: AssetType.backgroundVideo,
-        name: 'Intro Video',
+        name: 'First Intro Video',
         key: this.notable.signatureKey,
       };
     }

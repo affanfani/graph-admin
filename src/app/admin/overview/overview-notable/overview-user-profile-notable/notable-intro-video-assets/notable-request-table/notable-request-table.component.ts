@@ -11,7 +11,7 @@ import {
   RequestStatus,
 } from 'src/app/shared/models/request';
 import { RequestService } from 'src/app/shared/services/request.service';
-import { AssetType } from 'src/app/shared/models/asset';
+import { AssetStatus, AssetType } from 'src/app/shared/models/asset';
 import {
   animate,
   state,
@@ -26,6 +26,8 @@ import { Inject } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { TableQueryParams } from 'src/app/shared/models/table-query-params';
 import { PagedResponse } from 'src/app/shared/models/paged-response';
+import { AssetResponseDto } from 'src/app/shared/services/assets.service';
+import { Notable } from 'src/app/shared/models/notable';
 
 
 @UntilDestroy()
@@ -61,8 +63,10 @@ export class NotableRequestComponent extends DataTableComponent<Request> impleme
   RequestPaymentStatus = RequestPaymentStatus;
   GraphType = GraphType;
   RequestStatus = RequestStatus;
+  isFirstVideo:boolean;
+  selectedRow: any = null;
 
-  selectedRow: Request | null = null;
+  topAsset: AssetResponseDto;
 
   constructor(
     private requestService: RequestService,
@@ -83,17 +87,37 @@ export class NotableRequestComponent extends DataTableComponent<Request> impleme
   
     super.ngOnInit();
     await this.reloadData();
-  
+
     const introVideoKey = this.dialogData?.notable?.introVideoKey;
+    const key = this.dialogData.notable?.introVideoAssets?.firstIntroVideoUrl
+    const thumbnailUrl =
+      this.dialogData.notable?.introVideoAssets?.firstIntroVideoThumbnailUrl
+
+    if (key && thumbnailUrl) {
+      this.topAsset = {
+        key,
+        thumbnailUrl,
+        status: AssetStatus.SHOWING,
+        type: AssetType.backgroundVideo,
+      };
+    }
 
     if (this.data && this.data.length > 0) {
       // Try to find the one with matching graph.videoKey
+      
       const matchIndex = this.data.findIndex(
         req => req.graph?.videoKey && req.graph.videoKey === introVideoKey
       );
   
+      
+      
       if (matchIndex > -1) {
         const [matchingRequest] = this.data.splice(matchIndex, 1);
+        if(matchingRequest.graph.videoKey===this.dialogData.notable.introVideoAssets.firstIntroVideoKey)
+        {
+          this.isFirstVideo=true;
+          return;
+        }
         this.data.unshift(matchingRequest);
         this.selectedRow = matchingRequest;
         this.setExpandedRow(matchingRequest);
@@ -117,11 +141,35 @@ export class NotableRequestComponent extends DataTableComponent<Request> impleme
 
 
   onSelectRow(row: Request): void {
-    this.selectedRow = row;
+    this.selectedRow = {
+      notableId: row.notableId,
+      assets:{
+        introVideoKey: row.graph.videoKey,
+        introVideoThumbnailKey:row.graph.thumbnailKey,
+        graphId:row.graph._id
+      }
+    };
+  }
+
+  resetToOriginal() {
+    this.selectedRow = {
+      notableId: this.dialogData.notable._id,
+      assets:{
+        introVideoKey: this.dialogData.notable.introVideoAssets.firstIntroVideoKey,
+        introVideoThumbnailKey: this.dialogData.notable.introVideoAssets.firstIntroVideoThumbnailKey,
+        introVideoMuxPlaybackId: this.dialogData.notable.introVideoMuxPlaybackId,
+        introVideoMuxPlaybackPolicy: this.dialogData.notable.introVideoMuxPlaybackPolicy,
+        introVideoMuxPlaybackStatus: this.dialogData.notable.introVideoMuxPlaybackStatus,
+      }
+    };
+    this.notableService.updateOne(this.selectedRow.notableId,{...this.selectedRow.assets})
+    this.dialogRef.close();
+
   }
 
   assignSelected() {
-    this.notableService.updateOne(this.selectedRow.notableId, { introVideoKey :this.selectedRow.graph.videoKey,introVideoThumbnailKey:this.selectedRow.graph.thumbnailKey});
+    this.notableService.updateOne(this.selectedRow.notableId, { ...this.selectedRow.assets});
+    this.isFirstVideo=false;
     this.dialogRef.close();
   }
   

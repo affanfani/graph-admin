@@ -75,6 +75,7 @@ export interface Notable extends BaseUser {
   graphWithVoiceOverPrice?: number; // in cents
   noteTakePercent: number;
   brokerTakePercent: number;
+  graphId?:string;
   email: string;
   emails?: string[]; // deprecated - it was in initial implementation
   bio: string;
