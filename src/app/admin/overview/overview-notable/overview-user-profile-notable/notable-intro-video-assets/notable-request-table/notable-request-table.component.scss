@@ -101,3 +101,11 @@
     }
   }
 }
+
+.asset-preview {
+  margin-top: auto; // Push preview to bottom if needed
+  p {
+    font-size: 14px;
+    margin-top: 8px;
+  }
+}

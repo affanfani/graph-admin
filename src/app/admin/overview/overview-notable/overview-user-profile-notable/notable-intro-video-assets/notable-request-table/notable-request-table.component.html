@@ -10,6 +10,26 @@
       </button>
     </div>
 
+    <div *ngIf="topAsset" class="asset-preview flex items-center gap-6 mb-6">
+      <div
+        class="is-video shadow-md overflow-hidden"
+      >
+        <app-asset
+          [givenAsset]="topAsset"
+          [isDisplayedOnTable]="true"
+          class="w-full h-auto block"
+        ></app-asset>
+      </div>
+    
+      <button
+        (click)="resetToOriginal()"
+        [disabled]="isFirstVideo"
+        class="px-5 py-2 text-base font-semibold rounded-lg border border-gray-300 bg-white text-gray-700 hover:bg-gray-100 hover:shadow-md transition-shadow duration-200"
+      >
+        Reset to Original
+      </button>
+    </div>
+
     <div class="table-container">
       <table
         mat-table
