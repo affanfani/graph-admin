@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.16.0](https://bitbucket.org/neonmango/graph-admin/compare/v1.15.0...v1.16.0) (2025-06-04)
+
+
+### Features
+
+* download graphs on order page ([4c1f2b6](https://bitbucket.org/neonmango/graph-admin/commit/4c1f2b6290d2e33d19f8e8023d8f84f45bb9eadd))
+* **GRAP-1147:** intro video select any intro graph ([0a812d7](https://bitbucket.org/neonmango/graph-admin/commit/0a812d799102cbfad6f6ab8c952da6355d9bbca3))
+* **GRAP-1147:** reset to orignal button and mux id's ([842e584](https://bitbucket.org/neonmango/graph-admin/commit/842e5844df013e6ed4fbb197261c47eac4824469))
+
 ## [1.15.0](https://bitbucket.org/neonmango/graph-admin/compare/v1.13.0...v1.15.0) (2025-05-02)
 
 

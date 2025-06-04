@@ -1,0 +1,167 @@
+  <section class="table-wrapper" [appLoading]="isLoading">
+
+    <!-- Top Controls -->
+    <div class="flex items-center justify-between mb-4 top-controls">
+      <button mat-raised-button color="primary" (click)="assignSelected()" [disabled]="!selectedRow">
+        Assign
+      </button>
+      <button>
+        <img src="/assets/images/icons/close.svg" matTooltip="Cancel" (click)="onClose()" class="cursor-pointer" />
+      </button>
+    </div>
+
+    <div *ngIf="topAsset" class="asset-preview flex items-center gap-6 mb-6">
+      <div
+        class="is-video shadow-md overflow-hidden"
+      >
+        <app-asset
+          [givenAsset]="topAsset"
+          [isDisplayedOnTable]="true"
+          class="w-full h-auto block"
+        ></app-asset>
+      </div>
+    
+      <button
+        (click)="resetToOriginal()"
+        [disabled]="isFirstVideo"
+        class="px-5 py-2 text-base font-semibold rounded-lg border border-gray-300 bg-white text-gray-700 hover:bg-gray-100 hover:shadow-md transition-shadow duration-200"
+      >
+        Reset to Original
+      </button>
+    </div>
+
+    <div class="table-container">
+      <table
+        mat-table
+        matSort
+        [dataSource]="data"
+        [matSortActive]="activeSort"
+        [matSortDirection]="activeSortDirection"
+        multiTemplateDataRows
+      >
+
+        <!-- Radio Button Selection Column -->
+        <ng-container matColumnDef="select">
+          <th mat-header-cell *matHeaderCellDef></th>
+          <td mat-cell *matCellDef="let row">
+            <mat-radio-button
+            [value]="row"
+            [checked]="selectedRow?._id === row._id"
+            (change)="onSelectRow(row)"
+            name="rowSelection"
+          ></mat-radio-button>
+          
+          </td>
+        </ng-container>
+
+        <!-- Existing Columns Below (Unchanged except for header-cell -> th fix) -->
+
+        <!-- Client Name Column -->
+        <ng-container matColumnDef="clientName">
+          <th mat-header-cell *matHeaderCellDef>
+            <app-sort-by-column-name
+              [queryParams]="queryParams"
+              [setQueryParams]="setQueryParams"
+              columnName="clientName"
+              columnDisplayName="Client"
+              [sortColumnTypeInput]="sortColumnType.ALPHABETICAL"
+            ></app-sort-by-column-name>
+          </th>
+          <td mat-cell *matCellDef="let row" class="flex flex-col gap-1 min-h-[40px] !py-1">
+            <p class="text-[12px] font-semibold leading-4 m-0">{{ row.user?.fullName }}</p>
+            <p class="text-[12px] leading-4 m-0">{{ row.user?.email }}</p>
+          </td>
+        </ng-container>
+
+        <!-- Order ID Column -->
+        <ng-container matColumnDef="orderId">
+          <th mat-header-cell *matHeaderCellDef>Order ID</th>
+          <td mat-cell *matCellDef="let row">
+            <p class="text-primary text-[12px] leading-5 font-medium">{{ row.numericId }}</p>
+          </td>
+        </ng-container>
+
+        <!-- Notable Name Column -->
+        <ng-container matColumnDef="notableName">
+          <th mat-header-cell *matHeaderCellDef class="min-w-[200px]">
+            <app-sort-by-column-name
+              [queryParams]="queryParams"
+              [setQueryParams]="setQueryParams"
+              columnName="notableName"
+              columnDisplayName="Notable Name"
+              [sortColumnTypeInput]="sortColumnType.ALPHABETICAL"
+            ></app-sort-by-column-name>
+          </th>
+          <td mat-cell *matCellDef="let row">
+            <div *ngIf="row.notable" class="user-image fit-content" [routerLink]="['/admin/overview/notable', row.notable?._id]">
+              <app-avatar
+                width="24"
+                height="24"
+                [type]="'circle'"
+                [initialsFontSize]="'12px'"
+                [src]="row.notable.profilePictureUrl"
+                [userFullName]="row.notable.fullName || ''"
+              ></app-avatar>
+              <p class="name-display">{{ row.notable?.fullName }}</p>
+            </div>
+            <p *ngIf="!row.notable" style="font-size: 12px">Deleted notable</p>
+          </td>
+        </ng-container>
+
+        <!-- Order Date Column -->
+        <ng-container matColumnDef="orderDate">
+          <th mat-header-cell *matHeaderCellDef class="min-w-[130px]">
+            <app-sort-by-column-name
+              [queryParams]="queryParams"
+              [setQueryParams]="setQueryParams"
+              columnName="createdAt"
+              columnDisplayName="Order date"
+              [sortColumnTypeInput]="sortColumnType.DATE"
+            ></app-sort-by-column-name>
+          </th>
+          <td mat-cell *matCellDef="let row">
+            <p class="p-0 min-w-[120px] text-[12px] leading-4 text-secondary">  {{ row.createdAt | date: 'medium' }}</p>
+          </td>
+        </ng-container>
+
+        <!-- Preview Column -->
+        <ng-container matColumnDef="preview">
+          <th mat-header-cell *matHeaderCellDef class="min-w-[100px] max-h-[46px]">Preview</th>
+          <td mat-cell *matCellDef="let row" class="background-icon-preview-expand max-h-[46px] overflow-hidden">
+            <ng-container
+              *ngIf="
+                row.graph && {
+                  key: row.graph.videoUrl,
+                  type: AssetType.backgroundVideo,
+                  name: row.name,
+                  status: row.status,
+                  thumbnailUrl: row.graph.thumbnailUrl
+                } as variableAsset
+              "
+            >
+              <app-asset [givenAsset]="variableAsset" [isDisplayedOnTable]="true"> </app-asset>
+            </ng-container>
+          </td>
+        </ng-container>
+
+        <!-- Row Definitions -->
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr
+          mat-row
+          *matRowDef="let element; columns: displayedColumns"
+          class="cursor-pointer for-expand-element-row"
+          [class.expandeded-row]="expandedElement === element"
+          (click)="expandedElement = expandedElement === element ? null : element"
+        ></tr>
+
+      </table>
+    </div>
+
+    <!-- Paginator -->
+    <mat-paginator
+      [length]="dataLength"
+      [pageIndex]="activePage"
+      [pageSize]="activeLength"
+      [pageSizeOptions]="pageSizeOptions"
+    ></mat-paginator>
+  </section>

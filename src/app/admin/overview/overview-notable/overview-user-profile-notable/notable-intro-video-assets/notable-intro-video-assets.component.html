@@ -5,50 +5,79 @@
 
   <app-error [error]="error"></app-error>
 
-  <div class="intro-assets-wrapper">
-    <section [appLoading]="isLoading && loadingAssetType === AssetType.backgroundVideo">
+  <div class="asset-row-wrapper">
+    <!-- Only show this section if introVideoPreviewAsset exists -->
+    <section
+      *ngIf="introVideoPreviewAsset?.key"
+      class="single-asset-section"
+      [appLoading]="isLoading && loadingAssetType === AssetType.backgroundVideo"
+    >
       <div class="title">
-        <h2>Video</h2>
-        <button (click)="selectAsset(AssetType.backgroundVideo)">Edit</button>
+        <h2>Current Video</h2>
+        <button (click)="viewOrders()">Edit</button>
       </div>
 
-      <p *ngIf="!notable.introVideoAssets?.background; else background" class="empty-asset">No background selected.</p>
-      <ng-template #background>
-        <div class="asset-preview">
-          <app-asset-preview [asset]="notable.introVideoAssets.background" class="is-video"></app-asset-preview>
-          <p>{{ notable.introVideoAssets.background.name }}</p>
-        </div>
-      </ng-template>
-    </section>
-
-    <section [appLoading]="isLoading && loadingAssetType === AssetType.brushDefinition">
-      <div class="title">
-        <h2>Brush</h2>
-        <button (click)="selectAsset(AssetType.brushDefinition)">Edit</button>
+      <div class="asset-preview">
+        <app-asset-preview [asset]="introVideoPreviewAsset" class="is-video"></app-asset-preview>
+        <p>{{ notable.introVideoBackgroundName }} </p>
       </div>
-
-      <p *ngIf="!notable.introVideoAssets?.brushType; else brush" class="empty-asset">No brush selected.</p>
-      <ng-template #brush>
-        <div class="asset-preview">
-          <app-asset-preview [asset]="notable.introVideoAssets.brush"></app-asset-preview>
-          <p>{{ notable.introVideoAssets.brush.name }}</p>
-        </div>
-      </ng-template>
     </section>
 
-    <section [appLoading]="isLoading && loadingAssetType === 'audio'">
-      <div class="title">
-        <h2>Soundtrack</h2>
-        <button (click)="selectAsset(AssetType.audio)">Edit</button>
+    <div class="onboarding-assets-box">
+      <h3 class="onboarding-assets-title">Onboarding Assets</h3>
+
+      <div class="onboarding-assets-grid">
+        <section [appLoading]="isLoading && loadingAssetType === AssetType.backgroundVideo">
+          <div class="title">
+            <h2>Video</h2>
+            <button (click)="selectAsset(AssetType.backgroundVideo)">Edit</button>
+          </div>
+
+          <p *ngIf="!notable.introVideoAssets?.background; else background2" class="empty-asset">
+            No background selected.
+          </p>
+          <ng-template #background2>
+            <div class="asset-preview">
+              <app-asset-preview [asset]="notable.introVideoAssets.background" class="is-video"></app-asset-preview>
+              <p>{{ notable.introVideoAssets.background.name }}</p>
+            </div>
+          </ng-template>
+        </section>
+
+        <section [appLoading]="isLoading && loadingAssetType === AssetType.brushDefinition">
+          <div class="title">
+            <h2>Brush</h2>
+            <button (click)="selectAsset(AssetType.brushDefinition)">Edit</button>
+          </div>
+
+          <p *ngIf="!notable.introVideoAssets?.brushType; else brush" class="empty-asset">
+            No brush selected.
+          </p>
+          <ng-template #brush>
+            <div class="asset-preview">
+              <app-asset-preview [asset]="notable.introVideoAssets.brush"></app-asset-preview>
+              <p>{{ notable.introVideoAssets.brush.name }}</p>
+            </div>
+          </ng-template>
+        </section>
+
+        <section [appLoading]="isLoading && loadingAssetType === 'audio'">
+          <div class="title">
+            <h2>Soundtrack</h2>
+            <button (click)="selectAsset(AssetType.audio)">Edit</button>
+          </div>
+
+          <p *ngIf="!notable.introVideoAssets?.soundtrack; else soundtrack" class="empty-asset">
+            No soundtrack selected.
+          </p>
+          <ng-template #soundtrack>
+            <div class="asset-preview">
+              <app-asset-preview [asset]="notable.introVideoAssets.soundtrack"></app-asset-preview>
+              <p>{{ notable.introVideoAssets.soundtrack.name }}</p>
+            </div>
+          </ng-template>
+        </section>
       </div>
-
-      <p *ngIf="!notable.introVideoAssets?.soundtrack; else soundtrack" class="empty-asset">No soundtrack selected.</p>
-      <ng-template #soundtrack>
-        <div class="asset-preview">
-          <app-asset-preview [asset]="notable.introVideoAssets.soundtrack"></app-asset-preview>
-          <p>{{ notable.introVideoAssets.soundtrack.name }}</p>
-        </div>
-      </ng-template>
-    </section>
+    </div>
   </div>
 </div>

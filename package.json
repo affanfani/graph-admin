@@ -1,6 +1,6 @@
 {
   "name": "graph-admin",
-  "version": "1.15.0",
+  "version": "1.16.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve --open",
@@ -38,7 +38,9 @@
     "@sentry/tracing": "^7.28.1",
     "angularx-qrcode": "^13.0.15",
     "dayjs": "^1.10.5",
+    "file-saver": "^2.0.5",
     "include-media": "^1.4.10",
+    "jszip": "^3.10.1",
     "libphonenumber-js": "^1.10.11",
     "ng-recaptcha": "^9.0.0",
     "ngx-lightbox": "^2.6.2",

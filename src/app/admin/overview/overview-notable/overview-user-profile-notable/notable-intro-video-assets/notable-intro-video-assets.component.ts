@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, SimpleChanges } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { take } from 'rxjs';
 import { AssetType } from '../../../../../shared/models/asset';
@@ -7,6 +7,7 @@ import { AssetResponseDto } from '../../../../../shared/services/assets.service'
 import { NotableService } from '../../../../../shared/services/notable.service';
 import { BrushDefinition } from '../../../../../shared/utils/constants';
 import { NotableSelectAssetDialogComponent } from '../notable-select-asset-dialog/notable-select-asset-dialog.component';
+import { NotableRequestComponent } from './notable-request-table/notable-request-table.component';
 
 @Component({
   selector: 'app-notable-intro-video-assets',
@@ -21,10 +22,59 @@ export class NotableIntroVideoAssetsComponent implements OnInit {
   isLoading = false;
   loadingAssetType: AssetType;
   error: any;
-
+  currentIntroVideo: AssetResponseDto | null = null;
+  introVideoPreviewAsset: AssetResponseDto;
   constructor(private dialog: MatDialog, private notableService: NotableService) {}
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    const videoKey = this.notable?.introVideoAssets.background.backgroundIntroKey;
+    if (videoKey && this.notable.backgrounds?.length) {
+      this.currentIntroVideo = this.notable.backgrounds.find(bg => bg.backgroundIntroKey === videoKey) || null;
+    }
+    this.createIntroVideoAsset(); 
+  }
+
+
+  ngOnChanges(changes: SimpleChanges): void {
+
+    console.log("notable",this.notable)
+    if (changes['notable'] && this.notable) {
+      this.introVideoPreviewAsset = {
+        url: this.notable.introVideoUrl,
+        thumbnailUrl: this.notable.introVideoThumbnailUrl,
+        type: AssetType.backgroundVideo,
+        name: 'First Intro Video',
+        key: this.notable.signatureKey,
+      };
+    }
+  }
+  
+  createIntroVideoAsset() {
+    if (!this.notable) return;
+
+    this.introVideoPreviewAsset = {
+      url: this.notable.introVideoUrl,
+      thumbnailUrl: this.notable.introVideoThumbnailUrl,
+      type: AssetType.backgroundVideo,
+      name: this.notable.introVideoBackgroundName,
+      key: this.notable.signatureKey
+    };
+  }
+
+  viewOrders() {
+    this.dialog.open(NotableRequestComponent, {
+      data: {
+        deviceVerification: this.notable.deviceVerification,  
+        notableName: this.notable.fullName,
+        notable: this.notable,
+      },
+      width: '80%',
+      height: '620px',
+      maxWidth: '95vw',
+      maxHeight: '90vh',
+      autoFocus: false,
+    });
+  }
 
   selectAsset(assetType: AssetType) {
     this.dialog
