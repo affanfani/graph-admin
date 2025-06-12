@@ -69,8 +69,12 @@ export interface DeviceVerification {
 export interface Notable extends BaseUser {
   status: NotableStatus;
   profession: string;
+  preferredUrlHandle:string;
   phone: string;
   handle: string;
+  applicantProfilePictureUrl:string;
+  notableSceneAssets:NotableSceneAsset[];
+  applicantAssets:ApplicantSceneAsset[];
   graphPrice: number; // in cents
   graphWithVoiceOverPrice?: number; // in cents
   noteTakePercent: number;
@@ -110,3 +114,17 @@ export enum NotableProfession {
   singer = 'singer',
   producer = 'producer',
 }
+
+export interface ApplicantSceneAsset {
+  _id: string;
+  applicantSceneAssetKey: string;
+  applicantSceneAssetUrl: string;
+  mimetype:string;
+}
+
+export interface NotableSceneAsset {
+  notableSceneAssetKey: string;
+
+  notableSceneAssetUrl?: string;
+}
+
