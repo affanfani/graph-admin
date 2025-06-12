@@ -15,6 +15,7 @@ export enum AssetType {
   soundtrackCategory = 'soundtrackCategory', // enforced
   backgroundIntroVideo = 'backgroundIntroVideo',
   backgroundOutroVideo = 'backgroundOutroVideo',
+  unassignedScenes = "unassignedScenes"
 }
 
 export enum BrushType {

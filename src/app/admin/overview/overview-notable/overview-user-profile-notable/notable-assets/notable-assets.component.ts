@@ -54,6 +54,12 @@ export class NotableAssetsComponent implements OnInit, OnChanges {
         this.emptyAssetsText = 'There are no custom brushes ';
         this.assetsToDisplay = this.notable?.brushes;
         break;
+        case AssetType.unassignedScenes:
+          this.headerText = 'Unassigned Scenes';
+          this.emptyAssetsText = 'There are no unassigned scenes ';
+          this.assetsToDisplay = this.notable?.brushes;
+          break;
+  
 
       default:
         break;
