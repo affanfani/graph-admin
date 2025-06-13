@@ -1,42 +1,50 @@
 <div class="flex flex-col w-full gap-4 custom-assets-wrapper">
+  <!-- Header and Upload Button -->
   <div class="flex items-center justify-between">
     <p class="text-lg font-semibold">{{ headerText }}</p>
+    <button
+      class="font-semibold text-[14px] leading-[20px] text-[#bd884b]"
+      (click)="openUploadDialog()"
+    >
+    <span>Upload</span>
+    </button>
   </div>
 
+  <!-- Asset Grid -->
   <div *ngIf="assetsToDisplay?.length" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
     <ng-container *ngFor="let asset of assetsToDisplay; index as i">
       <div class="rounded-xl overflow-hidden shadow-sm border border-gray-200 relative group bg-white">
-        <!-- Video or image preview -->
-        <ng-container *ngIf="asset.notableSceneAssetUrl">
+
+        <!-- Fixed-size preview container -->
+        <div class="relative w-full aspect-video bg-gray-100">
+          <!-- Video Preview -->
           <video
             *ngIf="asset.mimetype?.startsWith('video/')"
             [src]="asset.notableSceneAssetUrl"
             controls
-            class="w-full h-auto"
+            class="absolute inset-0 w-full h-full object-cover"
           ></video>
-        
+
+          <!-- Image Preview -->
           <img
             *ngIf="asset.mimetype?.startsWith('image/')"
             [src]="asset.notableSceneAssetUrl"
             alt="Scene Asset"
-            class="w-full h-auto object-cover"
+            class="absolute inset-0 w-full h-full object-cover"
           />
-        </ng-container>
-        
+        </div>
 
         <!-- Action buttons -->
         <div
           class="absolute top-2 right-2 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-150"
         >
-          
-        <!-- Download button (replaces the <a download>) -->
           <button
-          mat-icon-button
-          class="bg-white rounded-full shadow p-1"
-          title="Download"
-          (click)="downloadAsset(asset.notableSceneAssetUrl, asset.notableSceneAssetKey || 'asset', asset.mimetype)"
+            mat-icon-button
+            class="bg-white rounded-full shadow p-1"
+            title="Download"
+            (click)="downloadAsset(asset.notableSceneAssetUrl, asset.notableSceneAssetKey || 'asset', asset.mimetype)"
           >
-          <i class="icon text-gray-700">download</i>
+            <i class="icon text-gray-700">download</i>
           </button>
 
           <button
@@ -48,13 +56,21 @@
           >
             <i class="icon text-red-600">delete</i>
           </button>
-
         </div>
       </div>
     </ng-container>
   </div>
 
+  <!-- Empty state -->
   <p class="no-assets text-sm text-gray-500" *ngIf="!assetsToDisplay?.length">
     {{ emptyAssetsText }}
   </p>
+
+  <!-- Upload modal -->
+  <app-upload-modal
+    [isOpen]="isUploadModalOpen"
+    (closeModal)="closeUploadModal()"
+    [notable]="notable"
+    (fileUploaded)="onFileUploaded($event)"
+  ></app-upload-modal>
 </div>

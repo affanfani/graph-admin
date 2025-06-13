@@ -9,6 +9,7 @@ import {
   NotableAvailableForSigningStatus,
   NotableProfession,
   NotableStatus,
+  NotableSceneAsset
 } from 'src/app/shared/models/notable';
 import { NotableService } from 'src/app/shared/services/notable.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
@@ -76,7 +77,7 @@ export class AddOrEditNotableComponent {
   separatorKeysCodes: number[] = [ENTER, COMMA];
   isEmailFieldTouched = false;
   profilePictureFile: FileDetails;
-  applicantAssets:ApplicantSceneAsset[];
+  applicantAssets:(ApplicantSceneAsset | NotableSceneAsset)[];
   introVideoFile: FileDetails;
   // backgroundVideosFiles: FileDetails[] = [];
   hasChangedAssets = {
@@ -106,11 +107,15 @@ export class AddOrEditNotableComponent {
     
     if (this.editNotableData.mode === 'add') {
       this.mode = 'add';
+      console.log("mode?",this.mode)
+
       return;
     }
 
     if (this.editNotableData.mode === 'add-application') {
       this.mode = 'add-application';
+      console.log("mode?",this.mode)
+      console.log("this is edit notable data in add-application mode",this.editNotableData)
       this.notable = {
         fullName: this.editNotableData.applicant.fullName,
         firstName: this.editNotableData.applicant.fullName.split(' ')[0],
@@ -127,6 +132,7 @@ export class AddOrEditNotableComponent {
         notableSceneAssets:this.editNotableData.applicant?.applicantAssets?.map(asset => ({
             notableSceneAssetKey: asset.applicantSceneAssetKey,
             notableSceneAssetUrl: asset.applicantSceneAssetUrl,
+            mimetype:asset.mimetype,
           })) || [],
       };
       this.profilePictureFile=null;
@@ -147,7 +153,10 @@ export class AddOrEditNotableComponent {
     }
 
     this.mode = 'edit';
+    console.log("mode?",this.mode)
+    console.log("this is edit notable data in edit mode",this.editNotableData)
     this.notable = { ...this.editNotableData.notable };
+    this.applicantAssets=this.editNotableData.notable.notableSceneAssets;
     if (this.notable?.profilePictureUrl) {
       this.profilePictureFile = {
         dataUrl: this.notable.profilePictureUrl,
@@ -161,6 +170,7 @@ export class AddOrEditNotableComponent {
     this.notable.graphPrice = TableUtils.convertCentsToDollars(this.notable.graphPrice);
     this.notable.graphWithVoiceOverPrice = TableUtils.convertCentsToDollars(this.notable.graphWithVoiceOverPrice);
     this.toggleMaxRequestsInput = this.notable.maxGraphRequestsCount != null;
+    console.log("notable",this.notable)
   }
 
   get isSuperadmin() {
@@ -331,6 +341,11 @@ export class AddOrEditNotableComponent {
     }
   }
 
+  getAssetUrl(asset: ApplicantSceneAsset | NotableSceneAsset): string {
+    return (asset as any).applicantSceneAssetUrl || (asset as any).notableSceneAssetUrl || '';
+  }
+
+  
   isImage(mimeType: string): boolean {
     return mimeType.startsWith('image/');
   }
