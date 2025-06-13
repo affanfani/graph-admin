@@ -24,6 +24,7 @@ import { NotableVerificationPicturesComponent } from './overview-notable/overvie
 import { OverviewApplicantsComponent } from './overview-applicants/overview-applicants.component';
 import { NotableRequestComponent } from './overview-notable/overview-user-profile-notable/notable-intro-video-assets/notable-request-table/notable-request-table.component';
 import { NotableUnassigedScenesComponent } from './overview-notable/overview-user-profile-notable/notable-unassigned-scenes/notable-unassigned-scenes.component';
+import { UploadModalComponent } from './overview-notable/overview-user-profile-notable/notable-unassigned-scenes/upload-modal/upload-modal.component';
 @NgModule({
   declarations: [
     OverviewComponent,
@@ -46,7 +47,8 @@ import { NotableUnassigedScenesComponent } from './overview-notable/overview-use
     NotableSelectAssetDialogComponent,
     NotableVerificationPicturesComponent,
     OverviewApplicantsComponent,
-    NotableUnassigedScenesComponent
+    NotableUnassigedScenesComponent,
+    UploadModalComponent
   ],
   imports: [CommonModule, OverviewRoutingModule, SharedModule],
 })

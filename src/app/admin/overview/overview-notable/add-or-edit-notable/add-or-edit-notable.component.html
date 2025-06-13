@@ -128,10 +128,10 @@
           <ng-container *ngFor="let asset of applicantAssets | slice:0:5">
             <div class="asset-box">
               <ng-container *ngIf="isImage(asset.mimetype); else videoBlock">
-                <img [src]="asset.applicantSceneAssetUrl" alt="Unused Asset" />
+                <img [src]="getAssetUrl(asset)" alt="Unused Asset" />
               </ng-container>
               <ng-template #videoBlock>
-                <video [src]="asset.applicantSceneAssetUrl" controls muted></video>
+                <video [src]="getAssetUrl(asset)" controls muted></video>
               </ng-template>
             </div>
           </ng-container>
