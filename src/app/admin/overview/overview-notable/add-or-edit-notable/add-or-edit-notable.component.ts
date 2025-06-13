@@ -4,6 +4,7 @@ import { formatNumber, parseNumber, ParsedNumber } from 'libphonenumber-js';
 
 import { AcceptedMimeTypes, FileDetails } from 'src/app/shared/components/upload/upload.component';
 import {
+  ApplicantSceneAsset,
   Notable,
   NotableAvailableForSigningStatus,
   NotableProfession,
@@ -47,7 +48,8 @@ export class AddOrEditNotableComponent {
     protectedUsername: '',
     protectedPassword: '',
     isPasswordProtected: false,
-    profession: undefined,
+    profession: '',
+    preferredUrlHandle:'',
     phone: undefined,
     email: undefined,
     bio: '',
@@ -74,6 +76,7 @@ export class AddOrEditNotableComponent {
   separatorKeysCodes: number[] = [ENTER, COMMA];
   isEmailFieldTouched = false;
   profilePictureFile: FileDetails;
+  applicantAssets:ApplicantSceneAsset[];
   introVideoFile: FileDetails;
   // backgroundVideosFiles: FileDetails[] = [];
   hasChangedAssets = {
@@ -99,6 +102,8 @@ export class AddOrEditNotableComponent {
     @Inject(MAT_DIALOG_DATA) public editNotableData: AddOrEditNotableProfileDialog,
     private confirmationService: ConfirmationService
   ) {
+
+    
     if (this.editNotableData.mode === 'add') {
       this.mode = 'add';
       return;
@@ -112,7 +117,31 @@ export class AddOrEditNotableComponent {
         lastName: this.editNotableData.applicant.fullName.split(' ').slice(1).join(' '),
         phone: this.editNotableData.applicant.phone,
         email: this.editNotableData.applicant.email,
+        bio: this.editNotableData.applicant.bio,
+        profession: this.editNotableData.applicant.profession,
+        preferredUrlHandle:this.editNotableData.applicant.preferredUrlHandle,
+        applicantProfilePictureUrl:this.editNotableData.applicant.applicantProfilePictureUrl,
+        applicantAssets:this.editNotableData.applicant.applicantAssets,
+        profilePictureKey:this.editNotableData.applicant.applicantProfilePictureKey,
+        handle:this.editNotableData.applicant.preferredUrlHandle,
+        notableSceneAssets:this.editNotableData.applicant?.applicantAssets?.map(asset => ({
+            notableSceneAssetKey: asset.applicantSceneAssetKey,
+            notableSceneAssetUrl: asset.applicantSceneAssetUrl,
+          })) || [],
       };
+      this.profilePictureFile=null;
+      if (this.notable.applicantProfilePictureUrl) {
+        this.profilePictureFile = {
+          dataUrl: this.notable.applicantProfilePictureUrl
+        };
+      }
+      
+      this.applicantAssets = this.notable?.applicantAssets || [];
+
+
+      console.log("ApplicationAssets",this.applicantAssets)
+      console.log("notable",this.notable)
+      console.log("applicant profile picture",this?.profilePictureFile)
       this.toggleMaxRequestsInput = this.notable.maxGraphRequestsCount != null;
       return;
     }
@@ -135,7 +164,7 @@ export class AddOrEditNotableComponent {
   }
 
   get isSuperadmin() {
-    return this.auth.user.type === AdminType.SUPERADMIN;
+    return this.auth.user?.type === AdminType.SUPERADMIN;
   }
 
   async onSubmit() {
@@ -258,14 +287,20 @@ export class AddOrEditNotableComponent {
                 ? null
                 : parseInt(this.notable.maxGraphRequestsCount.toString()),
           });
+
+          console.log("here after api call")
           const newNotableId = newNotable._id;
 
-          if (this.profilePictureFile) {
+          if (this.profilePictureFile?.file) {
             await this.uploadProfilePictureFile(newNotableId);
           }
-          if (this.introVideoFile) {
+          console.log("here after uploading profile")
+
+          if (this.introVideoFile?.file) {
             await this.uploadIntroVideoFile(newNotableId);
           }
+
+          console.log("here after uploading intro")
 
           this.dialog.open(SuccessScreenComponent, {
             width: '100vw',
@@ -295,6 +330,11 @@ export class AddOrEditNotableComponent {
       this.isLoading = false;
     }
   }
+
+  isImage(mimeType: string): boolean {
+    return mimeType.startsWith('image/');
+  }
+  
 
   closeAddOrEditNotable(hasMadeChanges: boolean) {
     document.body.classList.remove('hide-scrollbar');

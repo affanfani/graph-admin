@@ -67,15 +67,14 @@
 
         <div class="item">
           <label for="profession">Profession</label>
-          <ng-select
+          <input
+            type="text"
             [(ngModel)]="notable.profession"
-            [items]="notableProfession"
-            placeholder="Select profession"
+            placeholder="Enter profession"
             name="profession"
             required
-          >
-          </ng-select>
-          <app-input-error>Profession is invalid.</app-input-error>
+            class="profession-input"
+          />
         </div>
         <div *ngIf="mode === 'add' || mode === 'add-application'" class="item">
           <label for="phone">Phone number (optional)</label>
@@ -121,6 +120,24 @@
           ></app-upload>
         </div>
       </div>
+
+      <div class="form-box unused-resources">
+        <p>Unused Resources</p>
+        <div class="item"><label> These are the scenes for Notable </label></div>
+        <div class="unused-assets-grid">
+          <ng-container *ngFor="let asset of applicantAssets | slice:0:5">
+            <div class="asset-box">
+              <ng-container *ngIf="isImage(asset.mimetype); else videoBlock">
+                <img [src]="asset.applicantSceneAssetUrl" alt="Unused Asset" />
+              </ng-container>
+              <ng-template #videoBlock>
+                <video [src]="asset.applicantSceneAssetUrl" controls muted></video>
+              </ng-template>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+      
 
       <div class="relative form-box">
         <p>Notable bio</p>
@@ -334,7 +351,7 @@
           color="primary"
           type="submit"
           [appLoading]="isLoading"
-          [disabled]="!userForm.form.valid || !profilePictureFile"
+          [disabled]="!profilePictureFile"
         >
           Add notable
         </button>

@@ -23,6 +23,7 @@ import { NotableSelectAssetDialogComponent } from './overview-notable/overview-u
 import { NotableVerificationPicturesComponent } from './overview-notable/overview-user-profile-notable/notable-verification-pictures/notable-verification-pictures.component';
 import { OverviewApplicantsComponent } from './overview-applicants/overview-applicants.component';
 import { NotableRequestComponent } from './overview-notable/overview-user-profile-notable/notable-intro-video-assets/notable-request-table/notable-request-table.component';
+import { NotableUnassigedScenesComponent } from './overview-notable/overview-user-profile-notable/notable-unassigned-scenes/notable-unassigned-scenes.component';
 @NgModule({
   declarations: [
     OverviewComponent,
@@ -45,6 +46,7 @@ import { NotableRequestComponent } from './overview-notable/overview-user-profil
     NotableSelectAssetDialogComponent,
     NotableVerificationPicturesComponent,
     OverviewApplicantsComponent,
+    NotableUnassigedScenesComponent
   ],
   imports: [CommonModule, OverviewRoutingModule, SharedModule],
 })

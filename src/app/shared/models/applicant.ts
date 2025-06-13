@@ -39,6 +39,12 @@ export class Applicant {
   createdAt?: Date;
   fullName: string;
   pronoun: Pronoun;
+  bio:string;
+  profession:string;
+  applicantProfilePictureKey:string;
+  applicantProfilePictureUrl:string;
+  preferredUrlHandle:string;
+  applicantAssets:ApplicantSceneAsset[];
   email: string;
   dateOfBirth: DateOfBirth;
   phone: string;
@@ -53,4 +59,11 @@ export class Applicant {
   managerEmail?: string;
   managerPhoneNumber?: string;
   referrerName?: string;
+}
+
+export interface ApplicantSceneAsset {
+  _id: string;
+  applicantSceneAssetKey: string;
+  applicantSceneAssetUrl: string;
+  mimetype:string;
 }
