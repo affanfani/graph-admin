@@ -37,6 +37,7 @@ export class AddOrEditRequestComponent implements OnInit {
     this.selectedNotableId = this.addOrEditRequestService.orderForm?.notableId;
     this.currentStep = this.addOrEditRequestService.orderForm?.currentStep || OrderFlowTab.DESIGN;
     console.log("IsLoading",this.isLoading)
+    console.log("orderForm",this.addOrEditRequestService.orderForm)
   }
   async selectNotable(notableId: string | undefined) {
     this.addOrEditRequestService.resetForm();
@@ -177,11 +178,31 @@ export class AddOrEditRequestComponent implements OnInit {
       this.isLoading = false;
     }
   }
+
+  getChangedFields(original: any, updated: any): any {
+    const changes: any = {};
+    for (const key in updated) {
+      const originalValue = original?.[key];
+      const updatedValue = updated[key];
+  
+      if (typeof updatedValue === 'object' && updatedValue !== null && !Array.isArray(updatedValue)) {
+        const nestedChanges = this.getChangedFields(originalValue || {}, updatedValue);
+        if (Object.keys(nestedChanges).length > 0) {
+          changes[key] = nestedChanges;
+        }
+      } else if (updatedValue !== originalValue) {
+        changes[key] = updatedValue;
+      }
+    }
+    return changes;
+  }
+  
   async editSaveChangesOrder() {
     try {
       this.isLoading = true;
       this.error = '';
       const requestForApi = this.createRequestForApi();
+      
       const updatedRequest = await this.requestService.updateOne(this.addOrEditRequestService.orderForm.orderId, requestForApi);
       const updatedFields = requestForApi; // You can customize this to only show changed fields
       this.dialog.open(UpdateSummaryDialogComponent, {

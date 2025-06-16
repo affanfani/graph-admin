@@ -2,7 +2,6 @@ import { Component, Inject, OnInit } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 
-
 @Component({
   selector: 'app-update-summary-dialog',
   templateUrl: './update-summary-dialog.component.html',
@@ -16,29 +15,14 @@ export class UpdateSummaryDialogComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    console.log('Dialog data:', this.data);
+    console.log('Update dialog opened. Data:', this.data);
+
+    // Auto-close and navigate after 1.5 seconds
+    setTimeout(() => this.closeDialog(), 1500);
   }
-  
-  getUpdatedKeys(): string[] {
-    return this.data?.updatedFields ? Object.keys(this.data.updatedFields) : [];
-  }
-  
-  formatFieldName(key: string): string {
-    return key
-      .replace(/([A-Z])/g, ' $1')
-      .replace(/_/g, ' ')
-      .replace(/^\w/, c => c.toUpperCase())
-      .trim();
-  }
-  
-  formatFieldValue(value: any): string {
-    if (value === null || value === undefined) return 'N/A';
-    if (typeof value === 'object') return Array.isArray(value) ? value.join(', ') : JSON.stringify(value, null, 2);
-    return String(value);
-  }
-  
-  async closeDialog(): Promise<any> {
-    await this.router.navigate(["/admin/orders"])
+
+  async closeDialog(): Promise<void> {
     this.dialogRef.close();
+    await this.router.navigate(['/admin/orders']);
   }
 }

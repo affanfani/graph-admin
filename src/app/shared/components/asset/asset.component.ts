@@ -32,6 +32,7 @@ export class AssetComponent implements OnInit, AfterViewInit, AfterContentInit {
   @Input() isOnModal = false;
   @Input() isDisabledDragInput = false;
   @Input() hideAsset = false;
+  @Input() hideNameInput = false;
   @Input() isInputDisabled = false;
   @Input() shouldPreloadAsset = false;
   @Input() isLocalFile = false;
