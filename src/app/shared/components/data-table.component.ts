@@ -183,6 +183,7 @@ export abstract class DataTableComponent<T> implements OnInit, AfterViewInit {
       this.isLoading = true;
       await this.reloadSelectedItem();
       const data = await this.fetchData(queryParams);
+      console.log("data",data)
       this.data = data.data;
       this.dataLength = data.total;
       this.setMasterToggleState();

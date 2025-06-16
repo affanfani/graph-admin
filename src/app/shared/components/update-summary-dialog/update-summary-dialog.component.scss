@@ -1,155 +1,86 @@
-.dialog-container {
-  min-width: 350px;
-  max-width: 500px;
-  border-radius: 10px;
-  background: #fff;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  
-  .dialog-header {
-    display: flex;
-    align-items: center;
-    padding: 12px 20px;
-    background: #f5f5f5;
-    border-bottom: 1px solid #e0e0e0;
-    
-    .success-icon {
+.improved-success-dialog {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  min-width: 300px;
+  max-width: 400px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  animation: fadeIn 0.4s ease;
+
+  .dialog-icon-wrapper {
+    background-color: #e6f4ea;
+    border-radius: 50%;
+    padding: 16px;
+    margin-bottom: 20px;
+
+    .check-icon {
+      font-size: 32px;
       color: #4caf50;
-      font-size: 24px;
-      margin-right: 10px;
+      font-weight: bold;
     }
-    
+  }
+
+  .dialog-text {
+    text-align: center;
+
     h2 {
-      margin: 0;
-      font-size: 18px;
+      margin-bottom: 8px;
+      font-size: 20px;
       color: #333;
-      font-weight: 500;
     }
-  }
-  
-  .dialog-content {
-    padding: 16px 20px;
-    
-    .subtitle {
-      margin: 0 0 12px;
-      color: #757575;
-      font-size: 13px;
-    }
-    
-    .updates-container {
-      .update-item {
-        
-        display: flex;
-        justify-content: space-between;
-        padding: 10px;
-        margin-bottom: 8px;
-        background: #fafafa;
-        border-left: 3px solid #4caf50;
-        border-radius: 5px;
-        
-        .field-label {
-          font-weight: 500;
-          color: #424242;
-          font-size: 13px;
-        }
-        
-        .field-value {
-          color: #616161;
-          font-size: 13px;
-          text-align: right;
-          word-break: break-word;
-        }
-      }
-    }
-    
-    .no-updates {
-      display: flex;
-      align-items: center;
-      padding: 12px;
-      background: #fff3e0;
-      border: 1px solid #ffccbc;
-      border-radius: 5px;
-      color: #e65100;
-      
-      .info-icon {
-        margin-right: 8px;
-        color: #ff9800;
-      }
-    }
-  }
-  
-  .dialog-actions {
-    padding: 12px 20px;
-    text-align: right;
-    border-top: 1px solid #e0e0e0;
-    
-    .confirm-button {
-      background: #6200ea;
-      color: #fff;
-      padding: 8px 16px;
-      border: none;
-      border-radius: 5px;
-      cursor: pointer;
+
+    p {
+      margin: 0;
       font-size: 14px;
-      
-      .done-icon {
-        margin-right: 6px;
-      }
-      
-      &:hover {
-        background: #3700b3;
-      }
+      color: #555;
+    }
+
+    .redirect-text {
+      margin-top: 6px;
+      font-size: 13px;
+      color: #999;
+      font-style: italic;
     }
   }
 }
 
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (prefers-color-scheme: dark) {
-  .dialog-container {
-    background: #212121;
-    
-    .dialog-header {
-      background: #333;
-      border-bottom-color: #444;
-      
+  .improved-success-dialog {
+    background-color: #2a2a2a;
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.06);
+
+    .dialog-icon-wrapper {
+      background-color: #374c3c;
+
+      .check-icon {
+        color: #81c784;
+      }
+    }
+
+    .dialog-text {
       h2 {
         color: #e0e0e0;
       }
-    }
-    
-    .dialog-content {
-      .subtitle {
-        color: #bbb;
+      p {
+        color: #ccc;
       }
-      
-      .updates-container {
-        .update-item {
-          background: #2c2c2c;
-          
-          .field-label {
-            color: #e0e0e0;
-          }
-          
-          .field-value {
-            color: #bbb;
-          }
-        }
-      }
-      
-      .no-updates {
-        background: #3e2723;
-        border-color: #5d4037;
-        color: #ffcc02;
-      }
-    }
-    
-    .dialog-actions {
-      border-top-color: #444;
-      
-      .confirm-button {
-        background: #bb86fc;
-        
-        &:hover {
-          background: #9575cd;
-        }
+      .redirect-text {
+        color: #aaa;
       }
     }
   }

@@ -7,6 +7,12 @@ module.exports = {
         primary: '#bd884c',
         secondary: '#636363',
         accent: 'hsl(32, 46%, 52%)',
+        dark: '#01050B',
+        turquoise: '#28A6A6',
+        green: '#1CAA7D',
+        orange: '#EF5704',
+        gold: '#988058',
+        error: '#FB3A3A',
       },
       letterSpacing: {
         wide: '.04em',

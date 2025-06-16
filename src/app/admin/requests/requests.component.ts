@@ -3,7 +3,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DataTableComponent } from 'src/app/shared/components/data-table.component';
 import { SortColumnType } from 'src/app/shared/components/sort-by-column-name/sort-by-column-name.component';
 import { StatusEntity } from 'src/app/shared/components/sort-by-status/sort-by-status.component';
-import { GraphType, Request, RequestForType, RequestPaymentStatus, RequestStatus } from 'src/app/shared/models/request';
+import { GraphType, OrderFlowTab, OrderFormMode, Request, RequestForType, RequestPaymentStatus, RequestStatus } from 'src/app/shared/models/request';
 import { ExportService } from 'src/app/shared/services/export.service';
 import { RequestService } from 'src/app/shared/services/request.service';
 import { TableUtils } from 'src/app/shared/utils/table.utils';
@@ -14,6 +14,11 @@ import { OverlayPictureService } from 'src/app/shared/services/overlay-picture.s
 import { DeclineReportDialogComponent } from 'src/app/shared/components/decline-report-dialog/decline-report-dialog.component';
 import * as JSZip from 'jszip';
 import { saveAs } from 'file-saver';
+import { Router } from '@angular/router';
+import { AddOrEditRequestService } from 'src/app/shared/services/add-or-edit-request.service';
+import { NotableService } from 'src/app/shared/services/notable.service';
+import { ErrorUtils } from 'src/app/shared/utils/error.utils';
+import { BrushDefinition, Constants } from 'src/app/shared/utils/constants';
 
 @UntilDestroy()
 @Component({
@@ -50,6 +55,7 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
   RequestForType = RequestForType;
   RequestPaymentStatus = RequestPaymentStatus;
   GraphType = GraphType;
+  isEditLoading = false;
 
   paymentStatusColors = {
     [RequestPaymentStatus.REFUNDED]: 'warn',
@@ -67,7 +73,8 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
     private requestService: RequestService,
     private exportService: ExportService,
     private confirmationService: ConfirmationService,
-    private overlayPictureService: OverlayPictureService
+    private overlayPictureService: OverlayPictureService,
+    public router: Router, private addOrEditRequestService: AddOrEditRequestService, private notableService: NotableService
   ) {
     super(requestService);
   }
@@ -144,6 +151,116 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
     }
   }
 
+  async regenerateOrder() {
+    const requestToRegenerate = this.selectedItems[0] || this.expandedElement;
+    this.confirmationService.confirm({
+      title: `Regenerate order for $0?`,
+      message: `Are you sure you want to regenerate the order ${requestToRegenerate.numericId} for $0? After completing all the steps, this order will be hidden from user orders.`,
+      actionMessage: 'Regenerate',
+      onSuccess: async () => {
+        try {
+          this.isLoading = true;
+          this.error = null;
+
+          this.addOrEditRequestService.resetForm();
+
+          const brush: BrushDefinition = Constants.brushes.find(
+            (brush) => brush.name === requestToRegenerate.assets.brushType
+          );
+
+          const selectedNotable = await this.notableService.getOne(requestToRegenerate.notable._id);
+          this.addOrEditRequestService.updateForm({
+            isDesignStepComplete: true,
+            isMusicStepComplete: true,
+            isRecipientStepComplete: true,
+            isInstructionsStepComplete: true,
+            isReviewStepComplete: true,
+            currentStep: OrderFlowTab.DESIGN,
+            requestGraphForPerson: requestToRegenerate.for.type,
+            requestGraphForFirstName: requestToRegenerate.for.name,
+            requestGraphForToPronoun: requestToRegenerate.for.pronoun,
+            requestGraphFromFirstName: requestToRegenerate.from?.name,
+            requestGraphFromToPronoun: requestToRegenerate.from?.pronoun,
+            requestGraphInstructions: requestToRegenerate.instructions,
+            requestGraphIsPublicGraph: !requestToRegenerate.isPrivate,
+            requestGraphFormErrors: undefined,
+            setupGraphFormBackground: requestToRegenerate.background,
+            setupGraphFormBrushTexture: brush,
+            setupGraphFormSoundtrack: requestToRegenerate.soundtrack,
+            setupGraphFormSoundtrackTab: undefined,
+            graphType: requestToRegenerate.graphType,
+            isGift: requestToRegenerate.isGift,
+            giftEmail: requestToRegenerate.giftEmail,
+            createdAt: requestToRegenerate.createdAt,
+            orderId: requestToRegenerate._id,
+            notable: selectedNotable,
+            notableId: selectedNotable._id,
+            numericId: requestToRegenerate.numericId,
+            userEmail: requestToRegenerate.user.email,
+            mode: OrderFormMode.REGENERATE,
+          });
+          await this.router.navigate(['/admin/orders/add-or-edit']);
+        } catch (error) {
+          this.error = error;
+        } finally {
+          this.isLoading = false;
+        }
+      },
+    });
+  }
+
+  async edit() {
+    try {
+      this.isLoading = true;
+      console.log
+      this.addOrEditRequestService.resetForm();
+      const requestToEdit = this.selectedItems[0] || this.expandedElement;
+      const brush: BrushDefinition = Constants.brushes.find((brush) => brush.name === requestToEdit.assets.brushType);
+      console.log('requestToEdit', requestToEdit);
+      const selectedNotable = await this.notableService.getOne(requestToEdit.notable._id);
+      this.addOrEditRequestService.updateForm({
+        isDesignStepComplete: true,
+        isMusicStepComplete: true,
+        isRecipientStepComplete: true,
+        isInstructionsStepComplete: true,
+        isReviewStepComplete: true,
+        currentStep: OrderFlowTab.DESIGN,
+        requestGraphForPerson: requestToEdit.for.type,
+        requestGraphForFirstName: requestToEdit.for.name,
+        requestGraphForToPronoun: requestToEdit.for.pronoun,
+        requestGraphFromFirstName: requestToEdit.from?.name,
+        requestGraphFromToPronoun: requestToEdit.from?.pronoun,
+        requestGraphInstructions: requestToEdit.instructions,
+        requestGraphIsPublicGraph: !requestToEdit.isPrivate,
+        requestGraphFormErrors: undefined,
+        setupGraphFormBackground: requestToEdit.background,
+        setupGraphFormBrushTexture: brush,
+        setupGraphFormSoundtrack: requestToEdit.soundtrack,
+        setupGraphFormSoundtrackTab: undefined,
+        setupGraphFormDataErrors: undefined,
+        graphType: requestToEdit.graphType,
+        hasUnsavedChanges: true,
+        hasAcceptedTerms: true,
+        isGift: requestToEdit.isGift,
+        giftEmail: requestToEdit.giftEmail,
+        createdAt: requestToEdit.createdAt,
+        coupon: requestToEdit.coupon,
+        orderId: requestToEdit._id,
+        notable: selectedNotable,
+        notableId: selectedNotable._id,
+        numericId: requestToEdit.numericId,
+        userEmail: requestToEdit.user.email,
+        mode: OrderFormMode.EDIT,
+      });
+      await this.router.navigate(['/admin/orders/add-or-edit']);
+    } catch (error) {
+      this.error = ErrorUtils.toString(error);
+    } finally {
+      this.isLoading = false;
+    }
+  }
+
+
   async downloadGraphs() {
     try {
       this.downloadLoading = true;
@@ -199,8 +316,10 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
           this.expandedRow = undefined;
           this.expandedElement = undefined;
         } catch (error) {
-          this.isLoading = false;
           this.error = error;
+        }
+        finally{
+          this.isLoading = false;
         }
       },
     });
@@ -233,7 +352,7 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
     });
   }
 
-  setExpandedRow(row) {
+  setExexpandedElementpandedRow(row) {
     if (row._id === this.expandedRow._id) {
       this.expandedRow = undefined;
       this.expandedElement = undefined;
@@ -245,5 +364,12 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
 
   openPictureOverlay(imageUrl: string) {
     this.overlayPictureService.openPictureOverlay(imageUrl);
+  }
+
+  async createOrder() {
+    if (this.addOrEditRequestService.orderForm.mode === 'edit') {
+      this.addOrEditRequestService.resetForm();
+    }
+    await this.router.navigate(['/admin/orders/add-or-edit']);
   }
 }
