@@ -32,12 +32,6 @@ export interface BackgroundUploadDialogData {
   asset?: AssetResponseDto;
 }
 
-const VALID_VIDEO_BG_RESOLUTIONS = [
-  [1920, 1080],
-  [2532, 1170],
-];
-const validResolutionsString = '1920x1080px or 2532x1170px';
-
 @Component({
   selector: 'app-background-upload-dialog',
   templateUrl: './background-upload-dialog.component.html',
@@ -76,7 +70,6 @@ export class BackgroundUploadDialogComponent implements OnInit {
 
   adminType: AdminType;
   mode: 'add' | 'edit' = 'add';
-  supportMessage = `Supported resolutions: ${validResolutionsString}`;
 
   introAssets: IntroOutroPickerAsset[];
   outroAssets: IntroOutroPickerAsset[];
@@ -184,9 +177,7 @@ export class BackgroundUploadDialogComponent implements OnInit {
       // Dynamic legacy background and no looping video (uploaded or from asset)
       (this.backgroundType === BackgroundType.DYNAMIC_LEGACY && !this.loopingVideo && !this.asset?.backgroundLoopKey) ||
       // Static background and no image (uploaded or from asset)
-      (this.backgroundType === BackgroundType.STATIC && !this.staticImage && !this.asset?.backgroundStaticImageKey) ||
-      // Videos are not the same size
-      !this.areVideosSameSize
+      (this.backgroundType === BackgroundType.STATIC && !this.staticImage && !this.asset?.backgroundStaticImageKey)
     );
   }
 
@@ -234,22 +225,8 @@ export class BackgroundUploadDialogComponent implements OnInit {
         this.oldAssetTitle = this.getTitleFromFilename(event.filename);
         this.assetTitle = this.getTitleFromFilename(event.filename);
       }
-
-      if (VALID_VIDEO_BG_RESOLUTIONS.some(([width, height]) => event.width === width && event.height === height)) {
-        this[property] = event;
-      } else {
-        let error;
-        if (property === 'staticImage') {
-          error = `Image dimensions are not supported. Valid resolutions are: ${validResolutionsString}`;
-        } else {
-          error = `Video resolution is not supported. Valid resolutions are: ${validResolutionsString}`;
-        }
-
-        this.toastService.showError(error);
-        setTimeout(() => {
-          this[property] = null;
-        });
-      }
+      
+      this[property] = event;
       return;
     }
 
