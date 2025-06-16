@@ -1,0 +1,31 @@
+<div class="dialog-container">
+  <div class="dialog-header">
+    <div class="success-icon">✓</div>
+    <h2>Update Successful</h2>
+  </div>
+  
+  <div class="dialog-content">
+    <p class="subtitle">The following fields were updated:</p>
+    
+    <div class="updates-container" *ngIf="getUpdatedKeys().length > 0; else noUpdates">
+      <div class="update-item" *ngFor="let key of getUpdatedKeys()">
+        <span class="field-label">{{ formatFieldName(key) }}</span>
+        <span class="field-value">{{ formatFieldValue(data.updatedFields[key]) }}</span>
+      </div>
+    </div>
+    
+    <ng-template #noUpdates>
+      <div class="no-updates">
+        <span class="info-icon">ℹ</span>
+        <span>No fields were updated</span>
+      </div>
+    </ng-template>
+  </div>
+  
+  <div class="dialog-actions">
+    <button class="confirm-button" (click)="closeDialog()">
+      <span class="done-icon">✓</span>
+      Got it
+    </button>
+  </div>
+</div>
