@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { NotableAssetDisplayed } from 'src/app/shared/models/notable';
 import { OrderFlowTab } from 'src/app/shared/models/request';
@@ -16,6 +16,7 @@ interface SetupGraphSoundtrackTab {
   templateUrl: './music-graph.component.html',
 })
 export class MusicGraphComponent implements OnInit {
+  @Output() fieldChanged = new EventEmitter<void>();
   selectedSound: NotableAssetDisplayed | undefined;
   selectedCategory: SetupGraphSoundtrackTab;
   soundtrackTabs: SetupGraphSoundtrackTab[] = [];
@@ -38,6 +39,7 @@ export class MusicGraphComponent implements OnInit {
   }
 
   selectSound(sound: NotableAssetDisplayed) {
+    this.fieldChanged.emit();
     this.selectedSound = sound;
     this.addOrEditRequestService.updateForm({ setupGraphFormSoundtrack: undefined });
 

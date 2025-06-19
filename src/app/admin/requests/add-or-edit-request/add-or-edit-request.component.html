@@ -41,11 +41,27 @@
             <div class="grid items-start w-full gap-6">
               <section class="flex w-full">
                 <div class="flex max-w-[392px] flex-col w-full gap-4 mt-[28px]">
-                  <app-design-graph *ngIf="currentStep === OrderFlowTab.DESIGN"></app-design-graph>
-                  <app-music-graph *ngIf="currentStep === OrderFlowTab.MUSIC"></app-music-graph>
-                  <app-recipient-graph *ngIf="currentStep === OrderFlowTab.RECIPIENT"></app-recipient-graph>
-                  <app-instructions-graph *ngIf="currentStep === OrderFlowTab.INSTRUCTIONS"></app-instructions-graph>
-                  <app-review-graph *ngIf="currentStep === OrderFlowTab.REVIEW"></app-review-graph>
+                  <app-design-graph
+                  *ngIf="currentStep === OrderFlowTab.DESIGN"
+                  (fieldChanged)="clearFieldError()"
+                ></app-design-graph>
+                
+                <app-music-graph
+                  *ngIf="currentStep === OrderFlowTab.MUSIC"
+                  (fieldChanged)="clearFieldError()"
+                ></app-music-graph>
+                
+                <app-recipient-graph
+                  *ngIf="currentStep === OrderFlowTab.RECIPIENT"
+                  (fieldChanged)="clearFieldError()"
+                ></app-recipient-graph>
+                
+                <app-instructions-graph
+                  *ngIf="currentStep === OrderFlowTab.INSTRUCTIONS"
+                  (fieldChanged)="clearFieldError()"
+                ></app-instructions-graph>
+            
+                <app-review-graph *ngIf="currentStep === OrderFlowTab.REVIEW"></app-review-graph>
 
                   <!-- <app-error [error]="fieldError"></app-error> -->
                   <app-error [error]="error"></app-error>
