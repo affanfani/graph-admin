@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { GraphType } from 'src/app/shared/models/request';
 import { AddOrEditRequestService } from 'src/app/shared/services/add-or-edit-request.service';
@@ -9,6 +9,7 @@ import { AddOrEditRequestService } from 'src/app/shared/services/add-or-edit-req
   templateUrl: './instructions-graph.component.html',
 })
 export class InstructionsGraphComponent implements OnInit {
+  @Output() fieldChanged = new EventEmitter<void>();
   GraphType = GraphType;
   selectedGraphType: GraphType = GraphType.STANDARD;
   requestGraphInstructions: string;

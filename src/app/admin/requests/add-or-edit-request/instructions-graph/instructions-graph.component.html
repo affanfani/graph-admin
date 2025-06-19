@@ -46,6 +46,7 @@
         <textarea
           (blur)="onBlurRequestGraphInstructions()"
           [(ngModel)]="requestGraphInstructions"
+          (ngModelChange)="fieldChanged.emit()"
           class="scrollbar-hidden resize-none pr-4 flex min-h-[160px] w-full border border-white/[0.12] bg-white/[0.08] py-3 text-lg leading-6 text-white transition placeholder:text-white placeholder:opacity-50 focus:border-white/[0.64] focus:ring-0"
           name="requestGraphInstructions"
           id="requestGraphInstructions"

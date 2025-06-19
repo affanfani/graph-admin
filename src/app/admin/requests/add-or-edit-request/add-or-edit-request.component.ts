@@ -194,6 +194,13 @@ export class AddOrEditRequestComponent implements OnInit {
     return Object.keys(this.fieldErrors).length === 0;
   }
 
+  clearFieldError() {
+    console.log("here")
+    this.fieldErrors = {}
+    this.error =""
+  }
+  
+
   
   goToStep(jumpStep: OrderFlowTab) {
     if (!this.canGoToStep(jumpStep)) return;

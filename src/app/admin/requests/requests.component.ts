@@ -366,9 +366,9 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
   }
 
   async createOrder() {
-    if (this.addOrEditRequestService.orderForm.mode == 'edit') {
+    // if (this.addOrEditRequestService.orderForm.mode === 'edit') {
       this.addOrEditRequestService.resetForm();
-    }
+    // }
     await this.router.navigate(['/admin/orders/add-or-edit']);
   }
 }
