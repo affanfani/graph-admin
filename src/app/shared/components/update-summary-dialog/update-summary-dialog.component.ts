@@ -8,13 +8,16 @@ import { Router } from '@angular/router';
   styleUrls: ['./update-summary-dialog.component.scss']
 })
 export class UpdateSummaryDialogComponent implements OnInit {
+  message: string;
+
   constructor(
-    @Inject(MAT_DIALOG_DATA) public data: any,
+    @Inject(MAT_DIALOG_DATA) public data: { updatedFields?: any; message?: string },
     private router: Router,
     private dialogRef: MatDialogRef<UpdateSummaryDialogComponent>
   ) {}
 
   ngOnInit(): void {
+    this.message = this.data?.message || 'Your changes were saved successfully.';
     console.log('Update dialog opened. Data:', this.data);
 
     // Auto-close and navigate after 1.5 seconds

@@ -26,6 +26,9 @@ export class AddOrEditRequestComponent implements OnInit {
   isLoading = false;
   selectedNotableId: string;
   error: any;
+  fieldError:any;
+  fieldErrors: { [key: string]: string } = {};
+
   steps = ORDER_TABS.slice(0, 6).map((item) => {
     return {
       name: item,
@@ -34,10 +37,15 @@ export class AddOrEditRequestComponent implements OnInit {
   });
   constructor(public addOrEditRequestService: AddOrEditRequestService, private notableService: NotableService, public dialog: MatDialog, private adminService: AdminService, private requestService: RequestService) {}
   async ngOnInit() {
+    console.log(this.addOrEditRequestService.orderForm)
     this.selectedNotableId = this.addOrEditRequestService.orderForm?.notableId;
     this.currentStep = this.addOrEditRequestService.orderForm?.currentStep || OrderFlowTab.DESIGN;
     console.log("IsLoading",this.isLoading)
     console.log("orderForm",this.addOrEditRequestService.orderForm)
+    console.log("notableId",this.selectedNotableId)
+    if (!this.selectedNotableId) {
+      await this.selectNotable(this.selectedNotableId);
+    }
   }
   async selectNotable(notableId: string | undefined) {
     this.addOrEditRequestService.resetForm();
@@ -54,6 +62,13 @@ export class AddOrEditRequestComponent implements OnInit {
     this.addOrEditRequestService.updateForm({ notable: selectedNotable, notableId: selectedNotable._id });
   }
   next() {
+
+    if (!this.validateFieldsForCurrentStep()) {
+      console.log("fieldErrors",Object.keys(this.fieldErrors) || {})
+      const errorFiled = Object.keys(this.fieldErrors)?.map((key)=> key)
+      this.error = this.fieldErrors[errorFiled[0]]
+      return;
+    }
     // TODO: trigger change for step.isComplete
     let nextStep: OrderFlowTab;
     switch (this.currentStep) {
@@ -81,6 +96,8 @@ export class AddOrEditRequestComponent implements OnInit {
         nextStep = this.currentStep;
         break;
     }
+    this.fieldErrors = {}
+    this.error =""
     this.currentStep = nextStep;
     this.addOrEditRequestService.updateForm({ currentStep: nextStep });
   }
@@ -124,6 +141,60 @@ export class AddOrEditRequestComponent implements OnInit {
     }
   }
 
+  validateFieldsForCurrentStep(): boolean {
+    this.fieldErrors = {};
+    const form = this.addOrEditRequestService.orderForm;
+  
+    switch (this.currentStep) {
+      case OrderFlowTab.DESIGN: {
+        if (!form.setupGraphFormBackground) {
+          this.fieldErrors['setupGraphFormBackground'] = 'Please select a background.';
+        }
+        if (!form.setupGraphFormBrushTexture) {
+          this.fieldErrors['setupGraphFormBrushTexture'] = 'Please select a brush texture.';
+        }
+        break;
+      }
+  
+      case OrderFlowTab.MUSIC: {
+        if (!form.setupGraphFormSoundtrack) {
+          this.fieldErrors['setupGraphFormSoundtrack'] = 'Please select a soundtrack.';
+        }
+        break;
+      }
+  
+      case OrderFlowTab.RECIPIENT: {
+        console.log(form)
+        if (!form.requestGraphForFirstName) {
+          this.fieldErrors['requestGraphForFirstName'] = 'Recipient first name is required.';
+        }
+        if (!form.requestGraphForToPronoun) {
+          this.fieldErrors['requestGraphForToPronoun'] = 'Recipient pronoun is required.';
+        }
+        if (!form.requestGraphFromFirstName && form.requestGraphForPerson === RequestForType.SOMEONE_ELSE ) {
+          this.fieldErrors['requestGraphFromFirstName'] = 'Sender first name is required.';
+        }
+        if (!form.requestGraphFromToPronoun && form.requestGraphForPerson === RequestForType.SOMEONE_ELSE) {
+          this.fieldErrors['requestGraphFromToPronoun'] = 'Sender pronoun is required.';
+        }
+        if (!form.userEmail) {
+          this.fieldErrors['userEmail'] = 'Your email is required.';
+        }
+        break;
+      }
+  
+      case OrderFlowTab.INSTRUCTIONS: {
+        if (!form.requestGraphInstructions || form.requestGraphInstructions.trim().length < 4) {
+          this.fieldErrors['requestGraphInstructions'] = 'Instructions must be at least 4 characters long.';
+        }
+        break;
+      }
+    }
+  
+    return Object.keys(this.fieldErrors).length === 0;
+  }
+
+  
   goToStep(jumpStep: OrderFlowTab) {
     if (!this.canGoToStep(jumpStep)) return;
     this.currentStep = jumpStep;
@@ -163,15 +234,11 @@ export class AddOrEditRequestComponent implements OnInit {
       this.error = '';
       const requestForApi = this.createRequestForApi();
       const createdRequest = await this.requestService.addOne(requestForApi);
-      this.dialog.open(SuccessScreenComponent, {
-        width: '100vw',
-        height: '100vh',
-        maxWidth: '100vw',
+      this.dialog.open(UpdateSummaryDialogComponent, {
         data: {
-          orderId: createdRequest._id,
-          mode: OrderFormMode.ADD,
-        },
-      });
+          message: 'Order Created Successfully!'
+        }
+      });    
     } catch (error) {
       this.error = ErrorUtils.toString(error);
     } finally {
@@ -227,12 +294,14 @@ export class AddOrEditRequestComponent implements OnInit {
   async regenerateOrder() {
     if (this.addOrEditRequestService.orderForm.isGift) {
       if (!CustomValidators.isEmailValid(this.addOrEditRequestService.orderForm.giftEmail)) {
-        // this.fieldErro = `Recipient's Email field is required`;
+        this.fieldError = `Recipient's Email field is required`;
+        this.error = `Recipient's Email field is required`;
+
         this.steps[4].isComplete = false;
         this.addOrEditRequestService.updateForm({ isReviewStepComplete: false });
         return;
       }
-    //   this.fieldError = undefined;
+      this.fieldError = undefined;
     }
 
     try {
@@ -247,15 +316,11 @@ export class AddOrEditRequestComponent implements OnInit {
       );
       this.addOrEditRequestService.resetForm();
 
-      this.dialog.open(SuccessScreenComponent, {
-        width: '100vw',
-        height: '100vh',
-        maxWidth: '100vw',
+      this.dialog.open(UpdateSummaryDialogComponent, {
         data: {
-          orderId: createdRequest._id,
-          mode: OrderFormMode.REGENERATE,
-        },
-      });
+          message: 'Order Regenrated Successfully!'
+        }
+      });      
     } catch (error) {
       this.error = ErrorUtils.toString(error);
     } finally {

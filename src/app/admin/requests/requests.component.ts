@@ -212,7 +212,6 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
   async edit() {
     try {
       this.isLoading = true;
-      console.log
       this.addOrEditRequestService.resetForm();
       const requestToEdit = this.selectedItems[0] || this.expandedElement;
       const brush: BrushDefinition = Constants.brushes.find((brush) => brush.name === requestToEdit.assets.brushType);
@@ -367,7 +366,7 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
   }
 
   async createOrder() {
-    if (this.addOrEditRequestService.orderForm.mode === 'edit') {
+    if (this.addOrEditRequestService.orderForm.mode == 'edit') {
       this.addOrEditRequestService.resetForm();
     }
     await this.router.navigate(['/admin/orders/add-or-edit']);
