@@ -1,11 +1,13 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DataTableComponent } from 'src/app/shared/components/data-table.component';
 import { SortColumnType } from 'src/app/shared/components/sort-by-column-name/sort-by-column-name.component';
 import { StatusEntity } from 'src/app/shared/components/sort-by-status/sort-by-status.component';
-import { GraphType, OrderFlowTab, OrderFormMode, Request, RequestForType, RequestPaymentStatus, RequestStatus } from 'src/app/shared/models/request';
+import { GraphType, OrderFlowTab, OrderFormMode, Request, RequestForType, RequestPaymentStatus, RequestStatus, TempRequest } from 'src/app/shared/models/request';
 import { ExportService } from 'src/app/shared/services/export.service';
 import { RequestService } from 'src/app/shared/services/request.service';
+import { TempRequestService } from 'src/app/shared/services/temp-request.service';
 import { TableUtils } from 'src/app/shared/utils/table.utils';
 import { AssetType } from '../../shared/models/asset';
 import { ConfirmationService } from 'src/app/shared/services/confirmation.service';
@@ -14,11 +16,12 @@ import { OverlayPictureService } from 'src/app/shared/services/overlay-picture.s
 import { DeclineReportDialogComponent } from 'src/app/shared/components/decline-report-dialog/decline-report-dialog.component';
 import * as JSZip from 'jszip';
 import { saveAs } from 'file-saver';
-import { Router } from '@angular/router';
 import { AddOrEditRequestService } from 'src/app/shared/services/add-or-edit-request.service';
 import { NotableService } from 'src/app/shared/services/notable.service';
 import { ErrorUtils } from 'src/app/shared/utils/error.utils';
 import { BrushDefinition, Constants } from 'src/app/shared/utils/constants';
+import { StringUtils } from 'src/app/shared/utils/string.utils';
+import { TableQueryParams } from 'src/app/shared/models/table-query-params';
 
 @UntilDestroy()
 @Component({
@@ -51,6 +54,11 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
     'orderDate',
     'preview',
   ];
+  
+  // Tab configuration
+  tabs = [Constants.requestTabs.finished, Constants.requestTabs.unfinished];
+  activeTab = Constants.requestTabs.finished;
+  
   AssetType = AssetType;
   RequestForType = RequestForType;
   RequestPaymentStatus = RequestPaymentStatus;
@@ -71,6 +79,7 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
 
   constructor(
     private requestService: RequestService,
+    private tempRequestService: TempRequestService,
     private exportService: ExportService,
     private confirmationService: ConfirmationService,
     private overlayPictureService: OverlayPictureService,
@@ -88,6 +97,77 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
       .subscribe(() => {
         this.reloadData();
       });
+
+    this.tempRequestService
+      .dataChanged$()
+      .pipe(untilDestroyed(this))
+      .subscribe(() => {
+        if (this.activeTab === Constants.requestTabs.unfinished) {
+          this.loadTabData();
+        }
+      });
+  }
+
+  changeTab(tab: string) {
+    this.activeTab = tab;
+    
+    this.clearSelection();
+    
+    this.expandedElement = undefined;
+    this.expandedRow = undefined;
+    
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: {
+        start: 0,
+        length: this.activeLength
+      },
+      replaceUrl: true,
+    }).then(() => {
+      this.loadTabData();
+    });
+  }
+
+  isActiveTab(tab: string): boolean {
+    return this.activeTab === tab;
+  }
+
+  private async loadTabData() {
+    if (this.activeTab === Constants.requestTabs.finished) {
+      this.reloadData();
+    } else {
+      try {
+        this.isLoading = true;
+        const queryParams = TableUtils.parseParams(
+          this.queryParams,
+          this.activePage,
+          this.activeLength,
+          this.activeSort,
+          this.activeSortDirection
+        );
+        
+        const tempRequestsData = await this.tempRequestService.getAll(queryParams);
+        this.data = tempRequestsData.data as any[];
+        this.dataLength = tempRequestsData.total;
+        this.setMasterToggleState();
+      } catch (error) {
+        this.error = error;
+      } finally {
+        this.isLoading = false;
+      }
+    }
+  }
+
+  async fetchData(params: TableQueryParams) {
+    if (this.activeTab === Constants.requestTabs.finished) {
+      return this.requestService.getAll(params);
+    } else {
+      const tempData = await this.tempRequestService.getAll(params);
+      return {
+        data: tempData.data as any[],
+        total: tempData.total
+      };
+    }
   }
 
   async exportCsv() {
@@ -134,16 +214,46 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
         "Notable's Cut",
         'Order date',
       ];
-      await this.exportService.exportCsv<Request, RequestService>(
-        this.requestService,
-        { ...queryParams, start: 0 },
-        'orders.csv',
-        {
-          headers,
-          columns,
-          ids: this.selection?.selected || [],
-        }
-      );
+
+      if (this.activeTab === Constants.requestTabs.finished) {
+        await this.exportService.exportCsv<Request, RequestService>(
+          this.requestService,
+          { ...queryParams, start: 0 },
+          'finished-orders.csv',
+          {
+            headers,
+            columns,
+            ids: this.selection?.selected || [],
+          }
+        );
+      } else {
+        
+        const tempData = await this.tempRequestService.getAll({ ...queryParams, start: 0 });
+        const csvData = tempData.data.map(item => {
+          return columns.reduce((obj, column) => {
+            const keys = column.split('.');
+            let value = item;
+            for (const key of keys) {
+              value = value?.[key];
+            }
+            obj[column] = value || '';
+            return obj;
+          }, {});
+        });
+
+        const filteredData = this.selection?.selected?.length 
+          ? csvData.filter((item: any) => this.selection.selected.includes(item._id))
+          : csvData;
+
+        this.exportService.generateCsv(
+          filteredData,
+          'unfinished-orders.csv',
+          {
+            headers,
+            columns,
+          }
+        );
+      }
     } catch (error) {
       this.error = error;
     } finally {
@@ -278,11 +388,9 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
       }
   
       if (files.length === 1) {
-        // Download single file directly
         const { blob, filename } = files[0];
         saveAs(blob, filename);
       } else if (files.length > 1) {
-        // Zip and download
         const zip = new JSZip();
         for (const file of files) {
           zip.file(file.filename, file.blob);
@@ -290,7 +398,6 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
         const zipBlob = await zip.generateAsync({ type: 'blob' });
         saveAs(zipBlob, 'videos.zip');
       } else {
-        // No valid video files
         this.error = 'No downloadable video files found.';
       }
     } catch (error) {

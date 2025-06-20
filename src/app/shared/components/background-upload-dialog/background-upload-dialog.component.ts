@@ -230,6 +230,55 @@ export class BackgroundUploadDialogComponent implements OnInit {
       return;
     }
 
+    console.log('setFile', event, property);
+
+    const newEvent = event as any;
+    const inputElement = newEvent.target as HTMLInputElement;
+    const file = inputElement.files?.[0];
+
+    if (file) {
+      const reader = new FileReader();
+  
+      reader.onload = () => {
+        const videoElement = document.createElement('video');
+        videoElement.src = reader.result as string;
+  
+        // Style it so it's not visible but still rendered
+        Object.assign(videoElement.style, {
+          all: 'initial',
+          position: 'absolute',
+          left: '-9999px',
+          top: '-9999px',
+          visibility: 'hidden',
+          width: 'auto',
+          height: 'auto',
+          maxWidth: 'none',
+          maxHeight: 'none',
+          padding: '0',
+          margin: '0',
+          border: '0',
+          objectFit: 'contain',
+        });
+        document.body.appendChild(videoElement);
+  
+        videoElement.onloadedmetadata = () => {
+          // Give it a moment to apply rotation/render
+          setTimeout(() => {
+            const rect = videoElement.getBoundingClientRect();
+  
+            console.log('✅ True display size (after rotation):');
+            console.log('videoWidth:', videoElement.videoWidth); // Intrinsic
+            console.log('videoHeight:', videoElement.videoHeight); // Intrinsic
+            console.log('bounding box width:', rect.width); // Rendered
+            console.log('bounding box height:', rect.height); // Rendered
+  
+            videoElement.remove();
+          }, 100);
+        };
+      };
+      reader.readAsDataURL(file);
+    }
+
     if (event && event.hasOwnProperty('filename') && event.filename == undefined) {
       this[property] = null;
       if (this.mode === 'edit') {
@@ -250,6 +299,7 @@ export class BackgroundUploadDialogComponent implements OnInit {
         }
       }
     }
+    console.log("mainVideo", this.mainVideo);
   }
 
   private async uploadImage({
