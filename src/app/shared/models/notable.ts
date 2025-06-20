@@ -127,5 +127,8 @@ export interface NotableSceneAsset {
   notableSceneAssetKey: string;
 
   notableSceneAssetUrl?: string;
+
+  mimetype:string;
+
 }
 

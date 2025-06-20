@@ -10,7 +10,7 @@ import {
   UploadAssetDialogData,
   UploadAssetsDialogComponent,
 } from 'src/app/shared/components/upload-assets-dialog/upload-assets-dialog.component';
-import { UploadComponent } from 'src/app/shared/components/upload/upload.component';
+import { FileDetails, UploadComponent } from 'src/app/shared/components/upload/upload.component';
 import { Asset, AssetType, BackgroundTextPosition } from 'src/app/shared/models/asset';
 import {
   ApplicantSceneAsset,
@@ -36,6 +36,9 @@ export class NotableUnassigedScenesComponent implements OnInit, OnChanges {
   headerText: string;
   emptyAssetsText: string;
   assetsToDisplay: any[] = [];
+  isUploadModalOpen = false;
+  uploadedFile: FileDetails | null = null;
+
 
   constructor(
     public dialog: MatDialog,
@@ -70,6 +73,8 @@ export class NotableUnassigedScenesComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges) {
+    console.log("changes", changes)
+    console.log("this.assetType", this.assetType)
     switch (this.assetType) {
       case AssetType.audio:
         this.assetsToDisplay = changes.notable.currentValue?.soundtracks;
@@ -88,6 +93,38 @@ export class NotableUnassigedScenesComponent implements OnInit, OnChanges {
     }
   }
 
+  openUploadDialog() {
+    this.isUploadModalOpen = true;
+  }
+
+  closeUploadModal() {
+    this.isUploadModalOpen = false;
+  }
+
+  async onFileUploaded(fileDetails: FileDetails) {
+    this.uploadedFile = fileDetails;
+    console.log('File uploaded:', fileDetails);
+    const updatedNotable = await this.notableService.getOne(this.notable._id);
+    this.notable = updatedNotable;
+  switch (this.assetType) {
+    case AssetType.audio:
+      this.assetsToDisplay = updatedNotable.soundtracks;
+      break;
+    case AssetType.backgroundVideo:
+      this.assetsToDisplay = updatedNotable.backgrounds;
+      break;
+    case AssetType.unassignedScenes:
+      this.assetsToDisplay = updatedNotable.notableSceneAssets;
+      break;
+    case AssetType.brush:
+      this.assetsToDisplay = updatedNotable.brushes;
+      break;
+  }
+    
+    // Handle the uploaded file here
+    // You can save it to a service, send it to an API, etc.
+  }
+
   async removeItem(assetKey: string, index: number) {
     const assetId = this.assetsToDisplay[index]?._id;
     if (assetId) {
@@ -97,7 +134,6 @@ export class NotableUnassigedScenesComponent implements OnInit, OnChanges {
     }
   }
 
-  openUploadDialog() {}
 
   editBackgroundVideo(asset: NotableAssetDisplayed) {
     this.dialog

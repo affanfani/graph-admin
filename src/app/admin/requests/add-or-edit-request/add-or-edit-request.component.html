@@ -1,0 +1,163 @@
+<div *ngIf="addOrEditRequestService.orderForm.mode === OrderFormMode.ADD" class="form-group max-w-[400px] mb-4">
+  <p class="text-[18px] font-normal leading-6 mb-6 w-full">Add order</p>
+  <label for="selectedNotable">Choose notable</label>
+  <app-select-http-input
+    url="notables"
+    placeholder="Select a notable"
+    labelField="fullName"
+    valueField="_id"
+    imageField="profilePictureUrl"
+    additionalFields="profilePictureKey"
+    [(ngModel)]="selectedNotableId"
+    [httpResultsScopeInput]="HttpResultsScope.NOTABLES"
+    [showCloseIconInput]="true"
+    name="selectedNotable"
+    (emitSelectedSoundtrackCategoryId)="selectNotable($event)"
+  >
+  </app-select-http-input>
+</div>
+
+<div *ngIf="addOrEditRequestService.orderForm.mode === OrderFormMode.EDIT" class="form-group max-w-[400px] mb-4">
+  <p class="text-[20px] font-normal leading-6 mb-6 w-full">Edit order</p>
+  <p class="text-[14px] text-black/70">Order ID: {{ addOrEditRequestService.orderForm.numericId }}</p>
+</div>
+
+<div *ngIf="addOrEditRequestService.orderForm.mode === OrderFormMode.REGENERATE" class="form-group max-w-[400px] mb-4">
+  <p class="text-[20px] font-normal leading-6 mb-6 w-full">Regenerate order</p>
+  <p class="text-[14px] text-black/70">Order ID: {{ addOrEditRequestService.orderForm.numericId }}</p>
+</div>
+
+<main
+  *ngIf="addOrEditRequestService.orderForm.notable"AddOrEditRequestComponent
+  class="flex flex-col items-center justify-start w-full gap-2 text-white bg-dark"
+>
+  <section class="flex flex-col bg-dark pb-12 pt-4">
+    <div
+      class="grid grid-rows-[max-content_max-content_1fr] gap-6 lg:mt-[16px] lg:grid-cols-[minmax(360px,_408px)_1fr] lg:grid-rows-[unset] lg:gap-4 lg:px-4"
+    >
+      <div class="flex flex-col justify-start lg:ml-4 lg:min-w-[360px]">
+        <div class="flex flex-col items-center">
+          <form class="w-full animate-fadeIn" novalidate="">
+            <div class="grid items-start w-full gap-6">
+              <section class="flex w-full">
+                <div class="flex max-w-[392px] flex-col w-full gap-4 mt-[28px]">
+                  <app-design-graph
+                  *ngIf="currentStep === OrderFlowTab.DESIGN"
+                  (fieldChanged)="clearFieldError()"
+                ></app-design-graph>
+                
+                <app-music-graph
+                  *ngIf="currentStep === OrderFlowTab.MUSIC"
+                  (fieldChanged)="clearFieldError()"
+                ></app-music-graph>
+                
+                <app-recipient-graph
+                  *ngIf="currentStep === OrderFlowTab.RECIPIENT"
+                  (fieldChanged)="clearFieldError()"
+                ></app-recipient-graph>
+                
+                <app-instructions-graph
+                  *ngIf="currentStep === OrderFlowTab.INSTRUCTIONS"
+                  (fieldChanged)="clearFieldError()"
+                ></app-instructions-graph>
+            
+                <app-review-graph *ngIf="currentStep === OrderFlowTab.REVIEW"></app-review-graph>
+
+                  <!-- <app-error [error]="fieldError"></app-error> -->
+                  <app-error [error]="error"></app-error>
+
+                  <div
+                    class="sticky bottom-0 left-0 flex justify-between px-4 py-5 bg-dark lg:px-0 max-w-[392px] w-full"
+                  >
+                    <button
+                      class="border border-white/20 hover:bg-white/10 pt-[16px] pb-[14px] px-6 font-medium text-[12px] md:text-[14px] leading-none md:leading-4 tracking-wide group/button inline-flex cursor-pointer items-center justify-center gap-2 uppercase transition text-white"
+                      [class.invisible]="currentStep === OrderFlowTab.DESIGN"
+                      type="button"
+                      (click)="back()"
+                    >
+                      Back
+                    </button>
+                    <button
+                      *ngIf="currentStep !== OrderFlowTab.REVIEW"
+                      class="bg-white text-dark border border-white hover:bg-orange hover:border-orange hover:text-white pt-[16px] pb-[14px] px-6 font-medium text-[12px] md:text-[14px] leading-none md:leading-4 tracking-wide group/button inline-flex cursor-pointer items-center justify-center gap-2 uppercase transition"
+                      type="submit"
+                      (click)="next()"
+                    >
+                      Next step
+                    </button>
+                    <button
+                      [appLoading]="isLoading"
+                      [disabled]="isLoading"
+                      *ngIf="
+                        currentStep === OrderFlowTab.REVIEW &&
+                        addOrEditRequestService.orderForm.mode === OrderFormMode.ADD
+                      "
+                      class="bg-white text-dark border border-white hover:bg-orange hover:border-orange hover:text-white pt-[16px] pb-[14px] px-6 font-medium text-[12px] md:text-[14px] leading-none md:leading-4 tracking-wide group/button inline-flex cursor-pointer items-center justify-center gap-2 uppercase transition"
+                      type="submit"
+                      (click)="placeOrder()"
+                    >
+                      Place order
+                    </button>
+                    <button
+                      [appLoading]="isLoading"
+                      [disabled]="isLoading"
+                      *ngIf="
+                        currentStep === OrderFlowTab.REVIEW &&
+                        addOrEditRequestService.orderForm.mode === OrderFormMode.EDIT
+                      "
+                      class="bg-white text-dark border border-white hover:bg-orange hover:border-orange hover:text-white pt-[16px] pb-[14px] px-6 font-medium text-[12px] md:text-[14px] leading-none md:leading-4 tracking-wide group/button inline-flex cursor-pointer items-center justify-center gap-2 uppercase transition"
+                      type="submit"
+                      (click)="editSaveChangesOrder()"
+                    >
+                      Save changes
+                    </button>
+                    <button
+                      [appLoading]="isLoading"
+                      [disabled]="isLoading"
+                      *ngIf="
+                        currentStep === OrderFlowTab.REVIEW &&
+                        addOrEditRequestService.orderForm.mode === OrderFormMode.REGENERATE
+                      "
+                      class="bg-white text-dark border border-white hover:bg-orange hover:border-orange hover:text-white pt-[16px] pb-[14px] px-6 font-medium text-[12px] md:text-[14px] leading-none md:leading-4 tracking-wide group/button inline-flex cursor-pointer items-center justify-center gap-2 uppercase transition"
+                      type="submit"
+                      (click)="regenerateOrder()"
+                    >
+                      Regenerate order
+                    </button>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div
+        class="scrollbar-hidden overflow-x-hidden overflow-y-visible bg-dark lg:unset scrollbar-hidden sticky top-12 lg:top-[unset]"
+      >
+        <div class="flex pl-4 pr-4 overflow-x-auto scrollbar-hidden animate-fadeIn lg:px-0" id="order-steps">
+          <ng-container *ngFor="let step of steps">
+            <div class="flex items-center gap-2">
+              <span
+                (click)="goToStep(step.name)"
+                class="text-xs font-bold leading-3 tracking-wide uppercase cursor-default opacity-30"
+                [class.!opacity-100]="step.isComplete || step.name === currentStep"
+                [class.text-white]="step.isComplete"
+                [class.!text-orange]="step.name === currentStep"
+                [class.!cursor-pointer]="step.isComplete"
+                >{{ step.name }}</span
+              >
+              <div
+                *ngIf="step.name !== OrderFlowTab.REVIEW"
+                class="relative flex items-center mr-2 w-[28px] h-[28px] opacity-30"
+                [class.!opacity-100]="step.isComplete || step.name === currentStep"
+              >
+                <img alt="horizontal line icon" src="/assets/images/icons/line-white.svg" decoding="async" />
+              </div>
+            </div>
+          </ng-container>
+        </div>
+        <app-preview-graph></app-preview-graph>
+      </div>
+    </div>
+  </section>
+</main>

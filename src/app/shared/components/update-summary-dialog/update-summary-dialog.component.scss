@@ -1,0 +1,87 @@
+.improved-success-dialog {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  min-width: 300px;
+  max-width: 400px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  animation: fadeIn 0.4s ease;
+
+  .dialog-icon-wrapper {
+    background-color: #e6f4ea;
+    border-radius: 50%;
+    padding: 16px;
+    margin-bottom: 20px;
+
+    .check-icon {
+      font-size: 32px;
+      color: #4caf50;
+      font-weight: bold;
+    }
+  }
+
+  .dialog-text {
+    text-align: center;
+
+    h2 {
+      margin-bottom: 8px;
+      font-size: 20px;
+      color: #333;
+    }
+
+    p {
+      margin: 0;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .redirect-text {
+      margin-top: 6px;
+      font-size: 13px;
+      color: #999;
+      font-style: italic;
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .improved-success-dialog {
+    background-color: #2a2a2a;
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.06);
+
+    .dialog-icon-wrapper {
+      background-color: #374c3c;
+
+      .check-icon {
+        color: #81c784;
+      }
+    }
+
+    .dialog-text {
+      h2 {
+        color: #e0e0e0;
+      }
+      p {
+        color: #ccc;
+      }
+      .redirect-text {
+        color: #aaa;
+      }
+    }
+  }
+}

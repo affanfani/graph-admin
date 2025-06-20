@@ -1,0 +1,126 @@
+<!-- Modal Backdrop -->
+<div 
+  *ngIf="isOpen" 
+  class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+  (click)="onBackdropClick($event)"
+>
+  <!-- Modal Content -->
+  <div class="bg-white rounded-lg shadow-xl p-6 w-full max-w-md mx-4 relative">
+    <!-- Close Button -->
+    <button 
+      (click)="close()"
+      class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl font-bold"
+    >
+      &times;
+    </button>
+    
+    <!-- Modal Header -->
+    <div class="mb-4">
+      <h2 class="text-xl font-semibold text-gray-800">Upload File</h2>
+      <p class="text-gray-600 text-sm">Select an image or video to upload</p>
+    </div>
+    
+    <!-- Upload Component (shown when no file selected) -->
+    <div class="mb-4" *ngIf="!selectedFile">
+      <app-upload
+        [accept]="'image/jpeg,image/png,image/jpg,video/mp4'"
+        [message]="'Drag and drop your file here'"
+        [supportMessage]="'or click to browse'"
+        [showSmallUploadArea]="false"
+        [showActions]="false"
+        [hideFile]="true"
+        [uploadIcon]="'upload-icon.svg'"
+        [condensed]="true"
+        (change)="onFileChange($event)"
+      ></app-upload>
+    </div>
+
+    <!-- File Preview (shown when file is selected) -->
+    <div class="mb-4" *ngIf="selectedFile">
+      <div class="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center">
+        <!-- Image Preview -->
+        <div *ngIf="isImage() && selectedFile.dataUrl" class="mb-3">
+          <img 
+            [src]="selectedFile.dataUrl" 
+            alt="Preview" 
+            class="max-w-full max-h-48 mx-auto rounded"
+          />
+        </div>
+        
+        <!-- Video Preview -->
+        <div *ngIf="isVideo() && selectedFile.dataUrl" class="mb-3">
+          <video 
+            [src]="selectedFile.dataUrl" 
+            class="max-w-full max-h-48 mx-auto rounded" 
+            controls
+          ></video>
+        </div>
+        
+        <!-- Fallback for files without preview -->
+        <div *ngIf="!selectedFile.dataUrl" class="mb-3 p-4 bg-gray-100 rounded">
+          <div class="text-gray-500">
+            <svg class="w-12 h-12 mx-auto mb-2" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"></path>
+            </svg>
+            <p>File Preview</p>
+          </div>
+        </div>
+        
+        <!-- File Info -->
+        <div class="text-sm text-gray-600">
+          <p class="font-medium">{{ selectedFile.filename }}</p>
+          <!-- Fixed size calculation -->
+          <p *ngIf="selectedFile.size && selectedFile.size > 0">
+            {{ formatFileSize(selectedFile.size) }}
+          </p>
+          <p *ngIf="selectedFile.type" class="capitalize">{{ selectedFile.type?.split('/')[0] }}</p>
+          <!-- Fixed dimensions display -->
+          <p *ngIf="selectedFile.width && selectedFile.height && selectedFile.width > 0 && selectedFile.height > 0" class="text-xs">
+            {{ selectedFile.width }} × {{ selectedFile.height }}
+          </p>
+          <p *ngIf="selectedFile.duration && selectedFile.duration > 0" class="text-xs">
+            Duration: {{ selectedFile.duration | number:'1.1-1' }}s
+          </p>
+        </div>
+        
+        <!-- Remove File Button -->
+        <button 
+          (click)="removeFile()"
+          class="mt-2 text-red-500 hover:text-red-700 text-sm font-medium"
+        >
+          Remove File
+        </button>
+      </div>
+    </div>
+    
+    <!-- Error Message -->
+    <div *ngIf="selectedFile && !selectedFile.file" class="mb-4 p-3 bg-red-100 border border-red-300 rounded text-red-700 text-sm">
+      <strong>Error:</strong> File data is missing. Please try selecting the file again.
+    </div>
+    
+    <!-- Modal Actions -->
+    <div class="flex justify-end gap-2">
+      <button 
+        (click)="close()"
+        class="px-4 py-2 text-gray-600 bg-gray-200 rounded-lg hover:bg-gray-300 transition"
+      >
+        Cancel
+      </button>
+      <button 
+        *ngIf="showUploadButton && selectedFile?.file"
+        (click)="uploadFileButton()"
+        class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition"
+        [disabled]="!selectedFile?.file"
+      >
+        Upload
+      </button>
+      <button 
+        *ngIf="selectedFile && !selectedFile.file"
+        class="px-4 py-2 bg-gray-400 text-white rounded-lg cursor-not-allowed"
+        disabled
+      >
+        File Error
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,117 @@
+<div class="flex flex-col w-full gap-4">
+  <div class="gradient-border-top w-full overflow-hidden bg-white/[0.06] p-4">
+    <div class="flex flex-row items-center transition duration-500">
+      <p class="text-[22px] font-normal leading-6 w-full mb-0">Background</p>
+      <div class="flex items-center justify-end w-full">
+        <div class="relative aspect-video h-[46px] w-[100px] border border-[#3D3F4E]">
+          <img
+            [src]="
+              addOrEditRequestService.orderForm.setupGraphFormBackground.backgroundLoopThumbnailUrl ||
+              addOrEditRequestService.orderForm.setupGraphFormBackground.backgroundStaticImageThumbnailUrl ||
+              addOrEditRequestService.orderForm.setupGraphFormBackground.backgroundStaticImageUrl
+            "
+            alt="Selected background"
+            class="object-cover object-center w-full h-full"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="gradient-border-top w-full overflow-hidden bg-white/[0.06] p-4">
+    <div class="flex flex-row items-center transition duration-500">
+      <p class="text-[22px] font-normal leading-6 w-full mb-0">Color</p>
+      <div class="flex items-center justify-end w-full pr-1">
+        <div class="group flex min-w-[48px] items-center gap-3">
+          <p class="text-center text-[11px] font-bold uppercase leading-4 tracking-wide text-[#979798]">
+            {{ addOrEditRequestService.orderForm.setupGraphFormBrushTexture.name | textHumanize }}
+          </p>
+          <div
+            class="relative overflow-hidden rounded-full ring-1 ring-[#3D3F4E] ring-offset-4 ring-offset-dark transition-all group-hover:ring-2 h-[45px] w-[45px]"
+          >
+            <img
+              [src]="'assets/'+addOrEditRequestService.orderForm.setupGraphFormBrushTexture.thumbnailUrl"
+              [alt]="addOrEditRequestService.orderForm.setupGraphFormBrushTexture.name"
+              class="object-cover object-center w-full h-full"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="gradient-border-top w-full overflow-hidden bg-white/[0.06] p-4">
+    <div class="flex flex-row items-center transition duration-500">
+      <p class="text-[22px] font-normal leading-6">Soundtrack</p>
+      <div class="flex items-center justify-end w-full">
+        <div class="flex items-center gap-3">
+          <div class="relative w-[18px] h-[18px] transition opacity-100">
+            <img src="/assets/images/icons/music.svg" alt="music" class="object-cover object-center w-full h-full" />
+          </div>
+          <p class="text-base font-normal">
+            {{ addOrEditRequestService.orderForm.setupGraphFormSoundtrack.name | trimFileName : 20 }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="gradient-border-top w-full overflow-hidden bg-white/[0.06] p-4">
+    <div class="flex flex-col items-start transition duration-500">
+      <div class="flex items-start justify-between w-full gap-1">
+        <p class="text-[22px] font-normal leading-6 min-w-[100px]">Recipient &amp; Message</p>
+        <div class="flex items-center justify-end">
+          <div class="flex items-center gap-3">
+            <div class="relative w-[18px] h-[18px] transition opacity-100">
+              <img src="/assets/images/icons/user.svg" alt="music" class="object-cover object-center w-full h-full" />
+            </div>
+            <p class="text-base font-normal break-all">
+              {{ addOrEditRequestService.orderForm.requestGraphForFirstName }}
+            </p>
+          </div>
+        </div>
+      </div>
+      <p class="mt-1 text-base text-white/50">{{ addOrEditRequestService.orderForm.graphType | textHumanize }}</p>
+      <div class="flex flex-col items-start">
+        <span class="flex flex-col mt-4 text-base break-all text-white/50">{{
+          addOrEditRequestService.orderForm.requestGraphInstructions
+        }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="gradient-border-top w-full overflow-hidden bg-white/[0.06] p-4">
+    <div class="flex flex-col w-full">
+      <div class="flex w-full gap-4">
+        <label
+          (click)="sendToSomeoneElse($event)"
+          [class.!bg-green]="!!isGift"
+          [class.!border-green]="!!isGift"
+          class="inline-flex items-center border-[#fff3] justify-center w-6 h-6 transition bg-transparent border-2 cursor-pointer"
+        >
+          <input class="hidden" type="checkbox" checked="" />
+          <div [class.!opacity-100]="!!isGift" class="relative w-4 h-4 transition opacity-0">
+            <img src="/assets/images/icons/check.svg" alt="check" class="object-cover object-center w-full h-full" />
+          </div>
+        </label>
+        <p class="text-[16px] leading-6">Send To Someone Else</p>
+      </div>
+      <ng-container *ngIf="isGift">
+        <div class="relative flex flex-col mt-6 gap-y-1">
+          <label class="text-sm" for="giftEmail">Recipient's Email</label>
+          <input
+            (blur)="onBlurGiftEmail()"
+            [(ngModel)]="giftEmail"
+            class="flex h-14 w-full border border-white/[0.12] bg-white/[0.08] py-3 text-lg leading-6 text-white transition placeholder:text-white placeholder:opacity-50 focus:border-white/[0.64] focus:ring-0"
+            type="text"
+            name="giftEmail"
+            id="giftEmail"
+            placeholder="example@domain.com"
+            maxlength="50"
+          />
+        </div>
+        <p class="mt-4 text-sm text-gray-300">
+          Once the Graph has been delivered, we will send an email notification to the Recipient's Email. To access the
+          Graph, the Recipient must create a Neon Mango account using the email address entered above. After creating an
+          account, the Recipient can access and download their Graph from the Orders Page.
+        </p>
+      </ng-container>
+    </div>
+  </div>
+</div>

@@ -2,6 +2,33 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.17.0](https://bitbucket.org/neonmango/graph-admin/compare/v1.15.0...v1.17.0) (2025-06-20)
+
+
+### Features
+
+* add fields to notable create profile ([2f1e09b](https://bitbucket.org/neonmango/graph-admin/commit/2f1e09bca8df26d0d8644cc97f4bd6aa5ccf2107))
+* added add or edit order functionality from dev branch ([ddac9c9](https://bitbucket.org/neonmango/graph-admin/commit/ddac9c94c5e9bb004450db11b55ce024d76ff551))
+* added add or edit order functionality from dev branch ([1158f5d](https://bitbucket.org/neonmango/graph-admin/commit/1158f5dabf9df39549435a9b24252924caf463b4))
+* download graphs on order page ([4c1f2b6](https://bitbucket.org/neonmango/graph-admin/commit/4c1f2b6290d2e33d19f8e8023d8f84f45bb9eadd))
+* **GRAP-1147:** intro video select any intro graph ([0a812d7](https://bitbucket.org/neonmango/graph-admin/commit/0a812d799102cbfad6f6ab8c952da6355d9bbca3))
+* **GRAP-1147:** reset to orignal button and mux id's ([842e584](https://bitbucket.org/neonmango/graph-admin/commit/842e5844df013e6ed4fbb197261c47eac4824469))
+* unassigned scenes ([69ba8c3](https://bitbucket.org/neonmango/graph-admin/commit/69ba8c3de9783487ff00b808d53a790226826a9e))
+* upload unassigned assets ([c85d799](https://bitbucket.org/neonmango/graph-admin/commit/c85d799dd4ec2e0edd1f8687044ffab7c5e7d9b5))
+
+
+### Bug Fixes
+
+* create and regenrate order ([ba77a9e](https://bitbucket.org/neonmango/graph-admin/commit/ba77a9e09291cb1880a366b95fab517b0ac8e60a))
+* image issue on edit graph ([b4d636d](https://bitbucket.org/neonmango/graph-admin/commit/b4d636d67547a4c183412cc5ee4d84d2713fef64))
+* regenrate order fix ([7c03431](https://bitbucket.org/neonmango/graph-admin/commit/7c034315d83bcc4d09be16507d5a758d3e696e09))
+* show order thumbnail on frontend ([d2c1c14](https://bitbucket.org/neonmango/graph-admin/commit/d2c1c1417779393247a0016e667bdf5fed162d9c))
+
+
+### Others
+
+* **release:** 1.16.0 ([f1ac0a3](https://bitbucket.org/neonmango/graph-admin/commit/f1ac0a33705d4ab00ca9363cbd746fee496e863c))
+
 ## [1.16.0](https://bitbucket.org/neonmango/graph-admin/compare/v1.15.0...v1.16.0) (2025-06-04)
 
 

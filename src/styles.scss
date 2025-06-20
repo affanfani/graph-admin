@@ -52,6 +52,10 @@
   --main-section-padding: 32px;
 }
 
+.red-filter {
+  filter: invert(12%) sepia(34%) saturate(4494%) hue-rotate(343deg) brightness(95%) contrast(105%);
+}
+
 .card {
   padding: 1.5rem;
   box-shadow: var(--shadow);
@@ -982,6 +986,7 @@ img {
   }
 }
 
+
 .input-with-icon {
   display: grid;
   grid-auto-flow: row;
@@ -999,6 +1004,9 @@ img {
     color: #858585;
     padding-right: 8px;
   }
+
+  
+  
 
   input {
     border: 1px solid #dbdbdb !important;

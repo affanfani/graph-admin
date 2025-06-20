@@ -1,4 +1,6 @@
+import { BrushDefinition } from '../utils/constants';
 import { Asset, BrushType } from './asset';
+import { Coupon } from './coupon-model';
 import { Graph } from './graph';
 import { Notable } from './notable';
 import { User } from './user';
@@ -17,6 +19,12 @@ export enum RequestStatus {
   REPORTED = 'reported',
   CANCELED = 'canceled',
   DECLINED = 'declined',
+}
+
+export enum OrderFormMode {
+  ADD = 'add',
+  EDIT = 'edit',
+  REGENERATE = 'regenerate',
 }
 
 export enum RequestForType {
@@ -58,6 +66,106 @@ export enum GraphType {
   WITH_VOICE_OVER = 'withVoiceOver',
 }
 
+
+export enum OrderFlowTab {
+  DESIGN = 'Design',
+  MUSIC = 'Music',
+  RECIPIENT = 'Recipient',
+  INSTRUCTIONS = 'Instructions',
+  REVIEW = 'Review',
+}
+
+export const ORDER_TABS = [OrderFlowTab.DESIGN, OrderFlowTab.MUSIC, OrderFlowTab.RECIPIENT, OrderFlowTab.INSTRUCTIONS, OrderFlowTab.REVIEW];
+
+export const ORDER_DATA_STORAGE_KEY = 'order-data';
+
+export interface OrderGraphFormData {
+  currentStep: OrderFlowTab;
+  isDesignStepComplete: boolean;
+  isMusicStepComplete: boolean;
+  isRecipientStepComplete: boolean;
+  isInstructionsStepComplete: boolean;
+  isReviewStepComplete: boolean;
+  requestGraphForPerson: RequestForType | undefined;
+  requestGraphForFirstName: string | undefined;
+  requestGraphForToPronoun: Pronoun | undefined;
+  requestGraphFromFirstName: string | undefined;
+  requestGraphFromToPronoun: Pronoun | undefined;
+  requestGraphInstructions: string | undefined;
+  requestGraphFormErrors?: {
+    requestGraphForPerson?: string;
+    requestGraphForFirstName?: string;
+    requestGraphForToPronoun?: string;
+    requestGraphFromFirstName?: string;
+    requestGraphFromToPronoun?: string;
+  };
+  requestGraphIsPublicGraph: boolean;
+  setupGraphFormBackground: Partial<Asset> | undefined;
+  setupGraphFormBrushTexture: BrushDefinition | undefined;
+  setupGraphFormSoundtrack: Partial<Asset> | undefined;
+  setupGraphFormSoundtrackTab: string | undefined;
+  setupGraphFormDataErrors?: {
+    setupGraphFormBackgroundError?: string;
+    setupGraphFormBrushTextureError?: string;
+    setupGraphFormSoundtrackError?: string;
+  };
+  hasUnsavedChanges: boolean;
+  setupIntentId: string | undefined;
+  setupIntentClientSecret: string | undefined;
+  paymentGraphIsSavingCard: boolean;
+  orderId: string | undefined;
+  graphType: GraphType;
+  hasAcceptedTerms: boolean;
+  isGift: boolean;
+  giftEmail: string | undefined;
+  createdAt?: Date | string;
+  coupon?: Coupon;
+  notable: Notable | undefined;
+  notableId: string | undefined;
+  userEmail: string | undefined;
+  mode: OrderFormMode;
+  numericId: string | undefined;
+}
+
+
+export const ORDER_FORM_INITIAL_DATA: OrderGraphFormData = {
+  isDesignStepComplete: false,
+  isMusicStepComplete: false,
+  isRecipientStepComplete: false,
+  isInstructionsStepComplete: false,
+  isReviewStepComplete: false,
+  currentStep: OrderFlowTab.DESIGN,
+  requestGraphForPerson: RequestForType.SOMEONE_ELSE,
+  paymentGraphIsSavingCard:undefined,
+  requestGraphForFirstName: '',
+  requestGraphForToPronoun: undefined,
+  requestGraphFromFirstName: '',
+  requestGraphFromToPronoun: undefined,
+  requestGraphInstructions: '',
+  requestGraphIsPublicGraph: true,
+  requestGraphFormErrors: undefined,
+  setupGraphFormBackground: undefined,
+  setupGraphFormBrushTexture: undefined,
+  setupGraphFormSoundtrack: undefined,
+  setupGraphFormSoundtrackTab: undefined,
+  setupGraphFormDataErrors: undefined,
+  graphType: GraphType.STANDARD,
+  hasUnsavedChanges: true,
+  setupIntentId: undefined,
+  setupIntentClientSecret: undefined,
+  orderId: undefined,
+  hasAcceptedTerms: true,
+  isGift: false,
+  giftEmail: '',
+  createdAt: undefined,
+  coupon: undefined,
+  notable: undefined,
+  notableId: undefined,
+  userEmail: undefined,
+  mode: OrderFormMode.ADD,
+  numericId: undefined,
+};
+
 export interface Request {
   _id?: string;
   createdAt?: string | Date;
@@ -66,7 +174,7 @@ export interface Request {
   userId: string;
   notableId: string;
   notable: Pick<Notable, '_id' | 'fullName' | 'profilePictureKey' | 'profilePictureUrl'>;
-  user: Pick<User, '_id' | 'fullName'>;
+  user: Pick<User, '_id' | 'fullName' | 'email'>;
   graphId?: string;
   instructions: string;
   isPrivate: boolean;
@@ -93,9 +201,38 @@ export interface Request {
   reportDeclinedAt?: Date;
   feedback?: string;
   feedbackAt?: Date;
+  isGift?: boolean;
+  giftEmail?: string;
+  coupon?: Coupon;
   userPicture?: {
     _id: string;
     profilePictureKey?: string;
     profilePictureUrl?: string;
   };
+}
+export interface CreateGraphRequest {
+  _id?: string;
+  notableId: string;
+  instructions?: string;
+  isPrivate: boolean;
+  for: {
+    type: RequestForType;
+    name: string;
+    pronoun: Pronoun;
+  };
+  from?: {
+    name: string;
+    pronoun: Pronoun;
+  };
+  assets: {
+    backgroundId: string;
+    soundtrackId: string;
+    brushType: BrushType;
+  };
+  graphType: GraphType;
+  paymentIntentId?: string;
+  setupIntentId?: string;
+  isGift?: boolean;
+  giftEmail?: string;
+  userEmail: string;
 }
