@@ -60,7 +60,8 @@ export class TempRequestService extends CrudService<TempRequest> {
       paymentStatus: 'pending' as any,
       user: {
         _id: tempRequest.user._id,
-        fullName: tempRequest.user.email, 
+        fullName: tempRequest.user.email, // Use email as display name
+        email: tempRequest.user.email, // Add the required email field
       },
       notable: {
         _id: tempRequest.notable._id,
