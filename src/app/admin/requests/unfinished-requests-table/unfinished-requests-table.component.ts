@@ -24,7 +24,6 @@ export class UnfinishedRequestsTableComponent extends DataTableComponent<TempReq
   statusEntity = StatusEntity;
   sortColumnType = SortColumnType;
   displayedColumns = [
-    'select',
     'orderId',
     'clientEmail',
     'notableName',
