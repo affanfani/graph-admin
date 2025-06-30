@@ -130,6 +130,9 @@ export class UnfinishedRequestsTableComponent extends DataTableComponent<TempReq
   }
 
   getStepDisplayName(step: string): string {
+    if (step === 'completed' || step === 'Completed') {
+      return 'Submitted';
+    }
     switch (step) {
       case 'Design':
       case OrderFlowTab.DESIGN:
