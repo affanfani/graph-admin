@@ -88,6 +88,17 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
   async ngOnInit() {
     super.ngOnInit();
 
+    // Initialize tab based on URL query parameter
+    this.route.queryParamMap.pipe(untilDestroyed(this)).subscribe((params) => {
+      const tabParam = params.get('tab');
+      if (tabParam && this.tabs.includes(tabParam)) {
+        this.activeTab = tabParam;
+      } else {
+        // Set default tab if no valid tab parameter
+        this.activeTab = Constants.requestTabs.finished;
+      }
+    });
+
     this.requestService
       .dataChanged$()
       .pipe(untilDestroyed(this))
@@ -106,14 +117,15 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
     this.expandedElement = undefined;
     this.expandedRow = undefined;
     
-    // Navigate with clean query params
+    // Navigate with tab parameter and clean query params
     this.router.navigate([], {
       relativeTo: this.route,
       queryParams: {
+        tab: tab,
         start: 0,
         length: this.activeLength
       },
-      replaceUrl: true,
+      queryParamsHandling: 'merge',
     });
 
     // Reload data for finished requests tab (unfinished requests are handled by their own component)

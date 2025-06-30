@@ -23,6 +23,7 @@
       [dataSource]="data"
       [matSortActive]="activeSort"
       [matSortDirection]="activeSortDirection"
+      multiTemplateDataRows
     >
       <ng-container matColumnDef="orderId">
         <th mat-header-cell *matHeaderCellDef>Order ID</th>
@@ -49,7 +50,13 @@
             [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''"
             class="flex flex-col gap-1 min-h-[40px] !py-1"
           >
-            <p class="text-[12px] font-semibold leading-4 m-0">{{ row.user?.email }}</p>
+            <ng-container *ngIf="row.user?.fullName; else emailOnly">
+              <p class="text-[12px] font-semibold leading-4 m-0">{{ row.user.fullName }}</p>
+              <p class="text-[10px] text-gray-500 leading-3 m-0">{{ row.user.email }}</p>
+            </ng-container>
+            <ng-template #emailOnly>
+              <p class="text-[12px] font-semibold leading-4 m-0">{{ row.user?.email }}</p>
+            </ng-template>
           </td>
         </ng-container>
       </ng-container>
@@ -138,100 +145,112 @@
         </ng-container>
       </ng-container>
 
+      <!-- Expanded Detail Row Template -->
+      <ng-container matColumnDef="expandedDetail">
+        <td mat-cell *matCellDef="let element" [attr.colspan]="displayedColumns.length">
+          <div
+            class="gap-4 py-4 px-7 w-fit xl:grid-flow-col"
+            [class]="expandedElement == element ? 'grid' : 'hidden'"
+            [class.active-expand]="element == expandedElement"
+            [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'"
+          >
+            <div class="flex flex-col gap-4 p-4 bg-white border border-gray-300">
+              <div class="flex items-center justify-between">
+                <p class="text-sm font-bold text-left uppercase">Order details</p>
+                <button 
+                  (click)="expandedElement = null; $event.stopPropagation()" 
+                  class="text-gray-400 hover:text-gray-600"
+                >
+                  <i class="icon">close</i>
+                </button>
+              </div>
+              <div class="flex flex-col gap-4">
+                <div class="flex items-center gap-2">
+                  <p class="font-medium text-[12px] leading-3 min-w-[120px]">Recipient</p>
+                  <p class="text-xs gap-[14px] text-secondary">{{ element.for?.name }} [{{ element.for?.pronoun }}]</p>
+                </div>
+                <div class="flex items-center gap-2" *ngIf="element.for?.type === 'Someone else'">
+                  <p class="font-medium text-[12px] leading-3 min-w-[120px]">From</p>
+                  <p class="text-xs gap-[14px] text-secondary">{{ element.from?.name }} [{{ element.from?.pronoun }}]</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <p class="font-medium text-[12px] leading-3 min-w-[120px]">Graph type</p>
+                  <p class="text-xs gap-[14px] text-secondary">{{ element.graphType === 'withVoiceOver' ? 'With Voice Over' : 'Standard' }}</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <p class="font-medium text-[12px] leading-3 min-w-[120px]">Instructions</p>
+                  <p class="text-xs gap-[14px] text-secondary max-w-[600px]">{{ element.instructions || 'No instructions provided' }}</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <p class="font-medium text-[12px] leading-3 min-w-[120px]">Background</p>
+                  <div class="flex items-center gap-2">
+                    <ng-container *ngIf="element.background && {
+                      key: element.background.backgroundLoopUrl,
+                      type: AssetType.backgroundVideo,
+                      name: element.background.name,
+                      status: AssetStatus.SHOWING,
+                      thumbnailUrl: element.background.backgroundLoopThumbnailUrl
+                    } as variableAsset">
+                      <app-asset [givenAsset]="variableAsset" [isDisplayedOnTable]="true"></app-asset>
+                    </ng-container>
+                    <p *ngIf="!element.background" class="text-xs text-gray-500">No background selected</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <p class="font-medium text-[12px] leading-3 min-w-[120px]">Brush</p>
+                  <div class="flex items-center gap-2" *ngIf="element.assets?.brushType">
+                    <div class="w-6 h-6 rounded border border-gray-300 bg-gray-100 flex items-center justify-center">
+                      <span class="text-xs font-medium">{{ element.assets.brushType.charAt(0).toUpperCase() }}</span>
+                    </div>
+                    <span class="text-xs">{{ element.assets.brushType }}</span>
+                  </div>
+                  <p *ngIf="!element.assets?.brushType" class="text-xs text-gray-500">No brush selected</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <p class="font-medium text-[12px] leading-3 min-w-[120px]">Soundtrack</p>
+                  <div class="flex items-center gap-2">
+                    <ng-container *ngIf="element.soundtrack && {
+                      key: element.soundtrack.url,
+                      type: AssetType.audio,
+                      name: element.soundtrack.name,
+                      status: AssetStatus.SHOWING
+                    } as variableAsset">
+                      <app-asset [givenAsset]="variableAsset" [isDisplayedOnTable]="true"></app-asset>
+                    </ng-container>
+                    <p *ngIf="!element.soundtrack" class="text-xs text-gray-500">No soundtrack selected</p>
+                  </div>
+                </div>
+              </div>
+              <div class="flex gap-2 pt-2 border-t border-gray-200">
+                <section class="selection-wrapper">
+                  <button
+                    [appLoading]="isLoading"
+                    (click)="deleteUnfinishedRequest()"
+                    class="text-red-600"
+                  >
+                    <span>Delete Request</span>
+                  </button>
+                </section>
+              </div>
+            </div>
+          </div>
+        </td>
+      </ng-container>
+
       <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
       <tr
         mat-row
         *matRowDef="let element; columns: displayedColumns"
         class="cursor-pointer"
+        [class.expandeded-row]="expandedElement === element"
         (click)="expandedElement = expandedElement === element ? null : element"
       ></tr>
+      <tr 
+        mat-row 
+        *matRowDef="let row; columns: ['expandedDetail']" 
+        class="detail-row"
+      ></tr>
     </table>
-  </div>
-
-  <!-- Expanded Details Section - Outside the table -->
-  <div 
-    *ngIf="expandedElement" 
-    class="expanded-details-container border-t border-gray-200 bg-gray-50 p-4"
-  >
-    <div class="flex flex-col gap-4 p-4 bg-white border border-gray-300 rounded">
-      <div class="flex items-center justify-between">
-        <p class="text-sm font-bold text-left uppercase">Order details</p>
-        <button 
-          (click)="expandedElement = null" 
-          class="text-gray-400 hover:text-gray-600"
-        >
-          <i class="icon">close</i>
-        </button>
-      </div>
-      <div class="flex flex-col gap-4">
-        <div class="flex items-center gap-2">
-          <p class="font-medium text-[12px] leading-3 min-w-[120px]">Recipient</p>
-          <p class="text-xs gap-[14px] text-secondary">{{ expandedElement.for?.name }} [{{ expandedElement.for?.pronoun }}]</p>
-        </div>
-        <div class="flex items-center gap-2" *ngIf="expandedElement.for?.type === 'Someone else'">
-          <p class="font-medium text-[12px] leading-3 min-w-[120px]">From</p>
-          <p class="text-xs gap-[14px] text-secondary">{{ expandedElement.from?.name }} [{{ expandedElement.from?.pronoun }}]</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <p class="font-medium text-[12px] leading-3 min-w-[120px]">Graph type</p>
-          <p class="text-xs gap-[14px] text-secondary">{{ expandedElement.graphType === 'withVoiceOver' ? 'With Voice Over' : 'Standard' }}</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <p class="font-medium text-[12px] leading-3 min-w-[120px]">Instructions</p>
-          <p class="text-xs gap-[14px] text-secondary max-w-[600px]">{{ expandedElement.instructions || 'No instructions provided' }}</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <p class="font-medium text-[12px] leading-3 min-w-[120px]">Background</p>
-          <div class="flex items-center gap-2">
-            <ng-container *ngIf="expandedElement.background && {
-              key: expandedElement.background.backgroundLoopUrl,
-              type: AssetType.backgroundVideo,
-              name: expandedElement.background.name,
-              status: AssetStatus.SHOWING,
-              thumbnailUrl: expandedElement.background.backgroundLoopThumbnailUrl
-            } as variableAsset">
-              <app-asset [givenAsset]="variableAsset" [isDisplayedOnTable]="true"></app-asset>
-            </ng-container>
-            <p *ngIf="!expandedElement.background" class="text-xs text-gray-500">No background selected</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-2">
-          <p class="font-medium text-[12px] leading-3 min-w-[120px]">Brush</p>
-          <div class="flex items-center gap-2" *ngIf="expandedElement.assets?.brushType">
-            <div class="w-6 h-6 rounded border border-gray-300 bg-gray-100 flex items-center justify-center">
-              <span class="text-xs font-medium">{{ expandedElement.assets.brushType.charAt(0).toUpperCase() }}</span>
-            </div>
-            <span class="text-xs">{{ expandedElement.assets.brushType }}</span>
-          </div>
-          <p *ngIf="!expandedElement.assets?.brushType" class="text-xs text-gray-500">No brush selected</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <p class="font-medium text-[12px] leading-3 min-w-[120px]">Soundtrack</p>
-          <div class="flex items-center gap-2">
-            <ng-container *ngIf="expandedElement.soundtrack && {
-              key: expandedElement.soundtrack.url,
-              type: AssetType.audio,
-              name: expandedElement.soundtrack.name,
-              status: AssetStatus.SHOWING
-            } as variableAsset">
-              <app-asset [givenAsset]="variableAsset" [isDisplayedOnTable]="true"></app-asset>
-            </ng-container>
-            <p *ngIf="!expandedElement.soundtrack" class="text-xs text-gray-500">No soundtrack selected</p>
-          </div>
-        </div>
-      </div>
-      <div class="flex gap-2 pt-2 border-t border-gray-200">
-        <section class="selection-wrapper">
-          <button
-            [appLoading]="isLoading"
-            (click)="deleteUnfinishedRequest()"
-            class="text-red-600"
-          >
-            <span>Delete Request</span>
-          </button>
-        </section>
-      </div>
-    </div>
   </div>
 
   <mat-paginator

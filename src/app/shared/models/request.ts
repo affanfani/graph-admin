@@ -208,6 +208,7 @@ export interface TempRequest {
   user: {
     _id: string;
     email: string;
+    fullName?: string;
   };
   notable: {
     _id: string;

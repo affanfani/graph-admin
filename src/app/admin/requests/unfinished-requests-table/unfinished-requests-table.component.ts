@@ -11,18 +11,27 @@ import { TableUtils } from 'src/app/shared/utils/table.utils';
 import { AssetType, AssetStatus } from '../../../shared/models/asset';
 import { ConfirmationService } from 'src/app/shared/services/confirmation.service';
 import { TableQueryParams } from 'src/app/shared/models/table-query-params';
+import { trigger, state, style, transition, animate } from '@angular/animations';
 
 @UntilDestroy()
 @Component({
   selector: 'app-unfinished-requests-table',
   templateUrl: './unfinished-requests-table.component.html',
-  styleUrls: ['./unfinished-requests-table.component.scss']
+  styleUrls: ['./unfinished-requests-table.component.scss'],
+  animations: [
+    trigger('detailExpand', [
+      state('collapsed', style({ height: '0px', minHeight: '0' })),
+      state('expanded', style({ height: '*' })),
+      transition('expanded <=> collapsed', animate('225ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
+    ]),
+  ],
 })
 export class UnfinishedRequestsTableComponent extends DataTableComponent<TempRequest> implements OnInit {
   exportLoading = false;
   error: any;
   statusEntity = StatusEntity;
   sortColumnType = SortColumnType;
+  expandedElement: TempRequest | null;
   displayedColumns = [
     'orderId',
     'clientEmail',
@@ -80,52 +89,37 @@ export class UnfinishedRequestsTableComponent extends DataTableComponent<TempReq
         length: batchSize,
       };
 
-      const columns = [
-        'user.email',
-        'numericId',
-        'notable.fullName',
-        'background.name',
-        'assets.brushType',
-        'soundtrack.name',
-        'currentStep',
-        'completedSteps',
-        'createdAt',
-      ];
-      const headers = [
-        'Client email',
-        'Order ID',
-        'Notable Name',
-        'Background',
-        'Brush Type',
-        'Soundtrack',
-        'Current Step',
-        'Completed Steps',
-        'Created Date',
-      ];
-
       const tempData = await this.tempRequestService.getAll({ ...queryParams, start: 0 });
+      
+      // Map the data correctly for CSV export
       const csvData = tempData.data.map(item => {
-        return columns.reduce((obj, column) => {
-          const keys = column.split('.');
-          let value = item;
-          for (const key of keys) {
-            value = value?.[key];
-          }
-          obj[column] = value || '';
-          return obj;
-        }, {});
+        const userDisplayName = item.user?.fullName 
+          ? `${item.user.fullName} (${item.user.email})`
+          : item.user?.email || '';
+          
+        return {
+          'Client Email': userDisplayName,
+          'Order ID': item.numericId || 'Pending',
+          'Notable Name': item.notable?.fullName || '',
+          'Background': item.background?.name || '',
+          'Brush Type': item.assets?.brushType || '',
+          'Soundtrack': item.soundtrack?.name || '',
+          'Current Step': this.getStepDisplayName(item.currentStep),
+          'Completed Steps': `${this.getCompletedStepsCount(item.stepCompletion)}/5`,
+          'Created Date': item.createdAt ? new Date(item.createdAt).toLocaleDateString() : '',
+        };
       });
 
       const filteredData = this.selection?.selected?.length 
-        ? csvData.filter((item: any) => this.selection.selected.includes(item._id))
+        ? csvData.filter((_, index) => this.selection.selected.includes(tempData.data[index]._id))
         : csvData;
 
       this.exportService.generateCsv(
         filteredData,
         'unfinished-orders.csv',
         {
-          headers,
-          columns,
+          headers: Object.keys(csvData[0] || {}),
+          columns: Object.keys(csvData[0] || {})
         }
       );
     } catch (error) {
@@ -208,8 +202,7 @@ export class UnfinishedRequestsTableComponent extends DataTableComponent<TempReq
           await this.tempRequestService.deleteOne(requestToDelete._id);
           await this.reloadData();
           this.clearSelection();
-          this.expandedRow = undefined;
-          this.expandedElement = undefined;
+          this.expandedElement = null;
         } catch (error) {
           this.error = error;
         } finally {
