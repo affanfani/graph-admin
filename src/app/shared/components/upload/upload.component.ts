@@ -102,6 +102,9 @@ export class UploadComponent implements OnInit {
   // User full name for displaying initials when empty dataUrl image
   @Input() userFullName: string;
 
+  // Custom validation function that can be passed from parent components
+  @Input() customValidator?: (file: File) => { isValid: boolean; errorMessage?: string };
+
   // emits when file upload is finished and when file is canceled
   // emits an object with two properties
   // file - File object
@@ -139,6 +142,15 @@ export class UploadComponent implements OnInit {
 
   onFileSelected(event: File) {
     if (!event) return;
+
+    // Run custom validation if provided
+    if (this.customValidator) {
+      const validationResult = this.customValidator(event);
+      if (!validationResult.isValid) {
+        // Don't process the file if validation fails
+        return;
+      }
+    }
 
     this.fileDetails = {
       file: event,

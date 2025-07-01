@@ -20,6 +20,7 @@ import { FileService } from 'src/app/shared/services/file.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { UploadService } from 'src/app/shared/services/upload.service';
 import { StringUtils } from 'src/app/shared/utils/string.utils';
+import { FileUtils } from 'src/app/shared/utils/file.utils';
 import { IntroOutroPickerAsset } from '../background-intro-outro-picker-dialog/background-intro-outro-picker-dialog.component';
 import { AuthService } from '../../services/auth.service';
 import { AdminType } from '../../models/admin';
@@ -216,11 +217,82 @@ export class BackgroundUploadDialogComponent implements OnInit {
     return StringUtils.textHumanize(filename?.split('.')?.slice(0, -1)?.join(' ')?.replace(/-/g, ' ') ?? '');
   }
 
+  // Custom validator functions for different upload sections
+  getStaticImageValidator = (file: File) => {
+    if (!FileUtils.isImage(file.type)) {
+      this.toastService.showError('Static background main image only accepts image files (JPEG, PNG). Please upload an image file instead.');
+      return { isValid: false, errorMessage: 'Invalid file type' };
+    }
+    return { isValid: true };
+  };
+
+  getDynamicVideoValidator = (file: File) => {
+    if (!FileUtils.isVideo(file.type)) {
+      this.toastService.showError('Dynamic background section only accepts video files (.mp4). Please upload a video file instead.');
+      return { isValid: false, errorMessage: 'Invalid file type' };
+    }
+    return { isValid: true };
+  };
+
+  getIntroOutroVideoValidator = (file: File) => {
+    if (!FileUtils.isVideo(file.type)) {
+      this.toastService.showError('Intro and outro sections only accept video files (.mp4). Please upload a video file instead.');
+      return { isValid: false, errorMessage: 'Invalid file type' };
+    }
+    return { isValid: true };
+  };
+
   setFile(
     event: FileDetails,
     property: 'uploadedIntroVideo' | 'loopingVideo' | 'uploadedOutroVideo' | 'staticImage' | 'mainVideo'
   ) {
+    // If this is the normal file upload flow with FileDetails
     if (event && event.file != null) {
+      // Validate file type based on the upload section and property
+      const fileType = event.file.type;
+      
+      // Check for dynamic section - should only accept videos
+      if (this.backgroundType === BackgroundType.DYNAMIC_LEGACY && 
+          (property === 'mainVideo' || property === 'loopingVideo')) {
+        if (!FileUtils.isVideo(fileType)) {
+          this.toastService.showError('Dynamic background section only accepts video files (.mp4). Please upload a video file instead.');
+          // Clear the invalid file immediately
+          this[property] = null;
+          // Force Angular change detection to update the UI
+          setTimeout(() => {
+            this[property] = null;
+          }, 0);
+          return;
+        }
+      }
+      
+      // Check for static section main image - should only accept images
+      if (this.backgroundType === BackgroundType.STATIC && property === 'staticImage') {
+        if (!FileUtils.isImage(fileType)) {
+          this.toastService.showError('Static background main image only accepts image files (JPEG, PNG). Please upload an image file instead.');
+          // Clear the invalid file immediately
+          this[property] = null;
+          // Force Angular change detection to update the UI
+          setTimeout(() => {
+            this[property] = null;
+          }, 0);
+          return;
+        }
+      }
+      
+      // Check for intro/outro videos - should only accept videos
+      if ((property === 'uploadedIntroVideo' || property === 'uploadedOutroVideo') && 
+          !FileUtils.isVideo(fileType)) {
+        this.toastService.showError('Intro and outro sections only accept video files (.mp4). Please upload a video file instead.');
+        // Clear the invalid file immediately
+        this[property] = null;
+        // Force Angular change detection to update the UI
+        setTimeout(() => {
+          this[property] = null;
+        }, 0);
+        return;
+      }
+
       if (!this.assetTitle || this.assetTitle == this.oldAssetTitle) {
         this.oldAssetTitle = this.getTitleFromFilename(event.filename);
         this.assetTitle = this.getTitleFromFilename(event.filename);
@@ -230,6 +302,31 @@ export class BackgroundUploadDialogComponent implements OnInit {
       return;
     }
 
+    // If this is a file removal event (filename is undefined)
+    if (event && event.hasOwnProperty('filename') && event.filename == undefined) {
+      this[property] = null;
+      if (this.mode === 'edit') {
+        switch (property) {
+          case 'uploadedIntroVideo':
+          case 'mainVideo':
+            delete this.asset.backgroundIntroKey;
+            break;
+          case 'loopingVideo':
+            delete this.asset.backgroundLoopKey;
+            break;
+          case 'uploadedOutroVideo':
+            delete this.asset.backgroundOutroKey;
+            break;
+          case 'staticImage':
+            delete this.asset.backgroundStaticImageKey;
+            break;
+        }
+      }
+      console.log("mainVideo", this.mainVideo);
+      return;
+    }
+
+    // This handles the case where event might be a raw DOM event or other format
     console.log('setFile', event, property);
 
     const newEvent = event as any;
@@ -237,6 +334,39 @@ export class BackgroundUploadDialogComponent implements OnInit {
     const file = inputElement.files?.[0];
 
     if (file) {
+      // Validate file type at the raw file level as well
+      const fileType = file.type;
+      
+      // Check for dynamic section - should only accept videos
+      if (this.backgroundType === BackgroundType.DYNAMIC_LEGACY && 
+          (property === 'mainVideo' || property === 'loopingVideo')) {
+        if (!FileUtils.isVideo(fileType)) {
+          this.toastService.showError('Dynamic background section only accepts video files (.mp4). Please upload a video file instead.');
+          // Reset the input
+          inputElement.value = '';
+          return;
+        }
+      }
+      
+      // Check for static section main image - should only accept images
+      if (this.backgroundType === BackgroundType.STATIC && property === 'staticImage') {
+        if (!FileUtils.isImage(fileType)) {
+          this.toastService.showError('Static background main image only accepts image files (JPEG, PNG). Please upload an image file instead.');
+          // Reset the input
+          inputElement.value = '';
+          return;
+        }
+      }
+      
+      // Check for intro/outro videos - should only accept videos
+      if ((property === 'uploadedIntroVideo' || property === 'uploadedOutroVideo') && 
+          !FileUtils.isVideo(fileType)) {
+        this.toastService.showError('Intro and outro sections only accept video files (.mp4). Please upload a video file instead.');
+        // Reset the input
+        inputElement.value = '';
+        return;
+      }
+
       const reader = new FileReader();
   
       reader.onload = () => {
@@ -278,28 +408,6 @@ export class BackgroundUploadDialogComponent implements OnInit {
       };
       reader.readAsDataURL(file);
     }
-
-    if (event && event.hasOwnProperty('filename') && event.filename == undefined) {
-      this[property] = null;
-      if (this.mode === 'edit') {
-        switch (property) {
-          case 'uploadedIntroVideo':
-          case 'mainVideo':
-            delete this.asset.backgroundIntroKey;
-            break;
-          case 'loopingVideo':
-            delete this.asset.backgroundLoopKey;
-            break;
-          case 'uploadedOutroVideo':
-            delete this.asset.backgroundOutroKey;
-            break;
-          case 'staticImage':
-            delete this.asset.backgroundStaticImageKey;
-            break;
-        }
-      }
-    }
-    console.log("mainVideo", this.mainVideo);
   }
 
   private async uploadImage({
