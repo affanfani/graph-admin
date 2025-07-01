@@ -166,6 +166,85 @@ export const ORDER_FORM_INITIAL_DATA: OrderGraphFormData = {
   numericId: undefined,
 };
 
+export interface TempRequest {
+  _id: string;
+  userId: string;
+  numericId: string;
+  currentStep: string;
+  completedSteps: string[];
+  assets: {
+    backgroundId: string;
+    soundtrackId: string;
+    brushType: string;
+  };
+  for: {
+    type: string;
+    name: string;
+    pronoun: string;
+  };
+  from: {
+    name: string;
+    pronoun: string;
+  };
+  instructions: string;
+  isPrivate: boolean;
+  graphType: string;
+  isGift: boolean;
+  giftEmail?: string;
+  stepCompletion: {
+    isDesignStepComplete: boolean;
+    isMusicStepComplete: boolean;
+    isRecipientStepComplete: boolean;
+    isInstructionsStepComplete: boolean;
+    isReviewStepComplete: boolean;
+  };
+  rawFormData: any;
+  sessionId: string;
+  lastActivityAt: string;
+  isAbandoned: boolean;
+  status: string;
+  createdAt: string;
+  updatedAt: string;
+  user: {
+    _id: string;
+    email: string;
+    fullName?: string;
+  };
+  notable: {
+    _id: string;
+    firstName: string;
+    fullName: string;
+    profession: string;
+    bio: string;
+    graphPrice: number;
+    graphWithVoiceOverPrice: number;
+    status: string;
+    availableForSigning: string;
+    handle: string;
+    profilePictureKey: string;
+    profilePicturePlaceholderBase64: string;
+    profilePictureUrl: string;
+  };
+  background: {
+    _id: string;
+    name: string;
+    backgroundLoopKey: string;
+    backgroundLoopThumbnailKey: string;
+    backgroundLoopUrl: string;
+    backgroundLoopThumbnailUrl: string;
+  };
+  soundtrack: {
+    _id: string;
+    name: string;
+    key: string;
+    url: string;
+  };
+  price?: number | string;
+  paymentStatus?: RequestPaymentStatus;
+  orderDate?: string;
+  graph?: Graph;
+}
+
 export interface Request {
   _id?: string;
   createdAt?: string | Date;

@@ -25,6 +25,11 @@ export class Constants {
     applicants: 'applicants',
   };
 
+  static requestTabs = {
+    finished: 'finished',
+    unfinished: 'unfinished',
+  };
+
   static assetsTabs = {
     backgrounds: 'backgrounds',
     soundtracks: 'soundtracks',

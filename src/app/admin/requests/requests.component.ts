@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DataTableComponent } from 'src/app/shared/components/data-table.component';
 import { SortColumnType } from 'src/app/shared/components/sort-by-column-name/sort-by-column-name.component';
@@ -14,11 +15,11 @@ import { OverlayPictureService } from 'src/app/shared/services/overlay-picture.s
 import { DeclineReportDialogComponent } from 'src/app/shared/components/decline-report-dialog/decline-report-dialog.component';
 import * as JSZip from 'jszip';
 import { saveAs } from 'file-saver';
-import { Router } from '@angular/router';
 import { AddOrEditRequestService } from 'src/app/shared/services/add-or-edit-request.service';
 import { NotableService } from 'src/app/shared/services/notable.service';
 import { ErrorUtils } from 'src/app/shared/utils/error.utils';
 import { BrushDefinition, Constants } from 'src/app/shared/utils/constants';
+import { TableQueryParams } from 'src/app/shared/models/table-query-params';
 
 @UntilDestroy()
 @Component({
@@ -51,11 +52,16 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
     'orderDate',
     'preview',
   ];
+  
+  // Tab configuration
+  tabs = [Constants.requestTabs.finished, Constants.requestTabs.unfinished];
+  activeTab = Constants.requestTabs.finished;
+  
   AssetType = AssetType;
   RequestForType = RequestForType;
   RequestPaymentStatus = RequestPaymentStatus;
   GraphType = GraphType;
-  isEditLoading = false;
+  RequestStatus = RequestStatus;
 
   paymentStatusColors = {
     [RequestPaymentStatus.REFUNDED]: 'warn',
@@ -67,14 +73,14 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
     [RequestPaymentStatus.ON_HOLD]: 'on-hold',
   };
 
-  RequestStatus = RequestStatus;
-
   constructor(
     private requestService: RequestService,
     private exportService: ExportService,
     private confirmationService: ConfirmationService,
     private overlayPictureService: OverlayPictureService,
-    public router: Router, private addOrEditRequestService: AddOrEditRequestService, private notableService: NotableService
+    public router: Router,
+    private addOrEditRequestService: AddOrEditRequestService,
+    private notableService: NotableService
   ) {
     super(requestService);
   }
@@ -82,12 +88,54 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
   async ngOnInit() {
     super.ngOnInit();
 
+    // Initialize tab based on URL query parameter
+    this.route.queryParamMap.pipe(untilDestroyed(this)).subscribe((params) => {
+      const tabParam = params.get('tab');
+      if (tabParam && this.tabs.includes(tabParam)) {
+        this.activeTab = tabParam;
+      } else {
+        // Set default tab if no valid tab parameter
+        this.activeTab = Constants.requestTabs.finished;
+      }
+    });
+
     this.requestService
       .dataChanged$()
       .pipe(untilDestroyed(this))
       .subscribe(() => {
         this.reloadData();
       });
+  }
+
+  changeTab(tab: string) {
+    this.activeTab = tab;
+    
+    // Clear selection when switching tabs
+    this.clearSelection();
+    
+    // Clear expanded elements
+    this.expandedElement = undefined;
+    this.expandedRow = undefined;
+    
+    // Navigate with tab parameter and clean query params
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: {
+        tab: tab,
+        start: 0,
+        length: this.activeLength
+      },
+      queryParamsHandling: 'merge',
+    });
+
+    // Reload data for finished requests tab (unfinished requests are handled by their own component)
+    if (tab === Constants.requestTabs.finished) {
+      this.reloadData();
+    }
+  }
+
+  isActiveTab(tab: string): boolean {
+    return this.activeTab === tab;
   }
 
   async exportCsv() {
@@ -134,10 +182,11 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
         "Notable's Cut",
         'Order date',
       ];
+
       await this.exportService.exportCsv<Request, RequestService>(
         this.requestService,
         { ...queryParams, start: 0 },
-        'orders.csv',
+        'finished-orders.csv',
         {
           headers,
           columns,
@@ -278,11 +327,9 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
       }
   
       if (files.length === 1) {
-        // Download single file directly
         const { blob, filename } = files[0];
         saveAs(blob, filename);
       } else if (files.length > 1) {
-        // Zip and download
         const zip = new JSZip();
         for (const file of files) {
           zip.file(file.filename, file.blob);
@@ -290,7 +337,6 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
         const zipBlob = await zip.generateAsync({ type: 'blob' });
         saveAs(zipBlob, 'videos.zip');
       } else {
-        // No valid video files
         this.error = 'No downloadable video files found.';
       }
     } catch (error) {
@@ -351,24 +397,12 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
     });
   }
 
-  setExexpandedElementpandedRow(row) {
-    if (row._id === this.expandedRow._id) {
-      this.expandedRow = undefined;
-      this.expandedElement = undefined;
-      return;
-    }
-
-    this.expandedRow = row;
-  }
-
   openPictureOverlay(imageUrl: string) {
     this.overlayPictureService.openPictureOverlay(imageUrl);
   }
 
   async createOrder() {
-    // if (this.addOrEditRequestService.orderForm.mode === 'edit') {
-      this.addOrEditRequestService.resetForm();
-    // }
+    this.addOrEditRequestService.resetForm();
     await this.router.navigate(['/admin/orders/add-or-edit']);
   }
 }
