@@ -107,7 +107,6 @@ export class AddOrEditNotableComponent {
     
     if (this.editNotableData.mode === 'add') {
       this.mode = 'add';
-      console.log("mode?",this.mode)
 
       return;
     }

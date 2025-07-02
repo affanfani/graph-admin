@@ -104,6 +104,26 @@
         </td>
       </ng-container>
 
+      <ng-container matColumnDef="email">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Email</th>
+        <td mat-cell *matCellDef="let row">
+          <span *ngIf="row.email; else noEmail">{{ row.email }}</span>
+          <ng-template #noEmail>
+            <span class="text-gray-400">-</span>
+          </ng-template>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="phone">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Phone</th>
+        <td mat-cell *matCellDef="let row">
+          <span *ngIf="row.phone; else noPhone">{{ row.phone }}</span>
+          <ng-template #noPhone>
+            <span class="text-gray-400">-</span>
+          </ng-template>
+        </td>
+      </ng-container>
+
       <ng-container matColumnDef="status">
         <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
         <td mat-cell *matCellDef="let row; let i = index">
