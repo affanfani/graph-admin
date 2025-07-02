@@ -27,6 +27,8 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
   displayedColumns = [
     'select',
     'firstName',
+    'email',
+    'phone',
     'status',
     'lastActivity',
     'graphPrice',
