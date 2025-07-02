@@ -76,7 +76,7 @@
             class="profession-input"
           />
         </div>
-        <div *ngIf="mode === 'add' || mode === 'add-application'" class="item">
+        <div  class="item">
           <label for="phone">Phone number (optional)</label>
           <input
             [(ngModel)]="notable.phone"
@@ -90,7 +90,7 @@
 
           <app-input-error>Phone number is invalid.</app-input-error>
         </div>
-        <div *ngIf="mode === 'add' || mode === 'add-application'" class="overflow-auto item">
+        <div class="overflow-auto item">
           <label for="email">Notable Email (optional)</label>
           <input
             [(ngModel)]="notable.email"

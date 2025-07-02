@@ -27,7 +27,7 @@ export class NotableIntroVideoAssetsComponent implements OnInit {
   constructor(private dialog: MatDialog, private notableService: NotableService) {}
 
   ngOnInit(): void {
-    const videoKey = this.notable?.introVideoAssets.background.backgroundIntroKey;
+    const videoKey = this.notable?.introVideoAssets?.background?.backgroundIntroKey;
     if (videoKey && this.notable.backgrounds?.length) {
       this.currentIntroVideo = this.notable.backgrounds.find(bg => bg.backgroundIntroKey === videoKey) || null;
     }
