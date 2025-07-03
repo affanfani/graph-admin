@@ -140,7 +140,7 @@
         </th>
         <ng-container *matCellDef="let row; let i = index">
           <td mat-cell [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''">
-            <p class="p-0 min-w-[120px] text-[12px] leading-4 text-secondary">{{ row.createdAt | date:'short' || 'Unknown' }}</p>
+            <p class="p-0 min-w-[120px] text-[12px] leading-4 text-secondary">{{ formatFriendlyDate(row.createdAt) }}</p>
           </td>
         </ng-container>
       </ng-container>

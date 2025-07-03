@@ -106,7 +106,7 @@ export class UnfinishedRequestsTableComponent extends DataTableComponent<TempReq
           'Soundtrack': item.soundtrack?.name || '',
           'Current Step': this.getStepDisplayName(item.currentStep),
           'Completed Steps': `${this.getCompletedStepsCount(item.stepCompletion)}/5`,
-          'Created Date': item.createdAt ? new Date(item.createdAt).toLocaleDateString() : '',
+          'Created Date': item.createdAt ? new Date(item.createdAt).toLocaleDateString('en-US') : '',
         };
       });
 
@@ -189,6 +189,34 @@ export class UnfinishedRequestsTableComponent extends DataTableComponent<TempReq
         return 'delivered'; 
       default:
         return 'unknown'; 
+    }
+  }
+
+  formatFriendlyDate(dateString: string): string {
+    if (!dateString) return 'Unknown';
+    
+    const date = new Date(dateString);
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const yesterday = new Date(today.getTime() - 24 * 60 * 60 * 1000);
+    const dateOnly = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    
+    const timeFormat = date.toLocaleTimeString('en-US', { 
+      hour: 'numeric', 
+      minute: '2-digit',
+      hour12: true 
+    });
+    
+    if (dateOnly.getTime() === today.getTime()) {
+      return `Today, ${timeFormat}`;
+    } else if (dateOnly.getTime() === yesterday.getTime()) {
+      return `Yesterday, ${timeFormat}`;
+    } else {
+      const dateFormat = date.toLocaleDateString('en-US', { 
+        month: 'long', 
+        day: 'numeric' 
+      });
+      return `${dateFormat}, ${timeFormat}`;
     }
   }
 
