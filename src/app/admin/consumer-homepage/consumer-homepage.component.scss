@@ -37,3 +37,31 @@ button {
   width: 100%;
   max-width: 700px;
 }
+
+.video-uploads {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.video-upload-section {
+  padding: 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background-color: #fafafa;
+
+  h4 {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  app-upload {
+    width: 100%;
+    max-height: 250px;
+  }
+}
