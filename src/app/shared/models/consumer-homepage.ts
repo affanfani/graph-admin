@@ -5,6 +5,10 @@ export interface ConsumerHomepage {
   heroVideoUrl?: string;
   heroVideoThumbnailKey?: string;
   heroVideoThumbnailUrl?: string;
+  heroVideoMobileKey?: string;
+  heroVideoMobileUrl?: string;
+  heroVideoMobileThumbnailKey?: string;
+  heroVideoMobileThumbnailUrl?: string;
   authenticKey?: string;
   authenticUrl?: string;
   featuredNotableIds: string[];

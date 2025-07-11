@@ -17,15 +17,33 @@
     >
     </app-select-http-input>
 
-    <app-upload
-      [showSmallUploadArea]="false"
-      [showActions]="true"
-      [accept]="videoMimetypes"
-      message="Drag and drop hero video"
-      dataType="video"
-      (change)="handleChangeHeroVideo($event)"
-      [fileDetails]="heroVideoFile"
-    ></app-upload>
+    <div class="video-uploads">
+      <div class="video-upload-section">
+        <h4>Desktop Video</h4>
+        <app-upload
+          [showSmallUploadArea]="false"
+          [showActions]="true"
+          [accept]="videoMimetypes"
+          message="Drag and drop hero video (Desktop)"
+          dataType="video"
+          (change)="handleChangeHeroVideo($event)"
+          [fileDetails]="heroVideoFile"
+        ></app-upload>
+      </div>
+
+      <div class="video-upload-section">
+        <h4>Mobile Video</h4>
+        <app-upload
+          [showSmallUploadArea]="false"
+          [showActions]="true"
+          [accept]="videoMimetypes"
+          message="Drag and drop hero video (Mobile)"
+          dataType="video"
+          (change)="handleChangeHeroVideoMobile($event)"
+          [fileDetails]="heroVideoMobileFile"
+        ></app-upload>
+      </div>
+    </div>
   </section>
 
   <section>

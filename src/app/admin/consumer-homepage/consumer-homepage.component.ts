@@ -15,7 +15,8 @@ import { UploadService } from 'src/app/shared/services/upload.service';
 })
 export class ConsumerHomepageComponent implements OnInit {
   data: ConsumerHomepage;
-  heroVideoFile: FileDetails;
+  heroVideoFile: FileDetails; // Desktop video (keeping original name)
+  heroVideoMobileFile: FileDetails;
   authenticPictureFile: FileDetails;
   HttpResultsScope = HttpResultsScope;
 
@@ -39,12 +40,18 @@ export class ConsumerHomepageComponent implements OnInit {
     try {
       this.error = null;
       this.isLoading = true;
-      this.heroVideoFile = null;
+      this.heroVideoFile = null; // Desktop video (keeping original name)
+      this.heroVideoMobileFile = null;
       this.authenticPictureFile = null;
       this.data = await this.service.getHomepage();
       if (this.data?.heroVideoUrl) {
         this.heroVideoFile = {
           dataUrl: this.data.heroVideoUrl,
+        };
+      }
+      if (this.data?.heroVideoMobileUrl) {
+        this.heroVideoMobileFile = {
+          dataUrl: this.data.heroVideoMobileUrl,
         };
       }
       if (this.data?.authenticUrl) {
@@ -70,6 +77,16 @@ export class ConsumerHomepageComponent implements OnInit {
     }
   }
 
+  handleChangeHeroVideoMobile(event) {
+    if (event && event.file != null) {
+      this.heroVideoMobileFile = event;
+      return;
+    }
+    if (event && event.hasOwnProperty('filename') && event.filename == undefined) {
+      this.heroVideoMobileFile = null;
+    }
+  }
+
   handleChangeAuthenticPicture(event) {
     if (event && event.file != null) {
       this.authenticPictureFile = event;
@@ -90,7 +107,7 @@ export class ConsumerHomepageComponent implements OnInit {
         heroNotableId: this.data.heroNotableId,
       };
 
-      if (this.heroVideoFile.dataUrl !== this.data.heroVideoUrl) {
+      if (this.heroVideoFile && this.heroVideoFile.dataUrl !== this.data.heroVideoUrl) {
         const videoUpload = await this.uploadService.uploadFile({
           scope: UploadScope.homepageHeroVideo,
           file: this.heroVideoFile.file,
@@ -126,7 +143,43 @@ export class ConsumerHomepageComponent implements OnInit {
         changes.heroVideoThumbnailKey = videoThumbnailUpload.key;
       }
 
-      if (this.authenticPictureFile.dataUrl !== this.data.authenticUrl) {
+      if (this.heroVideoMobileFile && this.heroVideoMobileFile.dataUrl !== this.data.heroVideoMobileUrl) {
+        const videoUpload = await this.uploadService.uploadFile({
+          scope: UploadScope.homepageHeroVideoMobile,
+          file: this.heroVideoMobileFile.file,
+          name: 'video',
+          metadata: {
+            filename: this.heroVideoMobileFile.filename,
+            height: this.heroVideoMobileFile.height,
+            width: this.heroVideoMobileFile.width,
+            size: this.heroVideoMobileFile.size,
+          },
+        });
+        changes.heroVideoMobileKey = videoUpload.key;
+
+        const {
+          blob: thumbnailBlob,
+          width: videoThumbnailWidth,
+          height: videoThumbnailHeight,
+        } = await this.fileService.getVideoThumbnail(this.heroVideoMobileFile.file);
+        const videoThumbnailFile = new File([thumbnailBlob], `thumbnail for ${this.heroVideoMobileFile.filename}`, {
+          type: 'image/jpeg',
+        });
+        const videoThumbnailUpload = await this.uploadService.uploadFile({
+          scope: UploadScope.homepageHeroVideoMobileThumbnail,
+          file: videoThumbnailFile,
+          name: videoThumbnailFile.name,
+          metadata: {
+            filename: videoThumbnailFile.name,
+            height: videoThumbnailHeight,
+            width: videoThumbnailWidth,
+            size: videoThumbnailFile.size,
+          },
+        });
+        changes.heroVideoMobileThumbnailKey = videoThumbnailUpload.key;
+      }
+
+      if (this.authenticPictureFile && this.authenticPictureFile.dataUrl !== this.data.authenticUrl) {
         const upload = await this.uploadService.uploadFile({
           scope: UploadScope.homepageAuthenticPicture,
           file: this.authenticPictureFile.file,
