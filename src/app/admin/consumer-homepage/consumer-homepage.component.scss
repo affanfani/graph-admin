@@ -51,17 +51,91 @@ button {
   border-radius: 8px;
   background-color: #fafafa;
 
-  h4 {
-    margin: 0 0 12px 0;
-    font-size: 14px;
-    font-weight: 600;
-    color: #333;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+
+    h4 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .add-video-btn {
+      width: 32px;
+      height: 32px;
+      min-height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      
+      i {
+        font-size: 18px;
+        line-height: 1;
+      }
+    }
   }
 
-  app-upload {
-    width: 100%;
-    max-height: 250px;
+  .no-videos-message {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+    font-style: italic;
+    
+    p {
+      margin: 0;
+      font-size: 14px;
+    }
+  }
+
+  .video-item {
+    margin-bottom: 16px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background-color: white;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    .video-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+
+      .video-number {
+        font-size: 12px;
+        font-weight: 600;
+        color: #555;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .remove-video-btn {
+        width: 28px;
+        height: 28px;
+        min-height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        
+        i {
+          font-size: 16px;
+          line-height: 1;
+        }
+      }
+    }
+
+    app-upload {
+      width: 100%;
+      max-height: 250px;
+    }
   }
 }

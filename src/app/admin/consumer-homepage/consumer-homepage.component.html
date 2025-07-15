@@ -19,29 +19,65 @@
 
     <div class="video-uploads">
       <div class="video-upload-section">
-        <h4>Desktop Video</h4>
-        <app-upload
-          [showSmallUploadArea]="false"
-          [showActions]="true"
-          [accept]="videoMimetypes"
-          message="Drag and drop hero video (Desktop)"
-          dataType="video"
-          (change)="handleChangeHeroVideo($event)"
-          [fileDetails]="heroVideoFile"
-        ></app-upload>
+        <div class="section-header">
+          <h4>Desktop Videos</h4>
+          <button mat-mini-fab color="primary" (click)="addDesktopVideo()" class="add-video-btn">
+            <i class="icon">add</i>
+          </button>
+        </div>
+        
+        <div *ngIf="heroVideosDesktopFiles.length === 0" class="no-videos-message">
+          <p>No desktop videos added yet. Click the + button to add a video.</p>
+        </div>
+        
+        <div *ngFor="let videoFile of heroVideosDesktopFiles; let i = index" class="video-item">
+          <div class="video-item-header">
+            <span class="video-number">Video {{ i + 1 }}</span>
+            <button mat-mini-fab color="warn" (click)="removeDesktopVideo(i)" class="remove-video-btn">
+              <i class="icon">delete</i>
+            </button>
+          </div>
+          <app-upload
+            [showSmallUploadArea]="false"
+            [showActions]="true"
+            [accept]="videoMimetypes"
+            [message]="'Drag and drop desktop video ' + (i + 1)"
+            dataType="video"
+            (change)="handleChangeDesktopVideo($event, i)"
+            [fileDetails]="videoFile"
+          ></app-upload>
+        </div>
       </div>
 
       <div class="video-upload-section">
-        <h4>Mobile Video</h4>
-        <app-upload
-          [showSmallUploadArea]="false"
-          [showActions]="true"
-          [accept]="videoMimetypes"
-          message="Drag and drop hero video (Mobile)"
-          dataType="video"
-          (change)="handleChangeHeroVideoMobile($event)"
-          [fileDetails]="heroVideoMobileFile"
-        ></app-upload>
+        <div class="section-header">
+          <h4>Mobile Videos</h4>
+          <button mat-mini-fab color="primary" (click)="addMobileVideo()" class="add-video-btn">
+            <i class="icon">add</i>
+          </button>
+        </div>
+        
+        <div *ngIf="heroVideosMobileFiles.length === 0" class="no-videos-message">
+          <p>No mobile videos added yet. Click the + button to add a video.</p>
+        </div>
+        
+        <div *ngFor="let videoFile of heroVideosMobileFiles; let i = index" class="video-item">
+          <div class="video-item-header">
+            <span class="video-number">Video {{ i + 1 }}</span>
+            <button mat-mini-fab color="warn" (click)="removeMobileVideo(i)" class="remove-video-btn">
+              <i class="icon">delete</i>
+            </button>
+          </div>
+          <app-upload
+            [showSmallUploadArea]="false"
+            [showActions]="true"
+            [accept]="videoMimetypes"
+            [message]="'Drag and drop mobile video ' + (i + 1)"
+            dataType="video"
+            (change)="handleChangeMobileVideo($event, i)"
+            [fileDetails]="videoFile"
+          ></app-upload>
+        </div>
       </div>
     </div>
   </section>
