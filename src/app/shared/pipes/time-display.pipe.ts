@@ -31,7 +31,7 @@ export class TimeDisplayPipe extends DatePipe implements PipeTransform {
       return 'Today, '.concat(this.uppercaseTimeFormat(super.transform(value, 'h:mm a')));
     }
     if (isYesterday()) {
-      return 'Yersterday, '.concat(this.uppercaseTimeFormat(super.transform(value, 'h:mm a')));
+      return 'Yesterday, '.concat(this.uppercaseTimeFormat(super.transform(value, 'h:mm a')));
     }
     if (dayjs(value).get('year') !== dayjs().get('year')) {
       return this.uppercaseTimeFormat(super.transform(value, 'MMMM d, y, h:mm a'));
