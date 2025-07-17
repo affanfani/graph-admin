@@ -9,13 +9,13 @@
           <ng-container *ngFor="let tab of soundtrackTabs; let last = last">
             <button
               class="whitespace-nowrap border-b px-5 py-[14px] text-sm font-medium uppercase leading-none tracking-wide transition-all border-b-transparent text-white/70"
-              [class.!border-orange]="tab.tabName === selectedCategory.tabName"
-              [class.!text-white]="tab.tabName === selectedCategory.tabName"
-              [class]="tab.tabName === selectedCategory.tabName ? '!bg-white/10' : ''"
+              [class.!border-orange]="tab?.tabName === selectedCategory?.tabName"
+              [class.!text-white]="tab?.tabName === selectedCategory?.tabName"
+              [class]="tab?.tabName === selectedCategory?.tabName ? '!bg-white/10' : ''"
               [class.pr-9]="last"
               role="tab"
               type="button"
-              [tabindex]="tab.tabName === selectedCategory.tabName ? -1 : 0"
+              [tabindex]="tab?.tabName === selectedCategory?.tabName ? -1 : 0"
               (click)="selectCategory(tab)"
             >
               {{ tab.tabName | trimFileName : 18 }}
@@ -28,7 +28,7 @@
       <div class="scrollbar-thin flex max-h-[341px] flex-col gap-6 overflow-y-auto pr-1">
         <ng-container *ngFor="let tab of soundtrackTabs">
           <ng-container *ngFor="let sound of tab.soundtracks">
-            <div class="flex items-center justify-between gap-2" *ngIf="tab.tabName === selectedCategory.tabName">
+            <div class="flex items-center justify-between gap-2" *ngIf="tab?.tabName === selectedCategory?.tabName">
               <!-- <div class="flex items-center gap-3">
                 <button type="button" class="flex">
                   <div class="relative w-9 h-9">
@@ -54,7 +54,7 @@
                 <p>{{ sound.name | trimFileName: 30 }}</p>
               </div>
               <button
-                *ngIf="!selectedSound || sound._id !== selectedSound._id"
+                *ngIf="!selectedSound || sound?._id !== selectedSound?._id"
                 (click)="selectSound(sound)"
                 class="border border-white/20 hover:bg-white/10 pt-2 pb-[7px] px-3 font-medium text-[11px] leading-none tracking-wider group/button inline-flex cursor-pointer items-center justify-center gap-2 uppercase transition text-white/80"
                 type="button"
@@ -62,7 +62,7 @@
                 Add
               </button>
               <button
-                *ngIf="selectedSound && sound._id === selectedSound._id"
+                *ngIf="selectedSound && sound?._id === selectedSound?._id"
                 (click)="deSelectSound()"
                 class="w-[36px]"
               >
