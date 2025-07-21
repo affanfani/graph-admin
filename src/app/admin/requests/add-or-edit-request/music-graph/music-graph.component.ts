@@ -26,11 +26,23 @@ export class MusicGraphComponent implements OnInit {
   async ngOnInit() {
     this.soundtrackTabs = this.orderTabs();
     this.selectedCategory = this.soundtrackTabs[0];
+
     if (this.addOrEditRequestService.orderForm.setupGraphFormSoundtrack) {
-      this.selectedSound = this.addOrEditRequestService.orderForm.setupGraphFormSoundtrack;
-      this.selectedCategory = this.soundtrackTabs.find((tab) =>
-        tab.soundtracks.find((sound) => sound._id === this.selectedSound._id)
+      const savedSound = this.addOrEditRequestService.orderForm.setupGraphFormSoundtrack;
+
+      // Check if the saved soundtrack actually exists in any of the tabs
+      const foundCategory = this.soundtrackTabs.find((tab) =>
+        tab.soundtracks.find((sound) => sound._id === savedSound._id)
       );
+
+      // Only select if the soundtrack exists in the current tabs
+      if (foundCategory) {
+        this.selectedSound = savedSound;
+        this.selectedCategory = foundCategory;
+      } else {
+        // Clear the saved soundtrack if it doesn't exist anymore
+        this.addOrEditRequestService.updateForm({ setupGraphFormSoundtrack: undefined });
+      }
     }
   }
 

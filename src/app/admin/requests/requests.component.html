@@ -178,6 +178,30 @@
             </ng-container>
           </ng-container>
 
+          <ng-container matColumnDef="isNotablePaid">
+            <th mat-header-cell *matHeaderCellDef>Notable Paid</th>
+            <ng-container *matCellDef="let row; let i = index">
+              <td mat-cell [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''">
+                <img *ngIf="row.isNotablePaid" [src]="'/assets/images/icons/check-circle.png'" class="w-5 h-5" />
+                <span *ngIf="row.isNotablePaid === false && row.price !== '$0.00'" class="text-orange-500 text-xs">Payment Pending</span>
+                <span *ngIf="row.isNotablePaid === false && row.price === '$0.00'" class="text-gray-400 text-xs">Not Applicable</span>
+                <span *ngIf="row.isNotablePaid === undefined || row.isNotablePaid === null" class="text-gray-400 text-xs">N/A</span>
+              </td>
+            </ng-container>
+          </ng-container>
+
+          <ng-container matColumnDef="isPlatformPaid">
+            <th mat-header-cell *matHeaderCellDef>Platform Paid</th>
+            <ng-container *matCellDef="let row; let i = index">
+              <td mat-cell [class]="expandedElement && row._id === expandedElement._id ? '!border-l-0' : ''">
+                <img *ngIf="row.isPlatformPaid" [src]="'/assets/images/icons/check-circle.png'" class="w-5 h-5" />
+                <span *ngIf="row.isPlatformPaid === false && row.price !== '$0.00'" class="text-orange-500 text-xs">Payment Pending</span>
+                <span *ngIf="row.isPlatformPaid === false && row.price === '$0.00'" class="text-gray-400 text-xs">Not Applicable</span>
+                <span *ngIf="row.isPlatformPaid === undefined || row.isPlatformPaid === null" class="text-gray-400 text-xs">N/A</span>
+              </td>
+            </ng-container>
+          </ng-container>
+
           <ng-container matColumnDef="totalCost">
             <th mat-header-cell *matHeaderCellDef>
               <app-sort-by-column-name
@@ -387,7 +411,7 @@
                           <button
                             [appLoading]="isLoading"
                             (click)="regenerateOrder()"
-                            *ngIf="element.status === RequestStatus.DELIVERED"
+                            *ngIf="element.status === RequestStatus.DELIVERED && ((element.price === '$0.00') || (element.isNotablePaid === true && element.isPlatformPaid === true))"
                           >
                             <span>Regenerate order</span>
                           </button>

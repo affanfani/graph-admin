@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.19.0](https://bitbucket.org/neonmango/graph-admin/compare/v1.18.0...v1.19.0) (2025-07-21)
+
+
+### Features
+
+* add notable and platform paid columns to requests table ([0712561](https://bitbucket.org/neonmango/graph-admin/commit/0712561cd4cb709b7c97895f9e8b4c20fe9a7b0b))
+* added consumer homepage mobile video updation deletion ([cd4d556](https://bitbucket.org/neonmango/graph-admin/commit/cd4d556e3ff6d227a3c09e2e29a54a113e2cd921))
+* update payment status display for notable and platform payments ([a9a120f](https://bitbucket.org/neonmango/graph-admin/commit/a9a120f5440c0230816a434c37dafb4ce340e605))
+
+
+### Bug Fixes
+
+* add or edit deleted sound track ([27bb50f](https://bitbucket.org/neonmango/graph-admin/commit/27bb50f7164f1d5565472103cc9051039f117b98))
+* correct spelling of 'Yesterday' in time display ([784a5b2](https://bitbucket.org/neonmango/graph-admin/commit/784a5b207af5246dbbc68a4a785ef0a4d87dc67c))
+* notable edit profile fields email phone ([8a6297f](https://bitbucket.org/neonmango/graph-admin/commit/8a6297f3618f398ceb1f28098ad0dfeb70b72ea5))
+* order can not be regenerated if payments are pending ([066c5eb](https://bitbucket.org/neonmango/graph-admin/commit/066c5ebc1c7e5db61a3a9505cadb8d98a0f64c6d))
+* regenrate order with deleted background ([79aee30](https://bitbucket.org/neonmango/graph-admin/commit/79aee3005e92811d7819a9981767fb024b9728a3))
+* update date formatting for unfinished requests ([e18a0e2](https://bitbucket.org/neonmango/graph-admin/commit/e18a0e27f0b134339b67274e03c3ac1f5ad429b3))
+
 ## [1.18.0](https://bitbucket.org/neonmango/graph-admin/compare/v1.16.0...v1.18.0) (2025-07-01)
 
 

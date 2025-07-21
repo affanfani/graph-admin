@@ -76,7 +76,7 @@ export class StringUtils {
       return 'Today, '.concat(uppercaseTimeFormat(new DatePipe('en-US').transform(value, 'h:mm a')));
     }
     if (isYesterday()) {
-      return 'Yersterday, '.concat(uppercaseTimeFormat(new DatePipe('en-US').transform(value, 'h:mm a')));
+      return 'Yesterday, '.concat(uppercaseTimeFormat(new DatePipe('en-US').transform(value, 'h:mm a')));
     }
 
     value = StringUtils.convertLocalDateToUTCDate(value);

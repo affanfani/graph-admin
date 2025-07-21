@@ -46,8 +46,10 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
     'clientName',
     'notableName',
     'status',
-    'totalCost',
     'paymentStatus',
+    'isNotablePaid',
+    'isPlatformPaid',
+    'totalCost',
     'hasFeedback',
     'orderDate',
     'preview',
@@ -162,6 +164,8 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
         'status',
         'price',
         'paymentStatus',
+        'isNotablePaid',
+        'isPlatformPaid',
         'brokerTake',
         'stripeTake',
         'platformTake',
@@ -176,6 +180,8 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
         'Status',
         'Total Cost',
         'Payment Status',
+        'Notable Paid',
+        'Platform Paid',
         "Broker's Cut",
         "Stripe's Cut",
         "Neon Mango's Cut",
@@ -218,6 +224,25 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
           );
 
           const selectedNotable = await this.notableService.getOne(requestToRegenerate.notable._id);
+          
+          // Validate that the saved background still exists in the notable's backgrounds
+          let validatedBackground = requestToRegenerate.background;
+          if (validatedBackground && selectedNotable?.backgrounds) {
+            const backgroundExists = selectedNotable.backgrounds.find(bg => bg._id === validatedBackground._id);
+            if (!backgroundExists) {
+              validatedBackground = undefined; // Clear invalid background
+            }
+          }
+          
+          // Validate that the saved soundtrack still exists in the notable's soundtracks
+          let validatedSoundtrack = requestToRegenerate.soundtrack;
+          if (validatedSoundtrack && selectedNotable?.soundtracks) {
+            const soundtrackExists = selectedNotable.soundtracks.find(st => st._id === validatedSoundtrack._id);
+            if (!soundtrackExists) {
+              validatedSoundtrack = undefined; // Clear invalid soundtrack
+            }
+          }
+
           this.addOrEditRequestService.updateForm({
             isDesignStepComplete: true,
             isMusicStepComplete: true,
@@ -233,9 +258,9 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
             requestGraphInstructions: requestToRegenerate.instructions,
             requestGraphIsPublicGraph: !requestToRegenerate.isPrivate,
             requestGraphFormErrors: undefined,
-            setupGraphFormBackground: requestToRegenerate.background,
+            setupGraphFormBackground: validatedBackground,
             setupGraphFormBrushTexture: brush,
-            setupGraphFormSoundtrack: requestToRegenerate.soundtrack,
+            setupGraphFormSoundtrack: validatedSoundtrack,
             setupGraphFormSoundtrackTab: undefined,
             graphType: requestToRegenerate.graphType,
             isGift: requestToRegenerate.isGift,
@@ -266,6 +291,25 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
       const brush: BrushDefinition = Constants.brushes.find((brush) => brush.name === requestToEdit.assets.brushType);
       console.log('requestToEdit', requestToEdit);
       const selectedNotable = await this.notableService.getOne(requestToEdit.notable._id);
+      
+      // Validate that the saved background still exists in the notable's backgrounds
+      let validatedBackground = requestToEdit.background;
+      if (validatedBackground && selectedNotable?.backgrounds) {
+        const backgroundExists = selectedNotable.backgrounds.find(bg => bg._id === validatedBackground._id);
+        if (!backgroundExists) {
+          validatedBackground = undefined; // Clear invalid background
+        }
+      }
+      
+      // Validate that the saved soundtrack still exists in the notable's soundtracks
+      let validatedSoundtrack = requestToEdit.soundtrack;
+      if (validatedSoundtrack && selectedNotable?.soundtracks) {
+        const soundtrackExists = selectedNotable.soundtracks.find(st => st._id === validatedSoundtrack._id);
+        if (!soundtrackExists) {
+          validatedSoundtrack = undefined; // Clear invalid soundtrack
+        }
+      }
+      
       this.addOrEditRequestService.updateForm({
         isDesignStepComplete: true,
         isMusicStepComplete: true,
@@ -281,9 +325,9 @@ export class RequestsComponent extends DataTableComponent<Request> implements On
         requestGraphInstructions: requestToEdit.instructions,
         requestGraphIsPublicGraph: !requestToEdit.isPrivate,
         requestGraphFormErrors: undefined,
-        setupGraphFormBackground: requestToEdit.background,
+        setupGraphFormBackground: validatedBackground,
         setupGraphFormBrushTexture: brush,
-        setupGraphFormSoundtrack: requestToEdit.soundtrack,
+        setupGraphFormSoundtrack: validatedSoundtrack,
         setupGraphFormSoundtrackTab: undefined,
         setupGraphFormDataErrors: undefined,
         graphType: requestToEdit.graphType,
