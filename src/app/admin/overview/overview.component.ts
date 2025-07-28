@@ -22,6 +22,7 @@ export class OverviewComponent {
     Constants.overviewTabs.notables,
     Constants.overviewTabs.customers,
     Constants.overviewTabs.applicants,
+    Constants.overviewTabs.superadmins,
   ];
   tabsConcierge = [Constants.overviewTabs.notables, Constants.overviewTabs.brokers];
 
