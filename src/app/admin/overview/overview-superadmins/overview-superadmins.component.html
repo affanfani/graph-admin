@@ -1,4 +1,10 @@
 <section class="table-wrapper" [appLoading]="isLoading">
+  <div class="search-and-table-selection">
+    <div class="flex-row-wrapper w-full search-bar-add-user-wrapper">
+      <app-filters [(displayedColumns)]="displayedColumns"></app-filters>
+    </div>
+  </div>
+
   <div class="table-container">
     <table mat-table [dataSource]="data">
       <ng-container matColumnDef="firstName">
