@@ -411,7 +411,7 @@
                           <button
                             [appLoading]="isLoading"
                             (click)="regenerateOrder()"
-                            *ngIf="element.status === RequestStatus.DELIVERED && ((element.price === '$0.00') || (element.isNotablePaid === true && element.isPlatformPaid === true))"
+                            *ngIf="element.status === RequestStatus.DELIVERED && ((element.price === '$0.00') || !element.isV2 || (element.isNotablePaid === true && element.isPlatformPaid === true))"
                           >
                             <span>Regenerate order</span>
                           </button>
