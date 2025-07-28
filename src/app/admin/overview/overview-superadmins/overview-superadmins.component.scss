@@ -1,0 +1,20 @@
+p {
+  margin: 0px;
+}
+
+.name-column {
+  min-width: 200px;
+  width: 25%;
+}
+
+.user-image {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.name-display {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}

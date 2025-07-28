@@ -23,6 +23,7 @@ export class Constants {
     notables: 'notables',
     customers: 'customers',
     applicants: 'applicants',
+    superadmins: 'superadmins',
   };
 
   static requestTabs = {
