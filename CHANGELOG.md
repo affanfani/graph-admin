@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.20.1](https://bitbucket.org/neonmango/graph-admin/compare/v1.20.0...v1.20.1) (2025-07-28)
+
+
+### Bug Fixes
+
+* legacy order regenration ([42d7b27](https://bitbucket.org/neonmango/graph-admin/commit/42d7b27e756f568a5007109a99a33072cd49a766))
+
 ## [1.20.0](https://bitbucket.org/neonmango/graph-admin/compare/v1.17.0...v1.20.0) (2025-07-25)
 
 
