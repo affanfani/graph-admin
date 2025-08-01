@@ -43,6 +43,9 @@
     <app-overview-applicants
       *ngIf="tabService.tabEntity + 's' === tabs[4] && user.type === adminType.SUPERADMIN"
     ></app-overview-applicants>
+    <app-overview-superadmins
+      *ngIf="tabService.tabEntity + 's' === tabs[5] && user.type === adminType.SUPERADMIN"
+    ></app-overview-superadmins>
   </div>
 
   <mat-tab-nav-panel #tabPanel></mat-tab-nav-panel>
