@@ -103,19 +103,48 @@
     </ng-container>
   </section>
 
-  <section>
-    <h3>Authenticity</h3>
+  <section class="authenticity-section">
+    <h4>Authenticity</h4>
 
-    <app-upload
-      [showSmallUploadArea]="false"
-      [showActions]="true"
-      [accept]="imageMimetypes"
-      message="Drag and drop authenticity image"
-      dataType="image"
-      (change)="handleChangeAuthenticPicture($event)"
-      [fileDetails]="authenticPictureFile"
-      [imageMaxDimension]="1920"
-    ></app-upload>
+    <div class="authenticity-uploads">
+      <div class="authenticity-upload-section">
+        <div class="section-header">
+          <span class="">Desktop Authenticity</span>
+        </div>
+        
+        <div class="authenticity-item">
+          <app-upload
+            [showSmallUploadArea]="false"
+            [showActions]="true"
+            [accept]="imageMimetypes"
+            message="Drag and drop desktop authenticity image"
+            dataType="image"
+            (change)="handleChangeAuthenticPicture($event)"
+            [fileDetails]="authenticPictureFile"
+            [imageMaxDimension]="1920"
+          ></app-upload>
+        </div>
+      </div>
+      
+      <div class="authenticity-upload-section">
+        <div class="section-header">
+          <span class="video-number">Mobile Authenticity</span>
+        </div>
+        
+        <div class="authenticity-item">
+          <app-upload
+            [showSmallUploadArea]="false"
+            [showActions]="true"
+            [accept]="imageMimetypes"
+            message="Drag and drop mobile authenticity image"
+            dataType="image"
+            (change)="handleChangeAuthenticMobile($event)"
+            [fileDetails]="authenticMobileFile"
+            [imageMaxDimension]="1920"
+          ></app-upload>
+        </div>
+      </div>
+    </div>
   </section>
 
   <app-error [error]="error"></app-error>

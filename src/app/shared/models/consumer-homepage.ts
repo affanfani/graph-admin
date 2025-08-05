@@ -8,6 +8,8 @@ export interface HeroVideoItem {
 export interface ConsumerHomepage {
   heroPictureKey?: string;
   heroPictureUrl?: string;
+  authenticMobileKey?: string;
+  authenticMobileUrl?: string;
   // Legacy single video properties (keeping for backward compatibility)
   heroVideoKey?: string;
   heroVideoUrl?: string;
@@ -22,6 +24,7 @@ export interface ConsumerHomepage {
   heroVideosMobile: HeroVideoItem[];
   authenticKey?: string;
   authenticUrl?: string;
+  authenticUrlPlaceholderBase64?: string;
   featuredNotableIds: string[];
   heroNotableId: string;
 }

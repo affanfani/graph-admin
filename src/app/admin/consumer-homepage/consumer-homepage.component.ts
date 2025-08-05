@@ -18,6 +18,7 @@ export class ConsumerHomepageComponent implements OnInit {
   // Arrays to manage multiple hero videos
   heroVideosDesktopFiles: FileDetails[] = [];
   heroVideosMobileFiles: FileDetails[] = [];
+  authenticMobileFile: FileDetails;
   authenticPictureFile: FileDetails;
   HttpResultsScope = HttpResultsScope;
 
@@ -43,6 +44,7 @@ export class ConsumerHomepageComponent implements OnInit {
       this.isLoading = true;
       this.heroVideosDesktopFiles = [];
       this.heroVideosMobileFiles = [];
+      this.authenticMobileFile = null;
       this.authenticPictureFile = null;
       this.data = await this.service.getHomepage();
       
@@ -63,6 +65,12 @@ export class ConsumerHomepageComponent implements OnInit {
       this.heroVideosMobileFiles = this.data.heroVideosMobile.map(video => ({
         dataUrl: video.heroVideoUrl || '',
       }));
+      
+      if (this.data?.authenticMobileUrl) {
+        this.authenticMobileFile = {
+          dataUrl: this.data.authenticMobileUrl,
+        };
+      }
       
       if (this.data?.authenticUrl) {
         this.authenticPictureFile = {
@@ -130,6 +138,16 @@ export class ConsumerHomepageComponent implements OnInit {
     }
     if (event && event.hasOwnProperty('filename') && event.filename == undefined) {
       this.authenticPictureFile = null;
+    }
+  }
+
+  handleChangeAuthenticMobile(event) {
+    if (event && event.file != null) {
+      this.authenticMobileFile = event;
+      return;
+    }
+    if (event && event.hasOwnProperty('filename') && event.filename == undefined) {
+      this.authenticMobileFile = null;
     }
   }
 
@@ -249,6 +267,25 @@ export class ConsumerHomepageComponent implements OnInit {
         }
       }
 
+      if (this.authenticMobileFile && this.authenticMobileFile.dataUrl !== this.data.authenticMobileUrl) {
+        const upload = await this.uploadService.uploadFile({
+          scope: UploadScope.homepageAuthenticMobile,
+          file: this.authenticMobileFile.file,
+          name: 'mobile-authentic-picture',
+          metadata: {
+            filename: this.authenticMobileFile.filename,
+            height: this.authenticMobileFile.height,
+            width: this.authenticMobileFile.width,
+            size: this.authenticMobileFile.size,
+          },
+        });
+        changes.authenticMobileKey = upload.key;
+      } else if (!this.authenticMobileFile && this.data.authenticMobileUrl) {
+        // Handle delete: clear the keys when file is removed
+        changes.authenticMobileKey = '';
+        changes.authenticMobileUrl = '';
+      }
+
       if (this.authenticPictureFile && this.authenticPictureFile.dataUrl !== this.data.authenticUrl) {
         const upload = await this.uploadService.uploadFile({
           scope: UploadScope.homepageAuthenticPicture,
@@ -262,6 +299,11 @@ export class ConsumerHomepageComponent implements OnInit {
           },
         });
         changes.authenticKey = upload.key;
+      } else if (!this.authenticPictureFile && this.data.authenticUrl) {
+        // Handle delete: clear the keys when file is removed
+        changes.authenticKey = '';
+        changes.authenticUrl = '';
+        changes.authenticUrlPlaceholderBase64 = '';
       }
 
       await this.service.updateHomepage(changes);
