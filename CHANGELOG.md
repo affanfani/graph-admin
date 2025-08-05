@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.21.0](https://bitbucket.org/neonmango/graph-admin/compare/v1.20.1...v1.21.0) (2025-08-05)
+
+
+### Features
+
+* add superadmins tab ([cf344a4](https://bitbucket.org/neonmango/graph-admin/commit/cf344a4881bc761c029a2bbad11c5154c1647abf))
+* enhance authenticity section with mobile upload functionality ([60ef16c](https://bitbucket.org/neonmango/graph-admin/commit/60ef16cd5290703c79bbfb665e39bb7c4d252a31))
+* superadmins overview with search and filtering capabilities ([dbf4f32](https://bitbucket.org/neonmango/graph-admin/commit/dbf4f32a0f7f07709e90e40e2544e6aea44365c6))
+
 ## [1.20.1](https://bitbucket.org/neonmango/graph-admin/compare/v1.20.0...v1.20.1) (2025-07-28)
 
 
