@@ -93,12 +93,9 @@ export class UnfinishedRequestsTableComponent extends DataTableComponent<TempReq
       
       // Map the data correctly for CSV export
       const csvData = tempData.data.map(item => {
-        const userDisplayName = item.user?.fullName 
-          ? `${item.user.fullName} (${item.user.email})`
-          : item.user?.email || '';
-          
         return {
-          'Client Email': userDisplayName,
+          'Client Name': item.user?.fullName || '',
+          'Client Email': item.user?.email || '',
           'Order ID': item.numericId || 'Pending',
           'Notable Name': item.notable?.fullName || '',
           'Background': item.background?.name || '',
