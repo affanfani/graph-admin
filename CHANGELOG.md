@@ -2,6 +2,29 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.22.0](https://bitbucket.org/neonmango/graph-admin/compare/v1.19.0...v1.22.0) (2025-08-08)
+
+
+### Features
+
+* add superadmins tab ([cf344a4](https://bitbucket.org/neonmango/graph-admin/commit/cf344a4881bc761c029a2bbad11c5154c1647abf))
+* enhance authenticity section with mobile upload functionality ([60ef16c](https://bitbucket.org/neonmango/graph-admin/commit/60ef16cd5290703c79bbfb665e39bb7c4d252a31))
+* superadmins overview with search and filtering capabilities ([dbf4f32](https://bitbucket.org/neonmango/graph-admin/commit/dbf4f32a0f7f07709e90e40e2544e6aea44365c6))
+* update CSV export to include client name and email fields ([3cb8a24](https://bitbucket.org/neonmango/graph-admin/commit/3cb8a2468976492cbe1bc05c572bd7b6e0b2c547))
+* update-carousal-videos-consumer ([7169839](https://bitbucket.org/neonmango/graph-admin/commit/716983977851bc60eca69955c62fd3d5b5151aa8))
+
+
+### Bug Fixes
+
+* legacy order regenration ([42d7b27](https://bitbucket.org/neonmango/graph-admin/commit/42d7b27e756f568a5007109a99a33072cd49a766))
+
+
+### Others
+
+* **release:** 1.20.0 ([a58237f](https://bitbucket.org/neonmango/graph-admin/commit/a58237fd4ad4dbebfa5d33f3e2b33c4d4236fe91))
+* **release:** 1.20.1 ([566d801](https://bitbucket.org/neonmango/graph-admin/commit/566d801de208c5eceea178fee420dc118a02b0b7))
+* **release:** 1.21.0 ([edd53dd](https://bitbucket.org/neonmango/graph-admin/commit/edd53ddf32f93510e51495622a2d6d299001e11a))
+
 ## [1.21.0](https://bitbucket.org/neonmango/graph-admin/compare/v1.20.1...v1.21.0) (2025-08-05)
 
 
