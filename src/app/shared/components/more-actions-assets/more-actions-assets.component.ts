@@ -81,6 +81,27 @@ export class MoreActionsAssetsComponent implements OnInit {
       });
   }
 
+  async updateAudioFile() {
+    const dialogRef = this.dialogEditBackground.open(UploadAssetsDialogComponent, {
+      width: '560px',
+      data: {
+        assetType: AssetType.audio,
+        isGeneral: this.isGeneralTab,
+        isReassign: false,
+        isUpdate: true,
+        updateAsset: this.selectedItem,
+      } as UploadAssetDialogData,
+      autoFocus: false,
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        this.afterAssetModify();
+        this.toastService.show('Audio file updated successfully');
+      }
+    });
+  }
+
   async changeAssetStatus(status: AssetStatus) {
     try {
       this.error = null;

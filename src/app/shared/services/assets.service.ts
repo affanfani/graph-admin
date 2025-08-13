@@ -78,4 +78,10 @@ export class AssetsService extends CrudService<Asset> {
       })
     );
   }
+
+  async updateAssetFile(id: string, key: string) {
+    const res = await firstValueFrom(this.http.put<Asset>(`${this.endpoint}/${id}/update-file`, { key }));
+    this.dataChangedSubject.next(true);
+    return res;
+  }
 }

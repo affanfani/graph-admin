@@ -19,6 +19,7 @@ import { MatExpansionModule } from '@angular/material/expansion';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatRadioModule } from '@angular/material/radio';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { RouterModule } from '@angular/router';
 import { ErrorComponent } from './components/error/error.component';
 import { AvatarComponent } from './components/avatar/avatar.component';
@@ -140,6 +141,7 @@ const materialModules = [
   MatButtonToggleModule,
   MatSlideToggleModule,
   MatRadioModule,
+  MatProgressBarModule,
 ];
 
 const usedModules = [

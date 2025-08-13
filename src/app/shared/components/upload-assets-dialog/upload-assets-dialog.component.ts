@@ -16,6 +16,8 @@ export interface UploadAssetDialogData extends EditSoundtracksCategoriesDialogDa
   user?: Notable;
   isGeneral: boolean;
   isReassign: boolean;
+  isUpdate?: boolean;
+  updateAsset?: AssetResponseDto;
   partialAssets?: AssetResponseDto[];
   isAlreadyAssignedNotable?: boolean;
 }
@@ -55,6 +57,11 @@ export class UploadAssetsDialogComponent implements OnInit {
   ngOnInit() {
     if (this.data.isReassign) {
       this.uploadTitle = 'Move to...';
+      return;
+    }
+
+    if (this.data.isUpdate) {
+      this.uploadTitle = `Update ${this.data.updateAsset.name}`;
       return;
     }
 
@@ -156,6 +163,61 @@ export class UploadAssetsDialogComponent implements OnInit {
       this.dialogRef.close(true);
       this.toastService.showSuccess('Assets updated');
     } catch (error) {
+      this.toastService.showError(error);
+    } finally {
+      this.isLoading = false;
+    }
+  }
+
+  async updateFile() {
+    if (!this.assets || this.assets.length === 0) {
+      this.toastService.showError('Please select a file');
+      return;
+    }
+
+    this.isLoading = true;
+    try {
+      const fileToUpload = this.assets[0]; // Only take the first file for update
+      let scope: UploadScope;
+
+      switch (this.data.assetType) {
+        case AssetType.audio:
+          scope = UploadScope.assetSoundtrack;
+          break;
+        case AssetType.backgroundVideo:
+          scope = UploadScope.assetBackgroundVideoIntro;
+          break;
+        default:
+          break;
+      }
+
+      // Upload the new file
+      const uploadResult = await this.uploadService.uploadFile({
+        name: fileToUpload.filename,
+        scope,
+        file: fileToUpload.file,
+        metadata: {
+          filename: fileToUpload.filename,
+          size: fileToUpload.size,
+          duration: fileToUpload.duration,
+        },
+      });
+
+      // Update the existing asset with the new file key
+      await this.assetsService.updateAssetFile(this.data.updateAsset._id, uploadResult.key);
+
+      this.dialogRef.close(true);
+      this.toastService.showSuccess('Audio file updated successfully');
+    } catch (error) {
+      const customError = error as HttpErrorResponse;
+      if (
+        customError?.error &&
+        typeof customError.error === 'string' &&
+        customError.error?.includes('EntityTooLarge')
+      ) {
+        this.toastService.showError('Your upload exceeds the maximum allowed size of 80 MB');
+        return;
+      }
       this.toastService.showError(error);
     } finally {
       this.isLoading = false;

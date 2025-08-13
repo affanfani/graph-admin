@@ -13,7 +13,7 @@
     </div>
 
     <div
-      *ngIf="!this.data.isGeneral || (this.data.isReassign && this.data.assetType !== assetType.audio)"
+      *ngIf="!this.data.isUpdate && (!this.data.isGeneral || (this.data.isReassign && this.data.assetType !== assetType.audio))"
       [class]="assets?.length ? 'form-group assign-wrapper adjust-spacing' : 'form-group assign-wrapper'"
     >
       <div class="form-group">
@@ -35,7 +35,7 @@
     </div>
 
     <div
-      *ngIf="this.data.assetType === assetType.audio && this.data.isGeneral && !this.data.user"
+      *ngIf="!this.data.isUpdate && this.data.assetType === assetType.audio && this.data.isGeneral && !this.data.user"
       class="form-group assign-wrapper"
       [class.adjust-spacing]="assets?.length"
     >
@@ -82,11 +82,17 @@
   </div>
 
   <div
-    *ngIf="!this.data.isReassign && assets?.length && (selectedSoundtrackCategoryId || selectedNotableId)"
+    *ngIf="!this.data.isReassign && !this.data.isUpdate && assets?.length && (selectedSoundtrackCategoryId || selectedNotableId)"
     class="actions"
   >
     <button (click)="upload()" [appLoading]="isLoading">
       <span>Upload</span>
+    </button>
+  </div>
+
+  <div *ngIf="this.data.isUpdate && assets?.length" class="actions">
+    <button (click)="updateFile()" [appLoading]="isLoading">
+      <span>Update File</span>
     </button>
   </div>
 

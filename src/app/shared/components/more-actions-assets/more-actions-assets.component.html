@@ -14,6 +14,9 @@
     >
       <span>Set as default</span>
     </button>
+    <button *ngIf="selectedItem.type === assetType.audio" (click)="updateAudioFile()">
+      <span>Update File</span>
+    </button>
     <button *ngIf="selectedItem.type === assetType.backgroundVideo" (click)="editAsset()">
       <span>Edit</span>
     </button>
