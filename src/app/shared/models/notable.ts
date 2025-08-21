@@ -107,6 +107,7 @@ export interface Notable extends BaseUser {
   protectedPassword?: string;
   isPasswordProtected?: boolean;
   deleteNotableSceneAssetId:string;
+  stripeAccountId?: string;
 }
 
 export enum NotableProfession {

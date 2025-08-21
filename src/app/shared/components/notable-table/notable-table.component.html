@@ -136,6 +136,15 @@
         </td>
       </ng-container>
 
+      <ng-container matColumnDef="stripe">
+        <th mat-header-cell *matHeaderCellDef>Stripe</th>
+        <td mat-cell *matCellDef="let row">
+          <app-badge [color]="row.stripeAccountId ? 'active' : 'inactive'">
+            {{ row.stripeAccountId ? 'Connected' : 'Not set' }}
+          </app-badge>
+        </td>
+      </ng-container>
+
       <ng-container matColumnDef="lastActivity">
         <th mat-header-cell *matHeaderCellDef mat-sort-header>Last seen</th>
         <td mat-cell *matCellDef="let row">{{ row.lastActivity | timeDisplay }}</td>
