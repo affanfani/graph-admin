@@ -17,65 +17,125 @@
     >
     </app-select-http-input>
 
-    <div class="video-uploads">
-      <div class="video-upload-section">
+    <div class="file-uploads">
+      <div class="file-upload-section">
         <div class="section-header">
-          <h4>Desktop Videos</h4>
-          <button mat-mini-fab color="primary" (click)="addDesktopVideo()" class="add-video-btn">
-            <i class="icon">add</i>
-          </button>
+          <h4>Desktop Files</h4>
+          <div class="file-type-controls">
+            <button 
+              mat-mini-fab 
+              [color]="desktopFileType === 'video' ? 'primary' : 'basic'" 
+              (click)="setDesktopFileType('video')" 
+              class="file-type-btn"
+              matTooltip="Switch to video uploads"
+            >
+              <i class="icon">videocam</i>
+            </button>
+            <button 
+              mat-mini-fab 
+              [color]="desktopFileType === 'image' ? 'primary' : 'basic'" 
+              (click)="setDesktopFileType('image')" 
+              class="file-type-btn"
+              matTooltip="Switch to image uploads"
+            >
+              <i class="icon">image</i>
+            </button>
+            <button mat-mini-fab color="primary" (click)="addDesktopFile()" class="add-file-btn">
+              <i class="icon">add</i>
+            </button>
+          </div>
         </div>
         
-        <div *ngIf="heroVideosDesktopFiles.length === 0" class="no-videos-message">
-          <p>No desktop videos added yet. Click the + button to add a video.</p>
+        <div class="file-type-info">
+          <p *ngIf="desktopFileType === 'video'">Currently accepting: <strong>Videos only</strong> (.mp4)</p>
+          <p *ngIf="desktopFileType === 'image'">Currently accepting: <strong>Images only</strong> (JPEG, PNG)</p>
         </div>
         
-        <div *ngFor="let videoFile of heroVideosDesktopFiles; let i = index" class="video-item">
-          <div class="video-item-header">
-            <span class="video-number">Video {{ i + 1 }}</span>
-            <button mat-mini-fab color="warn" (click)="removeDesktopVideo(i)" class="remove-video-btn">
+        <div *ngIf="desktopFileType === 'image' && heroFilesDesktop.length === 0" class="no-files-message">
+          <p>No image added yet. Click the + button to add an image.</p>
+        </div>
+        
+        <div *ngIf="desktopFileType === 'video' && heroFilesDesktop.length === 0" class="no-files-message">
+          <p>No videos added yet. Click the + button to add a video.</p>
+        </div>
+        
+        <div *ngFor="let file of heroFilesDesktop; let i = index" class="file-item">
+          <div class="file-item-header">
+            <span class="file-number">{{ desktopFileType | titlecase }} {{ i + 1 }}</span>
+            <button mat-mini-fab color="warn" (click)="removeDesktopFile(i)" class="remove-file-btn">
               <i class="icon">delete</i>
             </button>
           </div>
           <app-upload
             [showSmallUploadArea]="false"
             [showActions]="true"
-            [accept]="videoMimetypes"
-            [message]="'Drag and drop desktop video ' + (i + 1)"
-            dataType="video"
-            (change)="handleChangeDesktopVideo($event, i)"
-            [fileDetails]="videoFile"
+            [accept]="desktopFileType === 'video' ? videoMimetypes : imageMimetypes"
+            [message]="desktopFileType === 'image' ? 'Drag and drop desktop image' : 'Drag and drop desktop video ' + (i + 1)"
+            [dataType]="desktopFileType"
+            (change)="handleChangeDesktopFile($event, i)"
+            [fileDetails]="file"
+            [customValidator]="getFileTypeValidator(desktopFileType)"
           ></app-upload>
         </div>
       </div>
 
-      <div class="video-upload-section">
+      <div class="file-upload-section">
         <div class="section-header">
-          <h4>Mobile Videos</h4>
-          <button mat-mini-fab color="primary" (click)="addMobileVideo()" class="add-video-btn">
-            <i class="icon">add</i>
-          </button>
+          <h4>Mobile Files</h4>
+          <div class="file-type-controls">
+            <button 
+              mat-mini-fab 
+              [color]="mobileFileType === 'video' ? 'primary' : 'basic'" 
+              (click)="setMobileFileType('video')" 
+              class="file-type-btn"
+              matTooltip="Switch to video uploads"
+            >
+              <i class="icon">videocam</i>
+            </button>
+            <button 
+              mat-mini-fab 
+              [color]="mobileFileType === 'image' ? 'primary' : 'basic'" 
+              (click)="setMobileFileType('image')" 
+              class="file-type-btn"
+              matTooltip="Switch to image uploads"
+            >
+              <i class="icon">image</i>
+            </button>
+            <button mat-mini-fab color="primary" (click)="addMobileFile()" class="add-file-btn">
+              <i class="icon">add</i>
+            </button>
+          </div>
         </div>
         
-        <div *ngIf="heroVideosMobileFiles.length === 0" class="no-videos-message">
-          <p>No mobile videos added yet. Click the + button to add a video.</p>
+        <div class="file-type-info">
+          <p *ngIf="mobileFileType === 'video'">Currently accepting: <strong>Videos only</strong> (.mp4)</p>
+          <p *ngIf="mobileFileType === 'image'">Currently accepting: <strong>Images only</strong> (JPEG, PNG)</p>
         </div>
         
-        <div *ngFor="let videoFile of heroVideosMobileFiles; let i = index" class="video-item">
-          <div class="video-item-header">
-            <span class="video-number">Video {{ i + 1 }}</span>
-            <button mat-mini-fab color="warn" (click)="removeMobileVideo(i)" class="remove-video-btn">
+        <div *ngIf="mobileFileType === 'image' && heroFilesMobile.length === 0" class="no-files-message">
+          <p>No image added yet. Click the + button to add an image.</p>
+        </div>
+        
+        <div *ngIf="mobileFileType === 'video' && heroFilesMobile.length === 0" class="no-files-message">
+          <p>No videos added yet. Click the + button to add a video.</p>
+        </div>
+        
+        <div *ngFor="let file of heroFilesMobile; let i = index" class="file-item">
+          <div class="file-item-header">
+            <span class="file-number">{{ mobileFileType | titlecase }} {{ i + 1 }}</span>
+            <button mat-mini-fab color="warn" (click)="removeMobileFile(i)" class="remove-file-btn">
               <i class="icon">delete</i>
             </button>
           </div>
           <app-upload
             [showSmallUploadArea]="false"
             [showActions]="true"
-            [accept]="videoMimetypes"
-            [message]="'Drag and drop mobile video ' + (i + 1)"
-            dataType="video"
-            (change)="handleChangeMobileVideo($event, i)"
-            [fileDetails]="videoFile"
+            [accept]="mobileFileType === 'video' ? videoMimetypes : imageMimetypes"
+            [message]="mobileFileType === 'image' ? 'Drag and drop mobile image' : 'Drag and drop mobile video ' + (i + 1)"
+            [dataType]="mobileFileType"
+            (change)="handleChangeMobileFile($event, i)"
+            [fileDetails]="file"
+            [customValidator]="getFileTypeValidator(mobileFileType)"
           ></app-upload>
         </div>
       </div>

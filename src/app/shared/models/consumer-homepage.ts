@@ -5,6 +5,13 @@ export interface HeroVideoItem {
   heroVideoThumbnailUrl?: string;
 }
 
+export interface HeroPictureItem {
+  heroPictureKey?: string;
+  heroPictureUrl?: string;
+  heroPictureThumbnailKey?: string;
+  heroPictureThumbnailUrl?: string;
+}
+
 export interface ConsumerHomepage {
   heroPictureKey?: string;
   heroPictureUrl?: string;
@@ -19,6 +26,9 @@ export interface ConsumerHomepage {
   heroVideoMobileUrl?: string;
   heroVideoMobileThumbnailKey?: string;
   heroVideoMobileThumbnailUrl?: string;
+  // NEW: Carousel arrays for multiple hero pictures
+  heroPicturesDesktop?: HeroPictureItem[];
+  heroPicturesMobile?: HeroPictureItem[];
   // NEW: Carousel arrays for multiple hero videos
   heroVideosDesktop: HeroVideoItem[];
   heroVideosMobile: HeroVideoItem[];
