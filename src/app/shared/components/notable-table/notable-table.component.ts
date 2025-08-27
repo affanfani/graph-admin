@@ -137,16 +137,28 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
   }
 
   getDisplayedColumns() {
+    let columns: string[];
+    
     switch (this.activeTab) {
       case this.tabs.financials:
-        return this.displayedColumns;
+        columns = this.displayedColumns;
+        break;
       // case this.tabs.requests:
-      //   return this.displayedColumnsGraphs;
+      //   columns = this.displayedColumnsGraphs;
+      //   break;
       // case this.tabs.internal:
-      //   return this.displayedColumnsInternal;
+      //   columns = this.displayedColumnsInternal;
+      //   break;
       default:
-        return this.displayedColumns;
+        columns = this.displayedColumns;
     }
+    
+    // Filter out trending column for non-super admins
+    if (!this.isSuperadmin) {
+      columns = columns.filter(col => col !== 'trending');
+    }
+    
+    return columns;
   }
 
   bulkUpdate(updates: Partial<Notable>) {
