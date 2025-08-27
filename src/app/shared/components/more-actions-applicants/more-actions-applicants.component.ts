@@ -48,12 +48,21 @@ export class MoreActionsApplicantsComponent implements OnInit {
     this.loggedInUser = this.authService.user;
   }
 
-  createProfile() {
-    if (this.selectedItem.type === EnrollType.NOTABLE || this.selectedItem.type === EnrollType.TALENT_PORTAL) {
-      this.openCreateNotableDialog();
-    } else if (this.selectedItem.type === EnrollType.BROKER) {
-      this.openCreateBrokerDialog();
-    }
+  async createProfile() {
+    // if (this.selectedItem.type === EnrollType.NOTABLE || this.selectedItem.type === EnrollType.TALENT_PORTAL) {
+    //   this.openCreateNotableDialog();
+    // } else if (this.selectedItem.type === EnrollType.BROKER) {
+    //   this.openCreateBrokerDialog();
+    // }
+
+  try {
+    await this.applicantService.updateOne(this.selectedId, { status: ApplicantStatus.APPROVED });
+    this.toastService.show('Application approved');
+    this.afterChanges();
+  } catch (error) {
+    this.toastService.show(ErrorUtils.toString(error));
+  }
+
   }
 
   openCreateNotableDialog() {
