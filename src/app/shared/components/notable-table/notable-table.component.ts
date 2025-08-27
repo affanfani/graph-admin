@@ -1,5 +1,6 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { MatSlideToggleChange } from '@angular/material/slide-toggle';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AddOrEditNotableComponent } from 'src/app/admin/overview/overview-notable/add-or-edit-notable/add-or-edit-notable.component';
 import { AddOrEditNotableProfileDialog } from 'src/app/admin/overview/overview-notable/overview-user-profile-notable/notable-details/notable-details.component';
@@ -26,6 +27,7 @@ export enum NotableTabs {
 export class NotableTableComponent extends DataTableComponent<Notable> implements OnInit, OnChanges {
   displayedColumns = [
     'select',
+    'trending',
     'firstName',
     'email',
     'phone',
@@ -52,6 +54,7 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
   // displayedColumnsInternal = ['select', 'firstName', 'status', 'lastActivity', 'notes', 'socialLinks'];
 
   userStatuses = NotableStatus;
+  Constants = Constants;
 
   @Input() isLoading = false;
   @Input() data: Notable[];
@@ -63,6 +66,11 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
   @Input() showDefaultPaginator = true;
   @Input() take: number;
   @Input() shouldShowAddButton = true;
+
+  // Frontend filtering
+  private trendingFilter: string | null = null;
+  private originalData: Notable[] = [];
+  private originalDataTable: Notable[] = [];
 
   tabsTypeAll = Object.values(NotableTabs);
   tabs = NotableTabs;
@@ -83,6 +91,16 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
 
   ngOnInit() {
     this.activeTab = this.tabs.financials;
+    
+    // Initialize original data if available
+    setTimeout(() => {
+      if (this.data?.length && !this.originalData.length) {
+        this.originalData = [...this.data];
+      }
+      if (this.dataTable?.length && !this.originalDataTable.length) {
+        this.originalDataTable = [...this.dataTable];
+      }
+    }, 100);
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -90,6 +108,19 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
     this.dataLength = this.data?.length ?? 0;
     if (!this.data && this.dataTable) {
       this.data = this.dataTable;
+    }
+    
+    // Store original data for filtering when data changes
+    if (this.data?.length) {
+      this.originalData = [...this.data];
+    }
+    if (this.dataTable?.length) {
+      this.originalDataTable = [...this.dataTable];
+    }
+    
+    // Re-apply filter if there's an active filter
+    if (this.trendingFilter) {
+      this.applyTrendingFilter();
     }
   }
 
@@ -173,5 +204,58 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
         // if result is true, changes have been made
         this.clearSelection();
       });
+  }
+
+  async toggleTrending(notable: Notable, event: MatSlideToggleChange) {
+    const newTrendingStatus = event.checked;
+    console.log('Toggling trending status for notable:', notable._id, 'New status:', newTrendingStatus);
+    
+    try {
+      this.isLoading = true;
+      await this.notableService.updateTrendingStatus(notable._id, newTrendingStatus);
+      notable.isTrending = newTrendingStatus;
+      this.toast.show(`Trending status ${newTrendingStatus ? 'enabled' : 'disabled'} successfully`);
+    } catch (error) {
+      console.error('Error updating trending status:', error);
+      this.error = error;
+      this.toast.showError(error);
+      // Revert the toggle state on error
+      notable.isTrending = !newTrendingStatus;
+    } finally {
+      this.isLoading = false;
+    }
+  }
+
+  onTrendingFilterChanged(filterValue: string | null) {
+    this.trendingFilter = filterValue;
+    this.applyTrendingFilter();
+  }
+
+  private applyTrendingFilter() {
+    // Determine which data source to use and store original
+    const dataSource = this.dataTable || this.data;
+    if (!this.originalData.length && dataSource?.length) {
+      this.originalData = [...dataSource];
+    }
+    if (!this.originalDataTable.length && this.dataTable?.length) {
+      this.originalDataTable = [...this.dataTable];
+    }
+
+    let filteredData: Notable[] = [];
+
+    if (!this.trendingFilter) {
+      // Show all data
+      filteredData = [...this.originalData];
+    } else if (this.trendingFilter === 'true') {
+      // Show only trending notables
+      filteredData = this.originalData.filter(notable => notable.isTrending === true);
+    }
+
+    // Update both data sources
+    this.data = filteredData;
+    this.dataTable = filteredData;
+
+    // Update data length for pagination
+    this.dataLength = filteredData.length;
   }
 }

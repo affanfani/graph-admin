@@ -19,6 +19,8 @@ import { MatExpansionModule } from '@angular/material/expansion';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatRadioModule } from '@angular/material/radio';
+import { MatSelectModule } from '@angular/material/select';
+import { MatFormFieldModule } from '@angular/material/form-field';
 import { RouterModule } from '@angular/router';
 import { ErrorComponent } from './components/error/error.component';
 import { AvatarComponent } from './components/avatar/avatar.component';
@@ -89,6 +91,7 @@ import { FilterByPlatformComponent } from './components/filter-by-platform/filte
 import { FilterByApplicantTypeComponent } from './components/filter-by-applicant-type/filter-by-applicant-type.component';
 import { FilterByApplicantRoleComponent } from './components/filter-by-applicant-role/filter-by-applicant-role.component';
 import { FilterByApplicantWorkedBeforeComponent } from './components/filter-by-applicant-work-before/filter-by-applicant-work-before.component';
+import { FilterByTrendingComponent } from './components/filter-by-trending/filter-by-trending.component';
 import { MoreActionsApplicantsComponent } from './components/more-actions-applicants/more-actions-applicants.component';
 import { PictureOverlayComponent } from './components/picture-overlay/picture-overlay.component';
 import { SortByBooleanFieldComponent } from './components/sort-by-boolean-field/sort-by-boolean-field.component';
@@ -140,6 +143,8 @@ const materialModules = [
   MatButtonToggleModule,
   MatSlideToggleModule,
   MatRadioModule,
+  MatSelectModule,
+  MatFormFieldModule,
 ];
 
 const usedModules = [
@@ -221,6 +226,7 @@ const usedModules = [
     FilterByApplicantTypeComponent,
     FilterByApplicantRoleComponent,
     FilterByApplicantWorkedBeforeComponent,
+    FilterByTrendingComponent,
     MoreActionsApplicantsComponent,
     VideoPreviewComponent,
     BackgroundIntroOutroPickerComponent,
@@ -299,6 +305,7 @@ const usedModules = [
     FilterByApplicantTypeComponent,
     FilterByApplicantRoleComponent,
     FilterByApplicantWorkedBeforeComponent,
+    FilterByTrendingComponent,
     MoreActionsApplicantsComponent,
     VideoPreviewComponent,
     BackgroundIntroOutroPickerComponent,
