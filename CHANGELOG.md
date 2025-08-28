@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.24.0](https://bitbucket.org/neonmango/graph-admin/compare/v1.23.0...v1.24.0) (2025-08-28)
+
+
+### Features
+
+* add video & image in the consumer homepage ([9cfcc1a](https://bitbucket.org/neonmango/graph-admin/commit/9cfcc1acd8f82b43c643410f5325de87d8c0879d))
+
 ## [1.23.0](https://bitbucket.org/neonmango/graph-admin/compare/v1.22.0...v1.23.0) (2025-08-28)
 
 
