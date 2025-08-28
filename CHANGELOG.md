@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.23.0](https://bitbucket.org/neonmango/graph-admin/compare/v1.22.0...v1.23.0) (2025-08-28)
+
+
+### Features
+
+* add stripe account status to notable table and model ([b8af47a](https://bitbucket.org/neonmango/graph-admin/commit/b8af47a1a92e15968451baea9d6865d2d28960d3))
+* catalog page endpoint ([6990b71](https://bitbucket.org/neonmango/graph-admin/commit/6990b71c837ebc659963787da1212ded2d32b451))
+* filter out trending column for non-super admins in displayed columns ([b92f7ef](https://bitbucket.org/neonmango/graph-admin/commit/b92f7ef0e7d4c7106cb730f47259dfe515ec9ced))
+* increase notable bio text length from 500 to 1500 characters ([1a1ae53](https://bitbucket.org/neonmango/graph-admin/commit/1a1ae535ef05b847e5e78a54328f8db20948b6ab))
+
 ## [1.22.0](https://bitbucket.org/neonmango/graph-admin/compare/v1.19.0...v1.22.0) (2025-08-08)
 
 

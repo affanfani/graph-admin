@@ -32,4 +32,11 @@ export class NotableService extends CrudService<Notable> {
       this.http.delete<Notable['deviceVerification']>(`${this.endpoint}/${notableId}/device-verification`)
     );
   }
+
+  updateTrendingStatus(notableId: string, isTrending: boolean) {
+    console.log('Making API call to update trending status:', `/admin/notables/${notableId}/trending`, { isTrending });
+    return firstValueFrom(
+      this.http.put<Notable>(`notables/${notableId}/trending`, { isTrending })
+    );
+  }
 }

@@ -1,0 +1,16 @@
+<div class="mat-sort-header-container">
+  <p>{{ columnDisplayName }}</p>
+  <button class="filter-table-row-arrow" [matMenuTriggerFor]="trendingMenu">
+    <i></i>
+  </button>
+  <mat-menu #trendingMenu="matMenu" xPosition="before" class="menu-wrapper">
+    <button mat-menu-item (click)="filterByTrending('')">
+      <span class="text-capitalize">All</span>
+      <i *ngIf="activeTrendingFilter === ''" class="icon">check</i>
+    </button>
+    <button mat-menu-item (click)="filterByTrending('true')">
+      <span class="text-capitalize">Trending</span>
+      <i *ngIf="activeTrendingFilter === 'true'" class="icon">check</i>
+    </button>
+  </mat-menu>
+</div> 

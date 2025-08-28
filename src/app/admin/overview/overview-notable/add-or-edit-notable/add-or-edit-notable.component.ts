@@ -86,7 +86,7 @@ export class AddOrEditNotableComponent {
   };
   entityTooLargeMessage =
     'Your upload exceeds the maximum allowed size. Maximum allowed size for profile picture is 1 MB compressed and 300 MB for each video file.';
-  notableBioTextLength = 500;
+  notableBioTextLength = 1500;
   toggleMaxRequestsInput = false;
 
   AdminType = AdminType;

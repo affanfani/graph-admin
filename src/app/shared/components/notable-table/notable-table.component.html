@@ -43,7 +43,9 @@
       </div> -->
     </div>
     <div class="w-full flex-row-wrapper search-bar-add-user-wrapper">
-      <app-filters [(displayedColumns)]="displayedColumns"> </app-filters>
+      <app-filters [(displayedColumns)]="displayedColumns">
+      </app-filters>
+      
       <div class="header-tools" *ngIf="shouldShowAddButton">
         <button mat-flat-button class="add-button" color="primary" (click)="addOrEditNotableProfile('add')">
           Add notable
@@ -78,6 +80,25 @@
         <td mat-cell *matCellDef="let row" (click)="handleClickSelect($event, row._id)">
           <mat-checkbox (change)="$event ? toggleCheckbox(row._id) : null" [checked]="selection.isSelected(row._id)">
           </mat-checkbox>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="trending">
+        <th mat-header-cell *matHeaderCellDef>
+          <app-filter-by-trending
+            [columnName]="'trending'"
+            [columnDisplayName]="'Trending'"
+            (trendingFilterChanged)="onTrendingFilterChanged($event)"
+          ></app-filter-by-trending>
+        </th>
+        <td mat-cell *matCellDef="let row">
+          <mat-slide-toggle
+            [checked]="row.isTrending || false"
+            (change)="toggleTrending(row, $event)"
+            (click)="$event.stopPropagation()"
+            color="primary"
+            [disabled]="isLoading"
+          ></mat-slide-toggle>
         </td>
       </ng-container>
 
@@ -133,6 +154,15 @@
               Private
             </app-badge>
           </div>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="stripe">
+        <th mat-header-cell *matHeaderCellDef>Stripe</th>
+        <td mat-cell *matCellDef="let row">
+          <app-badge [color]="row.stripeAccountId ? 'active' : 'inactive'">
+            {{ row.stripeAccountId ? 'Connected' : 'Not set' }}
+          </app-badge>
         </td>
       </ng-container>
 
