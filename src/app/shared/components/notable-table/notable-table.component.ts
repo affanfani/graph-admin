@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges, ChangeDetectorRef, Output, EventEmitter } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSlideToggleChange } from '@angular/material/slide-toggle';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -66,11 +66,7 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
   @Input() showDefaultPaginator = true;
   @Input() take: number;
   @Input() shouldShowAddButton = true;
-
-  // Frontend filtering
-  private trendingFilter: string | null = null;
-  private originalData: Notable[] = [];
-  private originalDataTable: Notable[] = [];
+  @Output() dataLengthChanged = new EventEmitter<number>();
 
   tabsTypeAll = Object.values(NotableTabs);
   tabs = NotableTabs;
@@ -84,23 +80,60 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
     public tabService: TabService,
     public dialog: MatDialog,
     public auth: AuthService,
-    private confirmService: ConfirmationService
+    private confirmService: ConfirmationService,
+    private cdr: ChangeDetectorRef
   ) {
     super(notableService, Constants.overviewTabs.notables);
   }
 
   ngOnInit() {
+    super.ngOnInit();
     this.activeTab = this.tabs.financials;
+  }
+
+  onTrendingFilterChanged(filterValue: string | null) {
+    // Directly call the API with isTrending parameter
+    const params = {
+      ...this.route.snapshot.queryParams,
+      isTrending: filterValue || undefined
+    };
     
-    // Initialize original data if available
-    setTimeout(() => {
-      if (this.data?.length && !this.originalData.length) {
-        this.originalData = [...this.data];
+    // Remove undefined values
+    Object.keys(params).forEach(key => {
+      if (params[key] === undefined) {
+        delete params[key];
       }
-      if (this.dataTable?.length && !this.originalDataTable.length) {
-        this.originalDataTable = [...this.dataTable];
+    });
+    
+    // Call the service directly
+    this.isLoading = true;
+    this.notableService.getAll(params).then(response => {
+      this.data = response.data;
+      this.dataTable = response.data; // Update dataTable as well
+      this.dataLength = response.total;
+      
+      // Emit the new data length to parent component
+      this.dataLengthChanged.emit(response.total);
+      
+      // Reset pagination state for filtered results
+      this.activePage = 0;
+      this.activePagePaginator = 0;
+      this.activeLength = 25; // Reset to default page size
+      this.activeLengthPaginator = 25; // Reset to default page size
+      
+      // Update paginator if it exists
+      if (this.paginator) {
+        this.paginator.firstPage();
       }
-    }, 100);
+      
+      // Force change detection to update pagination
+      this.cdr.detectChanges();
+      
+      this.isLoading = false;
+    }).catch(error => {
+      this.error = error;
+      this.isLoading = false;
+    });
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -110,18 +143,7 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
       this.data = this.dataTable;
     }
     
-    // Store original data for filtering when data changes
-    if (this.data?.length) {
-      this.originalData = [...this.data];
-    }
-    if (this.dataTable?.length) {
-      this.originalDataTable = [...this.dataTable];
-    }
-    
-    // Re-apply filter if there's an active filter
-    if (this.trendingFilter) {
-      this.applyTrendingFilter();
-    }
+
   }
 
   get isSuperadmin() {
@@ -238,36 +260,7 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
     }
   }
 
-  onTrendingFilterChanged(filterValue: string | null) {
-    this.trendingFilter = filterValue;
-    this.applyTrendingFilter();
-  }
 
-  private applyTrendingFilter() {
-    // Determine which data source to use and store original
-    const dataSource = this.dataTable || this.data;
-    if (!this.originalData.length && dataSource?.length) {
-      this.originalData = [...dataSource];
-    }
-    if (!this.originalDataTable.length && this.dataTable?.length) {
-      this.originalDataTable = [...this.dataTable];
-    }
 
-    let filteredData: Notable[] = [];
 
-    if (!this.trendingFilter) {
-      // Show all data
-      filteredData = [...this.originalData];
-    } else if (this.trendingFilter === 'true') {
-      // Show only trending notables
-      filteredData = this.originalData.filter(notable => notable.isTrending === true);
-    }
-
-    // Update both data sources
-    this.data = filteredData;
-    this.dataTable = filteredData;
-
-    // Update data length for pagination
-    this.dataLength = filteredData.length;
-  }
 }
