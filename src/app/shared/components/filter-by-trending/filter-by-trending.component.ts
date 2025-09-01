@@ -12,23 +12,18 @@ export class FilterByTrendingComponent implements OnChanges {
 
   activeTrendingFilter = '';
 
-  constructor() {
-    // No dependencies needed for frontend filtering
-  }
+  constructor() {}
 
   ngOnChanges(changes: SimpleChanges): void {
-    // No query params needed for frontend filtering
+    // No query params needed for simple filtering
   }
 
-  async filterByTrending(trending: string | '') {
-    if (this.activeTrendingFilter === trending) {
-      trending = null;
+  filterByTrending(isTrending: string | '') {
+    if (this.activeTrendingFilter === isTrending) {
+      isTrending = null;
     }
     
-    // Update local state for visual feedback
-    this.activeTrendingFilter = trending;
-    
-    // Emit an event to the parent component for frontend filtering
-    this.trendingFilterChanged.emit(trending);
+    this.activeTrendingFilter = isTrending;
+    this.trendingFilterChanged.emit(isTrending);
   }
 } 
