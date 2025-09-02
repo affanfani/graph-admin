@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.25.0](https://bitbucket.org/neonmango/graph-admin/compare/v1.24.0...v1.25.0) (2025-09-02)
+
+
+### Features
+
+* enhance notable table filtering and pagination handling ([6e07981](https://bitbucket.org/neonmango/graph-admin/commit/6e07981135d8010a6c2f4bfbb9c00f8ba547bfae))
+
 ## [1.24.0](https://bitbucket.org/neonmango/graph-admin/compare/v1.23.0...v1.24.0) (2025-08-28)
 
 
