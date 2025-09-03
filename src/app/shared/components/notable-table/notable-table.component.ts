@@ -32,6 +32,7 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
     'email',
     'phone',
     'status',
+    'onboardingStatus',
     'stripe',
     'lastActivity',
     'graphPrice',

@@ -109,6 +109,7 @@ export interface Notable extends BaseUser {
   deleteNotableSceneAssetId:string;
   stripeAccountId?: string;
   isTrending?: boolean;
+  isOnboarded?: boolean;
 }
 
 export enum NotableProfession {
