@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.26.0](https://bitbucket.org/neonmango/graph-admin/compare/v1.25.0...v1.26.0) (2025-09-08)
+
+
+### Features
+
+* add onboarding status column to notable table with badge display ([a92cc69](https://bitbucket.org/neonmango/graph-admin/commit/a92cc69036d9cbc8fb01f2cefbe1e4a3227fce82))
+
 ## [1.25.0](https://bitbucket.org/neonmango/graph-admin/compare/v1.24.0...v1.25.0) (2025-09-02)
 
 
