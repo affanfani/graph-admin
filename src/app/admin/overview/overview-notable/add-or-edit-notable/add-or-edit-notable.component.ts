@@ -215,6 +215,9 @@ export class AddOrEditNotableComponent {
           if (this.notable.email !== this.editNotableData.notable.email) {
             editedUser.email = this.notable.email;
           }
+          if (this.notable.phone !== this.editNotableData.notable.phone) {
+            editedUser.phone = this.notable.phone;
+          }
           if (
             this.notable.graphWithVoiceOverPrice !==
             TableUtils.convertCentsToDollars(this.editNotableData.notable.graphWithVoiceOverPrice)
