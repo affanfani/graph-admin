@@ -39,4 +39,10 @@ export class NotableService extends CrudService<Notable> {
       this.http.put<Notable>(`notables/${notableId}/trending`, { isTrending })
     );
   }
+
+  updateConferenceMode(notableId: string, conferenceMode: boolean) {
+    return firstValueFrom(
+      this.http.put<Notable>(`${this.endpoint}/${notableId}/conference-mode`, { conferenceMode })
+    );
+  }
 }
