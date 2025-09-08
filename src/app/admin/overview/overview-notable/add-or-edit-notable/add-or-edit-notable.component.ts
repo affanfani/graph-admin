@@ -212,6 +212,9 @@ export class AddOrEditNotableComponent {
           if (this.notable.graphPrice !== TableUtils.convertCentsToDollars(this.editNotableData.notable.graphPrice)) {
             editedUser.graphPrice = TableUtils.convertDollarsToCents(this.notable.graphPrice);
           }
+          if (this.notable.email !== this.editNotableData.notable.email) {
+            editedUser.email = this.notable.email;
+          }
           if (
             this.notable.graphWithVoiceOverPrice !==
             TableUtils.convertCentsToDollars(this.editNotableData.notable.graphWithVoiceOverPrice)
