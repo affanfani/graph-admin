@@ -31,6 +31,7 @@ export class NotableDetailsComponent implements OnChanges {
   consumerUrl = environment.consumerUrl;
 
   isGenerateQrLoading = false;
+  isConferenceModeLoading = false;
 
   constructor(
     private notableService: NotableService,
@@ -120,6 +121,42 @@ export class NotableDetailsComponent implements OnChanges {
       maxWidth: '100vw',
       data,
     });
+  }
+
+  toggleConferenceMode(): void {
+    const newMode = !this.notable.conferenceMode;
+    const action = newMode ? 'enable' : 'disable';
+    
+    // Show confirmation dialog
+    this.confirmService.confirm({
+      title: `${action.charAt(0).toUpperCase() + action.slice(1)} Conference Mode`,
+      message: `Are you sure you want to ${action} conference mode for the note app? This will ${newMode ? 'enable' : 'disable'} conference features for this notable.`,
+      actionMessage: action.charAt(0).toUpperCase() + action.slice(1),
+      onSuccess: () => {
+        this.updateConferenceMode(newMode);
+      }
+    });
+  }
+
+  updateConferenceMode(conferenceMode: boolean): void {
+    this.isConferenceModeLoading = true;
+    
+    this.notableService.updateConferenceMode(this.notable._id, conferenceMode)
+      .then(() => {
+        this.notable.conferenceMode = conferenceMode;
+        this.isConferenceModeLoading = false;
+        // Show success message
+        this.toast.show(
+          `Conference mode ${conferenceMode ? 'enabled' : 'disabled'} successfully`
+        );
+      })
+      .catch((error) => {
+        this.isConferenceModeLoading = false;
+        // Show error message
+        this.toast.show('Failed to update conference mode');
+        console.error('Error updating conference mode:', error);
+        this.error = error;
+      });
   }
 
   get isSuperadmin() {
