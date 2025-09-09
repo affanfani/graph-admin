@@ -1,11 +1,23 @@
 <section
   class="selection-wrapper"
-  *ngIf="selection?.selected?.length === 1 && selectedItem.status === ApplicantStatus.PENDING"
+  *ngIf="selection?.selected?.length === 1"
 >
   <button (click)="createProfile()">
     <span>Accept</span>
   </button>
   <button (click)="prepareReject()">
     <span>Reject</span>
+  </button>
+</section>
+
+<section
+  class="selection-wrapper"
+  *ngIf="selection?.selected?.length > 1"
+>
+  <button (click)="bulkAccept()">
+    <span>Accept All</span>
+  </button>
+  <button (click)="bulkReject()">
+    <span>Reject All</span>
   </button>
 </section>

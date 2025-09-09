@@ -81,7 +81,7 @@ export class OverviewApplicantsComponent extends DataTableComponent<Applicant> i
     public dialog: MatDialog,
     protected router: Router
   ) {
-    super(applicantService, Constants.overviewTabs.applicants, false, true);
+    super(applicantService, Constants.overviewTabs.applicants, false, false);
 
     router.events.subscribe(() => {
       this.clearSelection();
