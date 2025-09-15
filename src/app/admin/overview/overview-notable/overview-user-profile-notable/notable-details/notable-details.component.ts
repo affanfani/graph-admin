@@ -123,8 +123,21 @@ export class NotableDetailsComponent implements OnChanges {
     });
   }
 
+  get isSuperadmin() {
+    return this.auth.user.type === AdminType.SUPERADMIN;
+  }
+
+  // Check if conference mode is enabled from feature flags
+  isConferenceModeEnabled(): boolean {
+    const conferenceModeFlag = this.notable?.featureFlags?.find(
+      flag => flag.featureFlag === 'conferenceMode'
+    );
+    return conferenceModeFlag?.version === 1;
+  }
+
   toggleConferenceMode(): void {
-    const newMode = !this.notable.conferenceMode;
+    const currentMode = this.isConferenceModeEnabled();
+    const newMode = !currentMode;
     const action = newMode ? 'enable' : 'disable';
     
     // Show confirmation dialog
@@ -141,9 +154,27 @@ export class NotableDetailsComponent implements OnChanges {
   updateConferenceMode(conferenceMode: boolean): void {
     this.isConferenceModeLoading = true;
     
+    // Update the feature flag locally
+    const newVersion = conferenceMode ? 1 : 0;
+    const conferenceModeFlag = this.notable.featureFlags?.find(
+      flag => flag.featureFlag === 'conferenceMode'
+    );
+    
+    if (conferenceModeFlag) {
+      conferenceModeFlag.version = newVersion;
+    } else {
+      // If flag doesn't exist, create it
+      if (!this.notable.featureFlags) {
+        this.notable.featureFlags = [];
+      }
+      this.notable.featureFlags.push({
+        featureFlag: 'conferenceMode',
+        version: newVersion
+      });
+    }
+    
     this.notableService.updateConferenceMode(this.notable._id, conferenceMode)
       .then(() => {
-        this.notable.conferenceMode = conferenceMode;
         this.isConferenceModeLoading = false;
         // Show success message
         this.toast.show(
@@ -152,14 +183,19 @@ export class NotableDetailsComponent implements OnChanges {
       })
       .catch((error) => {
         this.isConferenceModeLoading = false;
+        // Revert the local change on error
+        if (conferenceModeFlag) {
+          conferenceModeFlag.version = conferenceMode ? 0 : 1;
+        } else if (this.notable.featureFlags) {
+          const index = this.notable.featureFlags.findIndex(flag => flag.featureFlag === 'conferenceMode');
+          if (index > -1) {
+            this.notable.featureFlags.splice(index, 1);
+          }
+        }
         // Show error message
         this.toast.show('Failed to update conference mode');
         console.error('Error updating conference mode:', error);
         this.error = error;
       });
-  }
-
-  get isSuperadmin() {
-    return this.auth.user.type === AdminType.SUPERADMIN;
   }
 }

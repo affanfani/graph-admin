@@ -100,12 +100,12 @@
       
       <button
         mat-button
-        [class]="notable.conferenceMode ? 'loading-success' : 'loading-dark'"
+        [class]="isConferenceModeEnabled() ? 'loading-success' : 'loading-dark'"
         (click)="toggleConferenceMode()"
         [appLoading]="isConferenceModeLoading"
         matTooltip="Toggle conference mode for note app"
       >
-        {{ notable.conferenceMode ? 'Disable Conference' : 'Enable Conference' }}
+        {{ isConferenceModeEnabled() ? 'Disable Conference' : 'Enable Conference' }}
       </button>
     </div>
   </div>

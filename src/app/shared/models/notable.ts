@@ -111,6 +111,10 @@ export interface Notable extends BaseUser {
   isTrending?: boolean;
   isOnboarded?: boolean;
   conferenceMode?: boolean;
+  featureFlags?: Array<{
+    featureFlag: string;
+    version: number;
+  }>;
 }
 
 export enum NotableProfession {
