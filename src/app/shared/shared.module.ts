@@ -21,6 +21,7 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { RouterModule } from '@angular/router';
 import { ErrorComponent } from './components/error/error.component';
 import { AvatarComponent } from './components/avatar/avatar.component';
@@ -145,6 +146,7 @@ const materialModules = [
   MatRadioModule,
   MatSelectModule,
   MatFormFieldModule,
+  MatProgressSpinnerModule,
 ];
 
 const usedModules = [
