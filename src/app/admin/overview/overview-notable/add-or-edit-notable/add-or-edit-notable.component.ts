@@ -212,11 +212,18 @@ export class AddOrEditNotableComponent {
           if (this.notable.graphPrice !== TableUtils.convertCentsToDollars(this.editNotableData.notable.graphPrice)) {
             editedUser.graphPrice = TableUtils.convertDollarsToCents(this.notable.graphPrice);
           }
-          if (this.notable.email !== this.editNotableData.notable.email) {
-            editedUser.email = this.notable.email;
+          // Handle email changes, including removal (empty string should be treated as null)
+          const normalizedEmail = this.notable.email || null;
+          const originalEmail = this.editNotableData.notable.email || null;
+          if (normalizedEmail !== originalEmail) {
+            editedUser.email = normalizedEmail;
           }
-          if (this.notable.phone !== this.editNotableData.notable.phone) {
-            editedUser.phone = this.notable.phone;
+          
+          // Handle phone changes, including removal (empty string should be treated as null)
+          const normalizedPhone = this.notable.phone || null;
+          const originalPhone = this.editNotableData.notable.phone || null;
+          if (normalizedPhone !== originalPhone) {
+            editedUser.phone = normalizedPhone;
           }
           if (
             this.notable.graphWithVoiceOverPrice !==
