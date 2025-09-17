@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.27.0](https://bitbucket.org/neonmango/graph-admin/compare/v1.26.0...v1.27.0) (2025-09-17)
+
+
+### Features
+
+* add applican accept or reject and if notable disable if applicant rejected ([fc2c2e5](https://bitbucket.org/neonmango/graph-admin/commit/fc2c2e5e5682d37ef2026dfb136cbf68f2fe55dc))
+* conferance mode feature flag ([0f7e0bd](https://bitbucket.org/neonmango/graph-admin/commit/0f7e0bd7232049897993a5a8f103f0f2e8602d61))
+* multiple selection for accept and reject ([d4afe72](https://bitbucket.org/neonmango/graph-admin/commit/d4afe724841b38d0ba041888d99f067d1d5b93af))
+
+
+### Bug Fixes
+
+* implement conference mode feature with flag management ([d942117](https://bitbucket.org/neonmango/graph-admin/commit/d942117549877057fbe6ca0e442d6e524b2279fe))
+* make the applicant name clickable to open notable profile ([d2e0c6c](https://bitbucket.org/neonmango/graph-admin/commit/d2e0c6c3aeedb0a87bb5839cb8a1f6f4f87445d2))
+* update email while editing ([85f8487](https://bitbucket.org/neonmango/graph-admin/commit/85f8487e8998e1e205974a8a68b0c28603f9d0b1))
+* update phoneNumber while editing ([8d4f25e](https://bitbucket.org/neonmango/graph-admin/commit/8d4f25e063a2427fd778cf325fa87a00c0a1e7c8))
+
 ## [1.26.0](https://bitbucket.org/neonmango/graph-admin/compare/v1.25.0...v1.26.0) (2025-09-08)
 
 
