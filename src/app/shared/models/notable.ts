@@ -110,6 +110,11 @@ export interface Notable extends BaseUser {
   stripeAccountId?: string;
   isTrending?: boolean;
   isOnboarded?: boolean;
+  conferenceMode?: boolean;
+  featureFlags?: Array<{
+    featureFlag: string;
+    version: number;
+  }>;
 }
 
 export enum NotableProfession {

@@ -31,6 +31,7 @@ export class NotableDetailsComponent implements OnChanges {
   consumerUrl = environment.consumerUrl;
 
   isGenerateQrLoading = false;
+  isConferenceModeLoading = false;
 
   constructor(
     private notableService: NotableService,
@@ -124,5 +125,77 @@ export class NotableDetailsComponent implements OnChanges {
 
   get isSuperadmin() {
     return this.auth.user.type === AdminType.SUPERADMIN;
+  }
+
+  // Check if conference mode is enabled from feature flags
+  isConferenceModeEnabled(): boolean {
+    const conferenceModeFlag = this.notable?.featureFlags?.find(
+      flag => flag.featureFlag === 'conferenceMode'
+    );
+    return conferenceModeFlag?.version === 1;
+  }
+
+  toggleConferenceMode(): void {
+    const currentMode = this.isConferenceModeEnabled();
+    const newMode = !currentMode;
+    const action = newMode ? 'enable' : 'disable';
+    
+    // Show confirmation dialog
+    this.confirmService.confirm({
+      title: `${action.charAt(0).toUpperCase() + action.slice(1)} Conference Mode`,
+      message: `Are you sure you want to ${action} conference mode for the note app? This will ${newMode ? 'enable' : 'disable'} conference features for this notable.`,
+      actionMessage: action.charAt(0).toUpperCase() + action.slice(1),
+      onSuccess: () => {
+        this.updateConferenceMode(newMode);
+      }
+    });
+  }
+
+  updateConferenceMode(conferenceMode: boolean): void {
+    this.isConferenceModeLoading = true;
+    
+    // Update the feature flag locally
+    const newVersion = conferenceMode ? 1 : 0;
+    const conferenceModeFlag = this.notable.featureFlags?.find(
+      flag => flag.featureFlag === 'conferenceMode'
+    );
+    
+    if (conferenceModeFlag) {
+      conferenceModeFlag.version = newVersion;
+    } else {
+      // If flag doesn't exist, create it
+      if (!this.notable.featureFlags) {
+        this.notable.featureFlags = [];
+      }
+      this.notable.featureFlags.push({
+        featureFlag: 'conferenceMode',
+        version: newVersion
+      });
+    }
+    
+    this.notableService.updateConferenceMode(this.notable._id, conferenceMode)
+      .then(() => {
+        this.isConferenceModeLoading = false;
+        // Show success message
+        this.toast.show(
+          `Conference mode ${conferenceMode ? 'enabled' : 'disabled'} successfully`
+        );
+      })
+      .catch((error) => {
+        this.isConferenceModeLoading = false;
+        // Revert the local change on error
+        if (conferenceModeFlag) {
+          conferenceModeFlag.version = conferenceMode ? 0 : 1;
+        } else if (this.notable.featureFlags) {
+          const index = this.notable.featureFlags.findIndex(flag => flag.featureFlag === 'conferenceMode');
+          if (index > -1) {
+            this.notable.featureFlags.splice(index, 1);
+          }
+        }
+        // Show error message
+        this.toast.show('Failed to update conference mode');
+        console.error('Error updating conference mode:', error);
+        this.error = error;
+      });
   }
 }

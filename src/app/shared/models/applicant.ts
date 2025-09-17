@@ -25,6 +25,15 @@ export enum ApplicantStatus {
   REJECTED = 'rejected',
 }
 
+export interface ApplicantUpdate {
+  id: string;
+  status: ApplicantStatus;
+}
+
+export interface BulkUpdateApplicantsDto {
+  applicants: ApplicantUpdate[];
+}
+
 export enum FollowersPlatform {
   FACEBOOK = 'Facebook',
   INSTAGRAM = 'Instagram',

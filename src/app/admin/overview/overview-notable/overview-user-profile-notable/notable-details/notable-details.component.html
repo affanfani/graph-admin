@@ -97,6 +97,16 @@
         Generate QR
       </button>
       <button mat-button *ngIf="notable.deviceVerification" (click)="viewQr()">View QR</button>
+      
+      <button
+        mat-button
+        [class]="isConferenceModeEnabled() ? 'loading-success' : 'loading-dark'"
+        (click)="toggleConferenceMode()"
+        [appLoading]="isConferenceModeLoading"
+        matTooltip="Toggle conference mode for note app"
+      >
+        {{ isConferenceModeEnabled() ? 'Disable Conference' : 'Enable Conference' }}
+      </button>
     </div>
   </div>
 </div>

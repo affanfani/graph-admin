@@ -6,7 +6,7 @@ import { ToastService } from '../../services/toast.service';
 import { TabService } from '../../services/tab.service';
 import { Admin, AdminType } from '../../models/admin';
 import { MatDialog } from '@angular/material/dialog';
-import { Applicant, ApplicantStatus, EnrollType } from '../../models/applicant';
+import { Applicant, ApplicantStatus, EnrollType, ApplicantUpdate } from '../../models/applicant';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
 import { take } from 'rxjs/operators';
 import { ApplicantService } from '../../services/applicant.service';
@@ -48,12 +48,21 @@ export class MoreActionsApplicantsComponent implements OnInit {
     this.loggedInUser = this.authService.user;
   }
 
-  createProfile() {
-    if (this.selectedItem.type === EnrollType.NOTABLE || this.selectedItem.type === EnrollType.TALENT_PORTAL) {
-      this.openCreateNotableDialog();
-    } else if (this.selectedItem.type === EnrollType.BROKER) {
-      this.openCreateBrokerDialog();
-    }
+  async createProfile() {
+    // if (this.selectedItem.type === EnrollType.NOTABLE || this.selectedItem.type === EnrollType.TALENT_PORTAL) {
+    //   this.openCreateNotableDialog();
+    // } else if (this.selectedItem.type === EnrollType.BROKER) {
+    //   this.openCreateBrokerDialog();
+    // }
+
+  try {
+    await this.applicantService.updateOne(this.selectedId, { status: ApplicantStatus.APPROVED });
+    this.toastService.show('Application approved');
+    this.afterChanges();
+  } catch (error) {
+    this.toastService.show(ErrorUtils.toString(error));
+  }
+
   }
 
   openCreateNotableDialog() {
@@ -123,6 +132,70 @@ export class MoreActionsApplicantsComponent implements OnInit {
           await this.applicantService.updateOne(this.selectedId, { status: ApplicantStatus.REJECTED });
           this.afterChanges();
           this.toastService.show('Application rejected');
+        } catch (error) {
+          this.toastService.show(ErrorUtils.toString(error));
+        }
+      });
+  }
+
+  bulkAccept() {
+    const selectedCount = this.selection.selected.length;
+    this.dialog
+      .open(ConfirmationDialogComponent, {
+        data: {
+          title: `Accept ${selectedCount} application${selectedCount > 1 ? 's' : ''}?`,
+          message: `Are you sure you want to accept ${selectedCount} application${selectedCount > 1 ? 's' : ''}? This action will create profiles for all selected applicants.`,
+          actionMessage: 'Accept All',
+        },
+        autoFocus: false,
+        restoreFocus: false,
+      })
+      .afterClosed()
+      .pipe(take(1))
+      .subscribe(async (result: boolean) => {
+        if (!result) return;
+        try {
+          // Create the bulk update payload with the correct DTO structure
+          const applicants: ApplicantUpdate[] = this.selection.selected.map(id => ({
+            id: id,
+            status: ApplicantStatus.APPROVED
+          }));
+          
+          await this.applicantService.bulkUpdateApplicants({ applicants });
+          this.afterChanges();
+          this.toastService.show(`${selectedCount} application${selectedCount > 1 ? 's' : ''} accepted`);
+        } catch (error) {
+          this.toastService.show(ErrorUtils.toString(error));
+        }
+      });
+  }
+
+  bulkReject() {
+    const selectedCount = this.selection.selected.length;
+    this.dialog
+      .open(ConfirmationDialogComponent, {
+        data: {
+          title: `Reject ${selectedCount} application${selectedCount > 1 ? 's' : ''}?`,
+          message: `Are you sure you want to reject ${selectedCount} application${selectedCount > 1 ? 's' : ''}? This cannot be undone!`,
+          actionMessage: 'Reject All',
+        },
+        autoFocus: false,
+        restoreFocus: false,
+      })
+      .afterClosed()
+      .pipe(take(1))
+      .subscribe(async (result: boolean) => {
+        if (!result) return;
+        try {
+          // Create the bulk update payload with the correct DTO structure
+          const applicants: ApplicantUpdate[] = this.selection.selected.map(id => ({
+            id: id,
+            status: ApplicantStatus.REJECTED
+          }));
+          
+          await this.applicantService.bulkUpdateApplicants({ applicants });
+          this.afterChanges();
+          this.toastService.show(`${selectedCount} application${selectedCount > 1 ? 's' : ''} rejected`);
         } catch (error) {
           this.toastService.show(ErrorUtils.toString(error));
         }

@@ -12,6 +12,8 @@ import { Constants } from 'src/app/shared/utils/constants';
 import { SortColumnType } from 'src/app/shared/components/sort-by-column-name/sort-by-column-name.component';
 import { StatusEntity } from 'src/app/shared/components/sort-by-status/sort-by-status.component';
 import { Router } from '@angular/router';
+import { NotableService } from 'src/app/shared/services/notable.service';
+import { ToastService } from 'src/app/shared/services/toast.service';
 
 @UntilDestroy()
 @Component({
@@ -79,9 +81,11 @@ export class OverviewApplicantsComponent extends DataTableComponent<Applicant> i
     private applicantService: ApplicantService,
     public tabService: TabService,
     public dialog: MatDialog,
-    protected router: Router
+    protected router: Router,
+    private notableService: NotableService,
+    private toastService: ToastService
   ) {
-    super(applicantService, Constants.overviewTabs.applicants, false, true);
+    super(applicantService, Constants.overviewTabs.applicants, false, false);
 
     router.events.subscribe(() => {
       this.clearSelection();
@@ -110,5 +114,37 @@ export class OverviewApplicantsComponent extends DataTableComponent<Applicant> i
         email: '',
       },
     });
+  }
+
+  async getNotableProfileLink(applicant: Applicant): Promise<string | null> {
+    try {
+      // Search for notable by email
+      const notablesResponse = await this.notableService.getAll({ search: applicant.email });
+      
+      if (notablesResponse.data && notablesResponse.data.length > 0) {
+        // Find exact email match
+        const matchingNotable = notablesResponse.data.find(notable => notable.email === applicant.email);
+        
+        if (matchingNotable) {
+          return `/admin/overview/notable/${matchingNotable._id}`;
+        }
+      }
+      return null;
+    } catch (error) {
+      console.error('Error searching for notable profile:', error);
+      return null;
+    }
+  }
+
+  async openNotableProfile(event: Event, applicant: Applicant) {
+    event.preventDefault();
+    event.stopPropagation();
+    
+    const profileLink = await this.getNotableProfileLink(applicant);
+    if (profileLink) {
+      this.router.navigateByUrl(profileLink);
+    } else {
+      this.toastService.show('No notable profile found for this applicant');
+    }
   }
 }
