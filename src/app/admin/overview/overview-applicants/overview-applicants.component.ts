@@ -119,11 +119,11 @@ export class OverviewApplicantsComponent extends DataTableComponent<Applicant> i
   async getNotableProfileLink(applicant: Applicant): Promise<string | null> {
     try {
       // Search for notable by email
-      const notablesResponse = await this.notableService.getAll({ search: applicant.email });
+      const notablesResponse = await this.notableService.getAll({ search: applicant.fullName });
       
       if (notablesResponse.data && notablesResponse.data.length > 0) {
-        // Find exact email match
-        const matchingNotable = notablesResponse.data.find(notable => notable.email === applicant.email);
+        // Find exact full name match
+        const matchingNotable = notablesResponse.data.find(notable => notable.fullName === applicant.fullName);
         
         if (matchingNotable) {
           return `/admin/overview/notable/${matchingNotable._id}`;
