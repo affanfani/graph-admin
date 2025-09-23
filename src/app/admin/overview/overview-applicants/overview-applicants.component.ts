@@ -116,33 +116,20 @@ export class OverviewApplicantsComponent extends DataTableComponent<Applicant> i
     });
   }
 
-  async getNotableProfileLink(applicant: Applicant): Promise<string | null> {
-    try {
-      // Search for notable by email
-      const notablesResponse = await this.notableService.getAll({ search: applicant.fullName });
-      
-      if (notablesResponse.data && notablesResponse.data.length > 0) {
-        // Find exact full name match
-        const matchingNotable = notablesResponse.data.find(notable => notable.fullName === applicant.fullName);
-        
-        if (matchingNotable) {
-          return `/admin/overview/notable/${matchingNotable._id}`;
-        }
-      }
-      return null;
-    } catch (error) {
-      console.error('Error searching for notable profile:', error);
-      return null;
+  getNotableProfileLink(applicant: Applicant): string | null {
+    // Use notableId directly if available
+    if (applicant.notableId) {
+      return `/admin/overview/notable/${applicant.notableId}`;
     }
+    return null;
   }
 
-  async openNotableProfile(event: Event, applicant: Applicant) {
+  openNotableProfile(event: Event, applicant: Applicant) {
     event.preventDefault();
     event.stopPropagation();
     
-    const profileLink = await this.getNotableProfileLink(applicant);
-    if (profileLink) {
-      this.router.navigateByUrl(profileLink);
+    if (applicant.notableId) {
+      this.router.navigateByUrl(`/admin/overview/notable/${applicant.notableId}`);
     } else {
       this.toastService.show('No notable profile found for this applicant');
     }
