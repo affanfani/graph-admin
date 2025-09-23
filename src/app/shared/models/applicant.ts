@@ -68,6 +68,7 @@ export class Applicant {
   managerEmail?: string;
   managerPhoneNumber?: string;
   referrerName?: string;
+  notableId?: string;
 }
 
 export interface ApplicantSceneAsset {
