@@ -1,0 +1,84 @@
+<div class="theme-selector-container">
+  <div class="header">
+    <h1>Theme Selector</h1>
+    <p class="subtitle">Switch between different visual styles for your site.</p>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-container">
+    <mat-spinner diameter="50"></mat-spinner>
+    <p>Loading themes...</p>
+  </div>
+
+  <!-- Theme Selection Grid -->
+  <div *ngIf="!isLoading" class="themes-grid">
+    <div 
+      *ngFor="let theme of availableThemes" 
+      class="theme-card"
+      [class.active]="isThemeActive(theme.value)"
+      [class.disabled]="isSaving"
+    >
+      <div class="theme-header">
+        <h3>{{ theme.name }}</h3>
+        <div class="theme-status">
+          <span *ngIf="isThemeActive(theme.value)" class="active-badge">Active</span>
+        </div>
+      </div>
+      
+      <div class="theme-preview">
+        <div class="preview-box" [class]="'preview-' + theme.value">
+          <div class="preview-content">
+            <div class="preview-header"></div>
+            <div class="preview-body">
+              <div class="preview-text"></div>
+              <div class="preview-text short"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <p class="theme-description">{{ theme.description }}</p>
+      
+      <div class="theme-actions">
+        <button 
+          *ngIf="!isThemeActive(theme.value)"
+          mat-raised-button 
+          color="primary"
+          [disabled]="isSaving"
+          (click)="switchTheme(theme.value)"
+          class="switch-button"
+        >
+          Switch to {{ theme.name }}
+        </button>
+        
+        <button 
+          *ngIf="isThemeActive(theme.value)"
+          mat-raised-button 
+          color="accent"
+          disabled
+          class="active-button"
+        >
+          Currently Active
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Current Theme Info -->
+  <div *ngIf="currentTheme && !isLoading" class="current-theme-info">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Current Active Theme</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="current-theme-details">
+          <div class="theme-info">
+            <h4>{{ currentTheme.name }}</h4>
+            <p>Value: {{ currentTheme.value }}</p>
+            <p>Status: <span class="status-active">Active</span></p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
