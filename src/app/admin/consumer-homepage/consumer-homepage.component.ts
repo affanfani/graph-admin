@@ -7,6 +7,7 @@ import { ConsumerHomepageService } from 'src/app/shared/services/consumer-homepa
 import { FileService } from 'src/app/shared/services/file.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { UploadService } from 'src/app/shared/services/upload.service';
+import { ThemeService } from 'src/app/shared/services/theme.service';
 import { FileUtils } from 'src/app/shared/utils/file.utils';
 
 @Component({
@@ -32,15 +33,35 @@ export class ConsumerHomepageComponent implements OnInit {
   error: any;
   isLoading = false;
 
+  // Tab management
+  selectedTab = 0;
+  tabs = [
+    { label: 'Notable', icon: 'person' },
+    { label: 'Authenticity', icon: 'verified' },
+    { label: 'Hero Videos', icon: 'videocam' },
+    { label: 'Themes', icon: 'palette' }
+  ];
+
+  // Theme management
+  currentTheme: any = null;
+  isThemeLoading = false;
+  isThemeSaving = false;
+  availableThemes = [
+    { name: 'Son of Anarchy', value: 'sonofanarchy' as const, description: 'Blood theme based on the season Son of Anarchy' },
+    { name: 'Standard', value: 'standard' as const, description: 'Classic dark theme' }
+  ];
+
   constructor(
     private service: ConsumerHomepageService,
     private uploadService: UploadService,
     private toastService: ToastService,
-    private fileService: FileService
+    private fileService: FileService,
+    private themeService: ThemeService
   ) {}
 
   ngOnInit(): void {
     this.loadData();
+    this.loadCurrentTheme();
   }
 
   async loadData() {
@@ -504,5 +525,52 @@ export class ConsumerHomepageComponent implements OnInit {
     } finally {
       this.isLoading = false;
     }
+  }
+
+  // Tab management methods
+  selectTab(index: number) {
+    this.selectedTab = index;
+  }
+
+  // Theme management methods
+  async loadCurrentTheme(): Promise<void> {
+    try {
+      this.isThemeLoading = true;
+      const response = await this.themeService.getCurrentTheme();
+      this.currentTheme = {
+        name: this.availableThemes.find(t => t.value === response.siteTheme)?.name || response.siteTheme,
+        value: response.siteTheme as 'sonofanarchy' | 'standard',
+        isActive: true
+      };
+    } catch (error) {
+      this.toastService.showError('Failed to load current theme');
+      console.error('Error loading current theme:', error);
+    } finally {
+      this.isThemeLoading = false;
+    }
+  }
+
+  async switchTheme(themeValue: 'sonofanarchy' | 'standard'): Promise<void> {
+    try {
+      this.isThemeSaving = true;
+      const response = await this.themeService.setActiveTheme(themeValue);
+      
+      this.currentTheme = {
+        name: this.availableThemes.find(t => t.value === response.siteTheme)?.name || response.siteTheme,
+        value: response.siteTheme as 'sonofanarchy' | 'standard',
+        isActive: true
+      };
+      
+      this.toastService.showSuccess(`Theme switched to ${this.currentTheme.name}`);
+    } catch (error) {
+      this.toastService.showError('Failed to switch theme');
+      console.error('Error switching theme:', error);
+    } finally {
+      this.isThemeSaving = false;
+    }
+  }
+
+  isThemeActive(themeValue: string): boolean {
+    return this.currentTheme?.value === themeValue;
   }
 }

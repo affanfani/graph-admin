@@ -46,13 +46,6 @@ const routes: Routes = [
         loadChildren: () =>
           import('./coupons/coupons.module').then((m) => m.CouponsModule),
       },
-      {
-        path: 'theme-selector',
-        canActivate: [RoleGuard],
-        data: { allowedTypes: [AdminType.SUPERADMIN] },
-        loadChildren: () =>
-          import('./theme-selector/theme-selector.module').then((m) => m.ThemeSelectorModule),
-      },
       // {
       //   path: 'users',
       //   loadChildren: () => import('./user/user.module').then((m) => m.UserModule),

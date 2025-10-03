@@ -1,151 +1,27 @@
 <main [appLoading]="isLoading">
-  <section>
-    <h3>Hero</h3>
-
-    <app-select-http-input
-      *ngIf="data"
-      url="notables"
-      placeholder="Select a notable"
-      labelField="fullName"
-      valueField="_id"
-      imageField="profilePictureUrl"
-      additionalFields="profilePictureKey"
-      [(ngModel)]="data.heroNotableId"
-      [httpResultsScopeInput]="HttpResultsScope.NOTABLES"
-      [showCloseIconInput]="true"
-      name="heroNotable"
+  <!-- Tab Navigation -->
+  <div class="tab-navigation">
+    <button 
+      *ngFor="let tab of tabs; let i = index"
+      mat-button
+      [class.active]="selectedTab === i"
+      (click)="selectTab(i)"
+      class="tab-button"
     >
-    </app-select-http-input>
+      <span>{{ tab.label }}</span>
+    </button>
+  </div>
 
-    <div class="file-uploads">
-      <div class="file-upload-section">
-        <div class="section-header">
-          <h4>Desktop Files</h4>
-          <div class="file-type-controls">
-            <button 
-              mat-mini-fab 
-              [color]="desktopFileType === 'video' ? 'primary' : 'basic'" 
-              (click)="setDesktopFileType('video')" 
-              class="file-type-btn"
-              matTooltip="Switch to video uploads"
-            >
-              <i class="icon">videocam</i>
-            </button>
-            <button 
-              mat-mini-fab 
-              [color]="desktopFileType === 'image' ? 'primary' : 'basic'" 
-              (click)="setDesktopFileType('image')" 
-              class="file-type-btn"
-              matTooltip="Switch to image uploads"
-            >
-              <i class="icon">image</i>
-            </button>
-            <button mat-mini-fab color="primary" (click)="addDesktopFile()" class="add-file-btn">
-              <i class="icon">add</i>
-            </button>
-          </div>
-        </div>
-        
-        <div class="file-type-info">
-          <p *ngIf="desktopFileType === 'video'">Currently accepting: <strong>Videos only</strong> (.mp4)</p>
-          <p *ngIf="desktopFileType === 'image'">Currently accepting: <strong>Images only</strong> (JPEG, PNG)</p>
-        </div>
-        
-        <div *ngIf="desktopFileType === 'image' && heroFilesDesktop.length === 0" class="no-files-message">
-          <p>No image added yet. Click the + button to add an image.</p>
-        </div>
-        
-        <div *ngIf="desktopFileType === 'video' && heroFilesDesktop.length === 0" class="no-files-message">
-          <p>No videos added yet. Click the + button to add a video.</p>
-        </div>
-        
-        <div *ngFor="let file of heroFilesDesktop; let i = index" class="file-item">
-          <div class="file-item-header">
-            <span class="file-number">{{ desktopFileType | titlecase }} {{ i + 1 }}</span>
-            <button mat-mini-fab color="warn" (click)="removeDesktopFile(i)" class="remove-file-btn">
-              <i class="icon">delete</i>
-            </button>
-          </div>
-          <app-upload
-            [showSmallUploadArea]="false"
-            [showActions]="true"
-            [accept]="desktopFileType === 'video' ? videoMimetypes : imageMimetypes"
-            [message]="desktopFileType === 'image' ? 'Drag and drop desktop image' : 'Drag and drop desktop video ' + (i + 1)"
-            [dataType]="desktopFileType"
-            (change)="handleChangeDesktopFile($event, i)"
-            [fileDetails]="file"
-            [customValidator]="getFileTypeValidator(desktopFileType)"
-          ></app-upload>
-        </div>
+  <!-- Tab Content -->
+  <div class="tab-content">
+    
+    <!-- Notable Tab -->
+    <div *ngIf="selectedTab === 0" class="tab-panel">
+      <div class="section-header">
+        <h2>Featured Notable</h2>
+        <p>Select the main notable to feature on the homepage</p>
       </div>
-
-      <div class="file-upload-section">
-        <div class="section-header">
-          <h4>Mobile Files</h4>
-          <div class="file-type-controls">
-            <button 
-              mat-mini-fab 
-              [color]="mobileFileType === 'video' ? 'primary' : 'basic'" 
-              (click)="setMobileFileType('video')" 
-              class="file-type-btn"
-              matTooltip="Switch to video uploads"
-            >
-              <i class="icon">videocam</i>
-            </button>
-            <button 
-              mat-mini-fab 
-              [color]="mobileFileType === 'image' ? 'primary' : 'basic'" 
-              (click)="setMobileFileType('image')" 
-              class="file-type-btn"
-              matTooltip="Switch to image uploads"
-            >
-              <i class="icon">image</i>
-            </button>
-            <button mat-mini-fab color="primary" (click)="addMobileFile()" class="add-file-btn">
-              <i class="icon">add</i>
-            </button>
-          </div>
-        </div>
-        
-        <div class="file-type-info">
-          <p *ngIf="mobileFileType === 'video'">Currently accepting: <strong>Videos only</strong> (.mp4)</p>
-          <p *ngIf="mobileFileType === 'image'">Currently accepting: <strong>Images only</strong> (JPEG, PNG)</p>
-        </div>
-        
-        <div *ngIf="mobileFileType === 'image' && heroFilesMobile.length === 0" class="no-files-message">
-          <p>No image added yet. Click the + button to add an image.</p>
-        </div>
-        
-        <div *ngIf="mobileFileType === 'video' && heroFilesMobile.length === 0" class="no-files-message">
-          <p>No videos added yet. Click the + button to add a video.</p>
-        </div>
-        
-        <div *ngFor="let file of heroFilesMobile; let i = index" class="file-item">
-          <div class="file-item-header">
-            <span class="file-number">{{ mobileFileType | titlecase }} {{ i + 1 }}</span>
-            <button mat-mini-fab color="warn" (click)="removeMobileFile(i)" class="remove-file-btn">
-              <i class="icon">delete</i>
-            </button>
-          </div>
-          <app-upload
-            [showSmallUploadArea]="false"
-            [showActions]="true"
-            [accept]="mobileFileType === 'video' ? videoMimetypes : imageMimetypes"
-            [message]="mobileFileType === 'image' ? 'Drag and drop mobile image' : 'Drag and drop mobile video ' + (i + 1)"
-            [dataType]="mobileFileType"
-            (change)="handleChangeMobileFile($event, i)"
-            [fileDetails]="file"
-            [customValidator]="getFileTypeValidator(mobileFileType)"
-          ></app-upload>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h3>Featured notables</h3>
-
-    <ng-container *ngFor="let i of [0, 1, 2, 3, 4]">
+      
       <app-select-http-input
         *ngIf="data"
         url="notables"
@@ -154,60 +30,310 @@
         valueField="_id"
         imageField="profilePictureUrl"
         additionalFields="profilePictureKey"
-        [(ngModel)]="data.featuredNotableIds[i]"
+        [(ngModel)]="data.heroNotableId"
         [httpResultsScopeInput]="HttpResultsScope.NOTABLES"
         [showCloseIconInput]="true"
-        [name]="'featuredNotable' + i"
+        name="heroNotable"
       >
       </app-select-http-input>
-    </ng-container>
-  </section>
 
-  <section class="authenticity-section">
-    <h4>Authenticity</h4>
-
-    <div class="authenticity-uploads">
-      <div class="authenticity-upload-section">
-        <div class="section-header">
-          <span class="">Desktop Authenticity</span>
-        </div>
-        
-        <div class="authenticity-item">
-          <app-upload
-            [showSmallUploadArea]="false"
-            [showActions]="true"
-            [accept]="imageMimetypes"
-            message="Drag and drop desktop authenticity image"
-            dataType="image"
-            (change)="handleChangeAuthenticPicture($event)"
-            [fileDetails]="authenticPictureFile"
-            [imageMaxDimension]="1920"
-          ></app-upload>
-        </div>
+      <div class="section-header">
+        <h3>Featured Notables</h3>
+        <p>Select up to 4 notables to feature</p>
       </div>
-      
-      <div class="authenticity-upload-section">
-        <div class="section-header">
-          <span class="video-number">Mobile Authenticity</span>
+
+      <ng-container *ngFor="let i of [0, 1, 2, 3]">
+        <app-select-http-input
+          *ngIf="data"
+          url="notables"
+          placeholder="Select a notable"
+          labelField="fullName"
+          valueField="_id"
+          imageField="profilePictureUrl"
+          additionalFields="profilePictureKey"
+          [(ngModel)]="data.featuredNotableIds[i]"
+          [httpResultsScopeInput]="HttpResultsScope.NOTABLES"
+          [showCloseIconInput]="true"
+          [name]="'featuredNotable' + i"
+        >
+        </app-select-http-input>
+      </ng-container>
+    </div>
+
+    <!-- Authenticity Tab -->
+    <div *ngIf="selectedTab === 1" class="tab-panel">
+      <div class="section-header">
+        <h2>Authenticity Images</h2>
+        <p>Upload authenticity images for desktop and mobile</p>
+      </div>
+
+      <div class="authenticity-uploads">
+        <div class="authenticity-upload-section">
+          <div class="section-header">
+            <h4>Desktop Authenticity</h4>
+          </div>
+          
+          <div class="authenticity-item">
+            <app-upload
+              [showSmallUploadArea]="false"
+              [showActions]="true"
+              [accept]="imageMimetypes"
+              message="Drag and drop desktop authenticity image"
+              dataType="image"
+              (change)="handleChangeAuthenticPicture($event)"
+              [fileDetails]="authenticPictureFile"
+              [imageMaxDimension]="1920"
+            ></app-upload>
+          </div>
         </div>
         
-        <div class="authenticity-item">
-          <app-upload
-            [showSmallUploadArea]="false"
-            [showActions]="true"
-            [accept]="imageMimetypes"
-            message="Drag and drop mobile authenticity image"
-            dataType="image"
-            (change)="handleChangeAuthenticMobile($event)"
-            [fileDetails]="authenticMobileFile"
-            [imageMaxDimension]="1920"
-          ></app-upload>
+        <div class="authenticity-upload-section">
+          <div class="section-header">
+            <h4>Mobile Authenticity</h4>
+          </div>
+          
+          <div class="authenticity-item">
+            <app-upload
+              [showSmallUploadArea]="false"
+              [showActions]="true"
+              [accept]="imageMimetypes"
+              message="Drag and drop mobile authenticity image"
+              dataType="image"
+              (change)="handleChangeAuthenticMobile($event)"
+              [fileDetails]="authenticMobileFile"
+              [imageMaxDimension]="1920"
+            ></app-upload>
+          </div>
         </div>
       </div>
     </div>
-  </section>
 
+    <!-- Hero Videos Tab -->
+    <div *ngIf="selectedTab === 2" class="tab-panel">
+      <div class="section-header">
+        <h2>Hero Videos & Images</h2>
+        <p>Upload hero content for desktop and mobile</p>
+      </div>
+
+      <div class="file-uploads">
+        <div class="file-upload-section">
+          <div class="section-header">
+            <h4>Desktop Files</h4>
+            <div class="file-type-controls">
+              <button 
+                mat-mini-fab 
+                [color]="desktopFileType === 'video' ? 'primary' : 'basic'" 
+                (click)="setDesktopFileType('video')" 
+                class="file-type-btn"
+                matTooltip="Switch to video uploads"
+              >
+                <i class="icon">videocam</i>
+              </button>
+              <button 
+                mat-mini-fab 
+                [color]="desktopFileType === 'image' ? 'primary' : 'basic'" 
+                (click)="setDesktopFileType('image')" 
+                class="file-type-btn"
+                matTooltip="Switch to image uploads"
+              >
+                <i class="icon">image</i>
+              </button>
+              <button mat-mini-fab color="primary" (click)="addDesktopFile()" class="add-file-btn">
+                <i class="icon">add</i>
+              </button>
+            </div>
+          </div>
+          
+          <div class="file-type-info">
+            <p *ngIf="desktopFileType === 'video'">Currently accepting: <strong>Videos only</strong> (.mp4)</p>
+            <p *ngIf="desktopFileType === 'image'">Currently accepting: <strong>Images only</strong> (JPEG, PNG)</p>
+          </div>
+          
+          <div *ngIf="desktopFileType === 'image' && heroFilesDesktop.length === 0" class="no-files-message">
+            <p>No image added yet. Click the + button to add an image.</p>
+          </div>
+          
+          <div *ngIf="desktopFileType === 'video' && heroFilesDesktop.length === 0" class="no-files-message">
+            <p>No videos added yet. Click the + button to add a video.</p>
+          </div>
+          
+          <div *ngFor="let file of heroFilesDesktop; let i = index" class="file-item">
+            <div class="file-item-header">
+              <span class="file-number">{{ desktopFileType | titlecase }} {{ i + 1 }}</span>
+              <button mat-mini-fab color="warn" (click)="removeDesktopFile(i)" class="remove-file-btn">
+                <i class="icon">delete</i>
+              </button>
+            </div>
+            <app-upload
+              [showSmallUploadArea]="false"
+              [showActions]="true"
+              [accept]="desktopFileType === 'video' ? videoMimetypes : imageMimetypes"
+              [message]="desktopFileType === 'image' ? 'Drag and drop desktop image' : 'Drag and drop desktop video ' + (i + 1)"
+              [dataType]="desktopFileType"
+              (change)="handleChangeDesktopFile($event, i)"
+              [fileDetails]="file"
+              [customValidator]="getFileTypeValidator(desktopFileType)"
+            ></app-upload>
+          </div>
+        </div>
+
+        <div class="file-upload-section">
+          <div class="section-header">
+            <h4>Mobile Files</h4>
+            <div class="file-type-controls">
+              <button 
+                mat-mini-fab 
+                [color]="mobileFileType === 'video' ? 'primary' : 'basic'" 
+                (click)="setMobileFileType('video')" 
+                class="file-type-btn"
+                matTooltip="Switch to video uploads"
+              >
+                <i class="icon">videocam</i>
+              </button>
+              <button 
+                mat-mini-fab 
+                [color]="mobileFileType === 'image' ? 'primary' : 'basic'" 
+                (click)="setMobileFileType('image')" 
+                class="file-type-btn"
+                matTooltip="Switch to image uploads"
+              >
+                <i class="icon">image</i>
+              </button>
+              <button mat-mini-fab color="primary" (click)="addMobileFile()" class="add-file-btn">
+                <i class="icon">add</i>
+              </button>
+            </div>
+          </div>
+          
+          <div class="file-type-info">
+            <p *ngIf="mobileFileType === 'video'">Currently accepting: <strong>Videos only</strong> (.mp4)</p>
+            <p *ngIf="mobileFileType === 'image'">Currently accepting: <strong>Images only</strong> (JPEG, PNG)</p>
+          </div>
+          
+          <div *ngIf="mobileFileType === 'image' && heroFilesMobile.length === 0" class="no-files-message">
+            <p>No image added yet. Click the + button to add an image.</p>
+          </div>
+          
+          <div *ngIf="mobileFileType === 'video' && heroFilesMobile.length === 0" class="no-files-message">
+            <p>No videos added yet. Click the + button to add a video.</p>
+          </div>
+          
+          <div *ngFor="let file of heroFilesMobile; let i = index" class="file-item">
+            <div class="file-item-header">
+              <span class="file-number">{{ mobileFileType | titlecase }} {{ i + 1 }}</span>
+              <button mat-mini-fab color="warn" (click)="removeMobileFile(i)" class="remove-file-btn">
+                <i class="icon">delete</i>
+              </button>
+            </div>
+            <app-upload
+              [showSmallUploadArea]="false"
+              [showActions]="true"
+              [accept]="mobileFileType === 'video' ? videoMimetypes : imageMimetypes"
+              [message]="mobileFileType === 'image' ? 'Drag and drop mobile image' : 'Drag and drop mobile video ' + (i + 1)"
+              [dataType]="mobileFileType"
+              (change)="handleChangeMobileFile($event, i)"
+              [fileDetails]="file"
+              [customValidator]="getFileTypeValidator(mobileFileType)"
+            ></app-upload>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Site Themes Tab -->
+    <div *ngIf="selectedTab === 3" class="tab-panel">
+      <div class="section-header">
+        <h2>Site Themes</h2>
+        <p>Switch between different visual styles for your site</p>
+      </div>
+
+      <!-- Loading State -->
+      <div *ngIf="isThemeLoading" class="loading-container">
+        <mat-spinner diameter="50"></mat-spinner>
+        <p>Loading themes...</p>
+      </div>
+
+      <!-- Theme Selection Grid -->
+      <div *ngIf="!isThemeLoading" class="themes-grid">
+        <div 
+          *ngFor="let theme of availableThemes" 
+          class="theme-card"
+          [class.active]="isThemeActive(theme.value)"
+          [class.disabled]="isThemeSaving"
+        >
+          <div class="theme-header">
+            <h3>{{ theme.name }}</h3>
+            <div class="theme-status">
+              <span *ngIf="isThemeActive(theme.value)" class="active-badge">Active</span>
+            </div>
+          </div>
+          
+          <div class="theme-preview">
+            <div class="preview-box" [class]="'preview-' + theme.value">
+              <div class="preview-content">
+                <div class="preview-header"></div>
+                <div class="preview-body">
+                  <div class="preview-text"></div>
+                  <div class="preview-text short"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <p class="theme-description">{{ theme.description }}</p>
+          
+          <div class="theme-actions">
+            <button 
+              *ngIf="!isThemeActive(theme.value)"
+              mat-raised-button 
+              color="primary"
+              [disabled]="isThemeSaving"
+              (click)="switchTheme(theme.value)"
+              class="switch-button"
+            >
+              Switch to {{ theme.name }}
+            </button>
+            
+            <button 
+              *ngIf="isThemeActive(theme.value)"
+              mat-raised-button 
+              color="accent"
+              disabled
+              class="active-button"
+            >
+              Currently Active
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Current Theme Info -->
+      <div *ngIf="currentTheme && !isThemeLoading" class="current-theme-info">
+        <mat-card>
+          <mat-card-header>
+            <mat-card-title>Current Active Theme</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="current-theme-details">
+              <div class="theme-info">
+                <h4>{{ currentTheme.name }}</h4>
+                <!-- <p>Value: {{ currentTheme.value }}</p> -->
+                <p>Status: <span class="status-active">Active</span></p>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error Display -->
   <app-error [error]="error"></app-error>
 
-  <button mat-flat-button color="primary" (click)="saveChanges()">Save changes</button>
+  <!-- Save Button -->
+  <div class="save-section">
+    <button mat-flat-button color="primary" (click)="saveChanges()" [disabled]="isLoading">
+      Save Changes
+    </button>
+  </div>
 </main>
