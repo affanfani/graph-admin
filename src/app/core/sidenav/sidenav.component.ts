@@ -76,12 +76,6 @@ const allMenuItems: MenuItem[] = [
     roles: [AdminType.SUPERADMIN],
     icon: 'coupon',
   },
-  {
-    title: 'Theme Selector',
-    link: '/admin/theme-selector',
-    roles: [AdminType.SUPERADMIN],
-    icon: 'palette',
-  },
 ];
 
 @UntilDestroy()
