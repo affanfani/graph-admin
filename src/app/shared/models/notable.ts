@@ -79,6 +79,7 @@ export interface Notable extends BaseUser {
   graphWithVoiceOverPrice?: number; // in cents
   noteTakePercent: number;
   brokerTakePercent: number;
+  brokerId?: string;
   graphId?:string;
   email: string;
   emails?: string[]; // deprecated - it was in initial implementation
@@ -115,6 +116,7 @@ export interface Notable extends BaseUser {
     featureFlag: string;
     version: number;
   }>;
+  groups?: string[]; // Franchise groups this notable belongs to
 }
 
 export enum NotableProfession {

@@ -76,6 +76,12 @@ const allMenuItems: MenuItem[] = [
     roles: [AdminType.SUPERADMIN],
     icon: 'coupon',
   },
+  {
+    title: 'Franchise',
+    link: '/admin/franchise',
+    roles: [AdminType.SUPERADMIN, AdminType.CONCIERGE],
+    icon: 'business',
+  },
 ];
 
 @UntilDestroy()

@@ -1,0 +1,32 @@
+.add-franchise-group-dialog {
+  padding: 20px 24px 18px 24px;
+
+  .dialog-form {
+    .save-changes-button {
+      margin-top: 40px;
+    }
+  }
+}
+
+.add-franchise-group-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.add-franchise-group-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 12px;
+}
+
+.dialog-header {
+  margin-bottom: 0;
+}
+
+.disabled-input {
+  border: 1px solid #dbdbdb!important;
+  background-color: #fbfbfb!important;;
+  color: #858585;
+}

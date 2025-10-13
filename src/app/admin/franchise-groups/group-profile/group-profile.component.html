@@ -1,0 +1,77 @@
+<!-- AI Code: Claude Sonnet 4.5 - 2025-01-11 21:30 -->
+<section *ngIf="group" class="section-wrapper">
+  <!-- Franchise Card -->
+  <div class="franchise-card column-style-only-box-shadow">
+    <div class="franchise-header">
+      <div class="franchise-info">
+        <h2 class="franchise-name">{{ getFranchiseDisplayName(group.franchiseId) }}</h2>
+        <p class="franchise-subtitle">Franchise</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Group Card (Subcard) -->
+  <div class="group-details-wrapper column-style-only-box-shadow group-subcard">
+    <div class="group-header">
+      <div class="group-info">
+        <div class="flex-row-wrapper w-full status-and-created">
+          <app-badge [color]="group.status === 'active' ? 'active' : (group.status === 'upcoming' ? 'info' : 'inactive')">
+            {{ group.status | titlecase }}
+          </app-badge>
+          <p class="group-created">Created {{ group.createdAt | date:'MMM d, y' }}</p>
+        </div>
+        <h3 class="group-name">{{ group.name }}</h3>
+        <p *ngIf="group.description" class="group-description">{{ group.description }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex-row-wrapper w-full flex-row-container">
+    <div class="flex-row-item column-style">
+      <p>{{ filteredNotables.length }}</p>
+      <p>Members</p>
+    </div>
+    <div class="flex-row-item column-style">
+      <p>{{ activeMembersCount }}</p>
+      <p>Active Members</p>
+    </div>
+    <div class="flex-row-item column-style">
+      <p>{{ pausedMembersCount }}</p>
+      <p>Paused Members</p>
+    </div>
+  </div>
+
+  <!-- Notable Assignment Section -->
+  <div class="notable-assignment-section column-style-only-box-shadow" *ngIf="group">
+    <div class="section-header">
+      <div class="section-title">
+        <h3>Group Members</h3>
+        <p>Manage members assigned to this group</p>
+      </div>
+      <div class="section-actions">
+        <button
+          mat-flat-button
+          color="primary"
+          (click)="openAddNotableDialog()"
+          class="add-button"
+        >
+          <i class="icon">add</i>
+          <span class="button-text">Add Members</span>
+        </button>
+      </div>
+    </div>
+    
+    <app-generic-table
+      [config]="tableConfig"
+      [data]="filteredNotables"
+      [isLoading]="isLoadingNotables"
+      [searchValue]="searchValue"
+      [customData]="{ groupNameMap: groupNameMap }"
+      (actionExecuted)="onActionExecuted($event)"
+      (selectionChanged)="onSelectionChanged($event)"
+      (sortChanged)="onSortChanged($event)"
+      (filterChanged)="onFilterChanged($event)"
+      (searchChanged)="onSearchChanged($event)"
+    ></app-generic-table>
+  </div>
+</section>

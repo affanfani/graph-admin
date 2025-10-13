@@ -1,0 +1,25 @@
+<!-- AI Code: Claude Sonnet 4.5 - 2025-01-11 21:30 -->
+<div class="tab-wrapper">
+  <nav mat-tab-nav-bar [tabPanel]="tabPanel">
+    <a
+      mat-tab-link
+      *ngFor="let tab of tabs"
+      href="admin/franchise#{{ tab }}"
+      (click)="changeTab(tab)"
+      [active]="tabService.tabEntity + 's' === tab"
+    >
+      {{ tab | titlecase }}
+    </a>
+  </nav>
+
+  <div class="inside-tab-wrapper">
+    <app-franchises
+      *ngIf="tabService.tabEntity + 's' === tabs[0]"
+    ></app-franchises>
+    <app-franchise-groups
+      *ngIf="tabService.tabEntity + 's' === tabs[1]"
+    ></app-franchise-groups>
+  </div>
+
+  <mat-tab-nav-panel #tabPanel></mat-tab-nav-panel>
+</div>
