@@ -19,4 +19,9 @@ export interface Graph {
   thumbnailKey?: string;
   thumbnailUrl?: string;
   videoSHA256?: string;
+  shortId?: string;
+  faceVerificationPassed?: boolean;
+  faceVerificationSimilarity?: number;
+  feedback?: string;
+  rating?: number;
 }

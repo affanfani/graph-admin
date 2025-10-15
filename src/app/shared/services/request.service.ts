@@ -43,4 +43,36 @@ export class RequestService extends CrudService<Request> {
   async refund(requestId: string) {
     return firstValueFrom(this.http.put<PagedResponse<Request>>(`${this.endpoint}/${requestId}/refund`, {}));
   }
+
+  async search(query: string): Promise<Request[]> {
+    const response = await firstValueFrom(this.http.get<PagedResponse<Request>>(`${this.endpoint}`, {
+      params: { search: query, start: 0, length: 50 }
+    }));
+    console.log('RequestService.search response:', response);
+    console.log('RequestService.search data length:', response.data.length);
+    console.log('RequestService.search returning:', response.data);
+    
+    // Debug the first request to see if graphShortId is present
+    if (response.data.length > 0) {
+      console.log('First request from API:', response.data[0]);
+      console.log('First request graphShortId from API:', response.data[0].graphShortId);
+      console.log('First request notable from API:', response.data[0].notable);
+    }
+    
+    return response.data;
+  }
+
+  async getByUserId(userId: string): Promise<Request[]> {
+    const response = await firstValueFrom(this.http.get<PagedResponse<Request>>(`${this.endpoint}`, {
+      params: { search: userId, start: 0, length: 50 }
+    }));
+    return response.data;
+  }
+
+  async getByNotableId(notableId: string): Promise<Request[]> {
+    const response = await firstValueFrom(this.http.get<PagedResponse<Request>>(`${this.endpoint}/notable/${notableId}`, {
+      params: { start: 0, length: 50 }
+    }));
+    return response.data;
+  }
 }

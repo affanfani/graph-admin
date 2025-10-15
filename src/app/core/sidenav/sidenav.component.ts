@@ -41,6 +41,12 @@ const allMenuItems: MenuItem[] = [
     roles: [AdminType.SUPERADMIN, AdminType.CONCIERGE, AdminType.BROKER],
   },
   {
+    title: 'Search',
+    link: '/admin/search',
+    icon: 'search',
+    roles: [AdminType.SUPERADMIN, AdminType.CONCIERGE, AdminType.BROKER],
+  },
+  {
     title: 'Overview',
     link: '/admin/overview',
     roles: [AdminType.SUPERADMIN, AdminType.CONCIERGE, AdminType.BROKER],
