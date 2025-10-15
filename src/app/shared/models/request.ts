@@ -253,7 +253,7 @@ export interface Request {
   userId: string;
   notableId: string;
   notable: Pick<Notable, '_id' | 'fullName' | 'profilePictureKey' | 'profilePictureUrl' | 'handle'>;
-  user: Pick<User, '_id' | 'fullName' | 'email'>;
+  user: Pick<User, '_id' | 'fullName' | 'email' | 'status'>;
   graphId?: string;
   graphShortId?: string;
   instructions: string;

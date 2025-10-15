@@ -62,6 +62,7 @@ export class TempRequestService extends CrudService<TempRequest> {
         _id: tempRequest.user._id,
         fullName: tempRequest.user.email, // Use email as display name
         email: tempRequest.user.email, // Add the required email field
+        status: 'unregistered' as any, // Default status for temp requests
       },
       notable: {
         _id: tempRequest.notable._id,
