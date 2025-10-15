@@ -662,8 +662,8 @@
       flex: 0 0 300px;
       background: white;
       border: 1px solid #dee2e6;
-      border-radius: 8px;
-      padding: 1rem;
+      border-radius: 12px;
+      overflow: hidden;
       cursor: pointer;
       transition: all 0.2s ease;
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
@@ -671,30 +671,40 @@
       &:hover {
         transform: translateY(-2px);
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-        border-color: #007bff;
+        border-color: var(--color-primary);
       }
 
       &.selected {
-        border-color: #007bff;
-        background: #f8f9ff;
-        box-shadow: 0 4px 12px rgba(0, 123, 255, 0.2);
+        border-color: var(--color-primary);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        transform: translateY(-2px);
       }
 
       .card-header {
+        background: var(--color-primary);
+        color: white;
+        padding: 1rem 1.5rem;
+        border-radius: 12px 12px 0 0;
         display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 0.75rem;
+        flex-direction: column;
+        gap: 0.5rem;
 
         h3 {
           margin: 0;
-          color: #333;
           font-size: 1.1rem;
+          font-weight: 600;
+        }
+
+        .header-row {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 0.5rem;
         }
 
         .account-orders-count {
-          background: #e9ecef;
-          color: #495057;
+          background: rgba(255, 255, 255, 0.2);
+          color: white;
           padding: 0.25rem 0.5rem;
           border-radius: 4px;
           font-size: 0.8rem;
@@ -703,14 +713,65 @@
       }
 
       .card-content {
+        padding: 1.5rem;
+
         .account-summary {
           p {
-            margin: 0.25rem 0;
+            margin: 0.5rem 0;
+            color: var(--color-text-secondary);
             font-size: 0.9rem;
-            color: #666;
 
             strong {
-              color: #333;
+              color: var(--color-text-primary);
+            }
+
+            // Reduce margin for email address line to bring it closer to the header
+            &:nth-child(2) {
+              margin-top: 0.25rem;
+              margin-bottom: 0.5rem;
+            }
+          }
+        }
+
+        .user-status-section {
+          margin-top: 1rem;
+          padding-top: 1rem;
+          border-top: 1px solid #e9ecef;
+          display: flex;
+          justify-content: center;
+
+          .user-status {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-align: center;
+            min-width: 100px;
+
+            &.status-active {
+              background: #d4edda;
+              color: #155724;
+              border: 1px solid #c3e6cb;
+            }
+
+            &.status-unregistered {
+              background: #fff3cd;
+              color: #856404;
+              border: 1px solid #ffeaa7;
+            }
+
+            &.status-suspended {
+              background: #f8d7da;
+              color: #721c24;
+              border: 1px solid #f5c6cb;
+            }
+
+            &.status-reported {
+              background: #e2e3e5;
+              color: #6c757d;
+              border: 1px solid #d6d8db;
             }
           }
         }

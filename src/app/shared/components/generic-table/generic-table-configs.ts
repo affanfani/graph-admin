@@ -273,7 +273,7 @@ export function createCustomersConfig(service: CrudService<Report>): GenericTabl
         label: 'Block',
         icon: 'block',
         color: 'warn',
-        condition: (item) => item.status !== 'blocked',
+        condition: (item) => item.status !== 'suspended',
         handler: (items, context) => {
           console.log('Block action triggered for:', items);
         }

@@ -74,12 +74,20 @@
              (click)="selectUserGroup(userGroup, i)">
           <div class="card-header">
             <h3>{{ userGroup.user.fullName || 'No name provided' }}</h3>
-            <span class="account-orders-count">{{ userGroup.requests.length }} orders</span>
+            <div class="header-row">
+              <span class="account-orders-count">{{ userGroup.requests.length }} orders</span>
+            </div>
           </div>
           <div class="card-content">
             <div class="account-summary">
-              <p><strong>Email:</strong> {{ userGroup.user.email }}</p>
+              <p><strong>Email:</strong></p>
+              <p>{{ userGroup.user.email }}</p>
               <p><strong>Orders:</strong> {{ userGroup.requests.length }}</p>
+            </div>
+            <div class="user-status-section">
+              <span class="user-status" [class]="'status-' + userGroup.user.status">
+                {{ userGroup.user.status | titlecase }}
+              </span>
             </div>
           </div>
         </div>
