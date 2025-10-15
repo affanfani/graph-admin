@@ -4,6 +4,7 @@ import { Notable } from '../models/notable';
 import { CrudService } from './crud.service';
 import { firstValueFrom } from 'rxjs';
 import { Constants } from '../utils/constants';
+import { PagedResponse } from '../models/paged-response';
 
 @Injectable({
   providedIn: 'root',
@@ -40,15 +41,23 @@ export class NotableService extends CrudService<Notable> {
     );
   }
 
+    updateQuickPurchase(notableId: string, quickPurchase: boolean) {
+    return firstValueFrom(
+      this.http.put<Notable>(`notables/quick-purchase/${notableId}`, { quickPurchase })
+    );}
+
   updateConferenceMode(notableId: string, conferenceMode: boolean) {
     return firstValueFrom(
       this.http.put<Notable>(`${this.endpoint}/${notableId}/conference-mode`, { conferenceMode })
     );
   }
 
-  updateQuickPurchase(notableId: string, quickPurchase: boolean) {
-    return firstValueFrom(
-      this.http.put<Notable>(`notables/quick-purchase/${notableId}`, { quickPurchase })
-    );
+  async search(query: string): Promise<Notable[]> {
+    const response = await firstValueFrom(this.http.get<PagedResponse<Notable>>(`${this.endpoint}`, {
+      params: { search: query, start: 0, length: 10 }
+    }));
+    return response.data;
   }
+  
 }
+
