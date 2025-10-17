@@ -1,34 +1,6 @@
+// Superadmins component specific styles
+// Most styling is now handled by the generic table component
+
 p {
   margin: 0px;
-}
-
-.name-column {
-  min-width: 200px;
-  width: 25%;
-}
-
-.user-image {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.name-display {
-  font-size: 14px;
-  font-weight: 500;
-  color: #333;
-}
-
-.search-and-table-selection {
-  margin-bottom: 16px;
-  width: 100%;
-}
-
-.search-bar-add-user-wrapper {
-  width: 100%;
-  justify-content: flex-start;
-}
-
-.table-container {
-  margin-top: 16px;
 }
