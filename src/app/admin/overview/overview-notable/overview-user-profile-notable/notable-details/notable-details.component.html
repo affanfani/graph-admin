@@ -107,6 +107,16 @@
       >
         {{ isConferenceModeEnabled() ? 'Disable Conference' : 'Enable Conference' }}
       </button>
+      
+      <button
+        mat-button
+        [class]="isQuickPurchaseEnabled() ? 'loading-success' : 'loading-dark'"
+        (click)="toggleQuickPurchase()"
+        [appLoading]="isQuickPurchaseLoading"
+        matTooltip="Toggle quick purchase mode for consumer site"
+      >
+        {{ isQuickPurchaseEnabled() ? 'Disable Quick Purchase' : 'Enable Quick Purchase' }}
+      </button>
     </div>
   </div>
 </div>
