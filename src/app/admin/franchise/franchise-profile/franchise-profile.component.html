@@ -1,0 +1,84 @@
+<!-- AI Code: Claude Sonnet 4.5 - 2025-01-11 21:30 -->
+<section *ngIf="franchise" class="section-wrapper">
+  <div class="franchise-details-wrapper column-style-only-box-shadow">
+    <div class="flex-row-wrapper w-full franchise-header">
+      <div class="franchise-info">
+        <div class="flex-row-wrapper w-full status-and-created">
+          <app-badge [color]="franchise.status === 'active' ? 'active' : 'inactive'">
+            {{ franchise.status | titlecase }}
+          </app-badge>
+          <p class="franchise-created">Created {{ franchise.createdAt | date:'MMM d, y' }}</p>
+        </div>
+        <h1 class="franchise-name">{{ franchise.name }}</h1>
+        <p class="franchise-slug">{{ franchise.slug }}</p>
+        <p *ngIf="franchise.description" class="franchise-description">{{ franchise.description }}</p>
+      </div>
+      <div class="franchise-actions">
+        <button mat-icon-button (click)="openEditDialog()" class="edit-button" matTooltip="Edit Franchise">
+          <i class="icon">edit</i>
+        </button>
+        <button mat-icon-button (click)="goBack()" class="back-button" matTooltip="Back to Franchises">
+          <i class="icon">arrow_back</i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Franchise Images -->
+    <div class="franchise-images" *ngIf="franchise.heroImageUrl || franchise.logoUrl">
+      <div class="image-row">
+        <div class="image-item" *ngIf="franchise.heroImageUrl">
+          <label>Hero Image</label>
+          <img [src]="franchise.heroImageUrl" alt="Hero Image" class="franchise-hero-image" />
+        </div>
+        <div class="image-item" *ngIf="franchise.logoUrl">
+          <label>Logo</label>
+          <img [src]="franchise.logoUrl" alt="Logo" class="franchise-logo" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex-row-wrapper w-full flex-row-container">
+    <div class="flex-row-item column-style">
+      <p>{{ assignedGroups.length }}</p>
+      <p>Groups</p>
+    </div>
+    <div class="flex-row-item column-style">
+      <p>{{ activeGroupsCount }}</p>
+      <p>Active Groups</p>
+    </div>
+    <div class="flex-row-item column-style">
+      <p>{{ totalMembersCount }}</p>
+      <p>Total Members</p>
+    </div>
+  </div>
+
+  <!-- Groups Assignment Section -->
+  <div class="groups-assignment-section column-style-only-box-shadow" *ngIf="franchise">
+    <div class="section-header">
+      <div class="section-title">
+        <h3>Franchise Groups</h3>
+        <p>Manage groups assigned to this franchise</p>
+      </div>
+      <div class="section-actions">
+        <button 
+          mat-flat-button 
+          color="primary" 
+          (click)="openCreateGroupDialog()"
+          class="add-button"
+        >
+          <i class="icon">add</i>
+          <span class="button-text">Add Group</span>
+        </button>
+      </div>
+    </div>
+    
+    <app-franchise-groups-table
+      [data]="assignedGroups"
+      [franchiseId]="franchise._id"
+      [isLoading]="isLoadingGroups"
+      [showFranchiseActions]="true"
+      (groupUnassigned)="onGroupUnassigned($event)"
+    ></app-franchise-groups-table>
+  </div>
+</section>

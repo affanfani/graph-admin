@@ -8,11 +8,39 @@ import { AdminType } from '../../models/admin';
 import { Notable, NotableStatus } from '../../models/notable';
 import { AuthService } from '../../services/auth.service';
 import { NotableService } from '../../services/notable.service';
+import { BrokerAssignmentService } from '../../services/broker-assignment.service';
+import { GroupAssignmentService } from '../../services/group-assignment.service';
+import { AdminService } from '../../services/admin-user.service';
 import { TabService } from '../../services/tab.service';
 import { ToastService } from '../../services/toast.service';
 import { Constants } from '../../utils/constants';
 import { DataTableComponent } from '../data-table.component';
 import { ConfirmationService } from '../../services/confirmation.service';
+
+// New configuration interfaces for enhanced table functionality
+export interface ColumnConfig {
+  key: string;
+  label: string;
+  sortable?: boolean;
+  filterable?: boolean;
+  visibleInContexts?: ('notables' | 'brokers' | 'franchise-groups' | 'concierge')[];
+  width?: string;
+}
+
+export interface NotableTableConfig {
+  context?: 'notables' | 'brokers' | 'franchise-groups' | 'concierge';
+  columns?: string[]; // Override displayed columns
+  actions?: {
+    showAddButton?: boolean;
+    showBulkActions?: boolean;
+    customActions?: string[];
+  };
+  permissions?: {
+    canEdit?: boolean;
+    canDelete?: boolean;
+    canAssign?: boolean;
+  };
+}
 
 export enum NotableTabs {
   financials = 'Financials',
@@ -37,9 +65,113 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
     'lastActivity',
     'graphPrice',
     'brokerTake',
+    'managedBy',
     // 'earnings',
     // 'potentialEarnings',
   ];
+
+  getDisplayedColumnsForContext(): string[] {
+    // NEW: If tableConfig is provided, use it for column configuration
+    if (this.tableConfig?.columns) {
+      return this.tableConfig.columns;
+    }
+
+    // EXISTING: Fall back to current boolean flag logic (backward compatible)
+    if (this.showBrokerActions) {
+      // Remove managedBy column when in broker actions mode (broker profile)
+      return this.displayedColumns.filter(col => col !== 'managedBy');
+    }
+    if (this.showGroupActions) {
+      // Remove managedBy column when in group actions mode (group profile)
+      return this.displayedColumns.filter(col => col !== 'managedBy');
+    }
+    return this.displayedColumns;
+  }
+
+  // NEW: Enhanced action configuration method (backward compatible)
+  getActionConfig() {
+    // NEW: If tableConfig is provided, use it for action configuration
+    if (this.tableConfig?.actions) {
+      return {
+        showAddButton: this.tableConfig.actions.showAddButton ?? this.shouldShowAddButton,
+        showBulkActions: this.tableConfig.actions.showBulkActions ?? (!this.showBrokerActions && !this.showGroupActions),
+        customActions: this.tableConfig.actions.customActions ?? []
+      };
+    }
+
+    // EXISTING: Fall back to current boolean flag logic (backward compatible)
+    return {
+      showAddButton: this.shouldShowAddButton,
+      showBulkActions: !this.showBrokerActions && !this.showGroupActions,
+      customActions: this.showBrokerActions ? ['assign'] : 
+                    this.showGroupActions ? ['addToGroup'] : []
+    };
+  }
+
+  // NEW: Helper method to check if a specific action should be shown
+  shouldShowAction(actionType: string): boolean {
+    const config = this.getActionConfig();
+    
+    switch (actionType) {
+      case 'addButton':
+        return config.showAddButton;
+      case 'bulkActions':
+        return config.showBulkActions;
+      case 'assign':
+        return config.customActions.includes('assign');
+      case 'addToGroup':
+        return config.customActions.includes('addToGroup');
+      default:
+        return false;
+    }
+  }
+
+  // NEW: Static helper methods to create common configurations
+  static createNotablesConfig(): NotableTableConfig {
+    return {
+      context: 'notables',
+      columns: ['select', 'trending', 'firstName', 'email', 'phone', 'status', 'onboardingStatus', 'stripe', 'lastActivity', 'graphPrice', 'brokerTake', 'managedBy'],
+      actions: {
+        showAddButton: true,
+        showBulkActions: true
+      }
+    };
+  }
+
+  static createBrokerConfig(): NotableTableConfig {
+    return {
+      context: 'brokers',
+      columns: ['select', 'trending', 'firstName', 'email', 'phone', 'status', 'onboardingStatus', 'stripe', 'lastActivity', 'graphPrice', 'brokerTake'],
+      actions: {
+        showAddButton: false,
+        showBulkActions: false,
+        customActions: ['assign']
+      }
+    };
+  }
+
+  static createGroupConfig(): NotableTableConfig {
+    return {
+      context: 'franchise-groups',
+      columns: ['select', 'trending', 'firstName', 'email', 'phone', 'status', 'onboardingStatus', 'stripe', 'lastActivity', 'graphPrice', 'brokerTake'],
+      actions: {
+        showAddButton: false,
+        showBulkActions: false,
+        customActions: ['addToGroup']
+      }
+    };
+  }
+
+  static createConciergeConfig(): NotableTableConfig {
+    return {
+      context: 'concierge',
+      columns: ['select', 'trending', 'firstName', 'email', 'phone', 'status', 'onboardingStatus', 'stripe', 'lastActivity', 'graphPrice', 'brokerTake'],
+      actions: {
+        showAddButton: false,
+        showBulkActions: false
+      }
+    };
+  }
 
   // displayedColumnsGraphs = [
   //   'select',
@@ -67,7 +199,19 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
   @Input() showDefaultPaginator = true;
   @Input() take: number;
   @Input() shouldShowAddButton = true;
+  @Input() showBrokerActions = false;
+  @Input() brokerId: string;
+  @Input() showGroupActions = false;
+  @Input() groupId: string;
+  
+  // NEW: Optional configuration input (backward compatible)
+  @Input() tableConfig?: NotableTableConfig;
+  
   @Output() dataLengthChanged = new EventEmitter<number>();
+  @Output() notableUnassigned = new EventEmitter<string>();
+  
+  brokerCache: { [key: string]: { firstName: string; lastName: string } } = {};
+  brokerNames: { [key: string]: string } = {};
 
   tabsTypeAll = Object.values(NotableTabs);
   tabs = NotableTabs;
@@ -82,7 +226,10 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
     public dialog: MatDialog,
     public auth: AuthService,
     private confirmService: ConfirmationService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private brokerAssignmentService: BrokerAssignmentService,
+    private groupAssignmentService: GroupAssignmentService,
+    private adminService: AdminService
   ) {
     super(notableService, Constants.overviewTabs.notables);
   }
@@ -90,6 +237,74 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
   ngOnInit() {
     super.ngOnInit();
     this.activeTab = this.tabs.financials;
+    
+    // Ensure broker names are loaded if data is available
+    if (this.data && this.data.length > 0) {
+      this.loadBrokerNames();
+    } else {
+      // If no data yet, check again after a short delay
+      setTimeout(() => {
+        if (this.data && this.data.length > 0) {
+          this.loadBrokerNames();
+        }
+      }, 500);
+    }
+  }
+
+  async loadBrokerNames() {
+    // Skip loading broker names when in broker actions mode (broker profile)
+    if (this.showBrokerActions) {
+      return;
+    }
+
+    if (!this.data) {
+      return;
+    }
+    
+    const uniqueBrokerIds = [...new Set(this.data
+      .filter(notable => notable.brokerId)
+      .map(notable => notable.brokerId)
+    )];
+
+    // Load all broker names in parallel
+    const brokerNamePromises = uniqueBrokerIds
+      .filter(brokerId => !this.brokerNames[brokerId])
+      .map(async (brokerId) => {
+        const brokerName = await this.getBrokerName(brokerId);
+        this.brokerNames[brokerId] = brokerName;
+        return { brokerId, brokerName };
+      });
+
+    if (brokerNamePromises.length > 0) {
+      await Promise.all(brokerNamePromises);
+      // Trigger change detection after all broker names are loaded
+      this.cdr.detectChanges();
+    }
+  }
+
+  async getBrokerName(brokerId: string): Promise<string> {
+    if (!brokerId) return 'Unassigned';
+    
+    if (this.brokerCache[brokerId]) {
+      return `${this.brokerCache[brokerId].firstName} ${this.brokerCache[brokerId].lastName}`;
+    }
+    
+    try {
+      const broker = await this.adminService.getOne(brokerId);
+      
+      if (!broker || !broker.firstName || !broker.lastName) {
+        return 'Unknown Broker';
+      }
+      
+      this.brokerCache[brokerId] = {
+        firstName: broker.firstName,
+        lastName: broker.lastName
+      };
+      return `${broker.firstName} ${broker.lastName}`;
+    } catch (error: any) {
+      console.error('Error fetching broker info for ID:', brokerId, error);
+      return 'Unknown Broker';
+    }
   }
 
   onTrendingFilterChanged(filterValue: string | null) {
@@ -144,7 +359,12 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
       this.data = this.dataTable;
     }
     
-
+    // Load broker names when data changes
+    if (changes['data'] && this.data) {
+      // Clear existing broker names to ensure fresh data
+      this.brokerNames = {};
+      this.loadBrokerNames();
+    }
   }
 
   get isSuperadmin() {
@@ -261,7 +481,74 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
     }
   }
 
+  assignSelectedNotables() {
+    if (this.showBrokerActions) {
+      this.assignSelectedNotablesToBroker();
+    } else if (this.showGroupActions) {
+      this.assignSelectedNotablesToGroup();
+    }
+  }
 
+  assignSelectedNotablesToBroker() {
+    if (!this.brokerId || this.selection.selected.length === 0) {
+      this.toast.show('Please select notables to assign');
+      return;
+    }
 
+    this.confirmService.confirm({
+      title: 'Assign Notables',
+      message: `Are you sure you want to assign ${this.selection.selected.length} notable(s) to this broker?`,
+      onSuccess: async () => {
+        try {
+          this.isLoading = true;
+          const selectedIds = this.selection.selected;
+          await this.brokerAssignmentService.bulkAssignNotablesToBroker(selectedIds, this.brokerId);
+          this.toast.show(`${selectedIds.length} notables assigned successfully`);
+          this.selection.clear();
+          this.notableUnassigned.emit('refresh');
+        } catch (error) {
+          console.error('Error assigning notables:', error);
+          this.toast.showError(error);
+        } finally {
+          this.isLoading = false;
+        }
+      }
+    });
+  }
 
+  assignSelectedNotablesToGroup() {
+    if (!this.groupId || this.selection.selected.length === 0) {
+      this.toast.show('Please select notables to assign');
+      return;
+    }
+
+    this.confirmService.confirm({
+      title: 'Assign Notables',
+      message: `Are you sure you want to assign ${this.selection.selected.length} notable(s) to this group?`,
+      onSuccess: async () => {
+        try {
+          this.isLoading = true;
+          const selectedIds = this.selection.selected;
+          console.log('Assigning notables to group:', selectedIds, this.groupId);
+          await this.groupAssignmentService.bulkAssignNotablesToGroup(selectedIds, this.groupId);
+          this.toast.show(`${selectedIds.length} notables assigned successfully`);
+          this.selection.clear();
+          
+          // Add a small delay to ensure backend processing is complete
+          await new Promise(resolve => setTimeout(resolve, 500));
+          
+          // Reload the notable table data to remove assigned notables
+          console.log('Reloading notable table data...');
+          this.reloadData();
+          console.log('Emitting refresh event...');
+          this.notableUnassigned.emit('refresh');
+        } catch (error) {
+          console.error('Error assigning notables:', error);
+          this.toast.showError(error);
+        } finally {
+          this.isLoading = false;
+        }
+      }
+    });
+  }
 }
