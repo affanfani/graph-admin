@@ -21,6 +21,7 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { RouterModule } from '@angular/router';
 import { ErrorComponent } from './components/error/error.component';
@@ -38,6 +39,7 @@ import { TextHumanizePipe } from './pipes/text-humanize.pipe';
 import { InputErrorComponent } from './components/input-error/input-error.component';
 import { BackComponent } from './components/back/back.component';
 import { UploadComponent } from './components/upload/upload.component';
+import { FranchiseUploadModalComponent } from './components/franchise-upload-modal/franchise-upload-modal.component';
 import { DragDropDirective } from './directives/drag-drop.directive';
 import { FileSizePipe } from './pipes/file-size.pipe';
 import { DurationPipe } from './pipes/duration.pipe';
@@ -107,6 +109,7 @@ import { AlphanumericDirective } from 'src/app/shared/directives/alphanumeric.di
 import { CapitalizeDirective } from 'src/app/shared/directives/capitalize.directive';
 import { DragScrollComponent } from './utils/drag-scroll';
 import { UpdateSummaryDialogComponent } from './components/update-summary-dialog/update-summary-dialog.component';
+import { GenericTableComponent } from './components/generic-table/generic-table.component';
 
 
 registerLocaleData(localeEnGb);
@@ -146,6 +149,7 @@ const materialModules = [
   MatRadioModule,
   MatSelectModule,
   MatFormFieldModule,
+  MatInputModule,
   MatProgressSpinnerModule,
 ];
 
@@ -178,6 +182,7 @@ const usedModules = [
     InputErrorComponent,
     BackComponent,
     UploadComponent,
+    FranchiseUploadModalComponent,
     DragDropDirective,
     FileSizePipe,
     DurationPipe,
@@ -239,6 +244,7 @@ const usedModules = [
     AddOrEditCouponDialogComponent,
     DragScrollComponent,
     UpdateSummaryDialogComponent,
+    GenericTableComponent,
   ],
   imports: [CommonModule, ...materialModules, ...usedModules],
   exports: [
@@ -259,6 +265,7 @@ const usedModules = [
     InputErrorComponent,
     BackComponent,
     UploadComponent,
+    FranchiseUploadModalComponent,
     DragDropDirective,
     FileSizePipe,
     DurationPipe,
@@ -316,6 +323,7 @@ const usedModules = [
     ImageVideoOverlayComponent,
     DragScrollComponent,
     UpdateSummaryDialogComponent,
+    GenericTableComponent,
   ],
   providers: [
     {

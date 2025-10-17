@@ -1,0 +1,316 @@
+<!-- Generic Table Component Template -->
+<section class="table-wrapper column-style-only-box-shadow" [appLoading]="isLoading">
+  
+  <!-- Search and Selection Bar -->
+  <div class="search-and-table-selection" *ngIf="config.features.selection || config.features.search">
+    
+    <!-- Selection Actions -->
+    <div 
+      *ngIf="config.features.selection"
+      [class.visible]="hasSelection()"
+      [class.hide-element-display]="!hasSelection()"
+      class="table-selection selection-wrapper"
+    >
+      <app-item-selection-text [count]="getSelectionCount()"></app-item-selection-text>
+
+      <section class="selection-wrapper" *ngIf="hasSelection()">
+        <!-- Single Item Actions -->
+        <ng-container *ngIf="getSelectionCount() === 1">
+          <ng-container *ngFor="let action of config.actions">
+            <button 
+              *ngIf="action.type === 'single' || action.type === 'both'"
+              [disabled]="action.disabled || (action.condition && !action.condition(getSelectedItems()[0]))"
+              [matTooltip]="action.tooltip"
+              (click)="executeAction(action, getSelectedItems())"
+              [class]="'action-button ' + (action.color || 'primary')"
+            >
+              <i *ngIf="action.icon" class="icon">{{ action.icon }}</i>
+              <span>{{ action.label }}</span>
+            </button>
+          </ng-container>
+        </ng-container>
+
+        <!-- Bulk Actions -->
+        <ng-container *ngIf="getSelectionCount() > 1">
+          <ng-container *ngFor="let action of config.actions">
+            <button 
+              *ngIf="action.type === 'bulk' || action.type === 'both'"
+              [disabled]="action.disabled"
+              [matTooltip]="action.tooltip"
+              (click)="executeAction(action, getSelectedItems())"
+              [class]="'action-button ' + (action.color || 'primary')"
+            >
+              <i *ngIf="action.icon" class="icon">{{ action.icon }}</i>
+              <span>{{ action.label }}</span>
+            </button>
+          </ng-container>
+        </ng-container>
+      </section>
+    </div>
+
+    <!-- Search and Add Button Bar -->
+    <div class="w-full flex-row-wrapper search-bar-add-user-wrapper">
+      
+      <!-- Search -->
+      <div *ngIf="config.features.search" class="search-container">
+        <app-search-bar 
+          [searchPlaceholder]="config.ui?.searchPlaceholder || 'Search...'"
+          [searchVal]="searchValue"
+          [isForTableSearch]="false"
+          (searchValue)="onSearchChange($event)"
+          #searchBar
+        ></app-search-bar>
+      </div>
+
+      <!-- Filters (if needed) -->
+      <app-filters 
+        *ngIf="config.features.filtering"
+        [(displayedColumns)]="displayedColumns"
+        [searchPlaceholder]="config.ui?.searchPlaceholder || 'Search...'"
+      ></app-filters>
+
+      <!-- Header Tools -->
+      <div class="header-tools">
+        <!-- Refresh Button -->
+        <button 
+          *ngIf="config.features.refresh"
+          mat-icon-button 
+          (click)="refresh()"
+          [disabled]="isLoading"
+          matTooltip="Refresh"
+        >
+          <i class="icon">refresh</i>
+        </button>
+
+        <!-- Add Button -->
+        <button 
+          *ngIf="config.features.addButton"
+          mat-flat-button 
+          class="add-button" 
+          color="primary" 
+          (click)="onAddButtonClick()"
+        >
+          <i class="icon">add</i>
+          <span class="button-text">{{ config.ui?.addButtonText || 'Add' }}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table Container -->
+  <div class="table-container">
+    <table 
+      mat-table 
+      matSort
+      [dataSource]="filteredData"
+      [class]="config.styling?.tableClass || ''"
+      (matSortChange)="onSortChange($event)"
+    >
+      
+      <!-- Selection Column -->
+      <ng-container *ngIf="config.features.selection" matColumnDef="select">
+        <th mat-header-cell *matHeaderCellDef [class]="config.styling?.headerClass || ''">
+          <mat-checkbox 
+            (change)="$event ? masterToggle() : null" 
+            [checked]="isAllSelected()"
+            [indeterminate]="hasSelection() && !isAllSelected()"
+          ></mat-checkbox>
+        </th>
+        <td mat-cell *matCellDef="let row" [class]="config.styling?.cellClass || ''">
+          <mat-checkbox 
+            (change)="$event ? toggleRow(row) : null" 
+            [checked]="isRowSelected(row)"
+          ></mat-checkbox>
+        </td>
+      </ng-container>
+
+      <!-- Dynamic Columns -->
+      <ng-container *ngFor="let column of config.columns" [matColumnDef]="column.key">
+        <th 
+          mat-header-cell 
+          *matHeaderCellDef 
+          [mat-sort-header]="column.sortable ? column.key : null"
+          [class]="config.styling?.headerClass || ''"
+          [style.text-align]="column.align || 'left'"
+          [style.width]="column.width"
+        >
+          {{ column.label }}
+        </th>
+        <td 
+          mat-cell 
+          *matCellDef="let row" 
+          [class]="(config.styling?.cellClass || '') + (column.align === 'right' ? ' cell-right' : '') + (column.align === 'center' ? ' cell-center' : '')"
+        >
+          
+          <!-- Text Column -->
+          <ng-container *ngIf="column.type === 'text'">
+            {{ getCellValue(row, column) }}
+          </ng-container>
+
+          <!-- Badge Column -->
+          <ng-container *ngIf="column.type === 'badge'">
+            <app-badge [color]="'bg-' + getBadgeColor(getCellValue(row, column))">
+              {{ getCellValue(row, column) | textHumanize }}
+            </app-badge>
+          </ng-container>
+
+          <!-- Avatar Column -->
+          <ng-container *ngIf="column.type === 'avatar'">
+            <div class="user-image">
+              <app-avatar
+                width="32"
+                height="32"
+                [type]="'circle'"
+                [initialsFontSize]="'14px'"
+                [src]="row.profilePictureUrl"
+                [userFullName]="row.fullName || (row.firstName + ' ' + row.lastName)"
+              ></app-avatar>
+              <p class="name-display">{{ row.firstName }} {{ row.lastName }}</p>
+            </div>
+          </ng-container>
+
+          <!-- Date Column -->
+          <ng-container *ngIf="column.type === 'date'">
+            {{ getCellValue(row, column) | timeDisplay }}
+          </ng-container>
+
+          <!-- Number Column -->
+          <ng-container *ngIf="column.type === 'number'">
+            {{ getCellValue(row, column) }}
+          </ng-container>
+
+          <!-- Custom Column -->
+          <ng-container *ngIf="column.type === 'custom'">
+            <ng-container [ngSwitch]="column.customRenderer">
+              
+              <!-- Trending Toggle -->
+              <ng-container *ngSwitchCase="'trendingToggle'">
+                <mat-slide-toggle
+                  [checked]="getCellValue(row, column) || false"
+                  (change)="onToggleTrending(row)"
+                  (click)="$event.stopPropagation()"
+                  color="primary"
+                  [disabled]="isLoading"
+                ></mat-slide-toggle>
+              </ng-container>
+
+              <!-- Broker Badge -->
+              <ng-container *ngSwitchCase="'brokerBadge'">
+                <span *ngIf="row.brokerId; else noBroker">
+                  <app-badge color="bg-active">
+                    {{ row.brokerName || 'Loading...' }}
+                  </app-badge>
+                </span>
+                <ng-template #noBroker>
+                  <span class="text-gray-400">Unassigned</span>
+                </ng-template>
+              </ng-container>
+
+              <!-- Coming From Renderer -->
+              <ng-container *ngSwitchCase="'comingFromRenderer'">
+                <div class="coming-from">
+                  <app-avatar
+                    width="32"
+                    height="32"
+                    [src]="row.notable?.profilePictureUrl"
+                    [type]="'circle'"
+                    [userFullName]="row.notable?.fullName"
+                    [initialsFontSize]="'16px'"
+                  ></app-avatar>
+                  <p>{{ row.notable?.fullName }}</p>
+                </div>
+              </ng-container>
+
+              <!-- Status Badge -->
+              <ng-container *ngSwitchCase="'statusBadge'">
+                <app-badge [color]="'bg-' + getBadgeColor(getCellValue(row, column))">
+                  {{ getCellValue(row, column) | textHumanize }}
+                </app-badge>
+              </ng-container>
+
+              <!-- Avatar with Name -->
+              <ng-container *ngSwitchCase="'avatarWithName'">
+                <div class="user-image">
+                  <app-avatar
+                    width="24"
+                    height="24"
+                    [type]="'circle'"
+                    [initialsFontSize]="'12px'"
+                    [src]="row.profilePictureUrl"
+                    [userFullName]="row.fullName || getCellValue(row, column)"
+                  ></app-avatar>
+                  <p class="name-display">{{ getCellValue(row, column) }}</p>
+                </div>
+              </ng-container>
+
+              <!-- Date with Time -->
+              <ng-container *ngSwitchCase="'dateWithTime'">
+                {{ getCellValue(row, column) | date:'MMM d, y h:mm a' }}
+              </ng-container>
+
+              <!-- Number with Currency -->
+              <ng-container *ngSwitchCase="'numberWithCurrency'">
+                {{ getCellValue(row, column) | currency }}
+              </ng-container>
+
+              <!-- Boolean Toggle -->
+              <ng-container *ngSwitchCase="'booleanToggle'">
+                <mat-slide-toggle
+                  [checked]="getCellValue(row, column) || false"
+                  (change)="onToggleBoolean(row)"
+                  (click)="$event.stopPropagation()"
+                  color="primary"
+                  [disabled]="isLoading"
+                ></mat-slide-toggle>
+              </ng-container>
+
+              <!-- Group Membership -->
+              <ng-container *ngSwitchCase="'groupMembership'">
+                <div class="group-membership">
+                  <span *ngIf="getCellValue(row, column)?.length > 0; else noGroups">
+                    <app-badge 
+                      *ngFor="let groupId of getCellValue(row, column)" 
+                      color="bg-active"
+                      class="group-badge"
+                    >
+                      {{ customData?.groupNameMap?.[groupId] || 'Group ' + groupId }}
+                    </app-badge>
+                  </span>
+                  <ng-template #noGroups>
+                    <span class="text-gray-400">No groups</span>
+                  </ng-template>
+                </div>
+              </ng-container>
+
+              <!-- Default custom renderer -->
+              <ng-container *ngSwitchDefault>
+                {{ getCellValue(row, column) }}
+              </ng-container>
+            </ng-container>
+          </ng-container>
+        </td>
+      </ng-container>
+
+      <!-- Table Rows -->
+      <tr mat-header-row *matHeaderRowDef="displayedColumns" [class]="config.styling?.headerClass || ''"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns; let i = index" [class]="config.styling?.rowClass || ''"></tr>
+      
+      <!-- Empty State -->
+      <tr class="mat-row empty-table-row" *matNoDataRow>
+        <td class="mat-cell" [attr.colspan]="displayedColumns.length">
+          {{ config.ui?.noDataMessage || 'No data available in table' }}
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <mat-paginator
+    *ngIf="config.features.pagination"
+    [length]="totalCount"
+    [pageIndex]="pageIndex"
+    [pageSize]="pageSize"
+    [pageSizeOptions]="pageSizeOptions"
+    (page)="onPageChange($event)"
+  ></mat-paginator>
+</section>

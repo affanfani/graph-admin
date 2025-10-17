@@ -1,0 +1,121 @@
+// AI Code: Claude Sonnet 4.5 - 2025-01-11 21:30
+.franchises-wrapper {
+  padding: 2rem;
+
+  .page-header {
+    margin-bottom: 2rem;
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #111827;
+      margin: 0 0 0.5rem 0;
+    }
+
+    p {
+      color: #6b7280;
+      margin: 0;
+    }
+  }
+
+  .franchise-name {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    .franchise-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 4px;
+      object-fit: cover;
+    }
+
+    span {
+      font-weight: 500;
+      color: #111827;
+    }
+
+    &.clickable {
+      cursor: pointer;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: #3b82f6;
+
+        span {
+          color: #3b82f6;
+        }
+      }
+    }
+  }
+
+  .slug-text {
+    background-color: #f3f4f6;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 0.875rem;
+    color: #374151;
+  }
+
+  .groups-count {
+    font-weight: 500;
+    color: #111827;
+  }
+
+  .table-wrapper {
+    .search-and-table-selection {
+      .selection-wrapper {
+        .flex {
+          display: flex;
+          gap: 0.5rem;
+        }
+      }
+
+      .search-bar-add-user-wrapper {
+        .header-tools {
+          .add-button {
+            .button-text {
+              color: white !important;
+            }
+            
+            .icon {
+              color: white !important;
+            }
+          }
+        }
+      }
+    }
+
+    .table-container {
+      table {
+        width: 100%;
+
+        .mat-column-select {
+          width: 48px;
+        }
+
+        .mat-column-name {
+          min-width: 200px;
+        }
+
+        .mat-column-slug {
+          min-width: 150px;
+        }
+
+        .mat-column-status {
+          width: 100px;
+        }
+
+        .mat-column-groupsCount {
+          width: 80px;
+          text-align: center;
+        }
+
+        .mat-column-createdAt {
+          width: 120px;
+        }
+      }
+    }
+  }
+}

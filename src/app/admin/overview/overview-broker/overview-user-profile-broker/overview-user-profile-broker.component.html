@@ -17,16 +17,6 @@
           <p class="user-name">{{ user.firstName }} {{ user.lastName }}</p>
           <p class="user-occupation">{{ user.type | textHumanize }}</p>
         </div>
-        <div class="flex-row-wrapper broker-graph-details">
-          <div class="first-column">
-            <p>Graph Take</p>
-            <p>20%</p>
-          </div>
-          <div class="second-column">
-            <p>Avg. Take/client</p>
-            <p>10%</p>
-          </div>
-        </div>
       </div>
     </div>
     <app-more-actions [selectedItem]="user"></app-more-actions>
@@ -46,10 +36,20 @@
       <p>Notables graphs</p>
     </div>
   </div>
-  <app-track-record [inputUserType]="user.type"></app-track-record>
-  <app-notable-table
-    [data]="user.brokerClients"
-    [take]="user.averageTake"
-    [shouldShowAddButton]="false"
-  ></app-notable-table>
+  <!-- Notable Assignment Section -->
+  <div class="notable-assignment-section column-style-only-box-shadow" *ngIf="user">
+    <div class="section-header">
+      <h3>Notable Assignment</h3>
+    </div>
+    
+    <app-notable-table
+      [data]="assignedNotables"
+      [take]="user.averageTake"
+      [shouldShowAddButton]="false"
+      [isLoading]="isLoadingNotables"
+      [showBrokerActions]="true"
+      [brokerId]="user._id"
+      (notableUnassigned)="onNotableUnassigned($event)"
+    ></app-notable-table>
+  </div>
 </section>

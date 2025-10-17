@@ -1,0 +1,231 @@
+// AI Code: Claude Sonnet 4.5 - 2025-01-11 21:30
+.section-wrapper {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.franchise-details-wrapper {
+  background: white;
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.franchise-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.franchise-info {
+  flex: 1;
+}
+
+.status-and-created {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.franchise-created {
+  color: #6b7280;
+  font-size: 14px;
+  margin: 0;
+}
+
+.franchise-name {
+  font-size: 32px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 8px 0;
+}
+
+.franchise-slug {
+  font-size: 16px;
+  color: #6b7280;
+  font-family: 'Courier New', monospace;
+  background: #f3f4f6;
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  margin: 0 0 12px 0;
+}
+
+.franchise-description {
+  font-size: 16px;
+  color: #374151;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.franchise-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-button,
+.back-button {
+  color: #6b7280;
+  
+  &:hover {
+    color: #374151;
+  }
+}
+
+.franchise-images {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.image-row {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.image-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  
+  label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+    margin: 0;
+  }
+}
+
+.franchise-hero-image {
+  width: 200px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.franchise-logo {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  background: white;
+}
+
+.flex-row-container {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.flex-row-item {
+  flex: 1;
+  text-align: center;
+  padding: 16px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  
+  p:first-child {
+    font-size: 24px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 4px 0;
+  }
+  
+  p:last-child {
+    font-size: 14px;
+    color: #6b7280;
+    margin: 0;
+  }
+}
+
+.groups-assignment-section {
+  background: white;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.section-title {
+  flex: 1;
+  
+  h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #111827;
+    margin: 0 0 4px 0;
+  }
+  
+  p {
+    font-size: 14px;
+    color: #6b7280;
+    margin: 0;
+  }
+}
+
+.section-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.add-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  
+  .icon {
+    font-size: 18px;
+    font-style: normal;
+  }
+  
+  .button-text {
+    font-weight: 500;
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .section-wrapper {
+    padding: 16px;
+  }
+  
+  .franchise-header {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .franchise-actions {
+    align-self: flex-end;
+  }
+  
+  .image-row {
+    flex-direction: column;
+  }
+  
+  .flex-row-container {
+    flex-direction: column;
+  }
+  
+  .section-header {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .section-actions {
+    align-self: flex-end;
+  }
+}
