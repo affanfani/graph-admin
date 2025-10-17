@@ -45,4 +45,10 @@ export class NotableService extends CrudService<Notable> {
       this.http.put<Notable>(`${this.endpoint}/${notableId}/conference-mode`, { conferenceMode })
     );
   }
+
+  updateQuickPurchase(notableId: string, quickPurchase: boolean) {
+    return firstValueFrom(
+      this.http.put<Notable>(`notables/quick-purchase/${notableId}`, { quickPurchase })
+    );
+  }
 }
