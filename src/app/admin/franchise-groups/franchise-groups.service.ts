@@ -16,6 +16,12 @@ export interface FranchiseGroup {
   startDate?: string;
   endDate?: string;
   members: FranchiseGroupMember[];
+  groupTitle?: string;
+  groupTagline?: string;
+  heroImageKey?: string;
+  heroImageUrl?: string;
+  logoKey?: string;
+  logoUrl?: string;
   createdAt: string;
   updatedAt: string;
 }
@@ -33,6 +39,12 @@ export interface CreateFranchiseGroupDto {
   slug: string;
   description?: string;
   status?: 'active' | 'upcoming' | 'completed';
+  groupTitle?: string;
+  groupTagline?: string;
+  heroImageKey?: string;
+  heroImageUrl?: string;
+  logoKey?: string;
+  logoUrl?: string;
 }
 
 export interface UpdateFranchiseGroupDto {
@@ -40,6 +52,12 @@ export interface UpdateFranchiseGroupDto {
   slug?: string;
   description?: string;
   status?: 'active' | 'upcoming' | 'completed';
+  groupTitle?: string;
+  groupTagline?: string;
+  heroImageKey?: string;
+  heroImageUrl?: string;
+  logoKey?: string;
+  logoUrl?: string;
 }
 
 export interface AddMemberToGroupDto {

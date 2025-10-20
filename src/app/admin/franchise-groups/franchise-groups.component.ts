@@ -78,7 +78,10 @@ export class FranchiseGroupsComponent extends DataTableComponent<FranchiseGroup>
 
   openCreateDialog() {
     const dialogRef = this.dialog.open(CreateEditFranchiseGroupDialogComponent, {
-      width: '800px',
+      width: '90vw',
+      maxWidth: '800px',
+      maxHeight: '90vh',
+      panelClass: 'responsive-dialog',
       data: { isEdit: false }
     });
 
@@ -95,7 +98,10 @@ export class FranchiseGroupsComponent extends DataTableComponent<FranchiseGroup>
 
   openEditDialog(group: FranchiseGroup) {
     const dialogRef = this.dialog.open(CreateEditFranchiseGroupDialogComponent, {
-      width: '800px',
+      width: '90vw',
+      maxWidth: '800px',
+      maxHeight: '90vh',
+      panelClass: 'responsive-dialog',
       data: { isEdit: true, group }
     });
 

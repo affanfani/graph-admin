@@ -65,7 +65,10 @@ export class CreateEditFranchiseDialogComponent implements OnInit, OnDestroy {
       logoKey: [''],
       logoUrl: [''],
       status: ['active', Validators.required],
-      stripeConnectedAccountId: ['', [this.stripeAccountIdValidator]]
+      stripeConnectedAccountId: ['', [this.stripeAccountIdValidator]],
+      groupsSectionTitle: [''],
+      groupsSectionTagline: [''],
+      groupCardContent: ['']
     });
 
     // Set up slug auto-generation
@@ -83,7 +86,10 @@ export class CreateEditFranchiseDialogComponent implements OnInit, OnDestroy {
       logoKey: franchise.logoKey,
       logoUrl: franchise.logoUrl,
       status: franchise.status,
-      stripeConnectedAccountId: franchise.stripeConnectedAccountId
+      stripeConnectedAccountId: franchise.stripeConnectedAccountId,
+      groupsSectionTitle: franchise.groupsSectionTitle,
+      groupsSectionTagline: franchise.groupsSectionTagline,
+      groupCardContent: franchise.groupCardContent
     });
 
     // Set existing file details for display

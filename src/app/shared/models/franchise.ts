@@ -10,6 +10,9 @@ export interface Franchise {
   logoUrl?: string;
   status: 'active' | 'archived';
   stripeConnectedAccountId?: string;
+  groupsSectionTitle?: string;
+  groupsSectionTagline?: string;
+  groupCardContent?: string;
   createdAt: string;
   updatedAt: string;
 }
@@ -23,6 +26,9 @@ export interface CreateFranchiseDto {
   logoKey?: string;
   logoUrl?: string;
   status?: 'active' | 'archived';
+  groupsSectionTitle?: string;
+  groupsSectionTagline?: string;
+  groupCardContent?: string;
 }
 
 export interface UpdateFranchiseDto {
@@ -34,4 +40,7 @@ export interface UpdateFranchiseDto {
   logoKey?: string;
   logoUrl?: string;
   status?: 'active' | 'archived';
+  groupsSectionTitle?: string;
+  groupsSectionTagline?: string;
+  groupCardContent?: string;
 }

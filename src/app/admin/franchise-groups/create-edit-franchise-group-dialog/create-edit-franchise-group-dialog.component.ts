@@ -7,6 +7,9 @@ import { FranchiseGroup, CreateFranchiseGroupDto, UpdateFranchiseGroupDto, Franc
 import { FranchiseService } from '../../franchises/franchise.service';
 import { Franchise } from '../../../shared/models/franchise';
 import { ToastService } from 'src/app/shared/services/toast.service';
+import { UploadService } from 'src/app/shared/services/upload.service';
+import { AcceptedMimeTypes, FileDetails } from 'src/app/shared/components/upload/upload.component';
+import { UploadScope } from 'src/app/shared/models/upload';
 
 export interface CreateEditFranchiseGroupDialogData {
   isEdit: boolean;
@@ -26,6 +29,15 @@ export class CreateEditFranchiseGroupDialogComponent implements OnInit, OnDestro
   isEditMode: boolean;
   franchises: Franchise[] = [];
   isLoading = false;
+  
+  // File upload properties
+  heroImageFile: FileDetails;
+  logoFile: FileDetails;
+  hasChangedAssets = {
+    hasChangedHeroImage: false,
+    hasChangedLogo: false,
+  };
+  acceptedMimeTypes = AcceptedMimeTypes;
 
   constructor(
     private fb: FormBuilder,
@@ -33,7 +45,8 @@ export class CreateEditFranchiseGroupDialogComponent implements OnInit, OnDestro
     @Inject(MAT_DIALOG_DATA) public data: CreateEditFranchiseGroupDialogData,
     private franchiseGroupsService: FranchiseGroupsService,
     private franchiseService: FranchiseService,
-    private toast: ToastService
+    private toast: ToastService,
+    private uploadService: UploadService
   ) {
     this.isEditMode = data.isEdit;
     this.initializeForm();
@@ -57,6 +70,12 @@ export class CreateEditFranchiseGroupDialogComponent implements OnInit, OnDestro
       slug: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(50), Validators.pattern(/^[a-z0-9-]+$/)]],
       description: ['', Validators.maxLength(500)],
       status: ['active', Validators.required],
+      groupTitle: ['', Validators.maxLength(100)],
+      groupTagline: ['', Validators.maxLength(200)],
+      heroImageKey: [''],
+      heroImageUrl: [''],
+      logoKey: [''],
+      logoUrl: [''],
     });
 
     // Auto-generate slug from name
@@ -91,6 +110,12 @@ export class CreateEditFranchiseGroupDialogComponent implements OnInit, OnDestro
         slug: this.data.group.slug,
         description: this.data.group.description,
         status: this.data.group.status,
+        groupTitle: this.data.group.groupTitle,
+        groupTagline: this.data.group.groupTagline,
+        heroImageKey: this.data.group.heroImageKey,
+        heroImageUrl: this.data.group.heroImageUrl,
+        logoKey: this.data.group.logoKey,
+        logoUrl: this.data.group.logoUrl,
       });
     }
   }
@@ -104,6 +129,14 @@ export class CreateEditFranchiseGroupDialogComponent implements OnInit, OnDestro
     this.isLoading = true;
 
     try {
+      // Upload files first if they have changed
+      if (this.hasChangedAssets.hasChangedHeroImage) {
+        await this.uploadHeroImageFile();
+      }
+      if (this.hasChangedAssets.hasChangedLogo) {
+        await this.uploadLogoFile();
+      }
+
       const formValue = this.franchiseGroupForm.value;
 
       if (this.isEditMode && this.data.group) {
@@ -113,6 +146,12 @@ export class CreateEditFranchiseGroupDialogComponent implements OnInit, OnDestro
           slug: formValue.slug,
           description: formValue.description,
           status: formValue.status,
+          groupTitle: formValue.groupTitle,
+          groupTagline: formValue.groupTagline,
+          heroImageKey: formValue.heroImageKey,
+          heroImageUrl: formValue.heroImageUrl,
+          logoKey: formValue.logoKey,
+          logoUrl: formValue.logoUrl,
         };
         await this.franchiseGroupsService.updateFranchiseGroup(this.data.group._id, updateData);
         this.toast.show('Franchise group updated successfully');
@@ -124,6 +163,12 @@ export class CreateEditFranchiseGroupDialogComponent implements OnInit, OnDestro
           slug: formValue.slug,
           description: formValue.description,
           status: formValue.status,
+          groupTitle: formValue.groupTitle,
+          groupTagline: formValue.groupTagline,
+          heroImageKey: formValue.heroImageKey,
+          heroImageUrl: formValue.heroImageUrl,
+          logoKey: formValue.logoKey,
+          logoUrl: formValue.logoUrl,
         };
         await this.franchiseGroupsService.createFranchiseGroup(createData);
         this.toast.show('Franchise group created successfully');
@@ -139,6 +184,67 @@ export class CreateEditFranchiseGroupDialogComponent implements OnInit, OnDestro
 
   cancel() {
     this.dialogRef.close(false);
+  }
+
+  // Image upload methods
+  handleChangeHeroImage(fileDetails: FileDetails) {
+    this.heroImageFile = fileDetails;
+    this.hasChangedAssets.hasChangedHeroImage = true;
+    this.franchiseGroupForm.patchValue({
+      heroImageKey: fileDetails.key,
+      heroImageUrl: fileDetails.dataUrl
+    });
+  }
+
+  handleChangeLogo(fileDetails: FileDetails) {
+    this.logoFile = fileDetails;
+    this.hasChangedAssets.hasChangedLogo = true;
+    this.franchiseGroupForm.patchValue({
+      logoKey: fileDetails.key,
+      logoUrl: fileDetails.dataUrl
+    });
+  }
+
+  async uploadHeroImageFile() {
+    if (this.heroImageFile?.file) {
+      const uploadResponse = await this.uploadService.uploadFile({
+        name: this.heroImageFile.filename || 'franchise-group-hero-image',
+        scope: UploadScope.franchiseGroupHeroImage,
+        file: this.heroImageFile.file,
+        metadata: {
+          filename: this.heroImageFile.filename,
+          size: this.heroImageFile.size,
+          width: this.heroImageFile.width,
+          height: this.heroImageFile.height,
+        }
+      });
+      
+      this.franchiseGroupForm.patchValue({
+        heroImageKey: uploadResponse.key,
+        heroImageUrl: uploadResponse.url
+      });
+    }
+  }
+
+  async uploadLogoFile() {
+    if (this.logoFile?.file) {
+      const uploadResponse = await this.uploadService.uploadFile({
+        name: this.logoFile.filename || 'franchise-group-logo',
+        scope: UploadScope.franchiseGroupLogo,
+        file: this.logoFile.file,
+        metadata: {
+          filename: this.logoFile.filename,
+          size: this.logoFile.size,
+          width: this.logoFile.width,
+          height: this.logoFile.height,
+        }
+      });
+      
+      this.franchiseGroupForm.patchValue({
+        logoKey: uploadResponse.key,
+        logoUrl: uploadResponse.url
+      });
+    }
   }
 
   getFieldError(fieldName: string): string {

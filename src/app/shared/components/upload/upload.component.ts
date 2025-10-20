@@ -30,7 +30,7 @@ export interface FileDetails extends FileMetadata {
 export enum AcceptedMimeTypes {
   all = '*',
   imageAll = 'image/*',
-  imageAccepted = 'image/jpeg,image/png,image/jpg',
+  imageAccepted = 'image/*',
   imagePng = 'image/png',
   imageJpeg = 'image/jpeg',
   // videoAccepted = 'video/mp4, .mkv, .mov',
@@ -152,17 +152,20 @@ export class UploadComponent implements OnInit {
       }
     }
 
+    // Some browsers may not populate File.type; infer from filename as fallback
+    const inferredType = event.type || this.inferMimeTypeFromName(event.name);
+
     this.fileDetails = {
       file: event,
       filename: event.name,
       size: event.size,
       extension: /(?:\.([^.]+))?$/.exec(event.name)[0],
-      type: event.type,
+      type: inferredType,
     };
 
     this.finalFileDetails = { ...this.fileDetails };
 
-    if (FileUtils.isImage(event.type)) {
+    if (FileUtils.isImage(inferredType)) {
       this.isLoading = true;
       const reader = new FileReader();
       reader.onload = (e) => {
@@ -177,7 +180,7 @@ export class UploadComponent implements OnInit {
       reader.readAsDataURL(event);
     }
 
-    if (FileUtils.isAudio(event.type)) {
+    if (FileUtils.isAudio(inferredType)) {
       const reader = new FileReader();
       this.isLoading = true;
       reader.onload = (e) => {
@@ -192,7 +195,7 @@ export class UploadComponent implements OnInit {
       reader.readAsDataURL(event);
     }
 
-    if (FileUtils.isVideo(event.type)) {
+    if (FileUtils.isVideo(inferredType)) {
       const reader = new FileReader();
       this.isLoading = true;
       reader.onload = (e) => {
@@ -205,6 +208,39 @@ export class UploadComponent implements OnInit {
         this.isLoading = false;
       };
       reader.readAsDataURL(event);
+    }
+  }
+
+  private inferMimeTypeFromName(filename: string): string {
+    const ext = (filename.split('.').pop() || '').toLowerCase();
+    switch (ext) {
+      case 'jpg':
+      case 'jpeg':
+        return 'image/jpeg';
+      case 'png':
+        return 'image/png';
+      case 'gif':
+        return 'image/gif';
+      case 'webp':
+        return 'image/webp';
+      case 'svg':
+        return 'image/svg+xml';
+      case 'mp4':
+        return 'video/mp4';
+      case 'mov':
+        return 'video/quicktime';
+      case 'mkv':
+        return 'video/x-matroska';
+      case 'mp3':
+        return 'audio/mpeg';
+      case 'm4a':
+        return 'audio/mp4';
+      case 'wav':
+        return 'audio/x-wav';
+      case 'ogg':
+        return 'audio/ogg';
+      default:
+        return '';
     }
   }
 
@@ -221,17 +257,18 @@ export class UploadComponent implements OnInit {
 
   onImageLoaded(result: any) {
     const file = this.fileDetails?.file;
-    if (!file || !file.type.startsWith('image/')) {
+    const mimeType = (this.fileDetails?.type || file?.type || '').toLowerCase();
+    if (!mimeType.startsWith('image/')) {
       console.error('Unsupported file type');
       this.isLoading = false;
       return;
     }
 
-    if (!this.resize || !this.resizedMimetypes.includes(file.type)) {
+    if (!this.resize || !this.resizedMimetypes.includes(mimeType)) {
       this.fileDetails.dataUrl = this.sanitizer.bypassSecurityTrustResourceUrl(result);
     }
 
-    if (file.type === 'image/svg+xml') {
+    if (mimeType === 'image/svg+xml') {
       this.isLoading = false;
       this.emitChanges();
       return;
