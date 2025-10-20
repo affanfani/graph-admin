@@ -1,9 +1,27 @@
 .add-franchise-group-dialog {
   padding: 20px 24px 18px 24px;
+  max-height: 80vh;
+  overflow-y: auto;
 
   .dialog-form {
     .save-changes-button {
       margin-top: 40px;
+    }
+  }
+}
+
+// Responsive dialog styles
+::ng-deep .responsive-dialog {
+  .mat-dialog-container {
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  
+  @media (max-width: 768px) {
+    .mat-dialog-container {
+      width: 95vw !important;
+      max-width: 95vw !important;
+      margin: 10px;
     }
   }
 }

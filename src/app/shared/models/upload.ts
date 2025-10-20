@@ -90,4 +90,8 @@ export enum UploadScope {
   // Franchise uploads
   franchiseHeroImage = 'franchiseHeroImage',
   franchiseLogo = 'franchiseLogo',
+  
+  // Franchise Group uploads
+  franchiseGroupHeroImage = 'franchiseGroupHeroImage',
+  franchiseGroupLogo = 'franchiseGroupLogo',
 }

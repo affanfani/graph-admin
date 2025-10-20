@@ -49,8 +49,11 @@ export class FranchisesComponent extends DataTableComponent<Franchise> implement
    */
   openCreateDialog() {
     const dialogRef = this.dialog.open(CreateEditFranchiseDialogComponent, {
-      width: '600px',
+      width: '90vw',
+      maxWidth: '800px',
+      maxHeight: '90vh',
       data: { mode: 'create' },
+      panelClass: 'responsive-dialog'
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -72,8 +75,11 @@ export class FranchisesComponent extends DataTableComponent<Franchise> implement
    */
   openEditDialog(franchise: Franchise) {
     const dialogRef = this.dialog.open(CreateEditFranchiseDialogComponent, {
-      width: '600px',
+      width: '90vw',
+      maxWidth: '800px',
+      maxHeight: '90vh',
       data: { mode: 'edit', franchise },
+      panelClass: 'responsive-dialog'
     });
 
     dialogRef.afterClosed().subscribe((result) => {

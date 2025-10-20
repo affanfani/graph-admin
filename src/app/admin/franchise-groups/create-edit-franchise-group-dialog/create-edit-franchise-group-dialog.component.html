@@ -79,6 +79,67 @@
               <mat-error *ngIf="getFieldError('status')">{{ getFieldError('status') }}</mat-error>
             </div>
           </div>
+
+          <!-- Group-specific dynamic content fields -->
+          <div class="add-franchise-group-row form-group w-full">
+            <label for="groupTitle">Group Title <span class="optional-label">(Optional)</span></label>
+            <input
+              type="text"
+              formControlName="groupTitle"
+              id="groupTitle"
+              name="groupTitle"
+              placeholder="e.g., Our Soccer Team"
+              maxlength="100"
+              autocomplete="do-not-autofill"
+              [class.error]="getFieldError('groupTitle')"
+            />
+            <mat-error *ngIf="getFieldError('groupTitle')">{{ getFieldError('groupTitle') }}</mat-error>
+            <div class="field-hint">Custom title for this specific group (overrides franchise title)</div>
+          </div>
+
+          <div class="add-franchise-group-row form-group w-full">
+            <label for="groupTagline">Group Tagline <span class="optional-label">(Optional)</span></label>
+            <input
+              type="text"
+              formControlName="groupTagline"
+              id="groupTagline"
+              name="groupTagline"
+              placeholder="e.g., Meet our talented soccer players"
+              maxlength="200"
+              autocomplete="do-not-autofill"
+              [class.error]="getFieldError('groupTagline')"
+            />
+            <mat-error *ngIf="getFieldError('groupTagline')">{{ getFieldError('groupTagline') }}</mat-error>
+            <div class="field-hint">Custom tagline for this specific group (overrides franchise tagline)</div>
+          </div>
+
+          <!-- Image Upload Section -->
+          <div class="add-franchise-group-row">
+            <div class="form-group w-full">
+              <label for="hero">Hero Image</label>
+              <app-upload
+                [showSmallUploadArea]="false"
+                [showActions]="true"
+                [accept]="acceptedMimeTypes.imageAll"
+                (change)="handleChangeHeroImage($event)"
+                [fileDetails]="heroImageFile"
+                message="Drag and drop hero image"
+                dataType="image"
+              ></app-upload>
+            </div>
+            <div class="form-group w-full">
+              <label for="logo">Logo</label>
+              <app-upload
+                [showSmallUploadArea]="false"
+                [showActions]="true"
+                [accept]="acceptedMimeTypes.imageAll"
+                (change)="handleChangeLogo($event)"
+                [fileDetails]="logoFile"
+                message="Drag and drop logo"
+                dataType="image"
+              ></app-upload>
+            </div>
+          </div>
         </div>
       </div>
 

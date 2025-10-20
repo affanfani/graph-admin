@@ -83,6 +83,55 @@
             </div>
           </div>
 
+          <!-- Dynamic Content Fields -->
+          <div class="add-franchise-row form-group w-full">
+            <label for="groupsSectionTitle">Groups Section Title <span class="optional-label">(Optional)</span></label>
+            <input
+              type="text"
+              formControlName="groupsSectionTitle"
+              id="groupsSectionTitle"
+              name="groupsSectionTitle"
+              placeholder="e.g., Our Talent Groups"
+              maxlength="100"
+              autocomplete="do-not-autofill"
+              [class.error]="getFieldError('groupsSectionTitle')"
+            />
+            <mat-error *ngIf="getFieldError('groupsSectionTitle')">{{ getFieldError('groupsSectionTitle') }}</mat-error>
+            <div class="field-hint">Custom title for the groups section (defaults to "Our Groups")</div>
+          </div>
+
+          <div class="add-franchise-row form-group w-full">
+            <label for="groupsSectionTagline">Groups Section Tagline <span class="optional-label">(Optional)</span></label>
+            <input
+              type="text"
+              formControlName="groupsSectionTagline"
+              id="groupsSectionTagline"
+              name="groupsSectionTagline"
+              placeholder="e.g., Discover talented communities and networks"
+              maxlength="200"
+              autocomplete="do-not-autofill"
+              [class.error]="getFieldError('groupsSectionTagline')"
+            />
+            <mat-error *ngIf="getFieldError('groupsSectionTagline')">{{ getFieldError('groupsSectionTagline') }}</mat-error>
+            <div class="field-hint">Custom tagline for the groups section</div>
+          </div>
+
+          <div class="add-franchise-row form-group w-full">
+            <label for="groupCardContent">Group Card Content <span class="optional-label">(Optional)</span></label>
+            <textarea
+              formControlName="groupCardContent"
+              id="groupCardContent"
+              name="groupCardContent"
+              placeholder="Additional content to display on group cards"
+              rows="3"
+              maxlength="500"
+              autocomplete="do-not-autofill"
+              [class.error]="getFieldError('groupCardContent')"
+            ></textarea>
+            <mat-error *ngIf="getFieldError('groupCardContent')">{{ getFieldError('groupCardContent') }}</mat-error>
+            <div class="field-hint">Additional content to display on each group card</div>
+          </div>
+
           <!-- Image Upload Section -->
           <div class="add-franchise-row">
             <div class="form-group w-full">
