@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.28.0](https://bitbucket.org/neonmango/graph-admin/compare/v1.27.0...v1.28.0) (2025-10-21)
+
+
+### Features
+
+* add theme selector ([3a82ef3](https://bitbucket.org/neonmango/graph-admin/commit/3a82ef34025869a0c080ebca29a6ecc7cba3dd79))
+* implement universal order search with two-carousel interface ([75a741b](https://bitbucket.org/neonmango/graph-admin/commit/75a741b1b9c8cb7b834ac7021dc81c7039b91e03))
+* theme switcher ([b9bdafb](https://bitbucket.org/neonmango/graph-admin/commit/b9bdafbe42c6237866d7eeeb4c9ab948a85913be))
+
+
+### Bug Fixes
+
+* applicant profile open by notableId ([e33d2f8](https://bitbucket.org/neonmango/graph-admin/commit/e33d2f8b793302aa1d4f4d34786ae54be453aa4c))
+* make the phoneNumber and email editable ([f9b38aa](https://bitbucket.org/neonmango/graph-admin/commit/f9b38aa52b37af0557f15c61c1cfd8f4da592c9f))
+* update notable profile link search to use applicant's full name instead of email ([e449a89](https://bitbucket.org/neonmango/graph-admin/commit/e449a89f3612cef86e4ae0268bd82c6b77cb6543))
+
 ## [1.27.0](https://bitbucket.org/neonmango/graph-admin/compare/v1.26.0...v1.27.0) (2025-09-17)
 
 
