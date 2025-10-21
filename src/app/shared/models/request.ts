@@ -252,9 +252,10 @@ export interface Request {
   numericId?: string;
   userId: string;
   notableId: string;
-  notable: Pick<Notable, '_id' | 'fullName' | 'profilePictureKey' | 'profilePictureUrl'>;
+  notable: Pick<Notable, '_id' | 'fullName' | 'profilePictureKey' | 'profilePictureUrl' | 'handle'>;
   user: Pick<User, '_id' | 'fullName' | 'email'>;
   graphId?: string;
+  graphShortId?: string;
   instructions: string;
   isPrivate: boolean;
   for: RequestFor;

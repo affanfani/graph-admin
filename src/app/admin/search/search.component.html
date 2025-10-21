@@ -1,0 +1,315 @@
+<div class="search-container">
+  <div class="search-header">
+    <h1>Universal Order Search</h1>
+    <p class="search-description">
+      Search by email, order number, or any other information
+    </p>
+  </div>
+
+  <div class="search-form-container">
+    <form [formGroup]="searchForm" (ngSubmit)="onSearchSubmit()" class="search-form">
+      <div class="search-input-group">
+        <input
+          type="text"
+          formControlName="searchQuery"
+          placeholder="Enter email, order number, or name..."
+          class="search-input"
+          [class.loading]="isLoading"
+        />
+        <button
+          type="submit"
+          class="search-button"
+          [disabled]="!searchForm.valid || isLoading"
+        >
+          <img src="/assets/images/icons/search.svg" alt="Search" class="search-icon" />
+        </button>
+        <button
+          type="button"
+          class="clear-button"
+          (click)="clearSearch()"
+          *ngIf="hasSearched"
+        >
+          <img src="/assets/images/icons/close.svg" alt="Clear" class="clear-icon" />
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="search-results" *ngIf="hasSearched">
+    <!-- Account Carousel -->
+    <div class="accounts-section" *ngIf="hasUserGroups">
+      <div class="section-header">
+        <h2>Accounts ({{ searchResults.userGroups!.length }})</h2>
+        <div class="carousel-controls" *ngIf="searchResults.userGroups!.length > 1">
+          <button 
+            class="carousel-btn prev-btn" 
+            (click)="previousUser()" 
+            [disabled]="!canGoToPreviousUser"
+            [class.disabled]="!canGoToPreviousUser"
+          >
+            <svg class="carousel-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <span class="carousel-indicator">
+            {{ currentUserIndex + 1 }} of {{ searchResults.userGroups!.length }}
+          </span>
+          <button 
+            class="carousel-btn next-btn" 
+            (click)="nextUser()" 
+            [disabled]="!canGoToNextUser"
+            [class.disabled]="!canGoToNextUser"
+          >
+            <svg class="carousel-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      
+      <div class="accounts-carousel">
+        <div class="account-card" 
+             *ngFor="let userGroup of searchResults.userGroups; let i = index"
+             [class.selected]="i === currentUserIndex"
+             (click)="selectUserGroup(userGroup, i)">
+          <div class="card-header">
+            <h3>{{ userGroup.user.fullName || 'No name provided' }}</h3>
+            <span class="account-orders-count">{{ userGroup.requests.length }} orders</span>
+          </div>
+          <div class="card-content">
+            <div class="account-summary">
+              <p><strong>Email:</strong> {{ userGroup.user.email }}</p>
+              <p><strong>Orders:</strong> {{ userGroup.requests.length }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Orders Carousel -->
+    <div class="orders-section" *ngIf="hasOrders">
+      <div class="section-header">
+        <h2>Orders for {{ selectedUserGroup?.user.fullName }} ({{ selectedUserGroup?.requests.length }})</h2>
+        <div class="carousel-controls" *ngIf="selectedUserGroup && selectedUserGroup.requests.length > 1">
+          <button 
+            class="carousel-btn prev-btn" 
+            (click)="previousOrder()" 
+            [disabled]="!canGoPrevious"
+            [class.disabled]="!canGoPrevious"
+          >
+            <svg class="carousel-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <span class="carousel-indicator">
+            {{ currentOrderIndex + 1 }} of {{ selectedUserGroup.requests.length }}
+          </span>
+          <button 
+            class="carousel-btn next-btn" 
+            (click)="nextOrder()" 
+            [disabled]="!canGoNext"
+            [class.disabled]="!canGoNext"
+          >
+            <svg class="carousel-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      
+      <div class="orders-carousel">
+        <div class="order-card" 
+             *ngFor="let request of selectedUserGroup?.requests; let i = index"
+             [class.selected]="i === currentOrderIndex"
+             (click)="selectOrder(request, i)">
+          <div class="card-header">
+            <h3>Order #{{ request.numericId }}</h3>
+            <div class="header-row">
+              <span class="order-status" [class]="'status-' + request.status">
+                {{ request.status | titlecase }}
+              </span>
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="order-summary">
+              <p><strong>Customer:</strong> {{ request.user.fullName || request.user.email }}</p>
+              <p><strong>Notable:</strong> {{ request.notable.fullName }}</p>
+              <p><strong>Date:</strong> {{ request.createdAt | date:'short' }}</p>
+              <p><strong>Price:</strong> {{ request.price | currency:'USD':'symbol':'1.2-2' }}</p>
+              <p><strong>Status:</strong> 
+                <span [class]="'payment-' + request.paymentStatus">
+                  {{ request.paymentStatus | titlecase }}
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selected Order Details -->
+      <div class="selected-order-details" *ngIf="selectedOrder">
+        <div class="order-detail-card">
+          <div class="card-header">
+            <h3>Order #{{ selectedOrder.request.numericId }} - Full Details</h3>
+            <span class="order-status" [class]="'status-' + selectedOrder.request.status">
+              {{ selectedOrder.request.status | titlecase }}
+            </span>
+          </div>
+          <div class="card-content">
+            <div class="order-details">
+              <div class="order-info">
+                <p><strong>Customer:</strong> {{ selectedOrder.request.user.fullName || selectedOrder.request.user.email }}</p>
+                <p><strong>Notable:</strong> {{ selectedOrder.request.notable.fullName }}</p>
+                <p><strong>Order Date:</strong> {{ selectedOrder.request.createdAt | date:'medium' }}</p>
+                <p><strong>Price:</strong> {{ selectedOrder.request.price | currency:'USD':'symbol':'1.2-2' }}</p>
+                <p><strong>Payment Status:</strong> 
+                  <span [class]="'payment-' + selectedOrder.request.paymentStatus">
+                    {{ selectedOrder.request.paymentStatus | titlecase }}
+                  </span>
+                </p>
+                <p><strong>Graph Type:</strong> {{ selectedOrder.request.graphType | titlecase }}</p>
+              </div>
+              <div class="order-content">
+                <p><strong>Instructions:</strong></p>
+                <p class="instructions">{{ selectedOrder.request.instructions }}</p>
+                <div class="order-recipient" *ngIf="selectedOrder.request.for">
+                  <p><strong>For:</strong> {{ selectedOrder.request.for.name }} ({{ selectedOrder.request.for.type }})</p>
+                  <p *ngIf="selectedOrder.request.from"><strong>From:</strong> {{ selectedOrder.request.from.name }}</p>
+                </div>
+                <div class="order-assets" *ngIf="selectedOrder.request.assets">
+                  <p><strong>Background:</strong> {{ selectedOrder.request.background?.name || 'Custom' }}</p>
+                  <p><strong>Soundtrack:</strong> {{ selectedOrder.request.soundtrack?.name || 'Custom' }}</p>
+                </div>
+                <div class="gift-info" *ngIf="selectedOrder.request.isGift">
+                  <p><strong>Gift Order:</strong> {{ selectedOrder.request.giftEmail }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Graph Cards for Selected Order -->
+    <div class="graphs-section" *ngIf="selectedOrder && selectedOrder.graphs && selectedOrder.graphs.length > 0">
+      <div class="section-header">
+        <h2>Graphs for Order #{{ selectedOrder.request.numericId }} ({{ selectedOrder.graphs.length }})</h2>
+      </div>
+      <div class="graph-cards">
+        <div class="graph-card" *ngFor="let graph of selectedOrder.graphs">
+          <div class="card-header">
+            <h3>Graph #{{ graph.shortId || graph._id }}</h3>
+            <span class="graph-status" [class]="'status-' + graph.status">
+              {{ graph.status | titlecase }}
+            </span>
+          </div>
+          <div class="card-content">
+            <div class="graph-card-layout">
+              <!-- Graph Thumbnail -->
+              <div class="graph-thumbnail" *ngIf="graph.thumbnailUrl">
+                <img 
+                  [src]="graph.thumbnailUrl" 
+                  [alt]="'Graph thumbnail for ' + (graph.shortId || graph._id)"
+                  class="thumbnail-image"
+                  (click)="openGraphVideo(graph)"
+                />
+                <div class="play-overlay" *ngIf="graph.videoUrl">
+                  <svg class="play-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 5V19L19 12L8 5Z" fill="currentColor"/>
+                  </svg>
+                </div>
+              </div>
+              
+              <!-- Graph Details -->
+              <div class="graph-details">
+              <div class="graph-info">
+                <p><strong>Created:</strong> {{ graph.createdAt | date:'medium' }}</p>
+                <p *ngIf="graph.signingTimeSeconds">
+                  <strong>Duration:</strong> {{ graph.signingTimeSeconds }} seconds
+                </p>
+                <p *ngIf="graph.videoUrl">
+                  <strong>Video:</strong> <a [href]="graph.videoUrl" target="_blank" class="video-link">View Video</a>
+                </p>
+                <p *ngIf="getGraphShortUrl(graph, selectedOrder.request); else noShortUrl">
+                  <strong>Public Link:</strong> 
+                  <a [href]="getGraphShortUrl(graph, selectedOrder.request)" target="_blank" class="short-url-link">
+                    {{ getGraphShortUrl(graph, selectedOrder.request) }}
+                  </a>
+                </p>
+                <ng-template #noShortUrl>
+                  <p>
+                    <strong>Public Link:</strong> 
+                    <span class="short-url-placeholder">No public link available</span>
+                  </p>
+                </ng-template>
+              </div>
+              
+              <!-- Face Verification Info -->
+              <div class="verification-info" *ngIf="graph.faceVerificationPassed !== undefined">
+                <div class="verification-badge" [class]="graph.faceVerificationPassed ? 'verified' : 'failed'">
+                  <svg class="verification-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" 
+                          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span>{{ graph.faceVerificationPassed ? 'Verified' : 'Failed' }}</span>
+                  <span *ngIf="graph.faceVerificationSimilarity" class="similarity-score">
+                    ({{ graph.faceVerificationSimilarity }}%)
+                  </span>
+                </div>
+              </div>
+              
+              <!-- Customer Feedback -->
+              <div class="feedback-section">
+                <div class="feedback-header">
+                  <h4>Customer Feedback</h4>
+                  <div class="rating-stars" *ngIf="graph.rating; else noRating">
+                    <span *ngFor="let star of getRatingStars(graph.rating)" 
+                          class="star" 
+                          [class.filled]="star">
+                      ★
+                    </span>
+                    <span class="rating-text">{{ graph.rating }}/5</span>
+                  </div>
+                  <ng-template #noRating>
+                    <div class="rating-placeholder">
+                      <span class="placeholder-text">No rating provided</span>
+                    </div>
+                  </ng-template>
+                </div>
+                <div class="feedback-content" *ngIf="graph.feedback; else noFeedback">
+                  <p class="feedback-text">{{ graph.feedback }}</p>
+                </div>
+                <ng-template #noFeedback>
+                  <div class="feedback-placeholder">
+                    <p class="placeholder-text">No feedback provided</p>
+                  </div>
+                </ng-template>
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- No Graphs Message -->
+    <div class="no-graphs-message" *ngIf="selectedOrder && (!selectedOrder.graphs || selectedOrder.graphs.length === 0)">
+      <div class="no-graphs-content">
+        <img src="/assets/images/icons/video.svg" alt="No graphs" class="no-graphs-icon" />
+        <h3>No graphs available</h3>
+        <p>This order doesn't have any delivered graphs yet.</p>
+      </div>
+    </div>
+
+    <!-- No Results -->
+    <div class="no-results" *ngIf="!hasUserGroups">
+      <div class="no-results-content">
+        <img src="/assets/images/icons/search.svg" alt="No results" class="no-results-icon" />
+        <h3>No results found</h3>
+        <p>Try searching with a different term or check your spelling.</p>
+      </div>
+    </div>
+  </div>
+</div>

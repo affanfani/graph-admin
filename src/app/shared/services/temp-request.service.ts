@@ -67,7 +67,8 @@ export class TempRequestService extends CrudService<TempRequest> {
         _id: tempRequest.notable._id,
         fullName: tempRequest.notable.fullName, 
         profilePictureKey: tempRequest.notable.profilePictureKey,
-        profilePictureUrl: tempRequest.notable.profilePictureUrl
+        profilePictureUrl: tempRequest.notable.profilePictureUrl,
+        handle: tempRequest.notable.handle
       },
       background: {
         _id: tempRequest.background._id,
