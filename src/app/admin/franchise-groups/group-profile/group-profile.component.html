@@ -13,6 +13,16 @@
   <!-- Group Card (Subcard) -->
   <div class="group-details-wrapper column-style-only-box-shadow group-subcard">
     <div class="group-header">
+      <!-- Group Images Section -->
+      <div class="group-images" *ngIf="group.heroImageUrl || group.logoUrl">
+        <div class="hero-image-container" *ngIf="group.heroImageUrl">
+          <img [src]="group.heroImageUrl" [alt]="group.name + ' hero image'" class="hero-image" />
+        </div>
+        <div class="logo-container" *ngIf="group.logoUrl">
+          <img [src]="group.logoUrl" [alt]="group.name + ' logo'" class="group-logo" />
+        </div>
+      </div>
+      
       <div class="group-info">
         <div class="flex-row-wrapper w-full status-and-created">
           <app-badge [color]="group.status === 'active' ? 'active' : (group.status === 'upcoming' ? 'info' : 'inactive')">
@@ -22,6 +32,12 @@
         </div>
         <h3 class="group-name">{{ group.name }}</h3>
         <p *ngIf="group.description" class="group-description">{{ group.description }}</p>
+        
+        <!-- Group Title and Tagline -->
+        <div class="group-custom-content" *ngIf="group.groupTitle || group.groupTagline">
+          <h4 *ngIf="group.groupTitle" class="group-title">{{ group.groupTitle }}</h4>
+          <p *ngIf="group.groupTagline" class="group-tagline">{{ group.groupTagline }}</p>
+        </div>
       </div>
     </div>
   </div>

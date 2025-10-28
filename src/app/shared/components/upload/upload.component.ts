@@ -140,75 +140,158 @@ export class UploadComponent implements OnInit {
     }
   }
 
-  onFileSelected(event: File) {
-    if (!event) return;
+  onFileDropped(files: FileList) {
+    if (files && files.length > 0) {
+      this.handleFile(files[0]);
+    }
+  }
+
+  onFileSelected(file: File) {
+    this.handleFile(file);
+  }
+
+  private handleFile(file: File) {
+    if (!file) return;
 
     // Run custom validation if provided
     if (this.customValidator) {
-      const validationResult = this.customValidator(event);
+      const validationResult = this.customValidator(file);
       if (!validationResult.isValid) {
-        // Don't process the file if validation fails
         return;
       }
     }
 
-    // Some browsers may not populate File.type; infer from filename as fallback
-    const inferredType = event.type || this.inferMimeTypeFromName(event.name);
-
-    this.fileDetails = {
-      file: event,
-      filename: event.name,
-      size: event.size,
-      extension: /(?:\.([^.]+))?$/.exec(event.name)[0],
-      type: inferredType,
+    // Get file type
+    const fileType = file.type || this.inferMimeTypeFromName(file.name);
+    
+    // Create file details object
+    const fileDetails: FileDetails = {
+      file: file,
+      filename: file.name,
+      size: file.size,
+      extension: /(?:\.([^.]+))?$/.exec(file.name)[0],
+      type: fileType,
     };
 
-    this.finalFileDetails = { ...this.fileDetails };
+    // Set both fileDetails and finalFileDetails to the same object
+    this.fileDetails = fileDetails;
+    this.finalFileDetails = { ...fileDetails };
 
-    if (FileUtils.isImage(inferredType)) {
-      this.isLoading = true;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        this.onImageLoaded(reader.result);
-      };
-      reader.onabort = (e) => {
-        this.isLoading = false;
-      };
-      reader.onerror = (e) => {
-        this.isLoading = false;
-      };
-      reader.readAsDataURL(event);
-    }
+    console.log('File processed:', {
+      fileName: file.name,
+      fileType: fileType,
+      isImage: FileUtils.isImage(fileType)
+    });
 
-    if (FileUtils.isAudio(inferredType)) {
-      const reader = new FileReader();
-      this.isLoading = true;
-      reader.onload = (e) => {
-        this.onAudioLoaded(reader.result);
-      };
-      reader.onabort = (e) => {
-        this.isLoading = false;
-      };
-      reader.onerror = (e) => {
-        this.isLoading = false;
-      };
-      reader.readAsDataURL(event);
+    // Process based on file type
+    if (FileUtils.isImage(fileType)) {
+      this.processImage(file, fileDetails);
+    } else if (FileUtils.isAudio(fileType)) {
+      this.processAudio(file, fileDetails);
+    } else if (FileUtils.isVideo(fileType)) {
+      this.processVideo(file, fileDetails);
     }
+  }
 
-    if (FileUtils.isVideo(inferredType)) {
-      const reader = new FileReader();
-      this.isLoading = true;
-      reader.onload = (e) => {
-        this.onVideoLoaded(reader.result);
-      };
-      reader.onabort = (e) => {
+  private processImage(file: File, fileDetails: FileDetails) {
+    this.isLoading = true;
+    const reader = new FileReader();
+    
+    reader.onload = (e) => {
+      const result = e.target?.result;
+      if (result) {
+        // Set the dataUrl directly on both objects
+        this.fileDetails.dataUrl = this.sanitizer.bypassSecurityTrustResourceUrl(result as string);
+        this.finalFileDetails.dataUrl = this.fileDetails.dataUrl;
+        
+        // Get image dimensions
+        const img = new Image();
+        img.onload = () => {
+          this.fileDetails.width = img.width;
+          this.fileDetails.height = img.height;
+          this.finalFileDetails.width = img.width;
+          this.finalFileDetails.height = img.height;
+          
+          this.isLoading = false;
+          this.emitChanges();
+        };
+        img.src = result as string;
+      } else {
         this.isLoading = false;
-      };
-      reader.onerror = (e) => {
+      }
+    };
+    
+    reader.onerror = () => {
+      this.isLoading = false;
+    };
+    
+    reader.readAsDataURL(file);
+  }
+
+  private processAudio(file: File, fileDetails: FileDetails) {
+    this.isLoading = true;
+    const reader = new FileReader();
+    
+    reader.onload = (e) => {
+      const result = e.target?.result;
+      if (result) {
+        this.fileDetails.dataUrl = this.sanitizer.bypassSecurityTrustResourceUrl(result as string);
+        this.finalFileDetails.dataUrl = this.fileDetails.dataUrl;
+        
+        // Get audio duration
+        const audio = new Audio();
+        audio.onloadeddata = () => {
+          this.fileDetails.duration = audio.duration;
+          this.finalFileDetails.duration = audio.duration;
+          this.isLoading = false;
+          this.emitChanges();
+        };
+        audio.src = result as string;
+      } else {
         this.isLoading = false;
-      };
-      reader.readAsDataURL(event);
-    }
+      }
+    };
+    
+    reader.onerror = () => {
+      this.isLoading = false;
+    };
+    
+    reader.readAsDataURL(file);
+  }
+
+  private processVideo(file: File, fileDetails: FileDetails) {
+    this.isLoading = true;
+    const reader = new FileReader();
+    
+    reader.onload = (e) => {
+      const result = e.target?.result;
+      if (result) {
+        this.fileDetails.dataUrl = this.sanitizer.bypassSecurityTrustResourceUrl(result as string);
+        this.finalFileDetails.dataUrl = this.fileDetails.dataUrl;
+        
+        // Get video dimensions and duration
+        const video = document.createElement('video');
+        video.onloadeddata = () => {
+          this.fileDetails.width = video.videoWidth;
+          this.fileDetails.height = video.videoHeight;
+          this.fileDetails.duration = video.duration;
+          this.finalFileDetails.width = video.videoWidth;
+          this.finalFileDetails.height = video.videoHeight;
+          this.finalFileDetails.duration = video.duration;
+          this.isLoading = false;
+          this.emitChanges();
+        };
+        video.src = result as string;
+      } else {
+        this.isLoading = false;
+      }
+    };
+    
+    reader.onerror = () => {
+      this.isLoading = false;
+    };
+    
+    reader.readAsDataURL(file);
   }
 
   private inferMimeTypeFromName(filename: string): string {
@@ -255,89 +338,6 @@ export class UploadComponent implements OnInit {
     this.selectedFile = null;
   }
 
-  onImageLoaded(result: any) {
-    const file = this.fileDetails?.file;
-    const mimeType = (this.fileDetails?.type || file?.type || '').toLowerCase();
-    if (!mimeType.startsWith('image/')) {
-      console.error('Unsupported file type');
-      this.isLoading = false;
-      return;
-    }
-
-    if (!this.resize || !this.resizedMimetypes.includes(mimeType)) {
-      this.fileDetails.dataUrl = this.sanitizer.bypassSecurityTrustResourceUrl(result);
-    }
-
-    if (mimeType === 'image/svg+xml') {
-      this.isLoading = false;
-      this.emitChanges();
-      return;
-    }
-
-    const img = new Image();
-    img.addEventListener('load', async () => {
-      this.fileDetails.width = img.width;
-      this.fileDetails.height = img.height;
-      this.finalFileDetails = { ...this.fileDetails };
-      if (this.resize && this.resizedMimetypes.includes(file.type)) {
-        const { imageUrl, newWidth, newHeight } = this.resizeImage(img);
-        this.fileDetails.dataUrl = imageUrl;
-        const resizedFile = await this.urltoFile(imageUrl, file.name, file.type);
-        this.fileDetails.file = resizedFile;
-        this.finalFileDetails.file = resizedFile;
-        this.finalFileDetails.width = newWidth;
-        this.finalFileDetails.height = newHeight;
-        this.finalFileDetails.size = resizedFile.size;
-      }
-      this.isLoading = false;
-      this.emitChanges();
-    });
-    img.src = URL.createObjectURL(file);
-  }
-
-  onAudioLoaded(result: any) {
-    const file = this.fileDetails?.file;
-    if (!file || !file.type.startsWith('audio/')) {
-      console.error('Unsupported file type');
-      this.isLoading = false;
-      return;
-    }
-
-    // Some types of audio files have problems obtaining duration from the HTML Audio DOM.
-    // That's an convenience method to patch Chromium bug when getting duration of HTML5 video or audio Blob.
-    // this.fileDetails.duration = await getBlobDuration(result)
-
-    const audio = new Audio();
-    audio.addEventListener('loadeddata', async () => {
-      this.fileDetails.dataUrl = this.sanitizer.bypassSecurityTrustResourceUrl(audio.src);
-      this.fileDetails.duration = audio.duration;
-      this.finalFileDetails = { ...this.fileDetails };
-      this.isLoading = false;
-      this.emitChanges();
-    });
-    audio.src = URL.createObjectURL(file);
-  }
-
-  onVideoLoaded(result: any) {
-    const file = this.fileDetails?.file;
-    if (!file || !file.type.startsWith('video/')) {
-      console.error('Unsupported file type');
-      this.isLoading = false;
-      return;
-    }
-
-    const video = document.createElement('video');
-    video.addEventListener('loadeddata', async () => {
-      this.fileDetails.width = video.videoWidth;
-      this.fileDetails.height = video.videoHeight;
-      this.fileDetails.duration = video.duration;
-      this.fileDetails.dataUrl = this.sanitizer.bypassSecurityTrustResourceUrl(video.src);
-      this.finalFileDetails = { ...this.fileDetails };
-      this.isLoading = false;
-      this.emitChanges();
-    });
-    video.src = URL.createObjectURL(file);
-  }
 
   urltoFile(url, filename, mimeType): Promise<File> {
     return fetch(url)
@@ -394,7 +394,7 @@ export class UploadComponent implements OnInit {
       height: this.finalFileDetails?.height,
       width: this.finalFileDetails?.width,
       size: this.finalFileDetails?.size,
-      dataUrl: this.fileDetails?.dataUrl,
+      dataUrl: this.finalFileDetails?.dataUrl,
       type: this.finalFileDetails?.type,
       duration: this.finalFileDetails?.duration,
     });
