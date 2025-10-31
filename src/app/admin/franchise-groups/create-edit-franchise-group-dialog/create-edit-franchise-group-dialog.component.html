@@ -120,7 +120,7 @@
               <app-upload
                 [showSmallUploadArea]="false"
                 [showActions]="true"
-                [accept]="acceptedMimeTypes.imageAll"
+                [accept]="acceptedMimeTypes.imageAccepted"
                 (change)="handleChangeHeroImage($event)"
                 [fileDetails]="heroImageFile"
                 message="Drag and drop hero image"
@@ -132,7 +132,7 @@
               <app-upload
                 [showSmallUploadArea]="false"
                 [showActions]="true"
-                [accept]="acceptedMimeTypes.imageAll"
+                [accept]="acceptedMimeTypes.imageAccepted"
                 (change)="handleChangeLogo($event)"
                 [fileDetails]="logoFile"
                 message="Drag and drop logo"

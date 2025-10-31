@@ -117,6 +117,18 @@ export class CreateEditFranchiseGroupDialogComponent implements OnInit, OnDestro
         logoKey: this.data.group.logoKey,
         logoUrl: this.data.group.logoUrl,
       });
+
+      // Set existing file details for display
+      if (this.data.group.heroImageUrl) {
+        this.heroImageFile = {
+          dataUrl: this.data.group.heroImageUrl,
+        };
+      }
+      if (this.data.group.logoUrl) {
+        this.logoFile = {
+          dataUrl: this.data.group.logoUrl,
+        };
+      }
     }
   }
 
@@ -186,25 +198,73 @@ export class CreateEditFranchiseGroupDialogComponent implements OnInit, OnDestro
     this.dialogRef.close(false);
   }
 
-  // Image upload methods
-  handleChangeHeroImage(fileDetails: FileDetails) {
-    this.heroImageFile = fileDetails;
+  /**
+   * Handle hero image file change - following franchise pattern exactly
+   */
+  handleChangeHeroImage(event: FileDetails) {
     this.hasChangedAssets.hasChangedHeroImage = true;
-    this.franchiseGroupForm.patchValue({
-      heroImageKey: fileDetails.key,
-      heroImageUrl: fileDetails.dataUrl
-    });
+    
+    // Handle file removal (trash can clicked)
+    if (!event || event === null) {
+      this.heroImageFile = null;
+      this.franchiseGroupForm.patchValue({
+        heroImageKey: '',
+        heroImageUrl: ''
+      });
+      return;
+    }
+    
+    // Handle new file selection
+    if (event && event.file != null) {
+      this.heroImageFile = event;
+      return;
+    }
+    
+    // Handle file removal via filename check
+    if (event && event.hasOwnProperty('filename') && event.filename == undefined) {
+      this.heroImageFile = null;
+      this.franchiseGroupForm.patchValue({
+        heroImageKey: '',
+        heroImageUrl: ''
+      });
+    }
   }
 
-  handleChangeLogo(fileDetails: FileDetails) {
-    this.logoFile = fileDetails;
+  /**
+   * Handle logo file change - following franchise pattern exactly
+   */
+  handleChangeLogo(event: FileDetails) {
     this.hasChangedAssets.hasChangedLogo = true;
-    this.franchiseGroupForm.patchValue({
-      logoKey: fileDetails.key,
-      logoUrl: fileDetails.dataUrl
-    });
+    
+    // Handle file removal (trash can clicked)
+    if (!event || event === null) {
+      this.logoFile = null;
+      this.franchiseGroupForm.patchValue({
+        logoKey: '',
+        logoUrl: ''
+      });
+      return;
+    }
+    
+    // Handle new file selection
+    if (event && event.file != null) {
+      this.logoFile = event;
+      return;
+    }
+    
+    // Handle file removal via filename check
+    if (event && event.hasOwnProperty('filename') && event.filename == undefined) {
+      this.logoFile = null;
+      this.franchiseGroupForm.patchValue({
+        logoKey: '',
+        logoUrl: ''
+      });
+    }
   }
 
+  /**
+   * Upload hero image file - following franchise pattern exactly
+   */
   async uploadHeroImageFile() {
     if (this.heroImageFile?.file) {
       const uploadResponse = await this.uploadService.uploadFile({
@@ -218,7 +278,7 @@ export class CreateEditFranchiseGroupDialogComponent implements OnInit, OnDestro
           height: this.heroImageFile.height,
         }
       });
-      
+
       this.franchiseGroupForm.patchValue({
         heroImageKey: uploadResponse.key,
         heroImageUrl: uploadResponse.url
@@ -226,6 +286,9 @@ export class CreateEditFranchiseGroupDialogComponent implements OnInit, OnDestro
     }
   }
 
+  /**
+   * Upload logo file - following franchise pattern exactly
+   */
   async uploadLogoFile() {
     if (this.logoFile?.file) {
       const uploadResponse = await this.uploadService.uploadFile({
@@ -239,7 +302,7 @@ export class CreateEditFranchiseGroupDialogComponent implements OnInit, OnDestro
           height: this.logoFile.height,
         }
       });
-      
+
       this.franchiseGroupForm.patchValue({
         logoKey: uploadResponse.key,
         logoUrl: uploadResponse.url

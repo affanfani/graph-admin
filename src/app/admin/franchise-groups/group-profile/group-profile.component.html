@@ -39,6 +39,14 @@
           <p *ngIf="group.groupTagline" class="group-tagline">{{ group.groupTagline }}</p>
         </div>
       </div>
+      <div class="group-actions">
+        <button mat-icon-button (click)="openEditDialog()" class="edit-button" matTooltip="Edit Group">
+          <i class="icon">edit</i>
+        </button>
+        <button mat-icon-button (click)="goBack()" class="back-button" matTooltip="Back to Franchises">
+          <i class="icon">arrow_back</i>
+        </button>
+      </div>
     </div>
   </div>
 
