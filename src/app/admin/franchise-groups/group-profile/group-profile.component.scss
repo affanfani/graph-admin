@@ -38,17 +38,6 @@
 
     &.group-subcard {
       background: #fafbfc;
-      
-      &::before {
-        content: '';
-        position: absolute;
-        left: -1rem;
-        top: 1rem;
-        width: 0.5rem;
-        height: 0.5rem;
-        background: #3b82f6;
-        border-radius: 50%;
-      }
     }
 
     .group-header {
@@ -145,6 +134,19 @@
         }
       }
 
+      .group-actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      .edit-button,
+      .back-button {
+        color: #6b7280;
+        
+        &:hover {
+          color: #374151;
+        }
+      }
     }
   }
 

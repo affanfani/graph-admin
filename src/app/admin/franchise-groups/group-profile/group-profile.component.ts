@@ -9,6 +9,7 @@ import { Notable } from 'src/app/shared/models/notable';
 import { GroupAssignmentService } from 'src/app/shared/services/group-assignment.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { NotableSelectionDialogComponent } from '../notables-table/notable-selection-dialog/notable-selection-dialog.component';
+import { CreateEditFranchiseGroupDialogComponent } from '../create-edit-franchise-group-dialog/create-edit-franchise-group-dialog.component';
 import { 
   GenericTableConfig, 
   createTableConfig,
@@ -131,21 +132,43 @@ export class GroupProfileComponent implements OnInit {
   }
 
   async loadAssignedNotables() {
-    if (!this.group?._id) {
-      console.log('No group ID available for loading assigned notables');
+    if (!this.group?._id || !this.group?.members) {
+      console.log('No group ID or members available for loading assigned notables');
       return;
     }
     
     try {
       console.log('Loading notables assigned to group:', this.group._id);
       this.isLoadingNotables = true;
-      const response = await this.notableService.getAll({ length: 100 });
-      console.log('All notables response:', response);
       
-      // Filter notables that are assigned to the current group
-      this.assignedNotables = (response.data || []).filter(notable => 
-        notable.groups && notable.groups.includes(this.group._id)
-      );
+      // Extract notable IDs from the group's members array
+      // Handle both cases: notableId as string or as populated object with _id
+      const notableIds = this.group.members.map(member => {
+        const notableId = member.notableId;
+        // If notableId is a string, use it directly; if it's an object, extract _id
+        if (typeof notableId === 'string') {
+          return notableId;
+        }
+        // Handle populated object case
+        const notableIdObj = notableId as any;
+        return notableIdObj?._id || (notableIdObj ? String(notableIdObj) : null);
+      }).filter((id): id is string => id != null && typeof id === 'string'); // Filter out any null/undefined values
+      
+      if (notableIds.length === 0) {
+        this.assignedNotables = [];
+        this.filteredNotables = [];
+        return;
+      }
+      
+      // Query only the notables that are members of this group
+      const response = await this.notableService.getAll({ 
+        ids: notableIds.join(','),
+        length: 1000 
+      });
+      console.log('Group members response:', response);
+      
+      // Use the response directly - it already contains only the group members
+      this.assignedNotables = response.data || [];
       
       // Initialize filtered notables with all assigned notables
       this.filteredNotables = [...this.assignedNotables];
@@ -207,9 +230,28 @@ export class GroupProfileComponent implements OnInit {
       }
     });
 
-    dialogRef.afterClosed().pipe(untilDestroyed(this)).subscribe(result => {
+    dialogRef.afterClosed().pipe(untilDestroyed(this)).subscribe(async (result) => {
       if (result) {
-        this.loadAssignedNotables();
+        // Reload group to get updated members array and counts
+        await this.loadGroup(this.group._id);
+        await this.loadAssignedNotables();
+        this.applySearchFilter();
+      }
+    });
+  }
+
+  openEditDialog() {
+    const dialogRef = this.dialog.open(CreateEditFranchiseGroupDialogComponent, {
+      width: '800px',
+      data: { 
+        isEdit: true,
+        group: this.group
+      }
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        this.loadGroup(this.group._id);
       }
     });
   }
@@ -301,6 +343,8 @@ export class GroupProfileComponent implements OnInit {
         try {
           await this.groupAssignmentService.removeNotableFromGroup(notable._id, this.group._id);
           this.toast.show('Notable removed from group successfully');
+          // Reload group to get updated members array and counts
+          await this.loadGroup(this.group._id);
           await this.loadAssignedNotables();
           this.applySearchFilter();
         } catch (error) {
@@ -324,6 +368,8 @@ export class GroupProfileComponent implements OnInit {
           );
           await Promise.all(removePromises);
           this.toast.show(`${notables.length} notable(s) removed from group successfully`);
+          // Reload group to get updated members array and counts
+          await this.loadGroup(this.group._id);
           await this.loadAssignedNotables();
           this.applySearchFilter();
         } catch (error) {
