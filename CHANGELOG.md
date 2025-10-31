@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.29.0](https://bitbucket.org/neonmango/graph-admin/compare/v1.28.0...v1.29.0) (2025-10-31)
+
+
+### Features
+
+* add edit functionality, auto-refresh for group members, and staging script ([b210ad9](https://bitbucket.org/neonmango/graph-admin/commit/b210ad97b0f7f9669a844c9a06e5594402d3f10e))
+* add quick purchase toggle functionality with feature flag management ([e6ff36c](https://bitbucket.org/neonmango/graph-admin/commit/e6ff36ce49ceae8a25ad04472971dcc9f4bdc0cb))
+* fix user status display and improve account card formatting ([3e11f51](https://bitbucket.org/neonmango/graph-admin/commit/3e11f51231b2677f93b07653f117a501839d7a37))
+
+
+### Bug Fixes
+
+* addtional fields for the franchise and groups pages ([245763b](https://bitbucket.org/neonmango/graph-admin/commit/245763bbb30cb43e2d937c6526108a2b86bcca3a))
+* braches issues ([f5a5f5a](https://bitbucket.org/neonmango/graph-admin/commit/f5a5f5a704c0997a2e879e77b1349bc9431c7cfe))
+* franchise image upload for groups ([4aa41e4](https://bitbucket.org/neonmango/graph-admin/commit/4aa41e475eb13107706ece0973f28c666e2509af))
+
 ## [1.28.0](https://bitbucket.org/neonmango/graph-admin/compare/v1.27.0...v1.28.0) (2025-10-21)
 
 

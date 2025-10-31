@@ -1,0 +1,101 @@
+.add-franchise-dialog {
+  padding: 20px 24px 18px 24px;
+  max-height: 90vh;
+  overflow-y: auto;
+
+  .dialog-form {
+    .save-changes-button {
+      margin-top: 40px;
+    }
+  }
+}
+
+// Global styles for responsive dialog
+::ng-deep .responsive-dialog {
+  .mat-dialog-container {
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 0;
+  }
+  
+  .mat-dialog-content {
+    max-height: calc(90vh - 120px);
+    overflow-y: auto;
+    padding: 20px 24px;
+  }
+  
+  .mat-dialog-actions {
+    padding: 0 24px 20px 24px;
+    margin: 0;
+  }
+}
+
+.add-franchise-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.add-franchise-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 12px;
+}
+
+.dialog-header {
+  margin-bottom: 0;
+}
+
+.disabled-input {
+  border: 1px solid #dbdbdb!important;
+  background-color: #fbfbfb!important;;
+  color: #858585;
+}
+
+.field-hint {
+  font-size: 0.75rem;
+  color: #6b7280;
+  margin-top: 0.25rem;
+  line-height: 1.2;
+}
+
+.optional-label {
+  font-size: 0.875rem;
+  color: #6b7280;
+  font-weight: 400;
+}
+
+// Responsive styles for mobile devices
+@media (max-width: 768px) {
+  .add-franchise-dialog {
+    padding: 16px;
+    max-height: 95vh;
+  }
+  
+  .add-franchise-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .add-franchise-wrapper {
+    gap: 8px;
+  }
+  
+  ::ng-deep .responsive-dialog {
+    .mat-dialog-container {
+      max-height: 95vh;
+      width: 95vw !important;
+      max-width: 95vw !important;
+    }
+    
+    .mat-dialog-content {
+      max-height: calc(95vh - 100px);
+      padding: 16px;
+    }
+    
+    .mat-dialog-actions {
+      padding: 0 16px 16px 16px;
+    }
+  }
+}

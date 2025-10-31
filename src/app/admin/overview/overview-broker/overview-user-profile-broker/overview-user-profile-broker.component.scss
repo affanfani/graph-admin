@@ -1,53 +1,30 @@
-p {
-  margin: 0px;
-}
-.user-divided-details-wrapper {
-  justify-content: space-between;
-}
-
-.broker-graph-details {
-  div {
-    display: grid;
-    grid-auto-flow: row;
-    gap: 8px;
-    padding: 12px 16px;
-    width: 140px;
-    box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.16);
-
-    &.first-column {
-      p {
-        &:nth-child(1) {
-          font-weight: 400;
-          font-size: 14px;
-          line-height: 20px;
-          color: #636363;
-        }
-
-        &:nth-child(2) {
-          font-weight: 700;
-          font-size: 24px;
-          line-height: 32px;
-          color: #373737;
-        }
-      }
+.notable-assignment-section {
+  margin-top: 2rem;
+  
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+    
+    h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #111827;
     }
+  }
+}
 
-    &.second-column {
-      p {
-        &:nth-child(1) {
-          font-weight: 400;
-          font-size: 14px;
-          line-height: 20px;
-          color: #858585;
-        }
-
-        &:nth-child(2) {
-          font-weight: 700;
-          font-size: 24px;
-          line-height: 32px;
-          color: #858585;
-        }
-      }
-    }
+// Override table styling for broker actions
+.table-container {
+  .mat-column-brokerActions {
+    width: 80px;
+    text-align: center;
+  }
+  
+  .mat-column-managedBy {
+    width: 120px;
   }
 }

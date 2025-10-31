@@ -4,7 +4,7 @@
   [appLoading]="isLoading"
   [class.condensed]="condensed"
   (click)="fileInput.click()"
-  (fileDropped)="onFileSelected($event['0'])"
+  (fileDropped)="onFileDropped($event)"
 >
   <div
     *ngIf="!hideFile && (fileDetails?.dataUrl || dataUrl)"
@@ -91,7 +91,6 @@
   <input
     type="file"
     #fileInput
-    [(ngModel)]="selectedFile"
     [accept]="accept"
     (change)="onFileSelected($event.target.files['0'])"
     style="display: none"

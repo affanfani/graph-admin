@@ -7,8 +7,8 @@
       <app-item-selection-text [count]="selection?.selected?.length"></app-item-selection-text>
       <section class="selection-wrapper" *ngIf="selection?.selected?.length === 1 && selectedId && selectedItem">
         <button
-          *ngIf="selection?.selected?.length === 1 && selectedItem.status !== userStatuses.blocked"
-          (click)="changeCustomerStatus(selectedId, userStatuses.blocked)"
+          *ngIf="selection?.selected?.length === 1 && selectedItem.status !== userStatuses.suspended"
+          (click)="changeCustomerStatus(selectedId, userStatuses.suspended)"
         >
           <span>Block</span>
         </button>
@@ -26,7 +26,7 @@
         </button>
       </section>
       <section class="selection-wrapper" *ngIf="selection?.selected?.length > 1">
-        <button (click)="bulkChangeCustomersStatus(userStatuses.blocked)">
+        <button (click)="bulkChangeCustomersStatus(userStatuses.suspended)">
           <span>Block</span>
         </button>
         <button (click)="bulkChangeCustomersStatus(userStatuses.active)">

@@ -17,6 +17,8 @@ export class Constants {
 
   static assetsPage = 'assets';
 
+  static franchisePage = 'franchise';
+
   static overviewTabs = {
     concierges: 'concierges',
     brokers: 'brokers',
@@ -37,6 +39,11 @@ export class Constants {
     brushes: 'brushes', // not used
     introVideos: 'introVideos',
     outroVideos: 'outroVideos',
+  };
+
+  static franchiseTabs = {
+    franchises: 'franchises',
+    groups: 'groups',
   };
 
   static brushes: BrushDefinition[] = [

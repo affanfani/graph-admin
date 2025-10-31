@@ -8,32 +8,124 @@
       <app-item-selection-text [count]="selection?.selected?.length"></app-item-selection-text>
 
       <section class="selection-wrapper" *ngIf="selection?.selected?.length as selectedCount">
-        <ng-container *ngIf="selectedCount === 1 && selectedId && selectedItem">
-          <button (click)="addOrEditNotableProfile('edit', selectedItem)">
-            <span>Edit</span>
+        <!-- NEW: Configuration-based actions (backward compatible) -->
+        <!-- Assign Action -->
+        <ng-container *ngIf="shouldShowAction('assign')">
+          <button 
+            mat-flat-button 
+            color="primary" 
+            (click)="assignSelectedNotables()"
+            [disabled]="isLoading || selectedCount === 0"
+            class="assign-button"
+          >
+            <i class="icon">add</i>
+            <span class="button-text">Assign Notables</span>
           </button>
         </ng-container>
 
-        <span *ngIf="isSuperadmin" class="flex gap-2">
-          <button *ngIf="selectedCount > 1 || selectedItem?.isHidden" (click)="bulkUpdate({ isHidden: false })">
-            <span>Make public</span>
-          </button>
-          <button *ngIf="selectedCount > 1 || !selectedItem?.isHidden" (click)="bulkUpdate({ isHidden: true })">
-            <span>Make private</span>
-          </button>
-          <button
-            *ngIf="selectedCount > 1 || selectedItem?.status !== userStatuses.disabled"
-            (click)="bulkUpdate({ status: userStatuses.disabled })"
+        <!-- Add to Group Action -->
+        <ng-container *ngIf="shouldShowAction('addToGroup')">
+          <button 
+            mat-flat-button 
+            color="primary" 
+            (click)="assignSelectedNotables()"
+            [disabled]="isLoading || selectedCount === 0"
+            class="assign-button"
           >
-            <span>Disable</span>
+            <i class="icon">add</i>
+            <span class="button-text">Add to Group</span>
           </button>
-          <button
-            *ngIf="selectedCount > 1 || selectedItem?.status !== userStatuses.active"
-            (click)="bulkUpdate({ status: userStatuses.active })"
+        </ng-container>
+
+        <!-- EXISTING: Fallback to boolean flags for backward compatibility -->
+        <!-- Broker Actions (legacy) -->
+        <ng-container *ngIf="!tableConfig && showBrokerActions">
+          <button 
+            mat-flat-button 
+            color="primary" 
+            (click)="assignSelectedNotables()"
+            [disabled]="isLoading || selectedCount === 0"
+            class="assign-button"
           >
-            <span>Activate</span>
+            <i class="icon">add</i>
+            <span class="button-text">Assign Notables</span>
           </button>
-        </span>
+        </ng-container>
+
+        <!-- Group Actions (legacy) -->
+        <ng-container *ngIf="!tableConfig && showGroupActions">
+          <button 
+            mat-flat-button 
+            color="primary" 
+            (click)="assignSelectedNotables()"
+            [disabled]="isLoading || selectedCount === 0"
+            class="assign-button"
+          >
+            <i class="icon">add</i>
+            <span class="button-text">Add to Group</span>
+          </button>
+        </ng-container>
+
+        <!-- Bulk Actions (NEW: Configuration-based) -->
+        <ng-container *ngIf="shouldShowAction('bulkActions')">
+          <ng-container *ngIf="selectedCount === 1 && selectedId && selectedItem">
+            <button (click)="addOrEditNotableProfile('edit', selectedItem)">
+              <span>Edit</span>
+            </button>
+          </ng-container>
+
+          <span *ngIf="isSuperadmin" class="flex gap-2">
+            <button *ngIf="selectedCount > 1 || selectedItem?.isHidden" (click)="bulkUpdate({ isHidden: false })">
+              <span>Make public</span>
+            </button>
+            <button *ngIf="selectedCount > 1 || !selectedItem?.isHidden" (click)="bulkUpdate({ isHidden: true })">
+              <span>Make private</span>
+            </button>
+            <button
+              *ngIf="selectedCount > 1 || selectedItem?.status !== userStatuses.disabled"
+              (click)="bulkUpdate({ status: userStatuses.disabled })"
+            >
+              <span>Disable</span>
+            </button>
+            <button
+              *ngIf="selectedCount > 1 || selectedItem?.status !== userStatuses.active"
+              (click)="bulkUpdate({ status: userStatuses.active })"
+            >
+              <span>Activate</span>
+            </button>
+          </span>
+        </ng-container>
+
+        <!-- EXISTING: Fallback to boolean flags for backward compatibility -->
+        <!-- Regular Actions (legacy) -->
+        <ng-container *ngIf="!tableConfig && !showBrokerActions && !showGroupActions">
+          <ng-container *ngIf="selectedCount === 1 && selectedId && selectedItem">
+            <button (click)="addOrEditNotableProfile('edit', selectedItem)">
+              <span>Edit</span>
+            </button>
+          </ng-container>
+
+          <span *ngIf="isSuperadmin" class="flex gap-2">
+            <button *ngIf="selectedCount > 1 || selectedItem?.isHidden" (click)="bulkUpdate({ isHidden: false })">
+              <span>Make public</span>
+            </button>
+            <button *ngIf="selectedCount > 1 || !selectedItem?.isHidden" (click)="bulkUpdate({ isHidden: true })">
+              <span>Make private</span>
+            </button>
+            <button
+              *ngIf="selectedCount > 1 || selectedItem?.status !== userStatuses.disabled"
+              (click)="bulkUpdate({ status: userStatuses.disabled })"
+            >
+              <span>Disable</span>
+            </button>
+            <button
+              *ngIf="selectedCount > 1 || selectedItem?.status !== userStatuses.active"
+              (click)="bulkUpdate({ status: userStatuses.active })"
+            >
+              <span>Activate</span>
+            </button>
+          </span>
+        </ng-container>
       </section>
 
       <!-- <div class="actions">
@@ -43,10 +135,10 @@
       </div> -->
     </div>
     <div class="w-full flex-row-wrapper search-bar-add-user-wrapper">
-      <app-filters [(displayedColumns)]="displayedColumns">
-      </app-filters>
+        <app-filters [(displayedColumns)]="displayedColumns" [searchPlaceholder]="'Search notables'">
+        </app-filters>
       
-      <div class="header-tools" *ngIf="shouldShowAddButton">
+      <div class="header-tools" *ngIf="shouldShowAction('addButton')">
         <button mat-flat-button class="add-button" color="primary" (click)="addOrEditNotableProfile('add')">
           Add notable
         </button>
@@ -198,6 +290,19 @@
           </ng-container>
         </ng-container>
       </ng-container>
+
+          <ng-container matColumnDef="managedBy">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Managed by</th>
+            <td mat-cell *matCellDef="let row">
+              <span *ngIf="row.brokerId; else noBroker">
+                <app-badge color="active">{{ brokerNames[row.brokerId] || 'Loading...' }}</app-badge>
+              </span>
+              <ng-template #noBroker>
+                <span class="text-gray-400">Unassigned</span>
+              </ng-template>
+            </td>
+          </ng-container>
+
       <!-- <ng-container matColumnDef="earnings">
         <th mat-header-cell *matHeaderCellDef mat-sort-header>Total earned</th>
         <td mat-cell *matCellDef="let row" class="cell-right">{{ row.earnings | moneyTransform }}</td>
@@ -243,10 +348,10 @@
         </td>
       </ng-container> -->
 
-      <tr mat-header-row *matHeaderRowDef="getDisplayedColumns()"></tr>
-      <tr mat-row *matRowDef="let row; columns: getDisplayedColumns(); let i = index"></tr>
+      <tr mat-header-row *matHeaderRowDef="getDisplayedColumnsForContext()"></tr>
+      <tr mat-row *matRowDef="let row; columns: getDisplayedColumnsForContext(); let i = index"></tr>
       <tr class="mat-row empty-table-row" *matNoDataRow>
-        <td class="mat-cell" [attr.colspan]="getDisplayedColumns().length">No data available in table</td>
+        <td class="mat-cell" [attr.colspan]="getDisplayedColumnsForContext().length">No data available in table</td>
       </tr>
     </table>
   </div>

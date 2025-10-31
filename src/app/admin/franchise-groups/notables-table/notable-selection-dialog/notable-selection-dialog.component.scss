@@ -1,0 +1,91 @@
+.add-notable-dialog {
+  padding: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+
+  .dialog-header {
+    margin-bottom: 0;
+    padding: 16px 24px 0 24px;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .add-notable-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .table-wrapper {
+    padding: 0 24px;
+    box-shadow: none;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .search-bar-add-user-wrapper {
+    margin-bottom: 16px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .search-container {
+    flex: 1;
+    max-width: 400px;
+  }
+
+  .add-button-container {
+    flex-shrink: 0;
+  }
+
+  .table-container {
+    flex: 1;
+    overflow: auto;
+    margin-top: 16px;
+    padding: 0 24px;
+  }
+
+  .mat-dialog-content {
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+
+  .notable-name {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    .notable-title {
+      font-weight: 500;
+      color: #111827;
+    }
+
+    .notable-subtitle {
+      font-size: 12px;
+      color: #6b7280;
+    }
+  }
+
+  .email-text {
+    color: #374151;
+    font-size: 14px;
+  }
+
+  .save-changes-button {
+    margin-top: 40px;
+  }
+}

@@ -86,4 +86,12 @@ export enum UploadScope {
   homepageAuthenticPicture = 'homepageAuthenticPicture',
 
   unassignedScenes='notableSceneAssets',
+
+  // Franchise uploads
+  franchiseHeroImage = 'franchiseHeroImage',
+  franchiseLogo = 'franchiseLogo',
+  
+  // Franchise Group uploads
+  franchiseGroupHeroImage = 'franchiseGroupHeroImage',
+  franchiseGroupLogo = 'franchiseGroupLogo',
 }

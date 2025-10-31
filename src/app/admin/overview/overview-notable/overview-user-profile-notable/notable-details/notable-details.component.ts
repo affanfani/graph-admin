@@ -32,6 +32,7 @@ export class NotableDetailsComponent implements OnChanges {
 
   isGenerateQrLoading = false;
   isConferenceModeLoading = false;
+  isQuickPurchaseLoading = false;
 
   constructor(
     private notableService: NotableService,
@@ -195,6 +196,78 @@ export class NotableDetailsComponent implements OnChanges {
         // Show error message
         this.toast.show('Failed to update conference mode');
         console.error('Error updating conference mode:', error);
+        this.error = error;
+      });
+  }
+
+  // Check if quick purchase is enabled from feature flags
+  isQuickPurchaseEnabled(): boolean {
+    const quickPurchaseFlag = this.notable?.featureFlags?.find(
+      flag => flag.featureFlag === 'quickPurchase'
+    );
+    return quickPurchaseFlag?.version === 1;
+  }
+
+  toggleQuickPurchase(): void {
+    const currentMode = this.isQuickPurchaseEnabled();
+    const newMode = !currentMode;
+    const action = newMode ? 'enable' : 'disable';
+    
+    // Show confirmation dialog
+    this.confirmService.confirm({
+      title: `${action.charAt(0).toUpperCase() + action.slice(1)} Quick Purchase`,
+      message: `Are you sure you want to ${action} quick purchase mode? This will ${newMode ? 'enable' : 'disable'} the "Buy now" button on the consumer site instead of "Reserve your graph".`,
+      actionMessage: action.charAt(0).toUpperCase() + action.slice(1),
+      onSuccess: () => {
+        this.updateQuickPurchase(newMode);
+      }
+    });
+  }
+
+  updateQuickPurchase(quickPurchase: boolean): void {
+    this.isQuickPurchaseLoading = true;
+    
+    // Update the feature flag locally
+    const newVersion = quickPurchase ? 1 : 0;
+    const quickPurchaseFlag = this.notable.featureFlags?.find(
+      flag => flag.featureFlag === 'quickPurchase'
+    );
+    
+    if (quickPurchaseFlag) {
+      quickPurchaseFlag.version = newVersion;
+    } else {
+      // If flag doesn't exist, create it
+      if (!this.notable.featureFlags) {
+        this.notable.featureFlags = [];
+      }
+      this.notable.featureFlags.push({
+        featureFlag: 'quickPurchase',
+        version: newVersion
+      });
+    }
+    
+    this.notableService.updateQuickPurchase(this.notable._id, quickPurchase)
+      .then(() => {
+        this.isQuickPurchaseLoading = false;
+        // Show success message
+        this.toast.show(
+          `Quick purchase mode ${quickPurchase ? 'enabled' : 'disabled'} successfully`
+        );
+      })
+      .catch((error) => {
+        this.isQuickPurchaseLoading = false;
+        // Revert the local change on error
+        if (quickPurchaseFlag) {
+          quickPurchaseFlag.version = quickPurchase ? 0 : 1;
+        } else if (this.notable.featureFlags) {
+          const index = this.notable.featureFlags.findIndex(flag => flag.featureFlag === 'quickPurchase');
+          if (index > -1) {
+            this.notable.featureFlags.splice(index, 1);
+          }
+        }
+        // Show error message
+        this.toast.show('Failed to update quick purchase mode');
+        console.error('Error updating quick purchase mode:', error);
         this.error = error;
       });
   }
