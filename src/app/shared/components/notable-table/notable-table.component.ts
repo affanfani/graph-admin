@@ -60,6 +60,7 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
     'email',
     'phone',
     'status',
+    'pendingOrders',
     'onboardingStatus',
     'stripe',
     'lastActivity',
@@ -78,12 +79,12 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
 
     // EXISTING: Fall back to current boolean flag logic (backward compatible)
     if (this.showBrokerActions) {
-      // Remove managedBy column when in broker actions mode (broker profile)
-      return this.displayedColumns.filter(col => col !== 'managedBy');
+      // Remove managedBy and pendingOrders columns when in broker actions mode (broker profile)
+      return this.displayedColumns.filter(col => col !== 'managedBy' && col !== 'pendingOrders');
     }
     if (this.showGroupActions) {
-      // Remove managedBy column when in group actions mode (group profile)
-      return this.displayedColumns.filter(col => col !== 'managedBy');
+      // Remove managedBy and pendingOrders columns when in group actions mode (group profile)
+      return this.displayedColumns.filter(col => col !== 'managedBy' && col !== 'pendingOrders');
     }
     return this.displayedColumns;
   }
