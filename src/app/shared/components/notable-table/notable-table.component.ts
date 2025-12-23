@@ -239,14 +239,16 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
     super.ngOnInit();
     this.activeTab = this.tabs.financials;
     
-    // Ensure broker names are loaded if data is available
+    // Ensure broker names and stats are loaded if data is available
     if (this.data && this.data.length > 0) {
       this.loadBrokerNames();
+      this.loadPendingOrdersStats();
     } else {
       // If no data yet, check again after a short delay
       setTimeout(() => {
         if (this.data && this.data.length > 0) {
           this.loadBrokerNames();
+          this.loadPendingOrdersStats();
         }
       }, 500);
     }
@@ -308,6 +310,102 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
     }
   }
 
+  async loadPendingOrdersStats() {
+    // Only load stats in the main notables overview (not in broker/group contexts)
+    if (this.showBrokerActions || this.showGroupActions) {
+      return;
+    }
+
+    if (!this.data) {
+      return;
+    }
+
+    // Get all notable IDs that don't have stats merged into the data yet
+    const notableIdsToLoad = this.data
+      .filter(notable => notable._id && (!notable.stats || notable.stats.activeRequests === undefined))
+      .map(notable => notable._id);
+
+    if (notableIdsToLoad.length === 0) {
+      return;
+    }
+
+    // Load all stats in parallel
+    const statsPromises = notableIdsToLoad.map(async (notableId) => {
+      try {
+        const notable = await this.notableService.getOne(notableId);
+        const pendingCount = notable?.stats?.activeRequests ?? 0;
+        
+        // Merge stats into the data object so matSort can sort by it
+        const dataNotable = this.data.find(n => n._id === notableId);
+        if (dataNotable) {
+          if (!dataNotable.stats) {
+            dataNotable.stats = {
+              activeRequests: 0,
+              fulfilledRequests: 0,
+              declinedRequests: 0,
+              expiredRequests: 0
+            };
+          }
+          dataNotable.stats.activeRequests = pendingCount;
+        }
+        
+        // Also update dataTable if it exists
+        if (this.dataTable) {
+          const tableNotable = this.dataTable.find(n => n._id === notableId);
+          if (tableNotable) {
+            if (!tableNotable.stats) {
+              tableNotable.stats = {
+                activeRequests: 0,
+                fulfilledRequests: 0,
+                declinedRequests: 0,
+                expiredRequests: 0
+              };
+            }
+            tableNotable.stats.activeRequests = pendingCount;
+          }
+        }
+        
+        return { notableId, pendingCount };
+      } catch (error: any) {
+        console.error('Error fetching pending orders stats for notable:', notableId, error);
+        // Set to 0 on error
+        const dataNotable = this.data.find(n => n._id === notableId);
+        if (dataNotable) {
+          if (!dataNotable.stats) {
+            dataNotable.stats = {
+              activeRequests: 0,
+              fulfilledRequests: 0,
+              declinedRequests: 0,
+              expiredRequests: 0
+            };
+          }
+          dataNotable.stats.activeRequests = 0;
+        }
+        return { notableId, pendingCount: 0 };
+      }
+    });
+
+    if (statsPromises.length > 0) {
+      await Promise.all(statsPromises);
+      // Trigger change detection after all stats are loaded
+      this.cdr.detectChanges();
+    }
+  }
+
+  getPendingOrdersCount(notableId: string): number | null {
+    if (!notableId) {
+      return null;
+    }
+    
+    // Check in data first
+    const notable = this.data?.find(n => n._id === notableId) || this.dataTable?.find(n => n._id === notableId);
+    if (notable?.stats?.activeRequests !== undefined) {
+      return notable.stats.activeRequests;
+    }
+    
+    return null; // Stats not loaded yet
+  }
+
   onTrendingFilterChanged(filterValue: string | null) {
     // Directly call the API with isTrending parameter
     const params = {
@@ -343,6 +441,9 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
         this.paginator.firstPage();
       }
       
+      // Load stats for the new data
+      this.loadPendingOrdersStats();
+      
       // Force change detection to update pagination
       this.cdr.detectChanges();
       
@@ -353,6 +454,14 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
     });
   }
 
+  async reloadData() {
+    await super.reloadData();
+    // Load stats after data is reloaded (will merge into data objects)
+    if (this.data && this.data.length > 0) {
+      this.loadPendingOrdersStats();
+    }
+  }
+
   ngOnChanges(changes: SimpleChanges): void {
     this.data = changes.data?.currentValue;
     this.dataLength = this.data?.length ?? 0;
@@ -360,11 +469,13 @@ export class NotableTableComponent extends DataTableComponent<Notable> implement
       this.data = this.dataTable;
     }
     
-    // Load broker names when data changes
+    // Load broker names and stats when data changes
     if (changes['data'] && this.data) {
       // Clear existing broker names to ensure fresh data
       this.brokerNames = {};
       this.loadBrokerNames();
+      // Reload pending orders stats (will merge into data objects)
+      this.loadPendingOrdersStats();
     }
   }
 
