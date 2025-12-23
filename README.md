@@ -2,6 +2,16 @@
 
 Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files. For running with a different configuration (dev, staging, production) use the `-c` parameter (`ng serve -c staging`).
 
+## Documentation
+
+Project documentation is organized in the [`docs/`](./docs/) directory:
+- [Features](./docs/features/) - Feature implementation plans
+- [Architecture](./docs/architecture/) - Architecture decisions and designs
+- [Guides](./docs/guides/) - How-to guides and tutorials
+- [Workflows](./docs/workflows/) - Process documentation
+
+See the [Documentation Index](./docs/README.md) for a complete overview.
+
 ## Modules and pages generation
 
 To automatically generate lazy loaded modules / pages, use the command

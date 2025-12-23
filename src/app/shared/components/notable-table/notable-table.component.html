@@ -249,6 +249,18 @@
         </td>
       </ng-container>
 
+      <ng-container matColumnDef="pendingOrders">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Pending Orders</th>
+        <td mat-cell *matCellDef="let row" class="cell-right">
+          <span *ngIf="row.stats?.activeRequests !== undefined && row.stats?.activeRequests !== null; else noPendingOrders">
+            {{ row.stats.activeRequests }}
+          </span>
+          <ng-template #noPendingOrders>
+            <span class="text-gray-400">-</span>
+          </ng-template>
+        </td>
+      </ng-container>
+
       <ng-container matColumnDef="onboardingStatus">
         <th mat-header-cell *matHeaderCellDef mat-sort-header>Onboarding</th>
         <td mat-cell *matCellDef="let row">
